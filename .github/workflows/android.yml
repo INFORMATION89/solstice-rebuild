@@ -34,7 +34,7 @@ jobs:
       - name: Install Android SDK and emulator
         run: |
           sdk_tools="$ANDROID_HOME/cmdline-tools/latest/bin"
-          "$sdk_tools/sdkmanager" 'platforms;android-37.0' 'build-tools;36.0.0' emulator "$EMULATOR_IMAGE"
+          "$sdk_tools/sdkmanager" 'platforms;android-37.1' 'build-tools;36.0.0' emulator "$EMULATOR_IMAGE"
           printf '%s\n' "$sdk_tools" "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
       - name: Build APK, run unit tests, and lint
         run: ./gradlew --no-daemon :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleDebugAndroidTest

@@ -4,7 +4,7 @@ Solstice Preview is the first independent Android slice of Solstice. Tap **Searc
 
 ## Run the preview
 
-Use JDK 21 and Android SDK Platform 37. Install the `solstice-preview-apk` artifact from a successful Android workflow, or run `./gradlew :app:assembleDebug` (Windows: `gradlew.bat :app:assembleDebug`). The APK is in `app/build/outputs/apk/debug/`. The app supports Android 10 and newer and installs separately as **Solstice Preview**.
+Use JDK 21 and Android SDK Platform 37.1. Install the `solstice-preview-apk` artifact from a successful Android workflow, or run `./gradlew :app:assembleDebug` (Windows: `gradlew.bat :app:assembleDebug`). The APK is in `app/build/outputs/apk/debug/`. The app supports Android 10 and newer and installs separately as **Solstice Preview**.
 
 Run `./gradlew :app:testDebugUnitTest :app:lintDebug` for local checks and `./gradlew :app:connectedDebugAndroidTest` for the search journey on a connected emulator or device.
 
