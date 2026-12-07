@@ -1,11 +1,11 @@
 # Slice 01 — Forecast and place search
 
-Status: proposed visible experience; technical approach decided under delegated engineering authority. 2026-12-07.
+Status: owner-approved first development target, 2026-12-07. Implementation authorized within this scope; technical decisions delegated. Actual visual acceptance and release approval remain pending.
 
 ## Outcome
 A person can open Solstice, understand the weather at a selected place, search for another place, preview its forecast, add it and reopen it from Places. This is an offline, fixture-backed development slice, not a public weather release.
 
-## Visible scope for owner acceptance
+## Approved visible scope
 - Forecast: preserve the established hero layout (place, current and prominent feels-like temperature, condition, sun/moon path and local time), daily high/low, next six hours and a brief useful weather summary. A sample-data label is always visible. Do not introduce unrelated cards or redesign the approved identity.
 - Search: contextual toolbar entry, bottom search field, keyboard/focus behavior, results including disambiguating location, clear/no-results states. Retain the original interaction's feel through a new implementation; standard Material sheet/Compose behavior first.
 - Preview: show the same forecast content for the selected result, mark unsaved places as Visiting, Cancel/Back restores the query or prior page as appropriate, Add saves without duplication. Previewing must not silently replace the home place.
@@ -22,4 +22,4 @@ One app module with feature/UI and data packages. Use Compose Material public AP
 - Use standard Compose previews for light/dark and font scaling, and test actual screen navigation, keyboard, system Back, rotation, TalkBack and reduced motion where applicable. API 29 and a recent Android configuration must be covered before claiming compatibility. Physical-device owner acceptance of appearance/interaction remains required before claiming visual approval.
 - Inspect exact diff, dependency inventory, license and asset provenance, test results, fixture labeling, accessibility and failure paths before merge. Record actual evidence and gaps; no passing claim based on planned tests. Revert the slice PR if needed; #1 stays untouched.
 - Stop after this journey is working and reviewed; do not implement Outlook, full moon dial, progressive page blur, final toolbar morph, notifications, widgets, GPS, calendar, sync, live forecast integration or final release packaging. These remain product directions, not discarded features. Sun/moon path may be static/fixture-driven in this slice; no astronomy algorithm until needed.
-- Owner approval is needed for the proposed visible scope, not for routine engineering decisions. Once approved, implement and audit without additional technical approval gates.
+- The owner approved this visible scope on 2026-12-07. Implement and audit without additional technical approval gates; material scope or design changes still require owner input.
