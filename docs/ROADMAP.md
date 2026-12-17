@@ -2,6 +2,14 @@
 
 One slice at a time. Gates describe evidence needed for adoption or release, not a waterfall requiring every later decision before any work. Keep the next deliverable in [CONTINUE](CONTINUE.md). No lab.
 
+## Planning dependencies · 17 December 2026
+
+Keep [Outlook and calendar weather](PRODUCT_DECISIONS.md#outlook) separate from the offline journey. Outlook must work without a calendar. Before proposing calendar delivery, settle consent, location resolution, data flows and revocation independently of notification settings. Earlier release numbers are historical candidates. No implementation scheduled by this update.
+
+OpenAI GPT-6 (Codex)
+
+## Gates
+
 | Gate | Deliverable and exit evidence |
 | --- | --- |
 | R0 preparation | Active plan, rules and handoff; approved behavior reference per current slice, provenance dispositions before any transfer; legacy freeze/compliance verification remains tracked separately. Do not mark complete just because docs exist. |
