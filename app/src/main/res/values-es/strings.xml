@@ -20,4 +20,21 @@
     <string name="steady">La temperatura se mantendrá cerca del valor actual.</string>
     <string name="warming">La temperatura subirá durante la mañana.</string>
     <string name="visiting">De visita</string>
+    <string name="search">Buscar</string>
+    <string name="hint">Ciudad o país</string>
+    <string name="places">Lugares</string>
+    <string name="clear_query">Borrar búsqueda</string>
+    <string name="empty">Busca una ciudad de ejemplo como Seúl o París.</string>
+    <string name="no_results">No hay lugares de ejemplo que coincidan</string>
+    <string name="cancel">Cancelar</string>
+    <string name="close">Cerrar</string>
+    <string name="add">Agregar</string>
+    <string name="open">Abrir</string>
+    <string name="home">Casa</string>
+    <string name="area">%1$s, %2$s</string>
+    <string name="saved">Guardado</string>
+    <string name="save_error">No se pudo guardar el lugar. Inténtalo de nuevo.</string>
+    <string name="load_error">No se pudieron cargar los lugares.</string>
+    <string name="retry">Reintentar</string>
+    <string name="no_apparent">Sensación térmica no disponible (%1$s)</string>
 </resources>

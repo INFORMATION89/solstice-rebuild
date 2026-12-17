@@ -15,6 +15,7 @@ import io.github.information89.solstice.weather.Phase
 
 object Layout {
     val maxWidth = 600.dp
+    val compactHeight = 480.dp
     val gutter = 20.dp
     val section = 24.dp
     val gap = 12.dp

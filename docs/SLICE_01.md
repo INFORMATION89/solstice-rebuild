@@ -1,6 +1,6 @@
 # Slice 01 — Forecast and place search
 
-Status: owner-approved first development target, 2026-12-07. Implementation authorized within this scope; technical decisions delegated. Actual visual acceptance and release approval remain pending.
+Status: owner-approved first development target, 2026-12-07. Implemented for stack review on 2026-12-17. See [verification and remaining checks](CONTINUE.md). Actual visual acceptance and release approval remain pending.
 
 ## Outcome
 A person can open Solstice, understand the weather at a selected place, search for another place, preview its forecast, add it and reopen it from Places. This is an offline, fixture-backed development slice, not a public weather release.

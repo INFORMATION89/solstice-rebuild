@@ -3,7 +3,7 @@ package io.github.information89.solstice.weather
 import java.time.Instant
 import java.time.ZoneId
 
-data class Place(val id: String, val name: String, val region: String, val country: String, val zone: ZoneId)
+data class Place(val id: String, val name: String, val region: String, val country: String, val zone: ZoneId, val aliases: List<String> = emptyList())
 
 enum class Phase { Day, Sunrise, Sunset, Twilight, Night }
 enum class Condition { Sunny, ClearNight, PartlyCloudy, Cloudy, Rain }
