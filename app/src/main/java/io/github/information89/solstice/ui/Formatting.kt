@@ -1,0 +1,35 @@
+package io.github.information89.solstice.ui
+
+import android.text.format.DateFormat
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
+import androidx.core.text.util.LocalePreferences
+import java.text.NumberFormat
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.util.Locale
+
+class Formatting(locale: Locale, use24h: Boolean, private val fahrenheit: Boolean) {
+    private val number = NumberFormat.getIntegerInstance(locale)
+    private val clock = DateTimeFormatter.ofPattern(if (use24h) "HH:mm" else "h:mm a", locale)
+    private val hour = DateTimeFormatter.ofPattern(if (use24h) "HH:mm" else "h a", locale)
+
+    fun time(time: Instant, zone: ZoneId, compact: Boolean = false): String =
+        (if (compact && time.atZone(zone).minute == 0) hour else clock).format(time.atZone(zone))
+
+    fun degrees(celsius: Double): String = number.format(if (fahrenheit) celsius * 1.8 + 32 else celsius)
+    val unit get() = if (fahrenheit) "°F" else "°C"
+}
+
+@Composable
+fun formatting(): Formatting {
+    val locale = LocalConfiguration.current.locales[0]
+    val use24h = DateFormat.is24HourFormat(LocalContext.current)
+    return remember(locale, use24h) {
+        Formatting(locale, use24h,
+            LocalePreferences.getTemperatureUnit(locale) == LocalePreferences.TemperatureUnit.FAHRENHEIT)
+    }
+}

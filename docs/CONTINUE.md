@@ -8,3 +8,7 @@ Active repo: INFORMATION89/solstice-rebuild. [PR #3](https://github.com/INFORMAT
 Open evidence: actual physical-device behavior, exact rights/asset disposition, legacy freeze/compliance status, dependency licenses, branch protections, production Meridian availability and provider terms, eventual app signing/distribution. No live weather or release without qualification. Legacy [PR #26](https://github.com/INFORMATION89/Solstice/pull/26) is historical planning context; do not modify it from this repo. PSC is optional. Later product decisions are not blockers for independent work.
 
 Made by ChatGPT
+
+## 17 December update · OpenAI GPT-6 (Codex)
+
+The foundation branch supersedes the initial implementation status above. It starts from f05eb89 and opens the sample forecast. Review the dependent places journey for owner evaluation. Keep #1 separate.
