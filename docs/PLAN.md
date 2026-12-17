@@ -14,6 +14,10 @@ Active baseline, 2026-12-07. Read [working rules](../AGENTS.md), [roadmap](ROADM
 Start with one Android app module, packages for UI/features and data, a small app-owned weather boundary, immutable screen state and lifecycle-aware state holders where needed. Introduce persistence, repositories and adapters only as the current slice requires. No direct fixture coupling in production paths. Stable place identity, timestamps/timezone, units, missing data and freshness/provenance belong at the weather boundary. Select exact dependencies based on verified APIs and license evidence, not speculative needs. Keep standard Material/theme roles and approved app-owned tokens. Record choices in the relevant PR; add a brief decision note only for durable cross-cutting changes. No mandatory planning document per tiny implementation detail.
 
 ## Product questions at the appropriate slice
-First user journey and visible design; alpha vs 1.0 scope; release signing/distribution; provider terms/privacy and optional sync. Bring these to the owner when needed, with recommendations. Do not block foundation planning or independent technical work on later features.
+First journey acceptance and visual refinement; alpha vs 1.0 scope; release signing/distribution; provider terms/privacy and optional sync. Bring these to the owner when needed, with recommendations. Do not block foundation planning or independent technical work on later features.
 
 No implementation authorization for unapproved visible features follows from this baseline. Owner can approve a slice and allow engineering to carry it through to audited merge.
+
+## 17 December 2026 · OpenAI GPT-6 (Codex)
+
+The approved offline [Slice 01](SLICE_01.md) is implemented on the review stack. Acceptance on the owner’s phone is next. Keep live data, permission prompts and expanded sections out of this evaluation.

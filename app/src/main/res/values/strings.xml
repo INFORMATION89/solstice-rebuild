@@ -20,4 +20,21 @@
     <string name="steady">Temperatures will stay close to the current reading.</string>
     <string name="warming">It’ll warm up through the morning.</string>
     <string name="visiting">Visiting</string>
+    <string name="search">Search</string>
+    <string name="hint">City or country</string>
+    <string name="places">Places</string>
+    <string name="clear_query">Clear search</string>
+    <string name="empty">Search for a sample city, such as Seoul or Paris.</string>
+    <string name="no_results">No matching sample places</string>
+    <string name="cancel">Cancel</string>
+    <string name="close">Close</string>
+    <string name="add">Add</string>
+    <string name="open">Open</string>
+    <string name="home">Home</string>
+    <string name="area">%1$s, %2$s</string>
+    <string name="saved">Saved</string>
+    <string name="save_error">Couldn’t save this place. Try again.</string>
+    <string name="load_error">Couldn’t load saved places.</string>
+    <string name="retry">Retry</string>
+    <string name="no_apparent">Feels-like reading unavailable (%1$s)</string>
 </resources>

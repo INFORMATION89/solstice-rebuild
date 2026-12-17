@@ -1,0 +1,77 @@
+package io.github.information89.solstice
+
+import android.view.KeyEvent
+import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
+import androidx.datastore.preferences.core.edit
+import kotlinx.coroutines.flow.first
+import androidx.test.core.app.ActivityScenario
+import androidx.test.platform.app.InstrumentationRegistry
+import io.github.information89.solstice.places.placeData
+import kotlinx.coroutines.runBlocking
+import org.junit.Rule
+import org.junit.Test
+
+class JourneyTest {
+    @get:Rule val ui = createEmptyComposeRule()
+    private val device = InstrumentationRegistry.getInstrumentation()
+    private val context = device.targetContext
+    private fun text(id: Int) = hasText(context.getString(id))
+    private val field = hasSetTextAction()
+
+    private fun find(matcher: SemanticsMatcher): SemanticsNodeInteraction {
+        ui.waitUntil(10_000) { ui.onAllNodes(matcher).fetchSemanticsNodes().size == 1 }
+        return ui.onNode(matcher)
+    }
+
+    private fun click(id: Int) = find(text(id) and hasClickAction()).performClick()
+    private fun result(name: String) = find(hasText(name) and hasClickAction() and !field)
+
+    @Test fun previewBackCancelAddReopenAndColdActivityLaunch() {
+        val data = context.placeData
+        val original = runBlocking { data.data.first() }
+        runBlocking { data.edit { it.clear() } }
+        try {
+            ActivityScenario.launch(MainActivity::class.java).use { activity ->
+                find(hasText("Tijuana")).assertIsDisplayed()
+                click(R.string.search)
+                find(field).assertIsFocused().performTextInput("Paris")
+                find(hasText("Texas, United States")).assertExists()
+                result("Texas, United States").performClick()
+                find(text(R.string.visiting)).assertIsDisplayed()
+                device.sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
+                find(field).assertTextContains("Paris")
+                ui.onNodeWithContentDescription(context.getString(R.string.clear_query)).performClick()
+                find(text(R.string.empty)).assertExists()
+                find(field).performTextInput("Atlantis")
+                find(text(R.string.no_results)).assertExists()
+                find(field).performTextReplacement("Seoul")
+                result("Seoul").performClick()
+                click(R.string.cancel)
+                find(field).assertTextContains("Seoul")
+                activity.recreate()
+                find(field).assertTextContains("Seoul")
+                result("Seoul").performClick()
+                click(R.string.add)
+                find(text(R.string.places)).assertIsDisplayed()
+                find(hasText("Seoul")).assertIsDisplayed()
+                click(R.string.places)
+                result("Tijuana").performClick()
+                find(hasText("Tijuana") and !hasClickAction()).assertIsDisplayed()
+                click(R.string.places)
+                result("Seoul").performClick()
+                find(hasText("Seoul") and !hasClickAction()).assertIsDisplayed()
+            }
+            ActivityScenario.launch(MainActivity::class.java).use {
+                find(hasText("Seoul")).assertIsDisplayed()
+                click(R.string.search)
+                find(field).performTextInput("Seoul")
+                result("Seoul").performClick()
+                find(text(R.string.open)).assertIsDisplayed()
+                ui.onNode(text(R.string.add)).assertDoesNotExist()
+            }
+        } finally {
+            runBlocking { data.updateData { original } }
+        }
+    }
+}
