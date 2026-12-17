@@ -1,0 +1,41 @@
+package io.github.information89.solstice
+
+import io.github.information89.solstice.ui.Formatting
+import io.github.information89.solstice.weather.*
+import java.time.Instant
+import java.util.Locale
+import org.junit.Assert.*
+import org.junit.Test
+
+class ForecastTest {
+    private val data = Samples.places.mapNotNull(Samples::forecast)
+    private val format = Formatting(Locale.US, true, false)
+
+    @Test fun snapshotsAreCoherent() {
+        assertEquals(Samples.places.size, Samples.places.distinctBy { it.id }.size)
+        assertEquals(Phase.entries.toSet(), data.map { it.phase }.toSet())
+        data.forEach {
+            assertEquals(Freshness.Sample, it.freshness)
+            assertEquals(6, it.upcoming().size)
+            assertTrue(it.upcoming().all { h -> h.time > it.valid })
+        }
+    }
+
+    @Test fun missingIsNotZero() {
+        assertTrue(data.any { it.apparentC == null })
+        assertTrue(Samples.places.any { Samples.forecast(it) == null })
+        assertTrue(data.first().copy(valid = null).upcoming().isEmpty())
+    }
+
+    @Test fun timesRespectLocalDayAndFractionalOffset() {
+        val tokyo = data.single { it.place.name == "Tokyo" }
+        assertEquals("00:00", format.time(tokyo.upcoming().first().time, tokyo.place.zone))
+        val nepal = data.single { it.place.name == "Kathmandu" }
+        assertEquals("05:45", format.time(Instant.parse("2026-01-01T00:00:00Z"), nepal.place.zone))
+    }
+
+    @Test fun unitsAreExplicit() {
+        assertEquals("32", Formatting(Locale.US, false, true).degrees(0.0))
+        assertEquals("-3", format.degrees(-3.0))
+    }
+}
