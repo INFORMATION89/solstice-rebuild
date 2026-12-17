@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">Solstice</string>
+    <string name="sample">Sample data</string>
+    <string name="stale">Outdated forecast</string>
+    <string name="unavailable">Forecast unavailable for this place</string>
+    <string name="missing">Unavailable</string>
+    <string name="place_time">%1$s · %2$s local time</string>
+    <string name="temperature">%1$s°</string>
+    <string name="current">Current temperature %1$s%2$s</string>
+    <string name="feels">Feels like %1$s%2$s</string>
+    <string name="range">High %1$s°   Low %2$s°</string>
+    <string name="next">Next six hours</string>
+    <string name="sunny">Sunny</string>
+    <string name="clear">Clear</string>
+    <string name="cloudy">Cloudy</string>
+    <string name="partly">Partly cloudy</string>
+    <string name="rain">Rain</string>
+    <string name="cooling">It’ll cool down this evening. Take a light layer if you’re staying out.</string>
+    <string name="showers">Showers in the next few hours. Bring an umbrella.</string>
+    <string name="steady">Temperatures will stay close to the current reading.</string>
+    <string name="warming">It’ll warm up through the morning.</string>
+    <string name="visiting">Visiting</string>
+</resources>

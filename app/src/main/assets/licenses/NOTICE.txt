@@ -1,0 +1,15 @@
+Solstice Rebuild
+Copyright 2026 Marco García. Licensed under Apache-2.0.
+
+AndroidX and Jetpack Compose (Android Open Source Project), Kotlin, coroutines
+and annotations (JetBrains and contributors), Guava ListenableFuture (Google)
+and JSpecify (JSpecify contributors) are provided under Apache-2.0.
+Material Symbols Rounded, Google, Apache-2.0. Android vectors renamed and
+tint removed for Compose. Source at google/material-design-icons
+10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7, symbols/android, wght500 24px.
+See Apache-2.0.txt.
+
+Google Sans Flex from google/fonts ff5f6bca9517e1875f133deba6cc680c1212a936,
+ofl/googlesansflex, unmodified variable font. See OFL.txt.
+Atmosphere colors derived from mattdesl/dictionary-of-colour-combinations
+c142bd0bc8049ea48db4da5eb397981f047e8ef4, colors.json. See Wada-MIT.txt.
