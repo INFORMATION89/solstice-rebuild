@@ -12,7 +12,7 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
-import android.app.Activity
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.ui.unit.sp
@@ -44,7 +44,7 @@ fun ForecastScreen(
     val background = sky?.let { Modifier.background(Brush.verticalGradient(it.stops)) }
         ?: Modifier.background(colors.surface)
     val view = LocalView.current
-    val activity = view.context as? Activity
+    val activity = LocalActivity.current
     if (activity != null) SideEffect {
         val darkIcons = (sky?.foreground ?: colors.onSurface).luminance() < .5f
         WindowCompat.getInsetsController(activity.window, view).apply {
@@ -89,10 +89,9 @@ private fun ForecastBody(place: Place, forecast: Forecast?, visiting: Boolean, m
             textAlign = TextAlign.Center, style = type.bodyLarge)
         Spacer(Modifier.height(Layout.gap))
         TemperaturePath(forecast, format)
-        forecast.apparentC?.let {
-            Text(stringResource(R.string.feels, format.degrees(it), format.unit),
-                style = type.headlineSmall, textAlign = TextAlign.Center)
-        }
+        val feels = forecast.apparentC?.let { stringResource(R.string.feels, format.degrees(it), format.unit) }
+            ?: stringResource(R.string.no_apparent, format.unit)
+        Text(feels, style = type.headlineSmall, textAlign = TextAlign.Center)
         forecast.condition?.let {
             Text(stringResource(it.label), style = type.titleLarge, textAlign = TextAlign.Center)
         }
