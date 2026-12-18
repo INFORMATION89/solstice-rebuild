@@ -2,6 +2,12 @@
 
 Active baseline, 2026-12-07. Read [working rules](../AGENTS.md), [roadmap](ROADMAP.md), [handoff](CONTINUE.md). The [product audit](PRODUCT_DEVELOPMENT_AUDIT.md) records the prior research and proposals; this baseline supersedes conflicting historical workflow instructions. Technical decisions are delegated; product/design decisions remain with the owner.
 
+## Product decisions recovered 17 December 2026
+
+Use the [decision register](PRODUCT_DECISIONS.md) for approved behavior, evidence, proposals and open design questions. [Outlook](PRODUCT_DECISIONS.md#outlook) brings together Up next, Best time to be outside and up to ten daily forecasts. [Calendar weather](PRODUCT_DECISIONS.md#calendar-weather) is a later opt-in extension for events with a resolvable physical location. These decisions grant no development, permission or release authorization. [Slice 01](SLICE_01.md) remains offline.
+
+OpenAI GPT-6 (Codex)
+
 ## Product direction
 - Independent, original Apache-2.0 Android weather application, non-monetized. Help people prepare for the next hours and days; feels-like temperature prominent, reliable weather with context, uncertainty where available. No compulsory account, app server or monetization.
 - Android 10/API 29 minimum per prior decision; phone first. Use Compose and Material 3 Expressive where appropriate; preserve distinctive search, moon dial, contextual pop-out toolbar and progressive page blur through original implementations. No Motion-UI dependency, no lab. Preserve approved visual decisions from the [pinned legacy plan](https://github.com/INFORMATION89/Solstice/blob/e635d370d689ac3bbd913711387a46910d8641d9/docs/PLAN.md) as reference; never copy legacy code or uncleared assets. Conflicts with this baseline are resolved here.
