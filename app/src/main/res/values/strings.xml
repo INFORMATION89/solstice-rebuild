@@ -19,6 +19,7 @@
     <string name="showers">Showers in the next few hours. Bring an umbrella.</string>
     <string name="steady">Temperatures will stay close to the current reading.</string>
     <string name="warming">It’ll warm up through the morning.</string>
+    <string name="visit_time">%1$s · %2$s h</string>
     <string name="visiting">Visiting</string>
     <string name="search">Search</string>
     <string name="hint">City or country</string>

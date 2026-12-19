@@ -79,6 +79,7 @@ class JourneyTest {
                 find(field).performTextInput("Seoul")
                 result("Seoul").performClick()
                 find(text(R.string.open)).assertIsDisplayed()
+                ui.onNode(text(R.string.visiting)).assertDoesNotExist()
                 ui.onNode(text(R.string.add)).assertDoesNotExist()
             }
         } finally {

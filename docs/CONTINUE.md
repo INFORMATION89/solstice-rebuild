@@ -42,3 +42,16 @@ hour and full summary. Night and twilight cards use the darker Material surface
 pair. Offline assembleDebug, testDebugUnitTest, connectedDebugAndroidTest and
 lintDebug passed. Physical display, TalkBack and performance still need review.
 Revert the sky follow-up independently to return to 1d45d25.
+
+## Place time · Forecast
+
+Use the forecast validity instant to compare the selected place and the phone.
+Preserve fractional offsets and omit a zero difference. Keep Visiting exclusive
+to unsaved previews. The fixtures represent different instants, so defer simultaneous
+search and Places clocks until there is a shared reference time. No location access.
+
+Offline assembleDebug, testDebugUnitTest, connectedDebugAndroidTest and lintDebug
+passed on API 37 after one unchanged rerun. The first journey timed out at the
+Paris, Texas Visiting assertion. Manual search and preview showed the correct
+region and +2 h. Root cause unconfirmed. Watch for recurrence before merge.
+No physical phone acceptance. Revert this change to restore the prior header.

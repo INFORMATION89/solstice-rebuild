@@ -26,7 +26,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
+import java.time.ZoneId
 import io.github.information89.solstice.R
 import io.github.information89.solstice.weather.*
 
@@ -77,16 +77,36 @@ private fun ForecastBody(place: Place, forecast: Forecast?, visiting: Boolean, m
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(Layout.tight),
     ) {
-        if (visiting) Text(stringResource(R.string.visiting), style = type.titleMedium)
-        Text(place.name, Modifier.semantics { heading() }, style = type.headlineLarge, textAlign = TextAlign.Center)
         val time = forecast?.valid
+        val offset = time?.let {
+            format.signedOffset(visitOffsetMinutes(it, place.zone, ZoneId.systemDefault()))
+        }
+        val showClock = visiting || offset != null
+        if (showClock) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(Layout.gap, Alignment.CenterHorizontally),
+                itemVerticalAlignment = Alignment.CenterVertically,
+            ) {
+                if (visiting) Text(stringResource(R.string.visiting), style = type.titleMedium)
+                if (time != null) {
+                    val clock = format.time(time, place.zone)
+                    Text(if (offset == null) clock else stringResource(R.string.visit_time, clock, offset),
+                        style = type.titleMedium, textAlign = TextAlign.Center)
+                }
+            }
+        }
+        Text(place.name, Modifier.semantics { heading() }, style = type.headlineLarge, textAlign = TextAlign.Center)
         if (forecast == null || time == null) {
             Text(place.region)
             Text(stringResource(R.string.unavailable), Modifier.padding(Layout.section), textAlign = TextAlign.Center)
             return@Column
         }
-        Text(stringResource(R.string.place_time, place.region, format.time(time, place.zone)),
-            textAlign = TextAlign.Center, style = type.bodyLarge)
+        if (!showClock) {
+            Text(stringResource(R.string.place_time, place.region, format.time(time, place.zone)),
+                textAlign = TextAlign.Center, style = type.bodyLarge)
+        } else if (!place.region.equals(place.name, ignoreCase = true)) {
+            Text(place.region, textAlign = TextAlign.Center, style = type.bodyLarge)
+        }
         Spacer(Modifier.height(Layout.gap))
         TemperatureHero(forecast, format)
         if (forecast.highC != null && forecast.lowC != null) {

@@ -12,13 +12,22 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-class Formatting(locale: Locale, use24h: Boolean, private val fahrenheit: Boolean) {
+class Formatting(private val locale: Locale, use24h: Boolean, private val fahrenheit: Boolean) {
     private val number = NumberFormat.getIntegerInstance(locale)
     private val clock = DateTimeFormatter.ofPattern(if (use24h) "HH:mm" else "h:mm a", locale)
     private val hour = DateTimeFormatter.ofPattern(if (use24h) "HH:mm" else "h a", locale)
 
     fun time(time: Instant, zone: ZoneId, compact: Boolean = false): String =
         (if (compact && time.atZone(zone).minute == 0) hour else clock).format(time.atZone(zone))
+
+    fun signedOffset(minutes: Int): String? {
+        if (minutes == 0) return null
+        val magnitude = kotlin.math.abs(minutes)
+        val hours = number.format(magnitude / 60)
+        val remainder = magnitude % 60
+        val suffix = if (remainder == 0) "" else String.format(locale, ":%02d", remainder)
+        return (if (minutes < 0) "−" else "+") + hours + suffix
+    }
 
     fun degrees(celsius: Double): String = number.format(if (fahrenheit) celsius * 1.8 + 32 else celsius)
     val unit get() = if (fahrenheit) "°F" else "°C"

@@ -19,6 +19,7 @@
     <string name="showers">Habrá chubascos en las próximas horas. Lleva un paraguas.</string>
     <string name="steady">La temperatura se mantendrá cerca del valor actual.</string>
     <string name="warming">La temperatura subirá durante la mañana.</string>
+    <string name="visit_time">%1$s · %2$s h</string>
     <string name="visiting">De visita</string>
     <string name="search">Buscar</string>
     <string name="hint">Ciudad o país</string>

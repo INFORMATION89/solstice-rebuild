@@ -34,6 +34,14 @@ class ForecastTest {
         assertEquals("05:45", format.time(Instant.parse("2026-01-01T00:00:00Z"), nepal.place.zone))
     }
 
+    @Test fun offsetsPreserveSignAndMinutePrecision() {
+        assertNull(format.signedOffset(0))
+        assertEquals("+8", format.signedOffset(480))
+        assertEquals("+5:45", format.signedOffset(345))
+        assertEquals("−0:30", format.signedOffset(-30))
+        assertEquals("−3:05", format.signedOffset(-185))
+    }
+
     @Test fun unitsAreExplicit() {
         assertEquals("32", Formatting(Locale.US, false, true).degrees(0.0))
         assertEquals("-3", format.degrees(-3.0))
