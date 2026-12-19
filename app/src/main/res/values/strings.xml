@@ -4,9 +4,9 @@
     <string name="stale">Outdated forecast</string>
     <string name="unavailable">Forecast unavailable for this place</string>
     <string name="missing">Unavailable</string>
-    <string name="place_time">%1$s · %2$s local time</string>
+    <string name="place_time">%1$s local time</string>
     <string name="temperature">%1$s°</string>
-    <string name="current">Current temperature %1$s%2$s</string>
+    <string name="current">Current %1$s%2$s</string>
     <string name="feels">Feels like %1$s%2$s</string>
     <string name="range">High %1$s°   Low %2$s°</string>
     <string name="next">Next six hours</string>
@@ -38,7 +38,7 @@
     <string name="load_error">Couldn’t load saved places.</string>
     <string name="retry">Retry</string>
     <string name="feels_label">Feels like</string>
-    <string name="actual_label">Actual temperature</string>
+    <string name="actual_label">Current</string>
     <string name="daily_high" translatable="false">↑ %1$s°</string>
     <string name="daily_low" translatable="false">↓ %1$s°</string>
 </resources>

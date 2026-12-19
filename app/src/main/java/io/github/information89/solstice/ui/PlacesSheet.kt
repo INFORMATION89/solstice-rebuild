@@ -37,30 +37,19 @@ fun PlacesSheet(state: PlacesState, model: PlacesViewModel) {
         initialValue = SheetValue.Hidden,
         enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
     )
-    val height = LocalWindowInfo.current.containerSize.height
-    val compact = with(LocalDensity.current) { height.toDp() < Layout.compactHeight }
+    val window = LocalWindowInfo.current.containerSize
+    val density = LocalDensity.current
+    val compact = with(density) { window.height.toDp() < Layout.compactHeight }
+    // Share the space above the IME horizontally when a short window is wide enough.
+    val sideBySide = search && compact && with(density) { window.width.toDp() >= Layout.maxWidth }
     ModalBottomSheet(
         onDismissRequest = model::back,
         sheetState = sheet,
         modifier = Modifier.imePadding(),
         dragHandle = if (compact) null else ({ BottomSheetDefaults.DragHandle() }),
     ) {
-        Column(
-            Modifier.fillMaxWidth()
-                .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
-                .padding(bottom = if (compact) 0.dp else Layout.gap),
-            verticalArrangement = Arrangement.spacedBy(if (compact) Layout.tight else Layout.gap),
-        ) {
-            if (!search) {
-                Row(Modifier.fillMaxWidth().padding(horizontal = Layout.gutter),
-                    verticalAlignment = Alignment.CenterVertically) {
-                    Text(stringResource(R.string.places), Modifier.weight(1f).semantics { heading() },
-                        style = MaterialTheme.typography.headlineSmall)
-                    CloseButton(model::back)
-                }
-            }
-            if (state.failed) SaveError()
-            LazyColumn(Modifier.weight(1f, fill = false)) {
+        val resultsList: @Composable (Modifier) -> Unit = { modifier ->
+            LazyColumn(modifier) {
                 if (results.isEmpty()) {
                     item {
                         Text(stringResource(if (state.query.isBlank()) R.string.empty else R.string.no_results),
@@ -87,18 +76,50 @@ fun PlacesSheet(state: PlacesState, model: PlacesViewModel) {
                     )
                 }
             }
-            if (search) SearchField(state.query, model::changeQuery, model::back)
+        }
+        val content = Modifier.fillMaxWidth()
+            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
+        if (sideBySide) {
+            Column(content) {
+                if (state.failed) SaveError()
+                Row(verticalAlignment = Alignment.Bottom) {
+                    resultsList(Modifier.weight(1f))
+                    SearchField(state.query, model::changeQuery, model::back, Modifier.weight(1f))
+                }
+            }
+        } else {
+            Column(
+                content.padding(bottom = if (compact) 0.dp else Layout.space),
+                verticalArrangement = Arrangement.spacedBy(if (compact) Layout.tight else Layout.space),
+            ) {
+                if (!search) {
+                    Row(Modifier.fillMaxWidth().padding(horizontal = Layout.gutter),
+                        verticalAlignment = Alignment.CenterVertically) {
+                        Text(stringResource(R.string.places), Modifier.weight(1f).semantics { heading() },
+                            style = MaterialTheme.typography.headlineSmall)
+                        CloseButton(model::back)
+                    }
+                }
+                if (state.failed) SaveError()
+                resultsList(Modifier.weight(1f, fill = false))
+                if (search) SearchField(state.query, model::changeQuery, model::back)
+            }
         }
     }
 }
 
 @Composable
-private fun SearchField(query: String, change: (String) -> Unit, close: () -> Unit) {
+private fun SearchField(
+    query: String,
+    change: (String) -> Unit,
+    close: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val focus = remember { FocusRequester() }
     val keyboard = LocalSoftwareKeyboardController.current
     val label = stringResource(R.string.search)
     LaunchedEffect(Unit) { focus.requestFocus() }
-    Row(Modifier.fillMaxWidth().padding(horizontal = Layout.gap), verticalAlignment = Alignment.CenterVertically) {
+    Row(modifier.fillMaxWidth().padding(horizontal = Layout.gutter), verticalAlignment = Alignment.CenterVertically) {
         OutlinedTextField(
             value = query,
             onValueChange = change,

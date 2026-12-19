@@ -55,3 +55,19 @@ passed on API 37 after one unchanged rerun. The first journey timed out at the
 Paris, Texas Visiting assertion. Manual search and preview showed the correct
 region and +2 h. Root cause unconfirmed. Watch for recurrence before merge.
 No physical phone acceptance. Revert this change to restore the prior header.
+
+## Layout audit follow-up
+Use 16 dp content margins and card padding, 8 dp between related items and 4 dp
+inside close groups. Each section owns a single gap. Hourly readings share the
+available width with intrinsic overflow for enlarged labels. Prefer the Material
+container and content pair to a fixed translucent card tint. Keep the atmospheric
+art separate from layout tokens. Review 320 dp, maximum text and a short IME window.
+
+Verified on API 37. All six hours fit at 320 dp with default text. At 200% text
+the English home actions fit one row, and both Paris results were accessible
+by scrolling beside the keyboard at 640×320 dp. Larger text can still require
+scrolling. The toolbar drops decorative icons on narrow windows with enlarged
+text. The separate time group wraps below the region. Physical phone, TalkBack,
+Spanish layout and other keyboards remain unverified in this pass.
+Offline assembleDebug, testDebugUnitTest (11), connectedDebugAndroidTest (5)
+and lintDebug passed. Revert this layout commit to restore 844941e.

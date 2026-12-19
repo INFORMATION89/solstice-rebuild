@@ -9,24 +9,23 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.*
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.em
 import io.github.information89.solstice.R
 import io.github.information89.solstice.weather.Phase
 
 object Layout {
     val maxWidth = 600.dp
     val compactHeight = 480.dp
-    val gutter = 20.dp
+    val gutter = 16.dp
+    val group = 16.dp
     val section = 24.dp
-    val gap = 12.dp
+    val space = 8.dp
     val tight = 4.dp
     val symbol = 24.dp
-    val hourWidth = 48.dp
-    val orbit = 72.dp
+    val orbitMin = 56.dp
+    val orbitMax = 88.dp
     val pathStroke = 2.dp
-    val heroMinimum = 36.sp
     val cardInset = 16.dp
-    const val cardAlpha = .89f
     const val glassAlpha = .40f
 }
 
@@ -48,7 +47,12 @@ private val sans = FontFamily(
     Font(R.font.google_sans_flex, FontWeight.Light, variationSettings = FontVariation.Settings(FontVariation.weight(300))),
     Font(R.font.google_sans_flex, FontWeight.Medium, variationSettings = FontVariation.Settings(FontVariation.weight(500))),
 )
-val hero = TextStyle(fontFamily = sans, fontWeight = FontWeight.Light, fontSize = 112.sp, lineHeight = 120.sp, letterSpacing = (-4).sp)
+// Double the Material display size for short readings. Relative tracking scales
+// with the numeral when auto-sizing long or negative temperatures.
+val hero = Typography().displayLarge.let { display ->
+    TextStyle(fontFamily = sans, fontWeight = FontWeight.Light,
+        fontSize = display.fontSize * 2, lineHeight = 1.em, letterSpacing = (-0.03).em)
+}
 private val type = Typography().run {
     copy(
         headlineLarge = headlineLarge.copy(fontFamily = sans, fontWeight = FontWeight.Medium),
