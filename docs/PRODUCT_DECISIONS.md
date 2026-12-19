@@ -4,7 +4,7 @@
 
 **Decided** records the owner's direction. **Proposal** means a candidate worth testing. **Open** identifies choices still requiring design or evidence. None schedules development. [Rebuild rules](../AGENTS.md), the [active plan](PLAN.md) and each approved slice govern scope. [Slice 01](SLICE_01.md) excludes Outlook, calendar permissions, live weather and alerts.
 
-This consolidates the [original plan][plan], its [decision history][history], the [proposal record][proposals] and the [former release plan][release]. Later owner clarifications on 17 December govern the supplied screenshots. They document visual intent and interactions. Rebuild sizing, spacing, radii and adaptive behavior independently. Preserve the clean-room boundary. No original code, assets or captures are transferred.
+This consolidates the [original plan][plan], its [decision history][history], the [proposal record][proposals] and the [former release plan][release]. Later owner clarifications on 17 December govern the supplied screenshots. They document visual intent and interactions. Rebuild sizing, spacing, radii and adaptive behavior independently. Preserve the clean-room boundary. The owner supplied the daylight capture for documentation only. Keep legacy code, artwork and screenshots out of the app.
 
 ## Outlook
 
@@ -40,6 +40,10 @@ The [original plan's open question][plan] overlaps a specific dated decision in 
 **Open before implementation.** Decide event placement and priority relative to Up next, whether to show unresolved events without weather, which calendars to include, how to confirm ambiguous venues, and whether to surface changes or preparation advice. Review on-device versus external geocoding, address disclosure and consent, retention, deletion and lock-screen redaction. No external address lookup is authorized here. Verify denial, revocation, sync unavailable, edits, exceptions, cancellation, deletion, travel, daylight saving, all-day dates, stale weather and offline behavior. Separate in-app guidance from any later notification proposal.
 
 ## Forecast and place windows
+
+**[Original Solstice daylight background](references/forecast-daylight.jpg)** · Owner-supplied reference for atmosphere only. The notification bar and location were cropped for privacy. Use Material 3 Expressive and the rebuild’s design tokens for sizing and margins. Notice the cool blue along the left edge, the broad warm light toward the upper right, the soft overlap of cream and blue, and the fine grain. Recreate that depth with the [Wada sky roles](SKY_PALETTES.md) and the solar lighting rules below.
+
+Rebuild layout, margins, spacing, typography and shapes using Material 3 Expressive guidance, Solstice tokens, Google Sans Flex and Material Symbols. Do not sample dimensions or colors from the image. Its actual-temperature-first hierarchy and old cards do not override the decisions below.
 
 **Owner review · 17 December 2026.** The following decisions supersede the earlier temperature hierarchy and static atmosphere direction for future Forecast work. The existing offline slice keeps its static fixtures until separately authorized.
 
