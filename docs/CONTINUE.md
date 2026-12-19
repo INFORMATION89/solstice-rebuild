@@ -30,3 +30,15 @@ assembleDebugAndroidTest, connectedDebugAndroidTest and lintDebug (8 JVM and 5
 API 37 emulator tests, 0 lint errors, 5 version warnings). Inspected the daytime
 Pixel 6 preview. Night, large text, compact layouts and physical-device checks
 remain open. Revert this refinement commit to restore the Places branch layout.
+
+Atmosphere follow-up uses cached brushes and a small deterministic noise tile over
+the existing sky roles. Static phase compositions keep fixture behavior reproducible
+without a per-frame animation or an invented sunrise time. Check compact and
+large-text previews, night contrast and normal daytime rendering before acceptance.
+
+Follow-up self-review on API 37 covered daytime Tijuana, visiting Tokyo at night
+in light mode and compact 900×1700 px with 150% text. Scrolled to the sixth
+hour and full summary. Night and twilight cards use the darker Material surface
+pair. Offline assembleDebug, testDebugUnitTest, connectedDebugAndroidTest and
+lintDebug passed. Physical display, TalkBack and performance still need review.
+Revert the sky follow-up independently to return to 1d45d25.

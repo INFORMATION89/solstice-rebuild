@@ -37,23 +37,12 @@ fun ForecastScreen(
     visiting: Boolean = false,
     toolbar: @Composable () -> Unit = {},
 ) {
-    val sky = forecast?.takeIf { it.valid != null }?.phase?.let(skies::get)
+    val phase = forecast?.takeIf { it.valid != null }?.phase
+    val sky = phase?.let(skies::get)
     val colors = MaterialTheme.colorScheme
-    val background = sky?.let {
-        Modifier.drawBehind {
-            drawRect(Brush.verticalGradient(it.stops))
-            // Fixed afternoon sample. No implied solar calculation.
-            if (forecast.phase == Phase.Day && forecast.condition == Condition.Sunny) {
-                val cream = it.stops.last()
-                drawRect(Brush.radialGradient(
-                    listOf(cream, cream.copy(alpha = 0f)),
-                    center = Offset(size.width * .78f, size.height * .27f),
-                    radius = size.minDimension,
-                ))
-            }
-        }
-    }
-        ?: Modifier.background(colors.surface)
+    val background = if (sky != null) {
+        Modifier.forecastSky(sky, phase, forecast.condition)
+    } else Modifier.background(colors.surface)
     val view = LocalView.current
     val activity = LocalActivity.current
     if (activity != null) SideEffect {
@@ -187,10 +176,14 @@ private fun Hourly(forecast: Forecast, format: Formatting) {
     val hours = forecast.upcoming()
     val type = MaterialTheme.typography
     if (hours.isEmpty() && forecast.outlook == null) return
+    val colors = MaterialTheme.colorScheme
+    val night = forecast.phase == Phase.Night || forecast.phase == Phase.Twilight
+    val invert = night && colors.surface.luminance() > colors.inverseSurface.luminance()
+    val container = if (invert) colors.inverseSurface else colors.surfaceContainerHigh
     Surface(
         shape = MaterialTheme.shapes.extraLarge,
-        color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = Layout.cardAlpha),
-        contentColor = MaterialTheme.colorScheme.onSurface,
+        color = container.copy(alpha = Layout.cardAlpha),
+        contentColor = if (invert) colors.inverseOnSurface else colors.onSurface,
     ) {
         Column(Modifier.fillMaxWidth().padding(vertical = Layout.cardInset),
             verticalArrangement = Arrangement.spacedBy(Layout.gap)) {
