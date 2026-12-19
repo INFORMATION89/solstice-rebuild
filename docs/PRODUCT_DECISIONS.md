@@ -51,6 +51,8 @@ The [original plan's open question][plan] overlaps a specific dated decision in 
 
 **Open design.** Establish consistent responsive spacing, sizing, typography and shape tokens from layout needs. Validate against long names, large fonts and short windows. Exact lighting blends, timing, fallbacks for unusual daylight cycles and card designs remain open.
 
+**Decided · Adaptive Forecast summary.** Give every weather card a descriptive heading. Show a short standalone summary below the sun/moon path and before the cards only when it adds a particularly useful takeaway or connects multiple conditions. Avoid repeating facts already visible in the cards. Otherwise go straight to the cards without reserving space for a summary.
+
 **Forecast content.** Preserve high/low and the six-hour anchor. Explain apparent temperature when evidence permits. Keep source, freshness and offline status honest. A sample snapshot cannot claim a live update.
 
 **Owner references, 17 December.** The Azcona screen shows a light numeral, secondary locality, condition above feels-like, a separate low curve with elapsed progress, endpoint times and a central note. London shows the night counterpart from sunset to sunrise, a phase marker and illumination, plus a trailing close control. The top line combines Visiting, local time and the signed offset from the phone. Preserve fractional offsets. Use one place-time presentation across windows, search and saved places. The exact type scale, path geometry, rendering and weather cards remain open.
