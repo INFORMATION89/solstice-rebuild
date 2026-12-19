@@ -27,6 +27,17 @@ class JourneyTest {
     private fun click(id: Int) = find(text(id) and hasClickAction()).performClick()
     private fun result(name: String) = find(hasText(name) and hasClickAction() and !field)
 
+    @Test fun missingApparentTemperaturePromotesActualReading() {
+        ActivityScenario.launch(MainActivity::class.java).use {
+            click(R.string.search)
+            find(field).performTextInput("Sao Paulo")
+            result("São Paulo").performClick()
+            find(text(R.string.visiting)).assertIsDisplayed()
+            ui.onNode(text(R.string.actual_label), useUnmergedTree = true).assertIsDisplayed()
+            ui.onNode(text(R.string.feels_label), useUnmergedTree = true).assertDoesNotExist()
+        }
+    }
+
     @Test fun previewBackCancelAddReopenAndColdActivityLaunch() {
         val data = context.placeData
         val original = runBlocking { data.data.first() }

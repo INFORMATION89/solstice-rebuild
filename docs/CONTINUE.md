@@ -16,3 +16,17 @@
 ## Open evidence
 
 Physical-device behavior, rights for fonts, icons and other assets, dependency licenses, branch protections, a production Meridian Android artifact and provider terms, app signing and distribution. No live weather or release without qualification. PSC is optional.
+
+## Forecast refinement · codex/forecast-hierarchy
+
+Owner authorized development after the 17 December Forecast review (product decisions PR #10).
+Start with the offline hierarchy and atmosphere. Check Tijuana for feels-like first,
+São Paulo for the actual fallback, Tokyo for night contrast and compact widths for
+hourly overflow. Keep the curve decorative until snapshots supply solar events.
+No live data, permissions, new sheets or motion in this pass. Device review pending.
+
+Local self-review passed with Gradle offline tasks testDebugUnitTest, assembleDebug,
+assembleDebugAndroidTest, connectedDebugAndroidTest and lintDebug (8 JVM and 5
+API 37 emulator tests, 0 lint errors, 5 version warnings). Inspected the daytime
+Pixel 6 preview. Night, large text, compact layouts and physical-device checks
+remain open. Revert this refinement commit to restore the Places branch layout.

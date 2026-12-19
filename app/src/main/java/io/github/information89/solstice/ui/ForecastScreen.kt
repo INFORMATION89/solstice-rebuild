@@ -15,7 +15,6 @@ import androidx.core.view.WindowCompat
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.text.BasicText
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
@@ -23,7 +22,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
@@ -41,7 +39,20 @@ fun ForecastScreen(
 ) {
     val sky = forecast?.takeIf { it.valid != null }?.phase?.let(skies::get)
     val colors = MaterialTheme.colorScheme
-    val background = sky?.let { Modifier.background(Brush.verticalGradient(it.stops)) }
+    val background = sky?.let {
+        Modifier.drawBehind {
+            drawRect(Brush.verticalGradient(it.stops))
+            // Fixed afternoon sample. No implied solar calculation.
+            if (forecast.phase == Phase.Day && forecast.condition == Condition.Sunny) {
+                val cream = it.stops.last()
+                drawRect(Brush.radialGradient(
+                    listOf(cream, cream.copy(alpha = 0f)),
+                    center = Offset(size.width * .78f, size.height * .27f),
+                    radius = size.minDimension,
+                ))
+            }
+        }
+    }
         ?: Modifier.background(colors.surface)
     val view = LocalView.current
     val activity = LocalActivity.current
@@ -88,60 +99,86 @@ private fun ForecastBody(place: Place, forecast: Forecast?, visiting: Boolean, m
         Text(stringResource(R.string.place_time, place.region, format.time(time, place.zone)),
             textAlign = TextAlign.Center, style = type.bodyLarge)
         Spacer(Modifier.height(Layout.gap))
-        TemperaturePath(forecast, format)
-        val feels = forecast.apparentC?.let { stringResource(R.string.feels, format.degrees(it), format.unit) }
-            ?: stringResource(R.string.no_apparent, format.unit)
-        Text(feels, style = type.headlineSmall, textAlign = TextAlign.Center)
-        forecast.condition?.let {
-            Text(stringResource(it.label), style = type.titleLarge, textAlign = TextAlign.Center)
-        }
+        TemperatureHero(forecast, format)
         if (forecast.highC != null && forecast.lowC != null) {
-            Text(stringResource(R.string.range, format.degrees(forecast.highC), format.degrees(forecast.lowC)),
-                style = type.bodyLarge, textAlign = TextAlign.Center)
+            val high = format.degrees(forecast.highC)
+            val low = format.degrees(forecast.lowC)
+            val range = stringResource(R.string.range, high, low)
+            Row(Modifier.clearAndSetSemantics { contentDescription = range },
+                horizontalArrangement = Arrangement.spacedBy(Layout.gap)) {
+                Text(stringResource(R.string.daily_high, high), style = type.bodyLarge)
+                Text(stringResource(R.string.daily_low, low), style = type.bodyLarge)
+            }
         }
-        Spacer(Modifier.height(Layout.section))
+        forecast.phase?.let { phase ->
+            Spacer(Modifier.height(Layout.gap))
+            SkyPath(phase)
+        }
+        Spacer(Modifier.height(Layout.gap))
         Hourly(forecast, format)
     }
 }
 
 @Composable
-private fun TemperaturePath(forecast: Forecast, format: Formatting) {
-    val ink = LocalContentColor.current
-    val phase = forecast.phase
-    val arc = if (phase == null) Modifier else Modifier.drawBehind {
-        val edge = Layout.symbol.toPx() / 2
-        val base = size.height * .78f
-        val path = Path().apply {
-            moveTo(edge, base)
-            cubicTo(size.width * .15f, -base / 4, size.width * .85f, -base / 4, size.width - edge, base)
+private fun TemperatureHero(forecast: Forecast, format: Formatting) {
+    val type = MaterialTheme.typography
+    val apparent = forecast.apparentC != null
+    val value = forecast.apparentC ?: forecast.currentC
+    if (value == null) {
+        Text(stringResource(R.string.missing))
+    } else {
+        val degrees = format.degrees(value)
+        val description = stringResource(
+            if (apparent) R.string.feels else R.string.current, degrees, format.unit,
+        )
+        Column(
+            Modifier.clearAndSetSemantics { contentDescription = description },
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Text(stringResource(if (apparent) R.string.feels_label else R.string.actual_label),
+                style = type.titleMedium, textAlign = TextAlign.Center)
+            BasicText(stringResource(R.string.temperature, degrees),
+                style = hero.copy(color = LocalContentColor.current),
+                maxLines = 1, autoSize = TextAutoSize.StepBased(Layout.heroMinimum, hero.fontSize))
         }
-        val gap = Layout.symbol.toPx() * .7f
-        fun drawArcSegment(left: Float, right: Float) {
-            clipRect(left = left, right = right) {
-                drawPath(path, ink.copy(alpha = .55f), style = Stroke(1.5.dp.toPx()))
-            }
-        }
-        drawArcSegment(0f, center.x - gap)
-        drawArcSegment(center.x + gap, size.width)
-        drawCircle(ink, 3.dp.toPx(), Offset(size.width - edge, base))
-        drawCircle(ink, 3.dp.toPx(), Offset(edge, base))
     }
-    Box(Modifier.fillMaxWidth().heightIn(min = Layout.orbit).then(arc), contentAlignment = Alignment.Center) {
-        phase?.let {
-            val night = phase == Phase.Night || phase == Phase.Twilight
-            val icon = if (night) R.drawable.ic_dark_mode else R.drawable.ic_sunny
-            Icon(painterResource(icon), null, Modifier.align(Alignment.TopCenter).size(Layout.symbol))
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(Layout.gap, Alignment.CenterHorizontally),
+        itemVerticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (apparent && forecast.currentC != null) {
+            Text(stringResource(R.string.current, format.degrees(forecast.currentC), format.unit),
+                style = type.titleMedium, textAlign = TextAlign.Center)
         }
-        val value = forecast.currentC
-        if (value == null) {
-            Text(stringResource(R.string.missing))
-        } else {
-            val degrees = format.degrees(value)
-            val description = stringResource(R.string.current, degrees, format.unit)
-            BasicText(stringResource(R.string.temperature, degrees), style = hero.copy(color = ink),
-                maxLines = 1, autoSize = TextAutoSize.StepBased(36.sp, hero.fontSize),
-                modifier = Modifier.padding(horizontal = Layout.section).padding(top = Layout.section).clearAndSetSemantics { contentDescription = description })
+        forecast.condition?.let {
+            Text(stringResource(it.label), style = type.titleMedium, textAlign = TextAlign.Center)
         }
+    }
+}
+
+@Composable
+private fun SkyPath(phase: Phase) {
+    val ink = LocalContentColor.current
+    val night = phase == Phase.Night || phase == Phase.Twilight
+    Box(Modifier.fillMaxWidth().height(Layout.orbit).drawBehind {
+        val w = size.width
+        val base = size.height - Layout.pathStroke.toPx()
+        val peak = Layout.tight.toPx()
+        val curve = Path().apply {
+            moveTo(0f, base)
+            lineTo(w * .12f, base)
+            cubicTo(w * .27f, base, w * .36f, peak, center.x, peak)
+            cubicTo(w * .64f, peak, w * .73f, base, w * .88f, base)
+            lineTo(w, base)
+        }
+        drawLine(ink.copy(alpha = .24f), Offset(0f, base), Offset(w, base),
+            strokeWidth = Layout.pathStroke.toPx() / 2)
+        drawPath(curve, ink.copy(alpha = .55f), style = Stroke(Layout.pathStroke.toPx()))
+        curve.close()
+        drawPath(curve, Brush.verticalGradient(listOf(ink.copy(alpha = .12f), ink.copy(alpha = 0f))))
+    }, contentAlignment = Alignment.Center) {
+        Icon(painterResource(if (night) R.drawable.ic_dark_mode else R.drawable.ic_sunny),
+            null, Modifier.size(Layout.symbol))
     }
 }
 
@@ -155,10 +192,10 @@ private fun Hourly(forecast: Forecast, format: Formatting) {
         color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = Layout.cardAlpha),
         contentColor = MaterialTheme.colorScheme.onSurface,
     ) {
-        Column(Modifier.fillMaxWidth().padding(vertical = Layout.gutter),
+        Column(Modifier.fillMaxWidth().padding(vertical = Layout.cardInset),
             verticalArrangement = Arrangement.spacedBy(Layout.gap)) {
             if (hours.isNotEmpty()) {
-                Text(stringResource(R.string.next), Modifier.padding(horizontal = Layout.gutter).semantics { heading() },
+                Text(stringResource(R.string.next), Modifier.padding(horizontal = Layout.cardInset).semantics { heading() },
                     style = type.titleMedium)
                 BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = Layout.gap)) {
                     val width = maxWidth
@@ -169,13 +206,13 @@ private fun Hourly(forecast: Forecast, format: Formatting) {
                                 .semantics(mergeDescendants = true) {},
                                 horizontalAlignment = Alignment.CenterHorizontally,
                                 verticalArrangement = Arrangement.spacedBy(Layout.tight)) {
-                                Text(format.time(hour.time, forecast.place.zone, compact = true), style = type.labelMedium)
+                                Text(hour.temperatureC?.let { stringResource(R.string.temperature, format.degrees(it)) }
+                                    ?: stringResource(R.string.missing), style = type.titleMedium)
                                 val condition = hour.condition
                                 if (condition != null) {
                                     Icon(painterResource(condition.icon), stringResource(condition.label), Modifier.size(Layout.symbol))
                                 } else Spacer(Modifier.size(Layout.symbol))
-                                Text(hour.temperatureC?.let { stringResource(R.string.temperature, format.degrees(it)) }
-                                    ?: stringResource(R.string.missing), style = type.titleMedium)
+                                Text(format.time(hour.time, forecast.place.zone, compact = true), style = type.labelMedium)
                             }
                         }
                     }

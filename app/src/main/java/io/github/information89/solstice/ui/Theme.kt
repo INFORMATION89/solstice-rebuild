@@ -21,8 +21,11 @@ object Layout {
     val gap = 12.dp
     val tight = 4.dp
     val symbol = 24.dp
-    val hourWidth = 52.dp
-    val orbit = 176.dp
+    val hourWidth = 48.dp
+    val orbit = 72.dp
+    val pathStroke = 2.dp
+    val heroMinimum = 36.sp
+    val cardInset = 16.dp
     const val cardAlpha = .89f
     const val glassAlpha = .40f
 }
@@ -42,9 +45,10 @@ val skies = mapOf(
 
 private val sans = FontFamily(
     Font(R.font.google_sans_flex),
+    Font(R.font.google_sans_flex, FontWeight.Light, variationSettings = FontVariation.Settings(FontVariation.weight(300))),
     Font(R.font.google_sans_flex, FontWeight.Medium, variationSettings = FontVariation.Settings(FontVariation.weight(500))),
 )
-val hero = TextStyle(fontFamily = sans, fontSize = 92.sp, lineHeight = 104.sp, letterSpacing = (-4).sp)
+val hero = TextStyle(fontFamily = sans, fontWeight = FontWeight.Light, fontSize = 112.sp, lineHeight = 120.sp, letterSpacing = (-4).sp)
 private val type = Typography().run {
     copy(
         headlineLarge = headlineLarge.copy(fontFamily = sans, fontWeight = FontWeight.Medium),

@@ -36,5 +36,6 @@
     <string name="save_error">No se pudo guardar el lugar. Inténtalo de nuevo.</string>
     <string name="load_error">No se pudieron cargar los lugares.</string>
     <string name="retry">Reintentar</string>
-    <string name="no_apparent">Sensación térmica no disponible (%1$s)</string>
+    <string name="feels_label">Sensación térmica</string>
+    <string name="actual_label">Temperatura actual</string>
 </resources>

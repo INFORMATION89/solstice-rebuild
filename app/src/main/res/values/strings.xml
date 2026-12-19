@@ -36,5 +36,8 @@
     <string name="save_error">Couldn’t save this place. Try again.</string>
     <string name="load_error">Couldn’t load saved places.</string>
     <string name="retry">Retry</string>
-    <string name="no_apparent">Feels-like reading unavailable (%1$s)</string>
+    <string name="feels_label">Feels like</string>
+    <string name="actual_label">Actual temperature</string>
+    <string name="daily_high" translatable="false">↑ %1$s°</string>
+    <string name="daily_low" translatable="false">↓ %1$s°</string>
 </resources>
