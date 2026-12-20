@@ -20,6 +20,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.rememberTextMeasurer
 import io.github.information89.solstice.R
 import io.github.information89.solstice.places.*
 
@@ -126,7 +127,14 @@ private fun SearchField(
             singleLine = true,
             modifier = Modifier.weight(1f).focusRequester(focus).semantics { contentDescription = label },
             shape = CircleShape,
-            placeholder = { Text(stringResource(R.string.hint), maxLines = 1) },
+            placeholder = {
+                BoxWithConstraints {
+                    val hint = stringResource(R.string.hint)
+                    val style = LocalTextStyle.current
+                    val width = rememberTextMeasurer().measure(hint, style, softWrap = false).size.width
+                    Text(if (width <= constraints.maxWidth) hint else label, style = style, maxLines = 1)
+                }
+            },
             leadingIcon = { Icon(painterResource(R.drawable.ic_search), null) },
             trailingIcon = if (query.isEmpty()) null else {
                 {

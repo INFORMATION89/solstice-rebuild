@@ -29,6 +29,8 @@ class ForecastScreenTest {
         )
         val feelsLike = activity.getString(R.string.feels, format.degrees(26.0), format.unit)
         val actual = activity.getString(R.string.current, format.degrees(24.0), format.unit)
+        val dailyRange = activity.getString(R.string.range, format.degrees(25.0), format.degrees(16.0))
+        compose.onNodeWithContentDescription(dailyRange).assertExists()
         compose.onNodeWithContentDescription(feelsLike).assertIsDisplayed()
         compose.onNodeWithText(actual).assertIsDisplayed()
     }

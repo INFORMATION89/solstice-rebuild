@@ -71,3 +71,19 @@ text. The separate time group wraps below the region. Physical phone, TalkBack,
 Spanish layout and other keyboards remain unverified in this pass.
 Offline assembleDebug, testDebugUnitTest (11), connectedDebugAndroidTest (5)
 and lintDebug passed. Revert this layout commit to restore 844941e.
+
+## Spanish and accessibility follow-up
+
+API 37 emulator, 320 dp, es-MX. Observed all six hourly labels at default
+scale, local time at 200% and Tab/Enter opening search. Fixed the truncated
+“Ciudad o país” placeholder by falling back to the localized search label
+when the full hint exceeds the field. Verified “Buscar” with the IME open
+at 200%. Android's accessibility tree included feels-like, actual, high/low
+and hourly conditions. Added a localized range description assertion.
+
+Only LatinIME was installed. No physical device or TalkBack service was
+available. Check spoken order, gesture navigation and a second keyboard on
+a phone before acceptance. Emulator System UI stalled under heavy host load,
+so these checks provide no performance evidence.
+
+Offline assembleDebug, testDebugUnitTest (11), connectedDebugAndroidTest (5) and lintDebug passed with one worker. Lint reported five tooling and dependency warnings. Revert this follow-up to restore 60e3fff.
