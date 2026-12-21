@@ -1,0 +1,65 @@
+name: Publish GitHub Wiki
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "wiki/**"
+      - ".github/workflows/publish-wiki.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-solstice-wiki
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Sync Markdown pages to GitHub Wiki
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Check the Wiki publishing secret
+        env:
+          WIKI_TOKEN: ${{ secrets.WIKI_TOKEN }}
+        run: |
+          if [ -z "$WIKI_TOKEN" ]; then
+            echo "::error::Repository secret WIKI_TOKEN is missing. See wiki/README.md."
+            exit 1
+          fi
+
+      - name: Clone the Wiki repository
+        env:
+          WIKI_TOKEN: ${{ secrets.WIKI_TOKEN }}
+        run: |
+          AUTH="$(printf 'x-access-token:%s' "$WIKI_TOKEN" | base64 | tr -d '\n')"
+          git -c http.extraheader="AUTHORIZATION: basic $AUTH" clone \
+            "https://github.com/${GITHUB_REPOSITORY}.wiki.git" wiki-repo
+
+      - name: Copy the pages
+        run: |
+          # Every Markdown page in wiki/ except README.md is published.
+          find wiki -maxdepth 1 -type f -name '*.md' ! -name 'README.md' -exec cp {} wiki-repo/ \;
+
+      - name: Commit and publish
+        working-directory: wiki-repo
+        env:
+          WIKI_TOKEN: ${{ secrets.WIKI_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- .
+          if git diff --cached --quiet; then
+            echo "The Wiki is already up to date."
+            exit 0
+          fi
+          git commit -m "Sync Wiki pages from ${GITHUB_SHA}"
+          AUTH="$(printf 'x-access-token:%s' "$WIKI_TOKEN" | base64 | tr -d '\n')"
+          git -c http.extraheader="AUTHORIZATION: basic $AUTH" push origin HEAD

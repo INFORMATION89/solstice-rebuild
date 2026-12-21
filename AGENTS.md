@@ -58,3 +58,5 @@ Successful experiments are not production adoption. Draft #1 stays reference evi
 ## Writing
 
 Before writing any prose (README, docs, comments, commit messages, PR descriptions, app text), read [docs/WRITING.md](docs/WRITING.md) and follow it. A README follows [docs/README_TEMPLATE.md](docs/README_TEMPLATE.md). Both files are copies from INFORMATION89/writing-guide; change them there, not here.
+
+When a change alters what people see or do in the app, update the matching help page in [wiki/](wiki/README.md) in the same pull request.
