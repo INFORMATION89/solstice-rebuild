@@ -13,7 +13,7 @@ Slice 01 covers:
 - **Preview:** see a place's forecast before saving it, marked as Visiting.
 - **Places:** a saved list that reopens a place and survives an app restart.
 
-Later directions include Outlook, practical recommendations and widgets. Their scope isn't approved yet.
+Later directions include Outlook, alerts, practical recommendations and widgets. Their design direction is in the [product plan](docs/PLAN.md); none is scheduled yet.
 
 ## Platforms
 
@@ -23,9 +23,10 @@ Android 10 (API 29) and later, phone first.
 
 | If you want to… | Read |
 | --- | --- |
-| Understand the product | [Product plan](docs/PLAN.md) · [Sky palettes](docs/SKY_PALETTES.md) |
+| Understand the product | [Product plan](docs/PLAN.md), which links each area: [Forecast](docs/FORECAST.md), [Outlook](docs/OUTLOOK.md), [Places](docs/PLACES.md), [Alerts](docs/ALERTS.md), [Look and motion](docs/LOOK_AND_FEEL.md) and more |
 | See what is being built | [Slice 01](docs/SLICE_01.md) · [Roadmap](docs/ROADMAP.md) · [Handoff](docs/CONTINUE.md) |
-| See the history | [Product development audit](docs/PRODUCT_DEVELOPMENT_AUDIT.md) |
+| See releases and 1.0 | [Releases and 1.0](docs/RELEASE.md) |
+| See the history | [Decision history](docs/PLAN.md#decision-history) · [Product development audit](docs/PRODUCT_DEVELOPMENT_AUDIT.md) |
 | Change the code | [AGENTS.md](AGENTS.md) |
 
 ## Development
