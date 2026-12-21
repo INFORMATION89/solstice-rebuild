@@ -47,6 +47,14 @@ The preparation system adapts to the person's real routine instead of assuming a
 - The person can inspect and correct learned routines, keep their original preferences, switch learning off and go back to manual times.
 - Learning is local. It never needs telemetry or a network service.
 
+## First version for 1.0 (2026-12-21)
+
+- **Span:** Forecast covers the next 6 hours. Outlook starts right after them and runs 10 days.
+- **Event cards:** storms, heavy rain, heat, cold snaps, big temperature changes and clearing skies. Wind changes wait.
+- **Advice:** what to wear and umbrella notes, placed at the person's preparation time.
+- **Routine learning:** onboarding may ask when the day starts. Solstice then learns a start time for each weekday from morning weather checks. Settings › Outlook shows what it learned and lets the person correct, pause or reset it.
+- **Later:** calendar weather, evenings for the sky, activity planning.
+
 ## Calendar weather
 
 Decided direction (2026-11-26, placed in Outlook on 2026-12-17): optional, read-only weather for calendar events. A qualifying event appears in **Outlook** with weather for its physical location and scheduled time. An afternoon event in London can show expected rain during the event even when Forecast is set to Tijuana.

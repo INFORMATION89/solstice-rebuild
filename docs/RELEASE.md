@@ -6,6 +6,17 @@ Release timing follows milestones, not dates. No public date until the work left
 
 The smallest complete Solstice that can be recommended as a stable everyday weather app. Not a prototype, and not a promise to include every idea on the roadmap.
 
+### 1.0 decisions (2026-12-21)
+
+These override the baseline below where they differ.
+
+- **Forecast cards:** the seven on by default: Alerts, Rain and snow, Hourly, What to wear, UV, Air quality, Wind. Feels-like detail, humidity and dew point, pressure, visibility and pollen come after 1.0.
+- **Alerts:** the rain countdown, official warnings and the evening "tomorrow" note. Very high UV and frost tonight come after 1.0.
+- **Widgets:** none in 1.0. The first Solstice widget is planned for 1.1.
+- **Languages:** English and Mexican Spanish (tú). Marco reviews every string before release. Weblate opens for other languages after the first public release.
+- **Official alert coverage:** Mexico (SMN, all of Mexico, rain alerts as published today) and the United States (National Weather Service). The US source is new Meridian work before 1.0. Everywhere else, the Alerts setting and the rain sheet say official warnings aren't available there yet.
+- **Outlook first version:** see [Outlook](OUTLOOK.md#first-version-for-10-2026-12-21).
+
 The exact 1.0 scope is being defined with Marco. The list below is the 2026-11-26 baseline from the original app, carried over as the starting point. It was written when 1.0 would ship on the inherited providers.
 
 **Location and places:** first-run choice between location and search; approximate location is enough; manual search without location permission; preview, add, remove and reorder places; local time where it differs; denied permissions, travel and failed searches never block weather for saved places.

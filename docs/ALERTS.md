@@ -37,6 +37,10 @@ Solstice reaches out when something matters and then gets out of the way (see [W
 
 Solstice owns scheduling. The phone's scheduled refresh checks minute data more often only while a rain alert is armed and rain is possible in the next 2 hours. Otherwise the normal schedule applies. Widgets and background work respect Android's refresh limits (2026-11-25).
 
+## Coverage (2026-12-21)
+
+Official warnings come through Meridian. For 1.0: all of Mexico from SMN (rain alerts only, as SMN publishes today) and the United States from the National Weather Service, which Meridian still has to add. Elsewhere, Solstice says official warnings aren't available for that place yet instead of showing nothing.
+
 ## Open
 
 - Android Live Update eligibility on the exact target SDK, the fallback on older versions and notification channels.
