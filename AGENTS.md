@@ -51,7 +51,7 @@ Owner decision, 2026-12-07: technical decisions are delegated to engineering; au
 - Sonnet for bounded coding, Opus for coordination, architecture, hard diagnosis and independent review when available. Never claim a model was used if it wasn't.
 - Keep context focused, reuse evidence only for the same commit, and stop work that loops or grows past its scope. No new paid API, credits or higher-cost tier without Marco's approval.
 - Every non-trivial task ends with the outcome, branch or PR and exact SHA, files changed, checks run and not run, known risks, any approval needed and the next bounded task.
-- Signing agent work: pending Marco's decision on 2026-12-21.
+- **Sign agent work with the actual model that did it** (Marco, 2026-12-21), in commits and PR descriptions, using the tool's own attribution format where it has one (for example a `Co-Authored-By` trailer). Never sign with a model that didn't do the work. This replaces the old "Made by ChatGPT" rule.
 
 Successful experiments are not production adoption. Draft #1 stays reference evidence until it is evaluated against the foundation criteria.
 

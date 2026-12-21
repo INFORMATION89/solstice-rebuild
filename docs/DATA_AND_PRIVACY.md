@@ -13,11 +13,11 @@ Meridian is the intended engine. Until it qualifies, Solstice runs on determinis
 - Required credits appear wherever a source's data appears.
 - Each source's coverage and terms are read in full before it is used. Provider keys belong to the person and stay on the phone, never in the repository or the build.
 - Test sources offline with recorded or fixture responses.
-- No other provider without reviewing what it does to the product direction.
+- Solstice calls no weather provider directly. All weather comes through Meridian, and 1.0 waits for it (2026-12-21).
 
-Pending owner decision: whether people can pick a source per feature (2026-11-23 Settings proposal) or sources are Automatic only and shown in sheets (2026-11-24).
+- **Sources are Automatic only** (2026-11-24, confirmed 2026-12-21). There is no per-feature source pick. Meridian chooses and blends sources (Meridian's own rule since 2026-11-28: sources come only from Meridian, with no app plug-ins in its first version). Solstice shows which sources were used and their credits in each card's sheet.
 
-**Before Meridian goes live (roadmap R4):** an exact Android artifact and public API, a sample and physical-device evidence, cancellation and error mapping, offline last-known weather, storage, deletion and backup behavior, coverage, provider terms and notices. As of 2026-12-04 Meridian had no published release and no supported Android package. Check its repository for the current state.
+**Before Meridian goes live (roadmap R4):** an exact Android artifact and public API, a sample and physical-device evidence, cancellation and error mapping, offline last-known weather, storage, deletion and backup behavior, coverage, provider terms and notices. As of 2026-12-21 Meridian's Solstice-ready milestone was approved (2026-12-06) and its Android sample works on an emulator, but no version tag or release package exists yet. Check its `continue.md` for the current state.
 
 ## Privacy rules
 

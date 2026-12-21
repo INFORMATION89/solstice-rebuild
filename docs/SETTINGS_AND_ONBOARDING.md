@@ -12,19 +12,19 @@ Rules: a setting exists only for a real choice people disagree on ([design check
 4. **Notifications:** rain, official warnings, the evening brief, UV, frost, Live Updates. Each opens its own options.
 5. **Units and language:** follow the system by default.
 6. **Appearance:** theme, icon style (Rounded, Outlined, Sharp), close button side.
-7. **Data and sources:** sources and credits, background refresh.
+7. **Data and sources:** which sources Meridian uses and their credits (Automatic only, no picker), background refresh.
 8. **Privacy:** contribution choice (same screen as onboarding, only once it exists), what's stored on the phone, clearing it.
 9. **About:** version, credits and licenses, required source credits, source code link.
 
 Debug tools exist only in debug builds.
 
-Pending owner decision: whether Settings gets a search field at the top (decided 2026-11-24 on a branch that never merged; listed as a proposal on 2026-12-17).
+**Search (decided 2026-11-24, confirmed 2026-12-21).** A search field at the top of Settings, like Android's and iOS's. It finds every setting by its title and a few keywords per row, in English and Mexican Spanish, lists matches with their section, and opening one scrolls to the row and highlights it briefly.
 
 Open: whether each Settings row gets its own colored icon badge, as in Pixel's Settings (Marco's canvas note, 2026-11-24: "Use colorful material icons like in pixel settings"). Ask whether the note covers Settings only or the whole app.
 
 ## Onboarding
 
-Status: step 1 decided 2026-11-23. The rest is a proposal. No slides, no explainer screens ([design check 4](PRODUCT.md#the-design-checks)).
+Status: steps 1 and 2 decided (2026-11-23 and 2026-11-24, confirmed 2026-12-21). The rest is a proposal. No slides, no explainer screens ([design check 4](PRODUCT.md#the-design-checks)).
 
 **Step 1: Where are you?** A separate first screen over Forecast's sky, with the app's name, one short line and two choices:
 
@@ -34,7 +34,7 @@ Status: step 1 decided 2026-11-23. The rest is a proposal. No slides, no explain
 
 **Possible later steps,** each a small sheet after the forecast has loaded so nothing stands between the person and the weather:
 
-- Pending owner decision: a rain heads-up sheet, "Get a heads-up before it rains?" with Turn on and Not now. Turn on switches on the 15-minute countdown for this place and only then asks for notification permission (2026-11-24).
+- **Step 2, the rain heads-up (decided).** A sheet: "Get a heads-up before it rains?" with Turn on and Not now. Turn on switches on the 15-minute countdown for this place and only then asks for notification permission. Wording is in [Copy](COPY.md#alert-wording-draft) (first-time hint, permission reason).
 - Optional routine questions for Outlook: when the day starts and when the person usually leaves home ([Outlook](OUTLOOK.md#adaptive-daily-preparation)).
 - Contribution opt-in, only once a contribution service exists ([Data and privacy](DATA_AND_PRIVACY.md#data-contribution-and-transparency-2026-11-25)). It shows a real example of what would be sent and the path it takes, with equal "Share" and "Not now" buttons.
 

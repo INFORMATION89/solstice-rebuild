@@ -32,7 +32,7 @@ Where these decisions came from, so an agent can check a source:
   - [`docs/solstice-reconstruction-audit`](https://github.com/INFORMATION89/Solstice/tree/647561b42c447322e81072f09e85cd426aee5377) (2026-11-25): Outlook timeline and adaptive preparation, travel refinements, data transparency, feels-like as the primary temperature.
   - [`docs/solstice-owned-weather-recommendations`](https://github.com/INFORMATION89/Solstice/tree/5b5fad08ad97075cf5add684629bf8a7a78af1d7) (2026-11-26): Solstice owns advice, Meridian owns facts.
 - **Rebuild decisions:** no lab (2026-12-07), delegated engineering and Slice 01 (2026-12-07), Wada palettes (2026-12-07), Marco's Forecast review and calendar placement (2026-12-17, first written up in PR #10).
-- **2026-12-21, conflicts settled with Marco:** Outlook follows the Nov 25 timeline as written, with adaptive preparation; no animated rain in the sky.
+- **2026-12-21, conflicts settled with Marco:** Outlook follows the Nov 25 timeline as written, with adaptive preparation; no animated rain in the sky; Settings gets search; sources are Automatic only; onboarding offers the rain heads-up; 1.0 waits for Meridian's Android package; agents sign with the actual model that did the work.
 - The [product development audit](PRODUCT_DEVELOPMENT_AUDIT.md) records the Dec 7 review of the rebuild.
 
 ### Superseded
@@ -46,3 +46,5 @@ These older decisions no longer apply. Don't bring them back without Marco:
 - Outlook as separate sections for Up next, Best time to be outside and the day list (replaced by the 2026-11-25 timeline, confirmed 2026-12-21).
 - Rain streaks in the sky (2026-11-24, replaced 2026-12-17, confirmed 2026-12-21).
 - The old app's providers and source catalog, Breezy-specific rules and the old app's build commands.
+- Signing all agent work "Made by ChatGPT" (replaced 2026-12-21).
+- A per-feature source picker in Settings (replaced by Automatic only, 2026-11-24, confirmed 2026-12-21).

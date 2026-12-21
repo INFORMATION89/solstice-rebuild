@@ -30,8 +30,8 @@ Solstice reaches out when something matters and then gets out of the way (see [W
 
 - In the card's own sheet: the rain sheet has the countdown switch, the UV sheet the UV alert.
 - All together in Settings › Notifications.
-- The first time someone opens a card that has an alert, a one-line hint under its title.
-- Pending owner decision: whether onboarding also offers the rain heads-up (2026-11-24 added it; the 2026-11-23 onboarding had no alerts).
+- For the other alerts, the first time someone opens a card that has an alert, a one-line hint under its title.
+- In onboarding, the rain countdown only, as a small sheet after the forecast loads (2026-11-24, confirmed 2026-12-21). See [Settings and onboarding](SETTINGS_AND_ONBOARDING.md#onboarding).
 
 ## How it runs
 

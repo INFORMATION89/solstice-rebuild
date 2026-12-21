@@ -20,7 +20,7 @@ The exact 1.0 scope is being defined with Marco. The list below is the 2026-11-2
 
 **Outside 1.0 in that baseline:** calendar weather (1.1 candidate), Wear OS (later, starting with a Tile and complications), dedicated tablet and foldable layouts, a Solstice widget family, the full alert catalog and richer Live Updates, user accounts or mandatory cloud sync.
 
-Pending owner decision: what weather data 1.0 ships on. The baseline let 1.0 ship on the old app's providers without waiting for Meridian. The rebuild has no provider of its own and says no release without a qualified live path.
+**Weather data for 1.0 (decided 2026-12-21):** 1.0 waits for a qualified Meridian Android package. Solstice calls no weather provider directly, as a fallback or otherwise. This replaces the old baseline, which shipped on the old app's providers. On 2026-12-21 Meridian's Android sample already showed live forecasts, search, location by coordinates, the last forecast offline and Mexico alerts on an API 35 emulator. Left on Meridian's side: the first version tag that builds the Android package, a check of that exact package in a standalone app on API 29 and current Android with its notices, and physical ARM64 devices.
 
 ## Stages
 
