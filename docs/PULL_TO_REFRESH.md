@@ -1,6 +1,6 @@
 # Pull to refresh: build spec
 
-Status: proposed build spec, 2026-12-21. Not approved and not built. The behavior comes from Marco's pick (ideas A and C together, 2026-12-21), recorded in [Forecast, living sky](FORECAST.md#living-sky). This file turns that decision into states, starting values, edge cases and a build order so the first device build is close to right. The numbers are starting points for tuning on Marco's phone, not final values. Links to FORECAST.md and LOOK_AND_FEEL.md resolve once PR #12 merges.
+Status: proposed build spec, 2026-12-21. Not approved and not built. The behavior comes from Marco's pick (ideas A and C together, 2026-12-21), recorded in [Forecast, living sky](FORECAST.md#living-sky). This file turns that decision into states, starting values, edge cases and a build order so the first device build is close to right. The numbers are starting points for tuning on Marco's phone, not final values.
 
 ## What the person sees
 

@@ -33,7 +33,7 @@ Decided (2026-11-24 and 2026-12-17):
 
 No animated precipitation, drifting cloud objects or lightning (2026-12-17, confirmed 2026-12-21 over the Nov 24 idea of rain streaks). Rain shows through the sky's color and softness.
 
-**Pull to refresh (2026-12-21): ideas A and C together.** Pulling down lowers the sun's light toward the horizon, with a haptic tick at the threshold. On release it springs back up and breathes slowly while loading. When data arrives the light pulses once and the big temperature's digits roll to the new value. No spinner icon. TalkBack gets a Refresh action, Reduce Motion a plain fade. Tune the feel on Marco's phone.
+**Pull to refresh (2026-12-21): ideas A and C together.** Pulling down lowers the sun's light toward the horizon, with a haptic tick at the threshold. On release it springs back up and breathes slowly while loading. When data arrives the light pulses once and the big temperature's digits roll to the new value. No spinner icon. TalkBack gets a Refresh action, Reduce Motion a plain fade. Tune the feel on Marco's phone. The proposed build spec is [Pull to refresh](PULL_TO_REFRESH.md).
 
 Open: the amount of parallax and haze waits for readability and performance checks on real devices. A warmer light from feels-like needs a device test first, since it can look like sunrise or sunset.
 
