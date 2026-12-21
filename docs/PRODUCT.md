@@ -26,7 +26,7 @@ What follows from it:
 | Temperature | Feels-like is the primary reading, labeled, with actual temperature always visible (2026-11-25, confirmed 2026-12-17). |
 | Weather engine | [Meridian](https://github.com/INFORMATION89/Meridian-Engine) supplies weather facts. Fixtures until it qualifies. See [Data and privacy](DATA_AND_PRIVACY.md). |
 | Sync | [PSC](https://github.com/INFORMATION89/Personal-Systems-Coordinator) is optional and never a prerequisite. |
-| Name | Solstice is the working product name. Application ID, signing and coexistence with the old app are open (see [Release](RELEASE.md)). |
+| Name and ID | Solstice. 1.0 takes over the old app's ID, `io.github.information89.solstice`, with a new signing key (2026-12-21, see [Release](RELEASE.md#versions)). |
 
 ## Who owns what
 

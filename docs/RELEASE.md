@@ -53,9 +53,18 @@ Every pre-release says what changed, what is incomplete or unreliable, which dev
 - Semantic versioning: `MAJOR.MINOR.PATCH`. Before 1.0 the leading zero marks pre-stable work.
 - Tags and `versionName`: `v0.1.0-alpha.1`, `v0.9.0-beta.1`, `v1.0.0-rc.1`, `v1.0.0`. Increment the pre-release number for each replacement build.
 - Tags are immutable and prefixed with `v`, with a matching GitHub Release. Alpha, beta and RC are marked as pre-releases.
-- `versionCode` only ever increases and is never reused. If the rebuild updates the old app in place, it must exceed the old app's `60203` and use the same application ID and signing key. Whether it replaces the old app or installs beside it is open.
+- **Application ID (decided 2026-12-21):** 1.0 takes over the old app's ID, `io.github.information89.solstice`, with a new signing key. People with the old app (likely only Marco) uninstall it once; its data doesn't carry over. Development builds use a separate ID suffix so they install beside it until then.
+- `versionCode` only ever increases and is never reused. Start above the old app's `60203` so no device mistakes the rebuild for an older build.
 - Signing material stays out of the repository. CI gets it only through protected secrets.
 - Release metadata and asset names include the tested commit SHA.
+
+## Bug reports (decided 2026-12-21)
+
+GitHub issues on this repository, with an issue template that asks for the build, device and steps, and reminds people not to share their location or calendar data.
+
+## Distribution (decided 2026-12-21)
+
+Signed APKs on GitHub releases, installable and kept up to date through Obtainium. IzzyOnDroid can follow once 1.0 is stable. The Play Store needs its own decision.
 
 ## Definition of done for a release
 
@@ -70,7 +79,6 @@ Every pre-release says what changed, what is incomplete or unreliable, which dev
 
 ## Open
 
-- Distribution: GitHub only, or also Obtainium and IzzyOnDroid. Play Store only after a separate decision.
-- Application ID, signing and coexistence with the old app.
 - Launcher icon artwork.
-- Support channel and issue intake.
+- The first 3 to 5 alpha testers (Marco names them).
+- Design items decided at each slice's phone review: card material, Outlook's visual design (from Marco's references), each card's sheet contents, final app text in both languages.
