@@ -20,7 +20,7 @@ Debug tools exist only in debug builds.
 
 **Search (decided 2026-11-24, confirmed 2026-12-21).** A search field at the top of Settings, like Android's and iOS's. It finds every setting by its title and a few keywords per row, in English and Mexican Spanish, lists matches with their section, and opening one scrolls to the row and highlights it briefly.
 
-Open: whether each Settings row gets its own colored icon badge, as in Pixel's Settings (Marco's canvas note, 2026-11-24: "Use colorful material icons like in pixel settings"). Ask whether the note covers Settings only or the whole app.
+**Colored icon badges (2026-12-21):** each Settings section gets a tinted icon badge, like Pixel's Settings (from Marco's Nov 24 canvas note). Colors come from the theme. The rest of the app keeps single-color Material Symbols.
 
 ## Onboarding
 

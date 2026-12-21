@@ -67,7 +67,7 @@ These make Solstice recognizable. Rebuild each from observed behavior and approv
 
 - Up to two lines. The action moves below when it doesn't fit. Always an icon, chosen by the message's kind, never matched from its text.
 - Follow Android's "Time to take action" timeout. With TalkBack on, a message with an action waits until dismissed.
-- Open: several at once, either queue and merge (priority order, repeats merge, one morphs into the next) or stacked above the toolbar.
+- **Several at once: queue and merge** (2026-12-21). One message at a time above the toolbar, in priority order. Repeats merge, and each message morphs into the next.
 
 ## Platform and accessibility
 

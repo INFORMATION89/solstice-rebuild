@@ -15,6 +15,7 @@ These override the baseline below where they differ.
 - **Widgets:** none in 1.0. The first Solstice widget is planned for 1.1.
 - **Languages:** English and Mexican Spanish (tú). Marco reviews every string before release. Weblate opens for other languages after the first public release.
 - **Official alert coverage:** Mexico (SMN, all of Mexico, rain alerts as published today) and the United States (National Weather Service). The US source is new Meridian work before 1.0. Everywhere else, the Alerts setting and the rain sheet say official warnings aren't available there yet.
+- **Sync and contribution:** no PSC sync and no forecast data sharing in 1.0. Everything stays on the phone. Both can come in 1.x.
 - **Outlook first version:** see [Outlook](OUTLOOK.md#first-version-for-10-2026-12-21).
 
 The exact 1.0 scope is being defined with Marco. The list below is the 2026-11-26 baseline from the original app, carried over as the starting point. It was written when 1.0 would ship on the inherited providers.
