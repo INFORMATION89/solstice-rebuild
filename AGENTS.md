@@ -22,3 +22,7 @@ Owner decision, 2026-12-07: technical decisions are delegated to engineering; au
 4. Merge only in-scope work after checks and required review/protection requirements are satisfied; never bypass controls. No public release, user-facing change outside approved design, or destructive action by this delegation. Leave uncertain PRs open. Update the handoff and sign agent-authored PRs/commits “Made by ChatGPT”.
 
 Successful experiments are not production adoption. Draft #1 remains reference evidence until explicitly evaluated against the foundation criteria.
+
+## Writing
+
+Before writing any prose (README, docs, comments, commit messages, PR descriptions, app text), read [docs/WRITING.md](docs/WRITING.md) and follow it. A README follows [docs/README_TEMPLATE.md](docs/README_TEMPLATE.md). Both files are copies from INFORMATION89/writing-guide; change them there, not here.
