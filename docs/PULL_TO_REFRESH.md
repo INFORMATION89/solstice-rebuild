@@ -1,6 +1,6 @@
 # Pull to refresh: build spec
 
-Status: proposed build spec, 2026-12-21. Not approved and not built. The behavior comes from Marco's pick (ideas A and C together, 2026-12-21), recorded in [Forecast, living sky](FORECAST.md#living-sky). This file turns that decision into states, starting values, edge cases and a build order so the first device build is close to right. The numbers are starting points for tuning on Marco's phone, not final values.
+Status: approved by Marco on 2026-12-21 with both defaults below. Not built yet. The behavior comes from Marco's pick (ideas A and C together, 2026-12-21), recorded in [Forecast, living sky](FORECAST.md#living-sky). This file turns that decision into states, starting values, edge cases and a build order so the first device build is close to right. The numbers are starting points for tuning on Marco's phone, not final values.
 
 ## What the person sees
 
@@ -197,8 +197,10 @@ Marco picks per parameter, the values go into the tokens, and the tuning builds 
 - **Compose UI tests** with the test clock paused: a short pull doesn't refresh, a pull past the threshold does once, a second pull while refreshing doesn't start another, the Refresh action exists and works, Reduce Motion takes the still path, the content description changes once.
 - **Device:** the LOOK_AND_FEEL checklist, frame timing, contrast at the pulse peak on day, sunset and night skies, 200% text, TalkBack.
 
-## Choices for Marco
+## Decisions
 
-1. **Does the page move with the pull?** The default here is yes, a short resisting move (54 dp at the threshold), with the light moving more. Without it the only feedback is the light, which is faint on overcast and foggy days.
-2. **At night**, when the sun is below the horizon, what does the pull lower? The default here is the night sky's faint glow and the stars, a little. The other option is the moon's light when the moon is up.
-3. **The three tuning parameters**, picked on the phone from the tuning builds.
+Marco, 2026-12-21: merged with both defaults.
+
+1. **The page moves with the pull:** a short resisting move (54 dp at the threshold), with the light moving more, so the pull still shows on overcast and foggy days.
+2. **At night** the pull lowers the night sky's faint glow and the stars, a little. Moonlight was the other option and is not used.
+3. **Still open:** the three tuning parameters, picked on the phone from the tuning builds.
