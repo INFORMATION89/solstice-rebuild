@@ -2,6 +2,13 @@
 
 One slice at a time. Gates describe evidence needed for adoption or release, not a waterfall requiring every later decision before any work. Keep the next deliverable in [CONTINUE](CONTINUE.md). No lab.
 
+## Planning notes
+
+- [Outlook and calendar weather](OUTLOOK.md) stay separate from the offline journey. Outlook must work without a calendar. Before proposing calendar delivery, settle consent, location resolution, data flows and revocation, independently of notification settings (2026-12-17).
+- The 1.0 scope is being defined with Marco on top of the baseline in [Releases and 1.0](RELEASE.md). Earlier release numbers are historical candidates.
+
+## Gates
+
 | Gate | Deliverable and exit evidence |
 | --- | --- |
 | R0 preparation | Active plan, rules and handoff; approved behavior reference per current slice, provenance dispositions before any transfer; legacy freeze/compliance verification remains tracked separately. Do not mark complete just because docs exist. |
