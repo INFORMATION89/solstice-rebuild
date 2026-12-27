@@ -1,0 +1,99 @@
+# Glass and cards
+
+Status: draft for Marco, 2026-12-27. Decided: cards are glass with a thin outline ("Back to glass", Dec 26), and glass follows the sky (Dec 27). The values wait for his check on the phone. The app still has a solid hourly card.
+
+A card is a pane of glass over the [background](BACKGROUND.md). The sky shows through it, the grain and stars don't, and a thin white line marks its edge.
+
+Picture: [cards on five skies](references/glass-cards.jpg). Card text in it is sample text.
+
+## Don't regress
+
+- No solid cards on the sky, in any theme.
+- One recipe for every card. A card never gets its own tint, corner or outline.
+- Cards sit on the sky, never on another card or inside one.
+- Change a value here first, then in code.
+
+## The glass
+
+| Value | Set to | Where it comes from |
+| --- | --- | --- |
+| Behind the card | The sky at that spot, without grain or stars | The original look |
+| Tint | The sky's own Base color, 50% | The lowest quarter step where all card text passes 4.5:1 on all 17 skies. At 25%, secondary text drops to 4.2:1 on rain, twilight and clear night |
+| Outline | 1 dp, inside the edge, white | Width is Material's outlined card |
+| Outline strength | 50% on skies with dark text, 25% on skies with light text | By eye, in quarter steps. Tune on the phone |
+| Corners | 28 dp | Material's extra large shape |
+| Shadow | None | The outline does the job |
+| Text and icons | The sky's text color | [Background](BACKGROUND.md#skies) |
+| Secondary text | The same color at 75% | The lowest contrast is 4.9:1, on rain |
+
+This replaces options A to D in [Look and feel](LOOK_AND_FEEL.md#card-material-options-open-2026-11-24) and the 40% glass for cards.
+
+**Glass follows the sky (Marco, 2026-12-27).** Day skies get light glass and night skies get dark glass, whatever the phone's theme or wallpaper. This replaces the original app's rule that glass follows the theme (its `docs/LOG.md`, round 4 plan, 2026-11-21). The rebuild's docs never carried that rule over. The current card follows the theme too, which is why it is nearly black on a day sky when the phone is in dark mode.
+
+During a sky change the tint, text and outline change with the sky, in the same blend.
+
+## Layout
+
+| Part | Value | Where it comes from |
+| --- | --- | --- |
+| Side margin | 16 dp | The app's gutter, Material's compact margin |
+| Between cards | 8 dp | Material's card spacing |
+| Inside padding | 16 dp | The app's card inset |
+| Between lines | 8 dp, 4 dp inside a group | The app's spacing scale |
+| Widest card | 600 dp, centered | Material's compact width |
+| Height | From its content. Never fixed | Text up to 200% |
+
+## What's in a card
+
+1. **Title.** A sentence that says what will happen: "It will drop to 18° in the next 6 hours". Never a label like "Hourly". `titleMedium`. It wraps, it never cuts off.
+2. **Reading or detail.** `titleMedium` for numbers, `bodyMedium` for a detail line, `labelMedium` for times.
+3. **Icon.** 24 dp, at the start, only when it helps tell cards apart.
+
+Hourly is the one card with a strip: temperature, icon, time, in that order, for the next 6 hours. It scrolls sideways when the text is large.
+
+Which cards exist, their order and when they show is in [Forecast](FORECAST.md#cards). Every sentence follows [Text in the app](COPY.md).
+
+## States
+
+| State | What the person sees |
+| --- | --- |
+| Tap | The whole card is the button and opens its sheet. Material's pressed layer, inside the card's shape |
+| Loading for the first time | The page's own loading state. No empty cards |
+| Old data | The card stays. The "Updated" line at the bottom says how old it is |
+| No data for a card | The card is not there |
+| Appears, leaves or moves up | Grows, shrinks or slides in place. The other cards make room |
+| Opens | The card becomes the sheet, one surface all the way |
+| Reduce Motion | The same changes as a short fade |
+
+TalkBack reads a card as one button: title, reading, detail.
+
+## Off the sky
+
+Outlook and Settings have no sky. Cards there keep the same shape, padding and 1 dp outline, filled with `surfaceContainer` and outlined with `outlineVariant`. Those pages do follow the phone's theme.
+
+The [toolbar](TOOLBAR.md), sheets and messages are glass too, but content moves under them, so they need real blur. Their docs own those values.
+
+## Open
+
+- How a red UV card and an official warning look on glass. The alerts doc decides.
+- Cards are faint on snow, the palest sky. Check snow, fog and cloudy on the phone. If the edge gets lost, tint with the sky's Upper color in place of Base on every sky with dark text, and measure contrast again.
+
+## Build
+
+1. **No live blur for cards.** The sky is already soft, so the card draws the same sky fields again with grain and stars off, shifted to where the card sits, then the tint and outline. It works on every supported Android version and needs no library.
+2. Read the scroll position while drawing, so a scroll doesn't rebuild the card.
+3. One `GlassCard` for the app. Remove the theme colors and the night check from the hourly card.
+4. For the toolbar and sheets, look at Compose's `backdropBlur` first. It is in the Compose UI 1.14 beta and not in the 1.13 the app uses. It blurs on Android 12 and up.
+
+Write it new. Don't open the original app's glass or card files (see [AGENTS](../AGENTS.md#engineering)).
+
+## Done when
+
+- The hourly card matches the picture on the Pixel 7, by day and at night, with the phone in light and in dark mode.
+- Contrast passes on screenshots of all 17 skies with a card at the top and at the bottom of the screen.
+- Text at 200% wraps with nothing cut off.
+- Forecast with six cards scrolls within the frame budget on a release build. Record the numbers.
+
+## Sources
+
+Marco's decisions and screenshots, [Forecast](FORECAST.md), [Text in the app](COPY.md), Material's [outlined card](https://github.com/androidx/androidx/blob/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/OutlinedCardTokens.kt) and [shape](https://github.com/androidx/androidx/blob/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/ShapeTokens.kt) values, and Compose's [`backdropBlur`](https://composables.com/jetpack-compose/androidx.compose.ui/ui/modifiers/backdropBlur). The original's glass code was read to understand how it behaves. No code was taken from it.
