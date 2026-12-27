@@ -1,19 +1,35 @@
 # Outlook screen
 
-Status: draft for Marco, 2026-12-27. [Outlook](OUTLOOK.md) owns what this page says and when. This page owns how it looks and moves. Outlook was waiting for Marco's visual references, so this is a first proposal, built from decisions he made for the other pages. Lines marked proposed or open wait for him. Nothing here is built.
+Status: draft for Marco, 2026-12-27, second version. [Outlook](OUTLOOK.md) owns what this page says and when. This page owns how it looks and moves. Lines marked proposed wait for him. Nothing here is built.
 
-Outlook is the days ahead as one vertical line you read downward. Quiet days stay small. The days that need you stand out.
+Marco's words on the first version: "more plain. No circles with color. More plain cards inspired by weather timeline LAYOUT. More restrained color + don't repeat icons". And: "Don't copy design, work with that style of layout but with the design of Solstice".
 
-Pictures: [Outlook in light and dark mode](references/outlook.jpg) and [two ways to use color](references/options/outlook-color-option.jpg). The weather and sentences in them are samples.
+Outlook is the days ahead as one column you read downward. Cards say what each day is like. The plain text between them says what changes on the way.
+
+Picture: [Outlook in light and dark mode](references/outlook.jpg). The weather and sentences in it are samples.
 
 ## Don't regress
 
-- One line joins everything, from the hours after Forecast to day 10.
-- Never repeat a fact in two cards. A day card gives its condition in a word or two and its temperatures. The event says what that word can't: when, how much, how long or what to do.
-- A quiet week stays quiet. No event is made up to fill the page.
-- Advice leads with what to do, then why and when.
-- Each day keeps its temperature pill, on one scale for all 10 days, as in the original week view.
+- Plain cards. No skies, grain, gradients or colored circles on this page.
+- One tint at most: only a day with a serious event gets it.
+- An icon shows once for each stretch of the same weather, never on every day.
+- Cards and open text take turns, joined by one line, from the hours after Forecast to day 10.
+- Never repeat a fact. A card gives the condition in a word or two and the temperatures. The text above it says what that can't: when, how much or what to do.
+- A quiet week stays quiet. No change is made up to fill the page.
+- Each day keeps its temperature pill, on one scale for all 10 days.
 - No activity picks, calendar or evening sky cards in 1.0.
+
+## From Weather Timeline, and what stays ours
+
+| The idea we use | How Solstice does it |
+| --- | --- |
+| Full-width cards in one stack | Material theme cards with 28 dp corners, like the other pages |
+| Text straight on the page between cards | The change that comes next, or advice |
+| Cards joined on the left | A thin 2 dp line, not its thick black and white links |
+| Days with the same weather sit together | One card, one icon, a row for each day |
+| A color for every kind of weather | Not used. Theme colors, one tint |
+
+Use the layout as an idea only. Don't copy its colors, icons, links or wording.
 
 ## The page
 
@@ -22,12 +38,14 @@ Pictures: [Outlook in light and dark mode](references/outlook.jpg) and [two ways
 | Page | Theme `surface` | Same as [Places](PLACES_AND_SEARCH.md) |
 | Title | "Outlook", `headlineLarge`, 72 dp row | Same |
 | Under it | The place and how far it goes, `bodyMedium` | Proposed. Says which place without opening Forecast |
-| Line | 2 dp, `outlineVariant`, through the center of the circles | Material |
-| Circle | 40 dp, that day's sky and its icon at 20 dp | Material list avatar, [17 skies](BACKGROUND.md) |
-| Small dot | 8 dp, where an event card joins the line | Proposed |
-| Cards | From 8 dp after the circles to 16 dp from the edge, 8 dp apart, 28 dp corners | Glass and cards |
+| Cards | `surfaceContainer`, 1 dp `outlineVariant` outline, 28 dp corners, 16 dp from the edges | [Glass and cards](GLASS_AND_CARDS.md) |
+| Tinted card | `secondaryContainer` | The toolbar's selected tab, so the page has one accent |
+| Icons | 24 dp, `onSurface`, 16 dp inside the card | Material list icon |
+| Text | Starts 72 dp from the screen edge, in cards and between them | Card edge 16, inset 16, icon 24, space 16 |
+| Line | 2 dp, `outlineVariant`, under the center of the icons | Material |
 
-- The line breaks around each circle and dot, so they look threaded on it.
+- The line runs from the bottom of one card to the top of the next, never behind a card.
+- With nothing to say between two cards, the line is 16 dp long.
 - It fades out under the toolbar and ends at day 10 with the time of the last update.
 - While the title shows, the toolbar's tab is only an icon.
 
@@ -37,42 +55,41 @@ Pictures: [Outlook in light and dark mode](references/outlook.jpg) and [two ways
 
 The hours between Forecast's 6 and the next day, in one sentence. When fewer than 3 hours are left, skip it, because the sentence would repeat Forecast (proposed).
 
-### A day
+### Days
 
 | Part | Value |
 | --- | --- |
 | Day and date | `titleMedium` |
 | Condition | `bodyMedium`, `onSurfaceVariant` |
 | Low | `bodyMedium`, left of the pill |
-| Pill | 88 by 8 dp, fully round, on a track of `onSurface` at 12% |
+| Pill | 88 by 8 dp, fully round, `outline`, on a track of `onSurface` at 12% |
 | High | `titleMedium`, at the end |
-| Advice | One line under it, only when it helps |
 
+- One day is 72 dp tall. The text sets the height.
+- Days in a row with the same condition share a card. The first has the icon and condition. Each day after it adds a 48 dp row with its name and temperatures.
 - The track runs from the lowest low to the highest high of the 10 days, so a cold day sits to the left and a warm one to the right.
-- The pill goes from Pale King's Blue to Apricot Orange along the track. They're the same two colors as the sun path. The numbers say the same thing, so color is never the only sign.
-- 72 dp tall, or 100 with advice. The text sets the height.
+- The pill is one plain color. The numbers carry the meaning.
+- On a tinted card the pill is `onSurfaceVariant`, because `outline` falls under 3:1 there in dark mode.
 
-### An event
+### A serious day
 
-Storms, heavy rain, heat, cold snaps, big temperature changes and clearing skies.
+Storms, heavy rain, dangerous heat and cold snaps tint the day's card. A clearing sky or a milder change only gets text. A tinted day never shares a card, even when the next day has the same condition. An official warning has its own look, which the alerts doc owns.
 
-- It comes right after its day. An event that lasts several days comes after the first and says when it ends.
-- It fills with that weather's sky, uses its text color at full strength, and passes 4.5:1.
-- A title says what and which day. Then when and how much, what to do, and how sure it is when Meridian says so.
-- An official warning shows here too, with its own look. The alerts doc owns that.
-- At most one event for each day. If two apply, show the one that matters more and mention the other in its sentence (proposed).
+## Text between cards
 
-**Open: how much color.**
-
-1. **Only where something happens (recommended):** days are plain, with their sky in the circle, and events fill with color. You find the rainy Monday without reading.
-2. **Every day in its own sky:** matches the Places cards and is livelier, but a storm looks like any other day and ten skies compete.
+- It sits right before the day it leads to.
+- A title in `titleMedium`, then one or two lines in `bodyMedium`: when, how much, what to do, and how sure it is when Meridian says so.
+- No card, icon or color. 16 dp from the card above, 12 dp to the one below.
+- Advice leads with what to do: "Take a jacket before 9 AM".
+- One for each day at most. If two apply, show the one that matters more and mention the other in its sentence (proposed).
+- Tap area is the full width and at least 48 dp tall.
 
 ## What you can do
 
 | Action | Result |
 | --- | --- |
 | Tap a day | Its sheet: the day's hours, rain, wind and sun times. The next day opens with a swipe inside it (proposed) |
-| Tap an event | The sheet for that weather, at that day |
+| Tap the text between cards | The sheet for that weather, at that day |
 | Tap "Outlook" in the toolbar | Back to the top |
 | Pull down | Refreshes, as on Forecast |
 
@@ -80,21 +97,21 @@ Sheets here follow [Sheets](SHEETS_AND_MOON.md), with theme glass, because this 
 
 ## Preparation time
 
-- Advice sits on the day it's for. When that day's preparation time is near, its card moves up a level: the advice becomes the title and the day goes under it (proposed).
+- Advice sits on the day it's for. When its preparation time is near, the advice goes to the top of the page, right under the title (proposed).
 - When Solstice learned the time, the sheet says so in one line, with a way to correct it.
 
 ## Movement
 
 - Cards come in along the line, top to bottom, only the first time the page opens.
 - When a new forecast changes the order, cards slide to their new place and the line stretches with them. Nothing moves while a finger is on the screen.
-- A day's circle grows into the sheet's header when it opens.
+- A day's card grows into its sheet when it opens.
 - Springs come from the shared [motion tokens](LOOK_AND_FEEL.md). **Reduce Motion:** no entrance, and cards fade to their new place.
 
 ## States
 
 | State | What shows |
 | --- | --- |
-| Loading | The line with ten empty day cards, no made-up values |
+| Loading | Empty day cards joined by the line, no made-up values |
 | Offline or old data | The days still ahead, and the time of the data under the title |
 | Fewer than 10 days | The line ends where the data ends, and the subtitle gives the real number |
 | A day with missing parts | What there is. No pill without both temperatures |
@@ -102,16 +119,16 @@ Sheets here follow [Sheets](SHEETS_AND_MOON.md), with theme glass, because this 
 
 ## Accessibility
 
-- The line and circles are decoration. TalkBack reads each card as one item: "Monday 28, rain, low 13, high 18".
-- Days and events are headings, so you can jump between them.
+- The line and icons are decoration. TalkBack reads each card as one item: "Monday 28, rain, low 13, high 18".
+- Days and the titles between them are headings, so you can jump between them.
 - At 200% text the temperatures go under the condition and the pill takes the full width.
 - Right to left, the line moves to the right edge and the pill's scale flips.
 
 ## Build
 
 1. Day cards with the pill, for 10 days. Then the Outlook tab joins the toolbar.
-2. The line and circles, and Later tonight.
-3. Event cards, once their rules are agreed.
+2. Days grouped by weather, the line, and Later tonight.
+3. The text between cards and the serious tint, once their rules are agreed.
 4. Advice, first at a time the person sets, then learned.
 5. Day sheets.
 
@@ -121,9 +138,9 @@ Still to agree before step 3, in OUTLOOK.md: what counts as a big temperature ch
 
 - It matches the pictures on the Pixel 7, in light and dark mode.
 - Fixtures cover a quiet week, a storm, two events on one day, a heat wave across days, below zero, 5 days only, and a forecast that reverses.
-- No fact shows up in two cards in any of them.
+- No fact shows up twice, and no icon repeats inside a stretch of the same weather, in any of them.
 - TalkBack, 200% text, right to left and Reduce Motion pass.
 
 ## Sources
 
-Decisions of Nov 23 and 25 and Dec 21 in OUTLOOK.md and RELEASE.md. Marco's old week screenshot, for the temperature pills. Sizes from Material 3.
+Decisions of Nov 23 and 25 and Dec 21 in OUTLOOK.md and RELEASE.md. Marco's old week screenshot, for the temperature pills. His notes on the first version, and the Weather Timeline screenshot he sent for the layout. Sizes and colors from Material 3.
