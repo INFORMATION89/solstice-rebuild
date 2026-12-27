@@ -12,8 +12,9 @@ One page for each part of the app: how it looks and moves, with every value and 
 | [Places and search](PLACES_AND_SEARCH.md) | Place cards, the search sheet, previews | [Places](references/places-and-search.jpg) |
 | [Sheets and the moon](SHEETS_AND_MOON.md) | Every sheet, the sun sheet, the moon and its dial | [Sheets](references/sheets-and-moon.jpg) |
 | [Outlook screen](OUTLOOK_SCREEN.md) | The timeline, days and events | [Outlook](references/outlook.jpg) |
+| [Alerts and messages](ALERTS_AND_MESSAGES.md) | Official warnings, very high UV, messages from the toolbar | [Alerts](references/alerts.jpg) |
 
-Still to write: alerts and messages, settings and onboarding.
+Still to write: settings and onboarding.
 
 ## How to use them
 
