@@ -35,4 +35,4 @@ Marco's Dec 27 decisions changed these lines. Until each part is updated, the de
 | [Look and feel](LOOK_AND_FEEL.md) | Glass from the theme on every page | On Forecast, glass [follows the sky](GLASS_AND_CARDS.md) |
 | [Look and feel](LOOK_AND_FEEL.md) | Search on Home, Pin in a place window | [Search only on Places](TOOLBAR.md) |
 | [Sky palettes](SKY_PALETTES.md) | Five skies with three color stops | The [17 skies](BACKGROUND.md) |
-| [Outlook](OUTLOOK.md) | Card styling waits for references | Plain stacked cards with text between them, from Marco's reference: [Outlook screen](OUTLOOK_SCREEN.md) |
+| [Outlook](OUTLOOK.md) | Card styling waits for references | Plain stacked cards with text between them, from Marco's reference: [Outlook screen](OUTLOOK_SCREEN.md). Color is still open |

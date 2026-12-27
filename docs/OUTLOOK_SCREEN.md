@@ -1,6 +1,6 @@
 # Outlook screen
 
-Status: draft for Marco, 2026-12-27, second version. [Outlook](OUTLOOK.md) owns what this page says and when. This page owns how it looks and moves. Lines marked proposed wait for him. Nothing here is built.
+Status: 2026-12-27, second version. **The layout is the base. Color is still open:** Marco wants room to bring more of it in, see [Open: color](#open-color). [Outlook](OUTLOOK.md) owns what this page says and when. This page owns how it looks and moves. Lines marked proposed wait for him. Nothing here is built.
 
 Marco's words on the first version: "more plain. No circles with color. More plain cards inspired by weather timeline LAYOUT. More restrained color + don't repeat icons". And: "Don't copy design, work with that style of layout but with the design of Solstice".
 
@@ -10,8 +10,8 @@ Picture: [Outlook in light and dark mode](references/outlook.jpg). The weather a
 
 ## Don't regress
 
-- Plain cards. No skies, grain, gradients or colored circles on this page.
-- One tint at most: only a day with a serious event gets it.
+- Plain cards. No colored circles.
+- Until Marco settles the color, one tint at most: only a day with a serious event gets it. Don't add more on your own.
 - An icon shows once for each stretch of the same weather, never on every day.
 - Cards and open text take turns, joined by one line, from the hours after Forecast to day 10.
 - Never repeat a fact. A card gives the condition in a word or two and the temperatures. The text above it says what that can't: when, how much or what to do.
@@ -27,7 +27,7 @@ Picture: [Outlook in light and dark mode](references/outlook.jpg). The weather a
 | Text straight on the page between cards | The change that comes next, or advice |
 | Cards joined on the left | A thin 2 dp line, not its thick black and white links |
 | Days with the same weather sit together | One card, one icon, a row for each day |
-| A color for every kind of weather | Not used. Theme colors, one tint |
+| A color for every kind of weather | Not used for now. Theme colors, one tint. [Color is open](#open-color) |
 
 Use the layout as an idea only. Don't copy its colors, icons, links or wording.
 
@@ -74,6 +74,21 @@ The hours between Forecast's 6 and the next day, in one sentence. When fewer tha
 ### A serious day
 
 Storms, heavy rain, dangerous heat and cold snaps tint the day's card. A clearing sky or a milder change only gets text. A tinted day never shares a card, even when the next day has the same condition. An official warning has its own look, which the alerts doc owns.
+
+## Open: color
+
+Marco, 2026-12-27: "leave outlook design open for more incorporation of color". The plain version is where to start, not the final look. Nothing is picked yet.
+
+Already turned down: colored circles, and cards filled with a sky, on every day or only on events. More color has to stay restrained.
+
+Places it could go (proposed, for Marco to choose from):
+
+- The temperature pills, from cold to warm, in the sun path's two colors.
+- The icons, in a color from that weather's sky.
+- The joining line, shifting with the weather it passes.
+- A quieter tint for each kind of serious weather instead of one blue.
+
+Whatever is chosen takes its colors from the [17 skies](BACKGROUND.md) or the theme, keeps text at 4.5:1, and never makes color the only sign. Show him a picture before building it.
 
 ## Text between cards
 
