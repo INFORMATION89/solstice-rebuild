@@ -9,7 +9,7 @@ Pictures: [Outlook in light and dark mode](references/outlook.jpg) and [two ways
 ## Don't regress
 
 - One line joins everything, from the hours after Forecast to day 10.
-- Never repeat a fact in two cards. If the event card says when it rains, the day card doesn't.
+- Never repeat a fact in two cards. A day card gives its condition in a word or two and its temperatures. The event says what that word can't: when, how much, how long or what to do.
 - A quiet week stays quiet. No event is made up to fill the page.
 - Advice leads with what to do, then why and when.
 - Each day keeps its temperature pill, on one scale for all 10 days, as in the original week view.
@@ -56,7 +56,7 @@ The hours between Forecast's 6 and the next day, in one sentence. When fewer tha
 
 Storms, heavy rain, heat, cold snaps, big temperature changes and clearing skies.
 
-- It comes right after its day. An event that lasts several days comes after the first.
+- It comes right after its day. An event that lasts several days comes after the first and says when it ends.
 - It fills with that weather's sky, uses its text color at full strength, and passes 4.5:1.
 - A title says what and which day. Then when and how much, what to do, and how sure it is when Meridian says so.
 - An official warning shows here too, with its own look. The alerts doc owns that.
@@ -64,7 +64,7 @@ Storms, heavy rain, heat, cold snaps, big temperature changes and clearing skies
 
 **Open: how much color.**
 
-1. **Only where something happens (recommended):** days are plain, with their sky in the circle, and events fill with color. You find the rainy Tuesday without reading.
+1. **Only where something happens (recommended):** days are plain, with their sky in the circle, and events fill with color. You find the rainy Monday without reading.
 2. **Every day in its own sky:** matches the Places cards and is livelier, but a storm looks like any other day and ten skies compete.
 
 ## What you can do
