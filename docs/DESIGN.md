@@ -17,6 +17,8 @@ One page for each part of the app: how it looks and moves, with every value and 
 
 Every part of the app has its page.
 
+[Recommendations](RECOMMENDATIONS.md) is a draft of how Solstice picks its advice. Outlook will be redrawn from it.
+
 ## How to use them
 
 - Before you change how something looks, read its page, starting with **Don't regress**. Then compare your screen with its picture.

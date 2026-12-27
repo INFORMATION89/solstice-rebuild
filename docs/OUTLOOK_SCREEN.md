@@ -81,7 +81,9 @@ Marco, 2026-12-27: "leave outlook design open for more incorporation of color". 
 
 Already turned down: colored circles, and cards filled with a sky, on every day or only on events. More color has to stay restrained.
 
-Places it could go (proposed, for Marco to choose from):
+**Direction (Marco, 2026-12-27):** the condition tints the card, and the card stays glass with no grain. He wants to settle how Outlook works before anything is drawn: action first, data second. See [Recommendations](RECOMMENDATIONS.md). The layout above gets redrawn after that, so don't build it yet.
+
+Ideas from before that direction:
 
 - The temperature pills, from cold to warm, in the sun path's two colors.
 - The icons, in a color from that weather's sky.
