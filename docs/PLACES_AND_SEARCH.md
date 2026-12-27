@@ -1,0 +1,138 @@
+# Places and search: design
+
+Status: draft for Marco, 2026-12-27. Sky cards and Search only on Places were decided that day. [Places](PLACES.md) owns what these screens do. This page owns how they look and move. Lines marked proposed or open wait for him. Nothing here is built.
+
+Places is a list of cards on a plain page. Search is a sheet that grows from the toolbar, with the field at the bottom, next to the thumb.
+
+Picture: [Places and search](references/places-and-search.jpg). Its weather is sample data.
+
+## Don't regress
+
+- The search field is at the bottom, above the keyboard. The best match sits right above it.
+- Search and the preview grow out of what was tapped. They don't just appear.
+- A clock shows only when the place's time differs from the phone's, always with the difference.
+- No star. No postcards, stamps or paper.
+- Picking a result previews it. It never saves on its own and never changes Home.
+
+The current build lists places in a sheet, as text. The page below replaces it.
+
+## Places
+
+| Part | Value | Where it comes from |
+| --- | --- | --- |
+| Page | Theme `surface` | Plain page, decided for the original Nov 18 |
+| Title | "Places", `headlineLarge`, 72 dp row | Material large title sizes |
+| Card | Full width, 16 dp at the sides, 8 dp apart, 28 dp corners | Same as [glass cards](GLASS_AND_CARDS.md) |
+| Inside | 16 dp on every side | Same |
+| Name | `titleLarge` | Material |
+| Region or country, or "Home" | `bodyMedium`, under the name | Material |
+| Clock and difference | `bodyMedium`, bottom left: "5:00 PM, +2 h" | PLACES.md, Dec 17 |
+| Condition | 20 dp icon and `bodyMedium`, bottom right | Material |
+| Temperature | `displaySmall`, top right | Material |
+
+- The text sets the height, about 108 dp at normal size. Nothing has a fixed height.
+- The temperature is feels-like, the same number Forecast leads with, so it doesn't change when the card opens (proposed).
+- Home comes first and can't be moved or removed here (proposed). Away from Home, the current location sits above it.
+- Long names shrink to fit once, then end in "…".
+
+**Sky cards (2026-12-27).** Each card is that place's own sky right now, from the [17 skies](BACKGROUND.md). You see day, night and rain before you read, and the card can grow straight into Forecast. Text uses the sky's color at full strength, and every sky passes 4.5:1 inside a card. The skies stand still here, because moving ones cost battery and compete.
+
+### What you can do
+
+| Action | Result | Status |
+| --- | --- | --- |
+| Tap | The card grows into that place's Forecast. Back or ✕ shrinks it into the same card | Decided for the original, adapted |
+| Hold, then drag | The card lifts and reorders. The others nudge away, then settle | Decided |
+| Swipe toward the start | Removes the place, with Undo in the message | Decided for the original, minus the star |
+| Move up, Move down, Remove | The same actions for TalkBack | Decided for reorder, added for remove |
+
+- A swipe follows the finger and springs back if you let go early. The point where it removes is set on Marco's phone.
+- Undo puts the place back in the same spot.
+
+### States
+
+| State | What shows |
+| --- | --- |
+| Loading a place | The card with its name and no weather, on theme `surfaceContainerLow` |
+| Old data | The last weather, with its time in place of the condition |
+| No data | "Forecast unavailable for this place" |
+| Only Home | Home's card alone. No empty message, because the Search button is right there |
+| Couldn't save | The message from the toolbar, with Retry |
+
+## Search
+
+| Part | Value | Where it comes from |
+| --- | --- | --- |
+| Sheet | Theme glass at 75%, blurred, 28 dp top corners | [Toolbar](TOOLBAR.md) glass, Material sheet |
+| Behind it | Darkened 32%, not blurred | Material scrim, Marco's note of Nov 18 |
+| Handle | 32 by 4 dp | Material |
+| Field | 56 dp tall, fully round, 16 dp at the sides and above the keyboard | Material search bar |
+| Row | 72 dp, 16 dp inside, theme `surface` | Material two-line and segmented list |
+| Between rows | 2 dp, small corners between rows and 28 dp at the ends of the group | Material segmented list |
+| Name, region and country | `titleMedium`, `bodyMedium` | Material |
+| Clock, difference | `labelLarge`, `bodyMedium`, on the right | Same rule as the cards |
+| Best match | `secondaryContainer`, nearest the field | Decided Nov 18 |
+
+- Rows fade out under the handle and above the field. No hard cut.
+- The keyboard's action key opens the best match.
+- **Already saved places** say "Saved" in place of the clock's difference, and open instead of previewing.
+
+### Before typing
+
+Recent searches, newest nearest the field, with Clear. They stay on the phone. **Open in PLACES.md, recommended:** Marco's reference screenshots show them, and without them the sheet opens empty. Suggested cities wait. The original had them, but they need a city list and its license.
+
+### States
+
+| State | What shows |
+| --- | --- |
+| No recents yet | Only the field, and one line saying what you can type |
+| Searching | Old rows stay. A small progress sign in the field if it takes over 300 ms |
+| No results | "No places called …", then try a nearby city or coordinates. Only once the search has answered |
+| Offline | One line, and recents still open |
+
+## Preview
+
+- Picking a result grows the sheet into that place's Forecast, on its own sky. The toolbar becomes Cancel and Add.
+- "Visiting" and the clock follow the [header table](PLACES.md#places-list).
+- **Cancel or back** returns to search with the same words typed. **Add** saves once and lands on Places, with the new card in view (proposed).
+
+## Movement
+
+| What | How |
+| --- | --- |
+| Search opens | It grows out of the Search button while the keyboard rises. One movement, and it can reverse at any point |
+| Results change | Rows that stay slide to their new spot, new ones rise in, old ones fade |
+| Sheet drag | Pull up to grow it, pull down to close. The list scrolls once the sheet is full |
+| Place opens and closes | The card's sky becomes the page's sky, then the forecast fades in |
+
+- Springs come from the shared [motion tokens](LOOK_AND_FEEL.md). **Reduce Motion:** fades instead of growing, and rows change in place.
+- The original ticked while swiping and reordering. Bringing those vibrations back needs Marco's yes.
+
+## Accessibility
+
+- A card reads as one item: "Tokyo, Japan, 8:00 AM, 17 hours ahead, 9 degrees, rain".
+- Focus goes to the field when search opens, and back to the Search button when it closes.
+- The number of results is announced once typing stops.
+- At 200% text the temperature moves under the name, and rows put the clock on its own line.
+
+## Build
+
+1. The Places page with its cards, tap to open, and the pill's third tab.
+2. Each place's sky on its card.
+3. Reorder, remove and Undo, with the TalkBack actions.
+4. Search's new look and best match. Recents if approved.
+5. Growing from the button, the card and the result.
+
+Drawing five or more skies at once is the risk. Draw each one once as a picture and redraw it only when its weather or hour changes. Check scrolling on the Pixel 7 before keeping it.
+
+## Done when
+
+- It matches the pictures on the Pixel 7, in light and dark mode.
+- Fixtures cover same time, a half-hour difference, next day, a long name, two places with one name, old data and no data.
+- Cancel keeps the typed words. Add never makes a duplicate and never changes Home.
+- TalkBack can reorder and remove without a drag.
+- It works at 200% text, right to left, and with Reduce Motion.
+
+## Sources
+
+Decisions of Nov 18, 22 and 25 and Dec 17 and 26 in [Places](PLACES.md) and the original's docs (docs only). Marco's old search screenshots. Sizes from Material 3.
