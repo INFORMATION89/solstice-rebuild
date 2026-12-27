@@ -13,8 +13,9 @@ One page for each part of the app: how it looks and moves, with every value and 
 | [Sheets and the moon](SHEETS_AND_MOON.md) | Every sheet, the sun sheet, the moon and its dial | [Sheets](references/sheets-and-moon.jpg) |
 | [Outlook screen](OUTLOOK_SCREEN.md) | The timeline, days and events | [Outlook](references/outlook.jpg) |
 | [Alerts and messages](ALERTS_AND_MESSAGES.md) | Official warnings, very high UV, messages from the toolbar | [Alerts](references/alerts.jpg) |
+| [Settings and first screens](SETTINGS_SCREENS.md) | Settings, its sections, the first screen, the rain heads-up | [Settings](references/settings-and-first-screens.jpg) |
 
-Still to write: settings and onboarding.
+Every part of the app has its page.
 
 ## How to use them
 
