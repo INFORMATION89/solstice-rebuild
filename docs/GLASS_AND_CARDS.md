@@ -9,7 +9,7 @@ Picture: [cards on five skies](references/glass-cards.jpg). Card text in it is s
 ## Don't regress
 
 - No solid cards on the sky, in any theme.
-- One recipe for every card. A card never gets its own tint, corner or outline.
+- One recipe for every card. A card never gets its own tint, corner or outline. The only two with a tint are a serious official warning and very high UV, in [Alerts and messages](ALERTS_AND_MESSAGES.md).
 - Cards sit on the sky, never on another card or inside one.
 - Change a value here first, then in code.
 
@@ -75,7 +75,6 @@ The [toolbar](TOOLBAR.md), sheets and messages are glass too, but content moves 
 
 ## Open
 
-- How a red UV card and an official warning look on glass. The alerts doc decides.
 - Cards are faint on snow, the palest sky. Check snow, fog and cloudy on the phone. If the edge gets lost, tint with the sky's Upper color in place of Base on every sky with dark text, and measure contrast again.
 
 ## Build

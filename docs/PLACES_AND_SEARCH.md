@@ -22,6 +22,7 @@ The current build lists places in a sheet, as text. The page below replaces it.
 | --- | --- | --- |
 | Page | Theme `surface` | Plain page, decided for the original Nov 18 |
 | Title | "Places", `headlineLarge`, 72 dp row | Material large title sizes |
+| Settings | A `settings` button at the end of the title, 48 dp (proposed) | The original app. [Settings](SETTINGS_SCREENS.md) |
 | Card | Full width, 16 dp at the sides, 8 dp apart, 28 dp corners | Same as [glass cards](GLASS_AND_CARDS.md) |
 | Inside | 16 dp on every side | Same |
 | Name | `titleLarge` | Material |
