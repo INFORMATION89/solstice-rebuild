@@ -4,7 +4,7 @@ Status: draft for Marco, 2026-12-27. [Settings and onboarding](SETTINGS_AND_ONBO
 
 Settings is a plain page of grouped rows that follows the phone's theme. The first screen is the opposite: one of our skies, the app's name and two buttons.
 
-Pictures: [the first screens and Settings](references/settings-and-first-screens.jpg), and [two ways to color the icons](references/options/settings-badges-option.jpg). The weather, places and chosen options in them are samples.
+Picture: [the first screens and Settings](references/settings-and-first-screens.jpg). The weather, places and chosen options in them are samples.
 
 ## Don't regress
 
@@ -46,14 +46,18 @@ Pictures: [the first screens and Settings](references/settings-and-first-screens
 | Privacy | `lock` |
 | About | `info` |
 
-### Badge color (open)
+### Badge color
 
-Tinted badges with theme colors were decided Dec 21. How many colors is open:
+Decided Dec 27: each group has its own color, all from the phone's theme. Marco chose it over [one color for every badge](references/options/settings-badges-option.jpg).
 
-1. **One tint:** `secondaryContainer` on every badge, the same as the selected tab in the toolbar. My pick, because Marco keeps choosing the plainer one.
-2. **One for each group:** `primaryContainer`, `tertiaryContainer` and `secondaryContainer`. Closer to Pixel's Settings. On some wallpapers two of them look nearly the same.
+| Group | Badge | Icon |
+| --- | --- | --- |
+| Places, Forecast, Outlook, Notifications | `primaryContainer` | `onPrimaryContainer` |
+| Units and language, Appearance | `tertiaryContainer` | `onTertiaryContainer` |
+| Data and sources, Privacy, About | `secondaryContainer` | `onSecondaryContainer` |
 
-Text passes 4.5:1 either way. The lowest is 6.5:1 in light mode and 4.9:1 in dark, with the sample theme.
+- On some wallpapers the first and last look alike. That's fine, because the color only groups rows and never means something by itself.
+- A color belongs to its group. A new row takes its group's color.
 
 ## Inside a section
 
@@ -143,7 +147,6 @@ An empty section never ships. Its row shows up with its first working setting.
 
 ## Open
 
-- One badge color or one for each group.
 - The words on the first screen, in both languages.
 
 ## Sources
