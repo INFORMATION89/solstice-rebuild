@@ -4,11 +4,12 @@ Status: draft for Marco, 2026-12-27. [Alerts](ALERTS.md) owns what alerts exist 
 
 An alert is about the weather and stays while it matters. A message is about something the app just did, and leaves.
 
-Pictures: [a severe warning, an extreme one, very high UV and a message](references/alerts.jpg), and [moderate warnings with and without color](references/options/alerts-moderate-option.jpg). The weather, titles and agency in them are samples.
+Pictures: [a severe warning, an extreme one, very high UV and a message](references/alerts.jpg), [two strengths of color](references/options/alerts-color-option.jpg), and [moderate warnings with and without yellow](references/options/alerts-moderate-option.jpg). The weather, titles and agency in them are samples.
 
 ## Don't regress
 
-- Only official warnings from severe up and very high UV fill a card with color. Every other card stays glass.
+- Every alert is a glass card. No card is filled with solid orange or red: Marco found that too strong (Dec 27).
+- Only official warnings from severe up and very high UV get color. Moderate and minor ones stay plain glass (Marco, Dec 27).
 - The level is always written. Color is never the only sign.
 - A warning keeps the agency's own title. Solstice never rewords or softens it.
 - One warning card, always the first one, and it can't be turned off while a warning is active.
@@ -17,30 +18,33 @@ Pictures: [a severe warning, an extreme one, very high UV and a message](referen
 
 ## Colors
 
-| Use | Color | Text | Contrast | Where it comes from |
-| --- | --- | --- | --- | --- |
-| Extreme warning | Carmine `#CC1236` | White | 5.6:1 | A Wada red |
-| Severe warning | Apricot Orange `#F68C50` | Dark | 7.7:1 | The sun path's orange, already in the app |
-| Moderate or minor warning | Glass | The sky's text color | [As on any card](GLASS_AND_CARDS.md) | Open, see below |
-| UV 8 and above | Carmine | White | 5.6:1 | Decided: it turns red |
+The color sits on the card's edge and its icon. The glass and the text stay as on [any card](GLASS_AND_CARDS.md), and the text here is at full strength.
 
+| Use | Under a dark sky | Under a light sky | Where it comes from |
+| --- | --- | --- | --- |
+| Severe warning | Apricot Orange `#F68C50` | Burnt Sienna `#AE5224` | Wada. The first is already the sun path's orange |
+| Extreme warning, UV 8 and above | Coral Red `#F58E84` | Carmine `#CC1236` | Wada |
+| Moderate or minor warning | Plain glass, white outline | Same | Decided Dec 27 |
+
+- **Edge:** 2 dp, inside, in place of the 1 dp white outline. Material's focused outline is also 2 dp.
+- Dark skies are the ones with light text, and light skies the ones with dark text.
+- On plain pages the light theme uses the light-sky colors, and the dark theme the dark-sky ones.
+- On the palest or strongest spots of a few skies the edge falls under 3:1, down to 2.1:1 on rain. The written level and the icon's shape carry the meaning, so color is only an extra.
 - The four levels are the ones official warnings carry in the CAP format: minor, moderate, severe, extreme. Orange, then red for the worst, is the order of [Meteoalarm](https://meteoalarm.readthedocs.io/en/latest/warnings.html), Europe's shared warnings.
-- An unknown level is written as "Level not given" (CAP calls it unknown) and stays glass.
-- The fill is solid, so it reads the same on all 17 skies and in light and dark mode. The white outline stays.
-- Text on a filled card is at full strength. No 75% there.
-- **Red means one thing at a time (proposed).** While an extreme warning shows, very high UV stays glass with its words.
+- An unknown level is written as "Level not given" (CAP calls it unknown) and stays plain glass.
+- **Red means one thing at a time (proposed).** While an extreme warning shows, very high UV stays plain glass with its words.
 
-**Open: moderate warnings.**
+**Open: how strong the color is.**
 
-1. **Glass (recommended):** only a warning icon and the word. It matches the notification default, severe and above, and keeps color for what's serious.
-2. **Yellow:** easier to notice, and closer to Meteoalarm, but moderate means the weather might be dangerous, so color would show up often and stop meaning much.
+1. **On the edge and icon (recommended):** the card stays glass like the rest, and orange stays orange on every sky.
+2. **Glass tinted 50%:** stands out more, but orange over a blue sky turns brown.
 
 ## The warning card
 
 | Part | Value |
 | --- | --- |
 | Place | First card, above rain. In Outlook, below |
-| Icon | `warning`, 24 dp. Filled on a colored card, outlined on glass |
+| Icon | `warning`, 24 dp. Filled and colored from severe up, outlined for the rest |
 | Title | The agency's title, `titleMedium`. It wraps, it never cuts off |
 | Under it | Level, until when, and the agency, `bodyMedium` |
 | Size, corners, padding | The same as every [card](GLASS_AND_CARDS.md) |
@@ -54,15 +58,15 @@ Pictures: [a severe warning, an extreme one, very high UV and a message](referen
 
 Same [glass sheet](SHEETS_AND_MOON.md) as the others, so a long text stays easy to read.
 
-- **Medium:** the title as the header, a pill with the level in its color, when it starts and ends, and what the agency says to do.
+- **Medium:** the title as the header, the level with its colored icon, when it starts and ends, and what the agency says to do.
 - **Large adds:** the full official text, the area, the issuing office and a link to the original.
 - The official text stays in the agency's language, and the sheet says so when it isn't the app's.
 - Nothing from Solstice mixes with the official text. Our own advice stays on its own cards.
 
 ## Very high UV
 
-- From 8 up, the UV card and the UV button in the sun path fill with red, both with the words. Below 8 they're glass.
-- It goes back to glass when the index drops under 8, in the same blend as a sky change.
+- From 8 up, the UV card and the UV button in the sun path get the red edge, both with the words. Below 8 they have the usual white one.
+- It goes back when the index drops under 8, in the same blend as a sky change.
 
 ## Outside Forecast
 
@@ -133,7 +137,7 @@ A glass pill that rises from behind the toolbar and sinks back.
 ## Build
 
 1. Messages, starting with offline and Undo, because Places needs them.
-2. The filled card and the UV card and button, with fixtures.
+2. The colored edge, on the UV card and button, with fixtures.
 3. The warning card and sheet, with fixtures for each level. Real warnings wait for Meridian.
 4. Notifications, one alert at a time, rain first.
 
@@ -141,7 +145,7 @@ A glass pill that rises from behind the toolbar and sinks back.
 
 - It matches the pictures on the Pixel 7, by day and at night.
 - Fixtures cover each level, no level, three warnings at once, a long Spanish title, an expired warning, a place without coverage, and an extreme warning with UV 9.
-- Contrast passes on all 17 skies, in light and dark mode.
+- All text passes 4.5:1 on all 17 skies, in light and dark mode.
 - TalkBack, 200% text, right to left and Reduce Motion pass.
 
 ## Sources
