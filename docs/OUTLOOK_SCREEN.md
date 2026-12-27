@@ -102,7 +102,7 @@ Sheets here follow [Sheets](SHEETS_AND_MOON.md), with theme glass, because this 
 
 ## Accessibility
 
-- The line and circles are decoration. TalkBack reads each card as one item: "Tuesday 29, rain, low 12, high 17".
+- The line and circles are decoration. TalkBack reads each card as one item: "Monday 28, rain, low 13, high 18".
 - Days and events are headings, so you can jump between them.
 - At 200% text the temperatures go under the condition and the pill takes the full width.
 - Right to left, the line moves to the right edge and the pill's scale flips.
