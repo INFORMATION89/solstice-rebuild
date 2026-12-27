@@ -49,6 +49,11 @@ Owner decision, 2026-12-07: technical decisions are delegated to engineering; au
 
 - One primary agent owns each coherent task: planning, building, checking, reviewing the final diff and the handoff. Add a second agent only for an independent review.
 - Sonnet for bounded coding, Opus for coordination, architecture, hard diagnosis and independent review when available. Never claim a model was used if it wasn't.
+- Codex: one session plans, codes and finishes a task, with no coordinator session or subagents. Start a new session for the next task. The defaults are in [.codex/config.toml](.codex/config.toml).
+  - GPT-6.2 Sol at low effort. Medium for tricky logic.
+  - GPT-6 Luna at high effort for small, clear changes that are quick to check. If it gets one wrong, use Sol.
+  - GPT-6.3 Astra at low effort, only when Marco asks, such as for an independent review. Never Fast, Max or Ultra with any model.
+  - After two failed tries at the same problem, stop and tell Marco what you tried and which model or effort you suggest.
 - Keep context focused, reuse evidence only for the same commit, and stop work that loops or grows past its scope. No new paid API, credits or higher-cost tier without Marco's approval.
 - Every non-trivial task ends with the outcome, branch or PR and exact SHA, files changed, checks run and not run, known risks, any approval needed and the next bounded task.
 - **Sign agent work with the actual model that did it** (Marco, 2026-12-21), in commits and PR descriptions, using the tool's own attribution format where it has one (for example a `Co-Authored-By` trailer). Never sign with a model that didn't do the work. This replaces the old "Made by ChatGPT" rule.
@@ -58,3 +63,5 @@ Successful experiments are not production adoption. Draft #1 stays reference evi
 ## Writing
 
 Before writing any prose (README, docs, comments, commit messages, PR descriptions, app text), read [docs/WRITING.md](docs/WRITING.md) and follow it. A README follows [docs/README_TEMPLATE.md](docs/README_TEMPLATE.md). Both files are copies from INFORMATION89/writing-guide; change them there, not here.
+
+When a change alters what people see or do in the app, update the matching help page in [wiki/](wiki/README.md) in the same pull request.

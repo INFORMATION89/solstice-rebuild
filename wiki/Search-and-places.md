@@ -1,0 +1,23 @@
+# Search and places
+
+## Search for a city
+
+1. Tap **Search** at the bottom of the screen.
+2. Type a city or country. Results update as you type, and accents don't matter: "Sao Paulo" finds São Paulo.
+3. When two places share a name, the region and country tell them apart, for example Paris, Île-de-France and Paris, Texas.
+4. Tap a result to preview it.
+
+The x in the search field clears it. The test build only knows a few sample cities, such as Seoul, Paris, Tokyo and Mexico City.
+
+## Preview a place
+
+A preview shows the full forecast for that place, marked **Visiting**. Your home place doesn't change.
+
+- **Add** saves the place to your list. If it's already saved, the button says **Open**.
+- **Cancel**, or the phone's Back gesture, takes you back to your search with the text you typed still there.
+
+## Open a saved place
+
+Tap **Places** at the bottom of the screen. Your home place is always first, followed by the places you added. Tap one to show its forecast. Solstice remembers your list and the last place you had open, even after you close the app or restart the phone.
+
+Removing a place from the list isn't in this build yet.
