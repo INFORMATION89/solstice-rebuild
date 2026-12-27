@@ -6,7 +6,7 @@ Status: draft for Marco, 2026-12-27, written before any new Outlook drawing. Onl
 
 - **What it advises in 1.0:** what to take, what to wear and when to go (Marco, Dec 27). Activity ideas come later.
 - **When it speaks:** in advance and also right before (Marco, Dec 27).
-- **Calendar:** it uses the calendar on the phone to know where and when you'll be out (Marco, Dec 27). Which version brings it is open.
+- **Calendar:** it uses the calendar on the phone to know where and when you'll be out (Marco, Dec 27). It's in 1.0.
 - **Outlook leads with the action.** The weather data comes second (Marco, Dec 27).
 - **The look:** the condition tints the card, and the card stays glass with no grain (Marco, Dec 27).
 
@@ -105,7 +105,7 @@ It answers two things: when you'll be out, and where. An event at 6 PM across to
 
 - **Off until the person turns it on.** Only then does Android ask for calendar access. Without it, advice works from the routine as before.
 - It reads only times, all-day status, time zone, place, and the title when a card shows it. Never guests, notes or attachments.
-- Only the place leaves the phone, to get its weather. Titles stay on the phone.
+- Only the place leaves the phone, to find it on the map and get its weather. Titles stay on the phone.
 - A title can show on an Outlook card. A notification on a locked screen says "your 8 PM event" instead (proposed).
 - The rest of the privacy rules are in [OUTLOOK](OUTLOOK.md), under Calendar weather.
 - "Leave before 8 AM" uses the event's start time. Travel time needs a route service, so it isn't promised here.
@@ -131,6 +131,6 @@ Five days comes from the Nov 23 idea of giving picks only in the first five days
 
 ## Open
 
-1. Whether the calendar comes in 1.0 or in the first update. [OUTLOOK](OUTLOOK.md) has it after 1.0, as a candidate for 1.1.
+1. How a street address in an event becomes a place on the map, who does that lookup, and what it sends. Searching for a city isn't enough. This has to be settled before the calendar is built.
 2. Whether the clothing temperatures above are the starting values for everyone.
 3. Sunscreen from UV 3 or from 6.

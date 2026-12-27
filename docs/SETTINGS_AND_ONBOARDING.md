@@ -8,7 +8,7 @@ Rules: a setting exists only for a real choice people disagree on ([design check
 
 1. **Places:** Home (current location or a fixed place), the saved list.
 2. **Forecast:** card order, each card on, off or "when it matters", whether important cards move to the top, the evening switch time.
-3. **Outlook** (its own section, decided 2026-11-23): preparation times, learned routines (inspect, correct, pause, reset), calendar weather when it exists.
+3. **Outlook** (its own section, decided 2026-11-23): preparation times, learned routines (inspect, correct, pause, reset), the calendar switch and which calendars count (in 1.0, 2026-12-27).
 4. **Notifications:** rain, official warnings, the evening brief, UV, frost, Live Updates. Each opens its own options.
 5. **Units and language:** follow the system by default.
 6. **Appearance:** theme, icon style (Rounded, Outlined, Sharp), close button side.

@@ -17,6 +17,7 @@ These override the baseline below where they differ.
 - **Official alert coverage:** Mexico (SMN, all of Mexico, rain alerts as published today) and the United States (National Weather Service). The US source is new Meridian work before 1.0. Everywhere else, the Alerts setting and the rain sheet say official warnings aren't available there yet.
 - **Sync and contribution:** no PSC sync and no forecast data sharing in 1.0. Everything stays on the phone. Both can come in 1.x.
 - **Outlook first version:** see [Outlook](OUTLOOK.md#first-version-for-10-2026-12-21).
+- **Calendar advice (2026-12-27):** in 1.0, off until the person turns it on. This overrides the baseline's "1.1 candidate" below. See [Recommendations](RECOMMENDATIONS.md#the-calendar).
 
 The exact 1.0 scope is being defined with Marco. The list below is the 2026-11-26 baseline from the original app, carried over as the starting point. It was written when 1.0 would ship on the inherited providers.
 

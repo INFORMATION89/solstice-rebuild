@@ -55,7 +55,8 @@ The preparation system adapts to the person's real routine instead of assuming a
 - **Event cards:** storms, heavy rain, heat, cold snaps, big temperature changes and clearing skies. Wind changes wait.
 - **Advice:** what to take, what to wear and when to go (2026-12-27), placed at the person's preparation time.
 - **Routine learning:** onboarding may ask when the day starts. Solstice then learns a start time for each weekday from morning weather checks. Settings › Outlook shows what it learned and lets the person correct, pause or reset it.
-- **Later:** calendar weather, evenings for the sky, activity planning.
+- **Calendar:** advice uses the phone's calendar in 1.0 (Marco, 2026-12-27), see [Calendar weather](#calendar-weather).
+- **Later:** evenings for the sky, activity planning.
 
 ## Calendar weather
 
@@ -66,7 +67,7 @@ Decided direction (2026-11-26, placed in Outlook on 2026-12-17): optional, read-
 - Use the event's own location field. Only a confidently resolved physical place qualifies. Never guess from the title, organizer, current location or a meeting link. Match the event interval in its own time zone.
 - Turning it off, denying or revoking access leaves the rest of Solstice working. Calendar consent never turns on alerts, location tracking, telemetry, contribution or sync.
 - Proposal: read upcoming occurrences through `CalendarContract.Instances` in a bounded window, with only times, all-day status, zone and location (title only if displayed). Exclude descriptions, attendees, attachments and reminders. Send only the resolved location to the weather source. Keep titles and calendar IDs private.
-- Timing: the old release plan placed it after 1.0, as a 1.1 candidate. No rebuild version is committed. On 2026-12-27 Marco confirmed that advice will use the phone's calendar, see [Recommendations](RECOMMENDATIONS.md#the-calendar). The version is still open.
+- Timing: in 1.0 (Marco, 2026-12-27). It replaces the old release plan, which had it as a 1.1 candidate. How advice uses it is in [Recommendations](RECOMMENDATIONS.md#the-calendar).
 
 ## Open
 

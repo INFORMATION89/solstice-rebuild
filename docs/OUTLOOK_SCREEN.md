@@ -17,7 +17,7 @@ Picture: [Outlook in light and dark mode](references/outlook.jpg). The weather a
 - Never repeat a fact. A card gives the condition in a word or two and the temperatures. The text above it says what that can't: when, how much or what to do.
 - A quiet week stays quiet. No change is made up to fill the page.
 - Each day keeps its temperature pill, on one scale for all 10 days.
-- No activity picks, calendar or evening sky cards in 1.0.
+- No activity picks or evening sky cards in 1.0. Calendar advice is in 1.0 (2026-12-27).
 
 ## From Weather Timeline, and what stays ours
 
