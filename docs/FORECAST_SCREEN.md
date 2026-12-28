@@ -64,7 +64,7 @@ A low bell curve on a horizon line, as wide as the column and a fifth as tall, b
 
 ## Cards
 
-[Forecast](FORECAST.md#cards) sets which cards exist, their order and when one moves up. The [rain card](RAIN_CARD.md) has three sizes: hidden, one line below Hourly, and full with a graph at the top. The rain picture shows the fine bars, which come after launch.
+[Forecast](FORECAST.md#cards) sets which cards exist, their order and when one moves up. The [rain card](RAIN_CARD.md) has three sizes: hidden, one line below Hourly, and full with a graph at the top. Its graph uses thin lines for every kind of data.
 
 A summary never repeats a card. If a card already says it, the summary goes away, as in the rain picture.
 

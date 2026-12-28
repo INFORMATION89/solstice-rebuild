@@ -66,12 +66,20 @@ The same rules feed What to wear on Forecast and the evening note, so the three 
 | Official warning | From severe up | Decided, [ALERTS](ALERTS.md) |
 | Umbrella or rain jacket | The rain rule is met while you're out | Decided, [FORECAST](FORECAST.md) |
 | Boots too | The rain is heavy | Starting value, to confirm with Marco |
-| Short sleeves | Feels like 21° or more | Starting value, to confirm with Marco |
-| Long sleeves | Feels like 20° or less | Same |
-| Jacket for later | Feels under 19° in the evening | Same |
-| Sunscreen | UV 6 or above | [FORECAST](FORECAST.md). The WHO already advises protection from 3, so this is open |
+| Short sleeves | Feels like 24° or more | [Research](#where-the-clothing-temperatures-come-from), Marco's pick, Dec 28 |
+| Long sleeves | Feels under 24° | Same |
+| Jacket | Feels under 18° at any time you're out | Same |
+| Winter coat | Feels under 8° | Same |
+| Sunscreen | UV 3 or above | Decided by Marco, Dec 28. The WHO advises protection from 3 |
 | Watch the wind | Gusts of 50 km/h or more | [FORECAST](FORECAST.md) |
 | Go before or after | Part of the day is dry and part isn't | Kind of advice decided Dec 27, timing from the rain rule |
+
+### Where the clothing temperatures come from
+
+- **Sleeves and jacket:** a [Weathernews survey](https://weathernews.jp/news/202610/060141/) with 58,000 answers across Japan. Half chose short sleeves from 24°, and 75% chose a jacket below 18°.
+- **Coat:** Weathernews' [clothing guide](https://weathernews.jp/news/202610/280271/) starts winter coats at 8°. The [UTCI scale](https://climate-adapt.eea.europa.eu/en/metadata/indicators/thermal-comfort-indices-universal-thermal-climate-index-1979-2019) puts the start of cold stress close by, at 9°.
+- **Limits:** the survey used the average daytime air temperature in autumn, and Solstice uses feels-like. No garment numbers for Mexico or the United States turned up. Check them with testers there.
+- Name only the warmest thing needed. Under 8° it's the coat, not the coat and the jacket.
 
 One set of temperatures won't suit everyone, so an "I feel the cold more" choice in Settings is an idea for later.
 
@@ -104,10 +112,22 @@ It answers two things: when you'll be out, and where. An event at 6 PM across to
 
 - **Off until the person turns it on.** Only then does Android ask for calendar access. Without it, advice works from the routine as before.
 - It reads only times, all-day status, time zone, place, and the title when a card shows it. Never guests, notes or attachments.
-- Only the place leaves the phone, to find it on the map and get its weather. Titles stay on the phone.
+- Only the place leaves the phone, to find it on the map and get its weather. Titles stay on the phone. [Finding the address](#finding-the-address) says how.
 - A title can show on an Outlook card. A notification on a locked screen says "your 8 PM event" instead (proposed).
 - The rest of the privacy rules are in [OUTLOOK](OUTLOOK.md), under Calendar weather.
 - "Leave before 8 AM" uses the event's start time. Travel time needs a route service, so it isn't promised here.
+
+### Finding the address
+
+Decided by Marco, 2026-12-28: Solstice uses the phone's own address lookup, Android's `Geocoder`. The alternative was asking the person to pick each place once.
+
+- **Who gets it:** the event's place text goes to the phone's address service, which is Google's on most phones. The screen that turns the calendar on says so before anything is sent. The weather source gets only the coordinates it needs.
+- **When it's sent:** once for each new place text, only from the calendars the person chose. The result is kept on the phone, so the same address isn't looked up again (proposed).
+- **Results are guesses.** Android says so itself. With one clear match, use it and show the place's name on the card. With several matches or a vague one, ask which. With none, say nothing about that event.
+- Skip video links and room names such as "Room 204". Never add the title or the current location to help the search.
+- **Some phones have no address service.** Check with `isPresent()`. There, let the person pick the city by hand.
+- Turning the calendar off deletes the saved results (proposed).
+- Not used: OpenStreetMap's public search. Its [rules](https://operations.osmfoundation.org/policies/nominatim/) allow one request a second for all of an app's users together, and no personal data.
 
 ## How far ahead
 
@@ -127,9 +147,3 @@ Five days comes from the Nov 23 idea of giving picks only in the first five days
 - A severe or extreme warning keeps its [orange or red](ALERTS_AND_MESSAGES.md), because safety comes before the condition.
 - The condition is always written too, and text stays at 4.5:1.
 - On a plain page there's nothing to see through, so the glass reads as a soft tint with a thin outline.
-
-## Open
-
-1. How a street address in an event becomes a place on the map, who does that lookup, and what it sends. Searching for a city isn't enough. This has to be settled before the calendar is built.
-2. Whether the clothing temperatures above are the starting values for everyone.
-3. Sunscreen from UV 3 or from 6.

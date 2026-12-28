@@ -66,7 +66,7 @@ Decided direction (2026-11-26, placed in Outlook on 2026-12-17): optional, read-
 - Use the phone's [Calendar Provider](https://developer.android.com/identity/providers/calendar-provider) only. No writes, email, account login, Microsoft Graph, Outlook SDK, OAuth or remote calendar connection. Outlook events appear only if they sync into Android's calendar.
 - Use the event's own location field. Only a confidently resolved physical place qualifies. Never guess from the title, organizer, current location or a meeting link. Match the event interval in its own time zone.
 - Turning it off, denying or revoking access leaves the rest of Solstice working. Calendar consent never turns on alerts, location tracking, telemetry, contribution or sync.
-- Proposal: read upcoming occurrences through `CalendarContract.Instances` in a bounded window, with only times, all-day status, zone and location (title only if displayed). Exclude descriptions, attendees, attachments and reminders. Send only the resolved location to the weather source. Keep titles and calendar IDs private.
+- Proposal: read upcoming occurrences through `CalendarContract.Instances` in a bounded window, with only times, all-day status, zone and location (title only if displayed). Exclude descriptions, attendees, attachments and reminders. Send the place text only to the [phone's address lookup](RECOMMENDATIONS.md#finding-the-address) (Marco, 2026-12-28), and only the resolved location to the weather source. Keep titles and calendar IDs private.
 - Timing: in 1.0 (Marco, 2026-12-27). It replaces the old release plan, which had it as a 1.1 candidate. How advice uses it is in [Recommendations](RECOMMENDATIONS.md#the-calendar).
 
 ## Open
@@ -78,6 +78,6 @@ Decided direction (2026-11-26, placed in Outlook on 2026-12-17): optional, read-
 - Lead time for clothing advice and how it changes with forecast confidence and routine.
 - How people inspect, edit, reset or pause learned routines.
 - How "relevant" and "meaningful change" are judged against local conditions, plus ties, missing UV or air quality, and late forecast reversals. Test a steady week, a clear weekend winner, equally poor days and a late reversal.
-- Calendar: placement and priority among timeline cards, whether events without a resolved place appear, which calendars count, confirming ambiguous venues, on-device versus external geocoding, retention, lock-screen redaction, and the tests for denial, revocation, recurring events, all-day dates, daylight saving, travel and offline.
+- Calendar: placement and priority among timeline cards, whether events without a resolved place appear, which calendars count, retention, lock-screen redaction, and the tests for denial, revocation, recurring events, all-day dates, daylight saving, travel and offline.
 
 Solstice owns ranking, advice and copy. Meridian supplies the weather evidence. Never manufacture certainty, treat missing readings as safe or promise an hourly window beyond reliable coverage.

@@ -7,7 +7,7 @@ One page for each part of the app: how it looks and moves, with every value and 
 | [Background](BACKGROUND.md) | The 17 skies, light, grain, movement | [Skies](references/background-skies.jpg) |
 | [Glass and cards](GLASS_AND_CARDS.md) | Glass, cards, text on it | [Cards](references/glass-cards.jpg) |
 | [Forecast screen](FORECAST_SCREEN.md) | Order, sizes, gaps, the sun and moon path | [Forecast](references/forecast-screen.jpg) |
-| [Rain card](RAIN_CARD.md) | Its three sizes and two graphs | [Sizes](references/rain-card.jpg), [graphs](references/rain-card-data.jpg) |
+| [Rain card](RAIN_CARD.md) | Its three sizes and its graph | [Sizes](references/rain-card.jpg), [graph](references/rain-card-data.jpg) |
 | [Toolbar](TOOLBAR.md) | The pill, Search, moving between pages | [Toolbar](references/toolbar.jpg) |
 | [Places and search](PLACES_AND_SEARCH.md) | Place cards, the search sheet, previews | [Places](references/places-and-search.jpg) |
 | [Sheets and the moon](SHEETS_AND_MOON.md) | Every sheet, the sun sheet, the moon and its dial | [Sheets](references/sheets-and-moon.jpg) |

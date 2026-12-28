@@ -25,6 +25,7 @@ Meridian is the intended engine. Until it qualifies, Solstice runs on determinis
 - Keep these apart: device location, IP-derived location, search and reverse-geocoding requests, weather requests, update checks, local sharing with other apps and exported logs. Local sharing is not telemetry.
 - A provider gets only the fields its feature needs, plus ordinary network metadata. Document the endpoint, payload, purpose, recipient, provider policy and known retention before saying anything more specific in public.
 - No analytics, tracking, ads, social features or new data recipients without Marco's approval and a written privacy review.
+- **Calendar addresses (2026-12-28):** Marco approved sending an event's place text to the phone's own address service, Google's on most phones, once the person turns the calendar on. The written review comes before it's built. See [Finding the address](RECOMMENDATIONS.md#finding-the-address).
 - Permissions and exported Android components are disclosure boundaries. Their prompts and labels describe exactly what they expose.
 - Keep the public privacy notice in step with every change to a data flow, provider, permission, build variant or sharing feature.
 - Lessons from the old app's audit (2026-11-27): Android Auto Backup copies preferences and databases by default unless backup rules say otherwise, deleting a place doesn't clear separate location preferences or the HTTP cache, and a 50 MiB HTTP cache keeps responses. Decide each of these on purpose in the rebuild.

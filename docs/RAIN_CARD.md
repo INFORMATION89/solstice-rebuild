@@ -1,10 +1,10 @@
 # Rain card
 
-Status: draft for Marco, 2026-12-27. Decided that day: the three sizes, when each shows, and two graphs. Fine bars are the design to aim for. Solstice 1.0 launches with wide bars, and fine ones come in an update. Lines marked proposed or open wait for him. Nothing here is built.
+Status: draft for Marco, 2026-12-28. Decided: the three sizes and when each shows (Dec 27), and thin, smoothed lines for every kind of data (Dec 28). Lines marked proposed or open wait for him. Nothing here is built.
 
 The card takes only the room the rain deserves: nothing on a dry day, one line when rain is hours away, a graph when it's raining or about to.
 
-Pictures: [the three sizes](references/rain-card.jpg), drawn with fine bars, and [both graphs](references/rain-card-data.jpg). The sentences and data in them are samples.
+Pictures: [the three sizes](references/rain-card.jpg), drawn with minute data, [15-minute and hourly data](references/rain-card-data.jpg), and [the looks compared](references/options/rain-card-lines-option.jpg), where Marco chose B. The sentences and data in them are samples.
 
 ## Sizes (2026-12-27)
 
@@ -19,21 +19,23 @@ Pictures: [the three sizes](references/rain-card.jpg), drawn with fine bars, and
 - A tap on either size opens the rain sheet. From one line, that's how to see the graph.
 - **Missing rain data is not a dry day.** A hidden card means no rain, so with no data show one line that says so (proposed).
 
-## Two graphs
+## One look for all data (Dec 28)
 
-**The data picks the graph, never taste.** Fine bars need data detailed enough to back them. Everything else gets wide bars.
+Every kind of data draws as thin, smoothed lines, from launch. Marco: "could we keep the thin line look but mostly visually?", then "B, smoothed". The wide bars are gone. The data still decides how far the graph looks ahead and how exact the words are.
 
-| Data | Graph | Start or stop, as exact as | When |
-| --- | --- | --- | --- |
-| Steps of 5 minutes or less | **Fine bars**, next 2 hours | "in 45 min" | Update, once Meridian has its nowcast |
-| Steps of 6 to 30 minutes | **Wide bars**, next 2 hours | "around 3:15 PM", on the step's own time | Launch |
-| Hourly | **Wide bars**, next 6 hours | Start: "around 3 PM". Stop: "by 4 PM", the end of the last wet hour | Launch |
+| Data | Graph covers | Start or stop, as exact as |
+| --- | --- | --- |
+| Steps of 5 minutes or less, once Meridian has its nowcast | Next 2 hours | "in 45 min" |
+| Steps of 6 to 30 minutes | Next 2 hours | "around 3:15 PM", on the step's own time |
+| Hourly | Next 6 hours | Start: "around 3 PM". Stop: "by 4 PM", the end of the last wet hour |
 
-- **Where 5 minutes comes from (proposed):** the rain sheet already splits data into 5 and 15 minute steps. The best free radar found so far, NOAA's for the United States, comes every 2 minutes, so 2 hours is about 60 fine bars.
-- Both graphs cover the same 2 hours and share one look, so the update changes the bars and nothing else. The original's fine graph covered 1 hour. Two is proposed, because Marco's Google reference looks further ahead and Meridian's nowcast aims for 1 to 2 hours.
-- **Only fine data may count minutes.** Never "in 20 min" from wide data. The countdown in [COPY.md](COPY.md) follows this too.
+- **The shape between steps is drawn, not forecast.** Sentences, chance, amount and TalkBack come from the real steps and never from the lines. Marco chose the look knowing this.
+- **Only fine data may count minutes.** Never "in 20 min" from 15-minute or hourly data. The countdown in [COPY.md](COPY.md) follows this too.
+- **The rain sheet shows the real steps (proposed),** so a tap gives the data behind the drawing.
+- **Where 5 minutes comes from (proposed):** the rain sheet already splits data into 5 and 15 minute steps. The best free radar found so far, NOAA's for the United States, comes every 2 minutes.
+- The original's graph covered 1 hour. Two is proposed, because Marco's Google reference looks further ahead and Meridian's nowcast aims for 1 to 2 hours.
 - Use the source's own steps. Hourly data cut into quarters is still hourly. A source that covers less than the 2 hours falls to the next row.
-- The detail line says the chance and the amount for the time the graph covers. A bar's height is a rate in mm an hour, so convert each step's amount first.
+- The detail line says the chance and the amount for the time the graph covers. A line's height is a rate in mm an hour, so convert each step's amount first.
 - The rain card, Hourly and the umbrella advice must agree on when rain starts and stops.
 - **Rain rule for steps between minutes and hours (proposed, FORECAST.md has none):** one step of at least 0.1 mm/h, the minute rule's rate, and at least 40% chance when the source gives one.
 
@@ -41,7 +43,7 @@ Pictures: [the three sizes](references/rain-card.jpg), drawn with fine bars, and
 
 Meridian is meant to estimate and predict on its own, using past weather, not only pass on what a source says. So data reaches the card in three kinds: from a source, from Meridian's nowcast, or as a Meridian estimate.
 
-- An estimate goes through the same table. Meridian says how fine a step it can stand behind, and that picks the graph. An estimate never gets fine bars just because it was computed in fine steps.
+- An estimate goes through the same table. Meridian says how fine a step it can stand behind, and that sets the words and the range. An estimate never counts minutes just because it was computed in fine steps.
 - **Open:** how the card says it's an estimate. Meridian keeps estimates apart from observations and forecasts, so the card can't hide it. Decide this before the first estimate ships.
 
 ### When the full card shows
@@ -64,10 +66,11 @@ Both sizes are [glass cards](GLASS_AND_CARDS.md), with the same tint, corners an
 
 | Part | Value | Where it comes from |
 | --- | --- | --- |
-| Range and steps | See [Two graphs](#two-graphs) | |
-| Times | Now, then each half hour. Hourly data: every hour | Marco's Google reference. Replaces 10, 20, 30 min, which fit 1 hour |
-| Bar | A thin pill, half as wide as its slot. About 2.4 dp when fine, 8 dp at most when wide | Nov 19, thin pills |
-| Dry step | A dot at 50% | Decided Nov 19 |
+| Range | See [One look for all data](#one-look-for-all-data-dec-28) | |
+| Times | Now, then each half hour. Hourly data: every hour. A label sits where its step starts (proposed) | Marco's Google reference |
+| Lines | 60 thin pills across, each half as wide as its slot, about 2.4 dp | Nov 19, thin pills. 60 is 2 hours in 2-minute steps |
+| Height between steps (proposed) | A straight slope from the middle of one step to the middle of the next. A dry step counts as zero. Flat before the first middle | Needs no chosen number, and never goes above the highest real step |
+| Dry step | Dots at 50%. Never a line in a step the forecast says is dry | Dots decided Nov 19 |
 | Height, light rain | Up to 2.5 mm an hour fills the lowest third | AMS |
 | Height, moderate | Up to 7.6 mm an hour fills the middle third | AMS |
 | Height, heavy | The top third, full at 50 mm an hour | Proposed |
@@ -75,15 +78,14 @@ Both sizes are [glass cards](GLASS_AND_CARDS.md), with the same tint, corners an
 | Color on skies with light text | `#A7D4E4` (Pale King's Blue) | Wada 49, passes 3:1 on all dark skies |
 
 - The scale never changes, so light rain always looks light.
-- One bar for each step the data really has. Never fill in steps it doesn't have.
-- **Level names (proposed):** Light, Medium and Heavy on the left in `labelSmall` at 75%, with a line at the top of each at 16%. They come from Marco's Google reference and sit on the same three thirds. The graph shrinks to make room. No numbers on the bars.
+- **Level names (proposed):** Light, Medium and Heavy on the left in `labelSmall` at 75%, with a line at the top of each at 16%. They come from Marco's Google reference and sit on the same three thirds. The graph shrinks to make room. No numbers on the lines.
 - The original had an amount or chance switch on the card. The whole card is a button now, so the switch goes in the sheet (proposed).
 
 ## Changes on screen
 
 - The card grows from one line to full in the same movement that takes it to the top, and shrinks the same way. The other cards make room. Reduce Motion fades.
 - Its size changes only when new data arrives or a limit passes, and never while a finger is on the screen.
-- TalkBack reads the sentence, chance and amount. The graph is one description, such as "Light rain from around 3 PM". Bars aren't read one by one.
+- TalkBack reads the sentence, chance and amount. The graph is one description, such as "Light rain from around 3 PM". Lines aren't read one by one.
 
 ## Other docs to change with this
 
@@ -96,10 +98,11 @@ Both sizes are [glass cards](GLASS_AND_CARDS.md), with the same tint, corners an
 - With each kind of data, rain starting in 60 minutes gives the full card and in 61 gives one line. Hourly data also has now inside a wet hour, and a wet hour starting in 40 and in 70 minutes.
 - Hourly data cut into quarters gives the hourly graph and sentence.
 - Rain observed under a dry forecast gives the full card with no stop time.
-- No sentence from wide data contains minutes from now.
-- Data every 2, 5, 10, 15 and 60 minutes each gets the graph in the table. A coarse estimate cut into 2-minute steps still gets wide bars.
+- No sentence from steps longer than 5 minutes contains minutes from now.
+- Data every 2, 5, 10, 15 and 60 minutes each gets the range and wording in the table. A coarse estimate cut into 2-minute steps still says "around".
+- Changing how the lines are smoothed changes no sentence and nothing TalkBack reads.
 - Each matches the picture on the Pixel 7, on a light and a dark sky.
 
 ## Sources
 
-Meridian's `PLAN.md` and `docs/ENGINE_SPEC.md` (next-hour rain), Marco's messages and Google weather picture of Dec 27, his Nov 18 and 19 decisions in the original's `docs/PLAN.md` (branch `material-symbols`, docs only), and the American Meteorological Society's [rain intensity limits](https://glossary.ametsoc.org/w/index.php?curid=4721).
+Meridian's `PLAN.md` and `docs/ENGINE_SPEC.md` (next-hour rain), Marco's messages and Google weather picture of Dec 27, his pick of Dec 28, his Nov 18 and 19 decisions in the original's `docs/PLAN.md` (branch `material-symbols`, docs only), and the American Meteorological Society's [rain intensity limits](https://glossary.ametsoc.org/w/index.php?curid=4721).
