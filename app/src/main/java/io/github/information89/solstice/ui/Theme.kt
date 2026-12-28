@@ -26,6 +26,21 @@ object Layout {
     val orbitMin = 56.dp
     val orbitMax = 88.dp
     val pathStroke = 2.dp
+    val horizonStroke = 1.dp
+    // The sun and moon path is this many times as wide as it is tall.
+    const val pathAspect = 5f
+    // Forecast, top to bottom (docs/FORECAST_SCREEN.md). A gap is the space above its row.
+    val sampleGap = space
+    val visitingGap = space
+    val placeGap = space
+    val regionGap = tight
+    val feelsGap = group
+    val actualConditionGap = group
+    val rangeGap = tight
+    val highLowGap = space
+    val pathGap = group
+    val summaryGap = group
+    val cardsGap = group
     val cardInset = 16.dp
     const val glassAlpha = .40f
 }
@@ -54,6 +69,8 @@ val hero = Typography().displayLarge.let { display ->
     TextStyle(fontFamily = sans, fontWeight = FontWeight.Light,
         fontSize = display.fontSize * 2, lineHeight = 1.em, letterSpacing = (-0.03).em)
 }
+// The big number never shrinks below this.
+val heroMinSize = Typography().displaySmall.fontSize
 private val type = Typography().run {
     copy(
         headlineLarge = headlineLarge.copy(fontFamily = sans, fontWeight = FontWeight.Medium),

@@ -62,7 +62,7 @@ fun ForecastScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             val label = if (forecast?.freshness == Freshness.Stale) R.string.stale else R.string.sample
-            Text(stringResource(label), Modifier.padding(top = Layout.space), style = MaterialTheme.typography.labelLarge)
+            Text(stringResource(label), Modifier.padding(top = Layout.sampleGap), style = MaterialTheme.typography.labelLarge)
             key(place.id) {
                 ForecastBody(place, forecast, visiting, deviceZone, Modifier.weight(1f))
             }
@@ -83,7 +83,7 @@ private fun ForecastBody(
     val type = MaterialTheme.typography
     Column(
         modifier.widthIn(max = Layout.readingMaxWidth).fillMaxWidth().verticalScroll(rememberScrollState())
-            .padding(start = Layout.gutter, end = Layout.gutter, top = Layout.group, bottom = Layout.space),
+            .padding(start = Layout.gutter, end = Layout.gutter, bottom = Layout.space),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         val time = forecast?.valid
@@ -93,6 +93,7 @@ private fun ForecastBody(
             }
         }
         if (visiting || clock != null) {
+            Spacer(Modifier.height(Layout.visitingGap))
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(Layout.space, Alignment.CenterHorizontally),
                 itemVerticalAlignment = Alignment.CenterVertically,
@@ -100,42 +101,42 @@ private fun ForecastBody(
                 if (visiting) Text(stringResource(R.string.visiting), style = type.titleMedium)
                 clock?.let { Text(it, style = type.titleMedium, textAlign = TextAlign.Center) }
             }
-            Spacer(Modifier.height(Layout.space))
         }
+        Spacer(Modifier.height(Layout.placeGap))
         Text(place.name, Modifier.semantics { heading() }, style = type.headlineLarge, textAlign = TextAlign.Center)
         val region = place.region.takeUnless { it.isBlank() || it.equals(place.name, ignoreCase = true) }
         region?.let {
-            Spacer(Modifier.height(Layout.tight))
+            Spacer(Modifier.height(Layout.regionGap))
             Text(it, textAlign = TextAlign.Center, style = type.bodyLarge)
         }
         if (forecast == null || time == null) {
             Text(stringResource(R.string.unavailable), Modifier.padding(Layout.section), textAlign = TextAlign.Center)
             return@Column
         }
-        Spacer(Modifier.height(Layout.group))
+        Spacer(Modifier.height(Layout.feelsGap))
         TemperatureHero(forecast, format)
         if (forecast.highC != null && forecast.lowC != null) {
-            Spacer(Modifier.height(Layout.tight))
+            Spacer(Modifier.height(Layout.rangeGap))
             val high = format.degrees(forecast.highC)
             val low = format.degrees(forecast.lowC)
             val range = stringResource(R.string.range, high, low)
             Row(Modifier.clearAndSetSemantics { contentDescription = range },
-                horizontalArrangement = Arrangement.spacedBy(Layout.space)) {
+                horizontalArrangement = Arrangement.spacedBy(Layout.highLowGap)) {
                 Text(stringResource(R.string.daily_high, high), style = type.bodyLarge)
                 Text(stringResource(R.string.daily_low, low), style = type.bodyLarge)
             }
         }
         forecast.phase?.let { phase ->
-            Spacer(Modifier.height(Layout.group))
+            Spacer(Modifier.height(Layout.pathGap))
             SkyPath(phase)
         }
         forecast.outlook?.summaryLabel?.let {
-            Spacer(Modifier.height(Layout.group))
+            Spacer(Modifier.height(Layout.summaryGap))
             Text(stringResource(it), style = type.bodyLarge, textAlign = TextAlign.Center)
         }
         val hours = forecast.upcoming()
         if (hours.isNotEmpty()) {
-            Spacer(Modifier.height(Layout.group))
+            Spacer(Modifier.height(Layout.cardsGap))
             Hourly(hours, forecast.place.zone, forecast.phase, format)
         }
     }
@@ -161,11 +162,11 @@ private fun TemperatureHero(forecast: Forecast, format: Formatting) {
                 style = type.titleMedium, textAlign = TextAlign.Center)
             BasicText(stringResource(R.string.temperature, degrees),
                 style = hero.copy(color = LocalContentColor.current),
-                maxLines = 1, autoSize = TextAutoSize.StepBased(type.displaySmall.fontSize, hero.fontSize))
+                maxLines = 1, autoSize = TextAutoSize.StepBased(heroMinSize, hero.fontSize))
         }
     }
     FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(Layout.group, Alignment.CenterHorizontally),
+        horizontalArrangement = Arrangement.spacedBy(Layout.actualConditionGap, Alignment.CenterHorizontally),
         itemVerticalAlignment = Alignment.CenterVertically,
     ) {
         if (apparent && forecast.currentC != null) {
@@ -184,7 +185,7 @@ private fun SkyPath(phase: Phase) {
     val night = phase == Phase.Night || phase == Phase.Twilight
     // A low 5:1 silhouette. Bound the height independently on wide windows.
     BoxWithConstraints(Modifier.fillMaxWidth()) {
-        val height = (maxWidth / 5).coerceIn(Layout.orbitMin, Layout.orbitMax)
+        val height = (maxWidth / Layout.pathAspect).coerceIn(Layout.orbitMin, Layout.orbitMax)
         SkyCurve(height, ink, night)
     }
 }
@@ -203,7 +204,7 @@ private fun SkyCurve(height: Dp, ink: Color, night: Boolean) {
             lineTo(w, base)
         }
         drawLine(ink.copy(alpha = .24f), Offset(0f, base), Offset(w, base),
-            strokeWidth = Layout.pathStroke.toPx() / 2)
+            strokeWidth = Layout.horizonStroke.toPx())
         drawPath(curve, ink.copy(alpha = .55f), style = Stroke(Layout.pathStroke.toPx()))
         curve.close()
         drawPath(curve, Brush.verticalGradient(listOf(ink.copy(alpha = .12f), ink.copy(alpha = 0f))))
