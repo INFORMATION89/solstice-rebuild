@@ -9,6 +9,7 @@ Status: draft for Marco, 2026-12-27, written before any new Outlook drawing. Onl
 - **Calendar:** it uses the calendar on the phone to know where and when you'll be out (Marco, Dec 27). It's in 1.0.
 - **Outlook leads with the action.** The weather data comes second (Marco, Dec 27).
 - **The look:** the condition tints the card, and the card stays glass with no grain (Marco, Dec 27).
+- **The page:** plain white in light mode and plain black in dark mode, no sky (Marco, Dec 27).
 
 ## What was already written
 
@@ -127,7 +128,15 @@ Five days comes from the Nov 23 idea of giving picks only in the first five days
 - Days that share a card share its tint. Tonight's card uses the night color.
 - A severe or extreme warning keeps its [orange or red](ALERTS_AND_MESSAGES.md), because safety comes before the condition.
 - The condition is always written too, and text stays at 4.5:1.
-- Still to see in a drawing: what's behind the glass. Outlook's page is plain now, and glass shows best over a sky.
+- On a plain page there's nothing to see through, so the glass reads as a soft flat tint with a thin outline. In dark mode it uses the night version of that condition's sky.
+
+## Learned from Weather Timeline (proposed)
+
+- The page stays plain, so the card's color is what tells you the weather.
+- Days in a row with the same weather share one block. A color change means the weather changes.
+- Text straight on the page joins two cards with what happens in between.
+- Detail fades with distance: hours first, then days, then the rest of the week.
+- What we leave: its strong solid colors, the thick links, white text on yellow, and leading with a description instead of what to do.
 
 ## Open
 
