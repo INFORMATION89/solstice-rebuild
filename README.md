@@ -8,13 +8,13 @@ An Android weather app that helps people prepare for the next hours and days, wi
 
 The test build has:
 
-- **Forecast:** feels-like as the big number, then the actual temperature, condition, high and low, the next six hours and a short summary.
-- **Skies:** a background that changes with the time of day at that place.
+- **Forecast:** feels-like as the big number, then the actual temperature, condition, high and low, the sun or moon path with its times, a short summary and the next six hours on a glass card.
+- **Skies:** 17 still backgrounds that follow the time of day and the weather at that place.
 - **Search:** find a city, read its forecast, then add it or go back.
 - **Places:** a saved list that survives closing the app.
 - **No connection needed:** no account, internet access or location permission. Nine sample places are built in, and your list stays on the phone.
 
-Designed but not built: live weather, the rain card, Outlook, alerts, settings and the new look for Forecast. The [design pages](docs/DESIGN.md) have a picture of each, and [Releases and 1.0](docs/RELEASE.md) says what the first release needs.
+Designed but not built: live weather, the rain card, Outlook, alerts, settings, the new toolbar and the sky's movement. The [design pages](docs/DESIGN.md) have a picture of each, and [Releases and 1.0](docs/RELEASE.md) says what the first release needs.
 
 ## Try it
 

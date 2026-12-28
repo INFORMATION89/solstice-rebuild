@@ -1,6 +1,6 @@
 # Background
 
-Status: draft for Marco, 2026-12-27. Builds on the decided [living sky](FORECAST.md#living-sky). He liked the look of the skies (Dec 27) and asked for values that aren't arbitrary, so each one below names where it comes from. They still need his check on the phone. Nothing here is built.
+Status: draft for Marco, 2026-12-27. Builds on the decided [living sky](FORECAST.md#living-sky). He liked the look of the skies (Dec 27) and asked for values that aren't arbitrary, so each one below names where it comes from. They still need his check on the phone. The still sky is built on `claude/forecast-design`. Movement and the timed blends aren't.
 
 The background is the original Solstice sky with Wada colors: three soft color fields that overlap, one moving light and film grain on top. It covers the full screen behind Forecast, status bar and toolbar included.
 
