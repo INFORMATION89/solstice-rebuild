@@ -69,7 +69,7 @@ The same rules feed What to wear on Forecast and the evening note, so the three 
 | Short sleeves | Feels like 21° or more | Starting value, to confirm with Marco |
 | Long sleeves | Feels like 20° or less | Same |
 | Jacket for later | Feels under 19° in the evening | Same |
-| Sunscreen | UV 6 or above | [FORECAST](FORECAST.md). The WHO already advises protection from 3, so this is open |
+| Sunscreen | UV 3 or above | Decided by Marco, Dec 28. The WHO advises protection from 3 |
 | Watch the wind | Gusts of 50 km/h or more | [FORECAST](FORECAST.md) |
 | Go before or after | Part of the day is dry and part isn't | Kind of advice decided Dec 27, timing from the rain rule |
 
@@ -132,4 +132,3 @@ Five days comes from the Nov 23 idea of giving picks only in the first five days
 
 1. How a street address in an event becomes a place on the map, who does that lookup, and what it sends. Searching for a city isn't enough. This has to be settled before the calendar is built.
 2. Whether the clothing temperatures above are the starting values for everyone.
-3. Sunscreen from UV 3 or from 6.
