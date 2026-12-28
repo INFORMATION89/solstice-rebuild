@@ -1,6 +1,6 @@
 # Sheets and the moon
 
-Status: draft for Marco, 2026-12-27. What sheets do comes from [Forecast](FORECAST.md#sheets-2026-11-22-refined-2026-11-23). The moon follows his Nov 21 and 22 decisions for the original app. This page owns how both look and move. Lines marked proposed or open wait for him. Nothing here is built.
+Status: pending, 2026-12-28. What sheets do comes from [Forecast](FORECAST.md#sheets-2026-11-22-refined-2026-11-23). **UV isn't designed yet, and neither is the moon.** Of the moon, only two things are worth keeping: [the way it's drawn and the dial](#what-stays-from-the-original-moon-card). This page owns how both look and move. Lines marked proposed or open wait for him. Nothing here is built.
 
 A sheet is what a card says next. It grows out of the card, answers first and explains if you pull it up. The moon has its own sheet, a night sky with a dial for the date.
 
@@ -24,7 +24,7 @@ Picture: [the sun sheet at both heights, and the moon](references/sheets-and-moo
 | Top corners | 28 dp | Material |
 | Behind it | Darkened 32%, and the page steps back | Material scrim, decided Nov 22 |
 | Grabber | 32 by 4 dp, 16 dp from the top | Material |
-| Header | `headlineSmall` and a 48 dp ✕ | Material, Android touch size |
+| Header | `headlineSmall` at weight 500, and a 48 dp ✕ | Material, Android touch size |
 | Cards inside | The same glass card, 16 dp at the sides, 8 dp apart | Glass and cards |
 | Medium | As tall as its content, up to half the screen | Material's half height |
 | Large | Up to the status bar, then it scrolls | Decided |
@@ -41,6 +41,8 @@ On Places and Outlook, sheets use the theme glass from [Toolbar](TOOLBAR.md).
 
 ## Sun sheet
 
+**Pending (Marco, 2026-12-28).** Everything below is a proposal, UV included.
+
 - Opens from the sun path and from the UV card. UV comes first.
 - **Medium:** the index and its level, what to do, UV through the day, and Moon tonight.
 - **Large adds:** sunrise, sunset, daylight, golden hour, the explanation and the source.
@@ -51,12 +53,25 @@ On Places and Outlook, sheets use the theme glass from [Toolbar](TOOLBAR.md).
 
 ## Moon sheet
 
+**Pending (Marco, 2026-12-28).** He didn't design the original moon card's text or colors. An agent chose them without asking him.
+
+### What stays from the original moon card
+
+| Part | State |
+| --- | --- |
+| The real moon: NASA's map on a sphere, lit from the sun's real angle and tilted as in the sky | Keep the idea. Needs work |
+| The dial that turns the date | Keep the idea. Needs work |
+| Three sentences: how lit, when it rises and sets, when it's full | Turned down |
+| The colors | Turned down |
+
+Both parts are rewritten here, since no code comes from the original. What needs work on each, what the sheet says and its colors are open. Ask Marco before drawing them. The rest of this section, its picture included, is an earlier proposal he hasn't passed. Don't build from it.
+
 One height, full screen under the status bar, ✕ and no grabber.
 
 | Part | Value | Where it comes from |
 | --- | --- | --- |
 | Sky | [Clear night](BACKGROUND.md) with stars, by day too | Nov 21. By day is proposed |
-| Header | The phase, `headlineSmall` | Nov 21 |
+| Header | The phase, `headlineSmall` at weight 500 | Nov 21 |
 | Date | `bodyLarge`, under it | Same |
 | Tonight | One line, `bodyMedium`: can you see the moon tonight? | Nov 22 |
 | Moon | Half the sheet's width, lit side and tilt as in the real sky | Tilt decided Nov 21. The size is proposed |
@@ -72,7 +87,7 @@ One height, full screen under the status bar, ✕ and no grabber.
 
 - Seven days fit the width, so a day is a seventh of it. A small tick every 6 hours, a tall one each day.
 - Day names above the tall ticks, "Today" for today, and the phase's icon on days when a main phase begins.
-- The center mark stays put, in Golden Yellow, and the days move under it. Today keeps its own mark, with an arrow at the edge once it's out of view. Tapping the arrow comes back (proposed as the Today control).
+- The center mark stays put (its color is open), and the days move under it. Today keeps its own mark, with an arrow at the edge once it's out of view. Tapping the arrow comes back (proposed as the Today control).
 - Names fade toward the edges, like Apple's timer dial, which Marco used as the reference. Never copy its look exactly.
 - It goes one month each way (proposed), which covers a full round of phases. The ends stretch and spring back.
 - Phase, light, tilt and all three cards follow the dial live.

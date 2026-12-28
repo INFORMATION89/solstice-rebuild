@@ -22,16 +22,63 @@ Every part of the app has its page.
 ## How to use them
 
 - Before you change how something looks, read its page, starting with **Don't regress**. Then compare your screen with its picture.
-- A line with a date or marked decided is in force. A line marked **proposed** or **open** waits for Marco, so don't build it.
+- **A page waits until Marco passes it** (Marco, 2026-12-28: "anything that hasn't been passed by me is pending"). Check [What Marco has passed](#what-marco-has-passed) before you build. A dated decision inside a pending page is where its design starts from, and it still waits with the rest of the page.
+- A line marked **proposed** or **open** waits for him too, even on a page he passed.
+- Don't fill a gap with your own design. Ask Marco how he wants it first.
 - These pages don't start any work. A visible change still ships through an approved slice.
 - Change a value here first, then in code. Say where the new value comes from.
 - The pictures are mockups with sample data, not screenshots of the app. Where a picture and its page differ, the page wins.
 - Marco edits the mockups on a private canvas. Agents can't rely on it, and it also holds drafts he turned down, so build from the page and picture here. When he changes a mockup, update its page and picture in the same pull request before anyone builds it.
 - `references/options/` holds comparisons shown to Marco, including the ones he turned down. Never build from them. The page says which one was chosen.
 
+## What Marco has passed
+
+| Design | State on 2026-12-28 |
+| --- | --- |
+| [Forecast screen](FORECAST_SCREEN.md), second pass | Passed. He called it the final design. Building it waits for his word |
+| White and black pages, tint only on glass | [Decided](#shared-by-every-page) |
+| [Outlook screen](OUTLOOK_SCREEN.md) | Pending. Fixed on Dec 28 and waiting for his check |
+| UV: the button, the card and the [sun sheet](SHEETS_AND_MOON.md#sun-sheet) | Pending |
+| [Moon](SHEETS_AND_MOON.md#moon-sheet) | Pending. Only the idea of the real moon and the dial stay |
+| Background, glass and cards, rain card, toolbar, places and search, alerts and messages, settings and first screens | Pending |
+
+## Shared by every page
+
+**Plain pages are white in light mode and black in dark mode (Marco, 2026-12-28).** That's `#FFFFFF` and `#000000`, on Outlook, Places and Settings. Only things made of glass get a tint: cards, the toolbar, sheets and messages. The wallpaper's color never tints a page. Pages with a sky keep their sky.
+
+| Glass on a plain page | Light sample | Dark sample | From the theme |
+| --- | --- | --- | --- |
+| Cards | `#ECF1FA` | `#1C2025` | `surfaceContainer` |
+| Toolbar, 75% over a blur | `#E6EEF7` | `#272A2F` | `surfaceContainerHigh` |
+| Outline, 1 dp | `#C3C7CF` | `#43474E` | `outlineVariant` |
+
+The samples come from one wallpaper, so the phone's own colors differ. Text on these pages is `#111314` on white and `#FFFFFF` on black.
+
+**One set of text sizes (2026-12-28).** It comes from Forecast's second pass, and every page uses it.
+
+| Used for | Size and line height, sp | Weight |
+| --- | --- | --- |
+| The big temperature | 114 / 114 | 300 |
+| A page's title: Outlook, Places, Settings | 32 / 40 | 500 |
+| A place's temperature on its card | 32 / 40 | 400 |
+| The place on Forecast, a sheet's title | 24 / 32 | 500 |
+| The condition on Forecast | 24 / 32 | 400 |
+| Advice, a place's name on its card | 20 / 28 | 500 |
+| A card's title, hourly temperatures | 16 / 24 | 500 |
+| Sentences and other text outside cards | 16 / 24 | 400 |
+| The reason under advice, a detail line | 14 / 20 | 400 |
+| Buttons, the toolbar's name | 14 / 20 | 500 |
+| Labels and times | 12 / 16 | 400 or 500 |
+
+The app's name on the first screen, 57 sp, is the one exception.
+
+**Spacing:** 24 dp between sections, 4 dp inside a group, 8 dp between cards, 16 dp at the sides and inside a card.
+
+**Advice icons:** `checkroom` (a hanger) for clothes and `beach_access` for an umbrella, on Forecast and on Outlook.
+
 ## Where the parts are older
 
-Marco's Dec 27 decisions changed these lines. Until each part is updated, the design page wins.
+Marco's Dec 27 and 28 decisions changed these lines. Until each part is updated, the design page wins.
 
 | Part | Line | Now |
 | --- | --- | --- |
@@ -39,5 +86,8 @@ Marco's Dec 27 decisions changed these lines. Until each part is updated, the de
 | [Text in the app](COPY.md) | Rain card says "no rain in the next 6 hours" | The card hides |
 | [Look and feel](LOOK_AND_FEEL.md) | Glass from the theme on every page | On Forecast, glass [follows the sky](GLASS_AND_CARDS.md) |
 | [Look and feel](LOOK_AND_FEEL.md) | Search on Home, Pin in a place window | [Search only on Places](TOOLBAR.md) |
+| [Look and feel](LOOK_AND_FEEL.md) | Material You color everywhere but the sky | [Plain pages are white or black](#shared-by-every-page), and only glass takes the color |
+| [Forecast](FORECAST.md) | A summary below the sun path | An [advice card](FORECAST_SCREEN.md#advice-card) |
+| [Forecast](FORECAST.md) | Feels-like is always the big number | It is by default, and a [setting](FORECAST_SCREEN.md#open) can swap it for the actual temperature |
 | [Sky palettes](SKY_PALETTES.md) | Five skies with three color stops | The [17 skies](BACKGROUND.md) |
 | [Outlook](OUTLOOK.md) | Card styling waits for references | Advice on a line, then the week's pills. The weather colors each card: [Outlook screen](OUTLOOK_SCREEN.md) |

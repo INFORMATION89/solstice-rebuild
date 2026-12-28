@@ -20,7 +20,7 @@ Picture: [the first screens and Settings](references/settings-and-first-screens.
 | Part | Value | Where it comes from |
 | --- | --- | --- |
 | Way in | A `settings` button at the end of the Places title | The original app, Nov 22. Proposed for the rebuild |
-| Page | Theme `surface`, light or dark with the phone | [Glass and cards](GLASS_AND_CARDS.md), plain pages |
+| Page | White, or black in dark mode | [Marco, 2026-12-28](DESIGN.md#shared-by-every-page) |
 | Title | "Settings", `headlineLarge`, 72 dp row. It shrinks into the bar on scroll | Same as [Places](PLACES_AND_SEARCH.md). Shrinking decided Nov 22 |
 | Close | ✕ at the end, 48 dp | [Look and feel](LOOK_AND_FEEL.md), Nov 22 |
 | Search | 56 dp tall, fully round, under the title | Material search bar. Place decided Nov 24 |
@@ -106,7 +106,7 @@ Decided Dec 27: each group has its own color, all from the phone's theme. Marco 
 
 Decided: it's the second step, after the forecast has loaded. It's a [glass sheet](SHEETS_AND_MOON.md) as tall as its text.
 
-- Title in `headlineSmall`, one `bodyLarge` line, then two buttons of the same size side by side.
+- Title in `headlineSmall` at weight 500, one `bodyLarge` line, then two buttons of the same size side by side.
 - **Turn on** asks for Android's permission, and the message "We'll tell you 15 minutes before it rains." confirms it.
 - **Not now**, ✕ and swiping down all do the same. It never comes back by itself. The switch stays in the rain sheet and in Settings.
 - At large text the buttons stack, "Turn on" first.

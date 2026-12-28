@@ -20,16 +20,16 @@ The current build lists places in a sheet, as text. The page below replaces it.
 
 | Part | Value | Where it comes from |
 | --- | --- | --- |
-| Page | Theme `surface` | Plain page, decided for the original Nov 18 |
-| Title | "Places", `headlineLarge`, 72 dp row | Material large title sizes |
+| Page | White, or black in dark mode | [Marco, 2026-12-28](DESIGN.md#shared-by-every-page) |
+| Title | "Places", 32 over 40 sp, weight 500, 72 dp row | [The same on every page](DESIGN.md#shared-by-every-page) |
 | Settings | A `settings` button at the end of the title, 48 dp (proposed) | The original app. [Settings](SETTINGS_SCREENS.md) |
 | Card | Full width, 16 dp at the sides, 8 dp apart, 28 dp corners | Same as [glass cards](GLASS_AND_CARDS.md) |
 | Inside | 16 dp on every side | Same |
-| Name | `titleLarge` | Material |
+| Name | 20 over 28 sp, weight 500 | [Shared sizes](DESIGN.md#shared-by-every-page) |
 | Region or country, or "Home" | `bodyMedium`, under the name | Material |
 | Clock and difference | `bodyMedium`, bottom left: "5:00 PM, +2 h" | PLACES.md, Dec 17 |
-| Condition | 20 dp icon and `bodyMedium`, bottom right | Material |
-| Temperature | `displaySmall`, top right | Material |
+| Condition | 20 dp icon, 8 dp, and `bodyMedium`, bottom right | Material |
+| Temperature | 32 over 40 sp, top right | [Shared sizes](DESIGN.md#shared-by-every-page) |
 
 - The text sets the height, about 108 dp at normal size. Nothing has a fixed height.
 - The temperature is feels-like, the same number Forecast leads with, so it doesn't change when the card opens (proposed).
@@ -68,7 +68,7 @@ The current build lists places in a sheet, as text. The page below replaces it.
 | Behind it | Darkened 32%, not blurred | Material scrim, Marco's note of Nov 18 |
 | Handle | 32 by 4 dp | Material |
 | Field | 56 dp tall, fully round, 16 dp at the sides and above the keyboard | Material search bar |
-| Row | 72 dp, 16 dp inside, theme `surface` | Material two-line and segmented list |
+| Row | 72 dp, 16 dp inside, white or black like the page | Material two-line and segmented list |
 | Between rows | 2 dp, small corners between rows and 28 dp at the ends of the group | Material segmented list |
 | Name, region and country | `titleMedium`, `bodyMedium` | Material |
 | Clock, difference | `labelLarge`, `bodyMedium`, on the right | Same rule as the cards |

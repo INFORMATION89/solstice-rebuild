@@ -66,6 +66,7 @@ The current build has two separate buttons in theme colors instead: Places, and 
 
 - Base and Side are in the [sky table](BACKGROUND.md). Side is the warm yellow of a clear day and the blue of a clear night.
 - Between pages the colors follow the swipe.
+- Outlook and Places have a white or black page, and the toolbar keeps its tint because it's glass ([Marco, 2026-12-28](DESIGN.md#shared-by-every-page)).
 - **Why 75% on Outlook and Places.** LOOK_AND_FEEL.md says 40%. If a weather-colored card passes under it, icons drop to 1.8:1 in dark mode and 2.8:1 in light. At 75% the worst case is 4.8:1. Proposed.
 - Checked on all 17 skies: a selected name on Side is at least 5.6:1. Icons on the blurred glass are at least 6.4:1.
 - Side is close to Base on some skies, such as Clear day and Cloudy night. The filled icon and the name also mark the selected tab, so color is never the only sign.

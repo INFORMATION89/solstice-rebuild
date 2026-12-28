@@ -61,6 +61,8 @@ Same [glass sheet](SHEETS_AND_MOON.md) as the others, so a long text stays easy 
 
 ## Very high UV
 
+**Pending (Marco, 2026-12-28).** He hasn't passed the UV design: the pill, the card or the red.
+
 - From 8 up, the UV card and the UV button in the sun path get the red tint, both with the words. Below 8 they're plain glass.
 - It goes back when the index drops under 8, in the same blend as a sky change.
 

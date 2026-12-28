@@ -78,7 +78,7 @@ Both sizes are [glass cards](GLASS_AND_CARDS.md), with the same tint, corners an
 | Color on skies with light text | `#A7D4E4` (Pale King's Blue) | Wada 49, passes 3:1 on all dark skies |
 
 - The scale never changes, so light rain always looks light.
-- **Level names (proposed):** Light, Medium and Heavy on the left in `labelSmall` at 75%, with a line at the top of each at 16%. They come from Marco's Google reference and sit on the same three thirds. The graph shrinks to make room. No numbers on the lines.
+- **Level names (proposed):** Light, Medium and Heavy on the left in `labelMedium` at 75%, with a line at the top of each at 16%. They come from Marco's Google reference and sit on the same three thirds. The graph shrinks to make room. No numbers on the lines.
 - The original had an amount or chance switch on the card. The whole card is a button now, so the switch goes in the sheet (proposed).
 
 ## Changes on screen

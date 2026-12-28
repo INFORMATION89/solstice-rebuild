@@ -1,15 +1,18 @@
 # Forecast screen
 
-Status: draft for Marco, 2026-12-27. This page owns how Forecast is laid out: the order, sizes and gaps. [Forecast](FORECAST.md) owns what it shows and when. The order and the hierarchy are decided (Dec 17). Sizes come from the current build, which Marco has on his phone. Lines marked proposed wait for him.
+Status: second pass, 2026-12-28. **Marco called this the final design.** This page owns how Forecast is laid out: the order, sizes and gaps. [Forecast](FORECAST.md) owns what it shows and when. Lines marked proposed or open wait for him. Don't build the second pass until he says so.
 
 Forecast is one centered column over the [background](BACKGROUND.md), with [glass cards](GLASS_AND_CARDS.md) below the hero. One place at a time.
 
-Pictures: [clear day, clear night and rain](references/forecast-screen.jpg). The sentences in it are samples.
+Pictures: [clear day, clear night and rain](references/forecast-screen.jpg). The sentences in them are samples. The rain picture's "Updated" line is still open, see [Open](#open).
 
 ## Don't regress
 
-- Feels-like is the big number, with its label above it. Actual temperature goes below it.
-- The summary stands alone between the sun path and the cards. Never inside a card.
+- Feels-like is the big number, with its label above it. Actual temperature goes below it, on one row with the high and the low.
+- Advice is a card right under the sun path, bigger than the other cards' titles.
+- The marker on the path has the same color as the part already gone. Never black on orange.
+- No AM or PM on the path.
+- "Sample data" is not part of the design. Only a test build shows it.
 - No clock when the place's time matches the phone's.
 - A row with nothing to say leaves no gap.
 - Every size and gap below is a token. Change it here first, then in code.
@@ -20,20 +23,19 @@ Line heights are Material's. "Gap" is the space above the row.
 
 | # | Row | Style | Gap |
 | --- | --- | --- | --- |
-| 1 | "Sample data" or the stale label, only when it applies | `labelLarge`, 14 sp | 8 dp |
-| 2 | Visiting and local time, only as the [header table](PLACES.md#places-list) says | `titleMedium`, 16 sp | 8 dp |
-| 3 | Place | `headlineLarge`, 32 sp, medium | 8 dp |
-| 4 | Region, or city under a neighborhood | `bodyLarge`, 16 sp | 4 dp |
-| 5 | "Feels like" | `titleMedium` | 16 dp |
-| 6 | The big number | Light, 114 sp, line height 114 | 0 |
-| 7 | Actual temperature, then condition | `titleMedium`, 16 dp between them | 0 |
-| 8 | High ↑, then low ↓ | `bodyLarge`, 8 dp between them | 4 dp |
-| 9 | Sun or moon path | See below | 16 dp |
-| 10 | Times at both ends, sun or moon button in the middle | See below | 8 dp |
-| 11 | Summary, only when it adds something | `bodyLarge`, centered | 16 dp |
-| 12 | Cards | [Glass and cards](GLASS_AND_CARDS.md) | 16 dp, then 8 dp between cards |
-| 13 | "Updated 12 min ago · {source}" | `labelMedium`, 12 sp | 16 dp |
+| 1 | Clock icon, time and difference: "11:00 PM, +8 h". Only for a place in another time zone. Its 20 dp stay empty otherwise, so the place never jumps | 14 over 20 sp, weight 500 | 0 |
+| 2 | Place, with a 20 dp location arrow before it when it's where you are, 8 dp apart | 24 over 32 sp, weight 500 | 24 dp |
+| 3 | Region, or city under a neighborhood | 16 over 24 sp | 4 dp |
+| 4 | "Feels like" | 16 over 24 sp | 16 dp |
+| 5 | The big number | 114 over 114 sp, weight 300 | 0 |
+| 6 | Condition | 24 over 32 sp | -4 dp, so the space looks the same above and below the number |
+| 7 | "Actual 20°C", then high ↑ and low ↓ | 16 over 24 sp, 16 dp before the high and 8 dp before the low | 4 dp |
+| 8 | Sun or moon path | See below | 24 dp |
+| 9 | Times at both ends, UV or moon pill in the middle | See below | 0, and 4 dp above the pill |
+| 10 | [Advice card](#advice-card), only when there's advice | See below | 24 dp |
+| 11 | The other cards | [Glass and cards](GLASS_AND_CARDS.md) | 8 dp, or 24 dp when there's no advice |
 
+- "Visiting" stays for a place you haven't saved, as the [header table](PLACES.md#places-list) says. The second pass has no picture of it.
 - **Where the sizes come from:** Material's type scale and the app's 4, 8 and 16 dp spacing. The big number is twice Material's largest style (57 sp).
 - **Color:** everything outside a card uses the sky's text color at full strength. At 75% it would drop below 4.5:1 in rain by day, at twilight, and on snow and fog at night. Only text on glass may fade.
 - **Side margin:** 16 dp. The column is 600 dp wide at most and stays centered.
@@ -52,30 +54,43 @@ A low bell curve on a horizon line, as wide as the column and a fifth as tall, b
 | Part still to come | 2 dp, text color at 50% |
 | Part already gone | 3 dp, full strength |
 | Fill under the curve | 25% at the top, fading to nothing at the horizon |
-| Marker | 16 dp. A plain dot by day, the moon's phase at night. Always the text color |
+| Marker | 16 dp. A plain dot by day, in the same color as the part already gone. The moon's phase at night |
+| Space around the marker | The line stops 13 dp from the marker's center, on both sides |
 
 - By day it runs from sunrise to sunset, at night from sunset to sunrise.
 - The marker sits at the share of that time already gone, left to right. The background's light uses the same position.
-- **Times:** `titleMedium` at both ends, with "Sunrise" or "Sunset" under them in `labelMedium`.
+- **Times:** 16 over 24 sp at both ends, without AM or PM: "6:49". "Sunrise" or "Sunset" goes under them, 12 over 16 sp. Both at weight 400.
 - **Middle button:** a glass pill, 32 dp tall with a 48 dp touch area, `labelLarge`. It says UV by day, time left in the hour before sunset or sunrise, and moon phase at night. The pill and the curve open the same sheet: sun by day, moon at night.
 - With no sun times the whole block is left out.
 
-**The part already gone has color when it's clear or partly cloudy (Marco, 2026-12-27).** Orange by day (Apricot Orange `#F68C50`, the sunset's own Wada orange) and pale blue at night (Pale King's Blue `#A7D4E4`, which passes 3:1 on both night skies). The original had this. Every other sky keeps the text color. The orange is below 3:1 on a day sky, so the marker and the times stay in the text color and carry the meaning.
+**The part already gone has color when it's clear or partly cloudy (Marco, 2026-12-27).** Orange by day (Apricot Orange `#F68C50`, the sunset's own Wada orange) and pale blue at night (Pale King's Blue `#A7D4E4`, which passes 3:1 on both night skies). The original had this. Every other sky keeps the text color. The marker takes the same color (Marco, 2026-12-28: "Sun color should be same as in graph, so sun becomes orange"). The orange is below 3:1 on a day sky, so the marker's place is also given by the gap in the line, the times and what TalkBack reads.
+
+## Advice card
+
+The helpful text, on a [glass card](GLASS_AND_CARDS.md). Marco chose a card over plain text and a pill (2026-12-28), because the plain sentence looked "too plain".
+
+| Part | Value |
+| --- | --- |
+| Icon | 24 dp, 16 dp before the text. A hanger for clothes, an umbrella for rain |
+| Advice | 20 over 28 sp, weight 500 |
+| Reason | 14 over 20 sp, at 75% |
+
+It comes after an official warning and a full rain card, and before Hourly (proposed). [Recommendations](RECOMMENDATIONS.md) owns which advice shows. The sentences in the pictures are placeholders.
 
 ## Cards
 
 [Forecast](FORECAST.md#cards) sets which cards exist, their order and when one moves up. The [rain card](RAIN_CARD.md) has three sizes: hidden, one line below Hourly, and full with a graph at the top. Its graph uses thin lines for every kind of data.
 
-A summary never repeats a card. If a card already says it, the summary goes away, as in the rain picture.
+Advice never repeats a card. If a card already says it, the advice goes away.
 
 ## States
 
 | State | What the person sees |
 | --- | --- |
-| First load | The place name on a plain Material background. Nothing pretends to be a reading |
+| First load | The place name on a plain page, [white or black](DESIGN.md#shared-by-every-page). Nothing pretends to be a reading |
 | No forecast and no saved one | The place, one sentence and Try again |
-| Old forecast | The same screen. The last row says how old it is |
-| Feels-like is missing | Actual temperature becomes the big number, labeled "Current". Row 7 keeps the condition |
+| Old forecast | The same screen. How it says its age is [open](#open) |
+| Feels-like is missing | Actual temperature becomes the big number, labeled "Actual". The condition stays under it |
 | Another value is missing | Its row goes away and the gap closes |
 | Refresh | [Pull to refresh](PULL_TO_REFRESH.md) |
 
@@ -88,6 +103,8 @@ A summary never repeats a card. If a card already says it, the summary goes away
 
 ## Open
 
+- The setting that makes the actual temperature the big number. Marco wants it as an option, with feels-like as the default (2026-12-28). Its name and place in Settings aren't designed.
+- "Updated 12 min ago · {source}" at the bottom, 12 over 16 sp. The final design leaves it out. Keeping it is proposed, because it tells an old forecast from a new one.
 - How to open the moon by day and the sun at night. The original gave each its own button.
 - How much slower the sky scrolls than the page.
 
@@ -107,4 +124,4 @@ Each step is its own PR with a phone screenshot next to the picture.
 
 ## Sources
 
-Marco's Dec 17 hierarchy and Dec 26 header rule, his screenshots of the original and current app, the sizes in the current build (`Theme.kt` and `ForecastScreen.kt` at `b506e9c`), and Material's type scale.
+Marco's notes of Dec 28 on the second pass, his Dec 17 hierarchy and Dec 26 header rule, his screenshots of the original and current app, the sizes in the current build (`Theme.kt` and `ForecastScreen.kt` at `b506e9c`), and Material's type scale.

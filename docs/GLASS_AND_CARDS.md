@@ -45,7 +45,7 @@ During a sky change the tint, text and outline change with the sky, in the same 
 
 ## What's in a card
 
-1. **Title.** A sentence that says what will happen: "It will drop to 18° in the next 6 hours". Never a label like "Hourly". `titleMedium`. It wraps, it never cuts off.
+1. **Title.** A sentence that says what will happen: "It will drop to 18° in the next 6 hours". Never a label like "Hourly". `titleMedium`. It wraps, it never cuts off. An [advice card](FORECAST_SCREEN.md#advice-card)'s title is bigger, 20 over 28 sp at weight 500.
 2. **Reading or detail.** `titleMedium` for numbers, `bodyMedium` for a detail line, `labelMedium` for times.
 3. **Icon.** 24 dp, at the start, only when it helps tell cards apart.
 
@@ -69,7 +69,9 @@ TalkBack reads a card as one button: title, reading, detail.
 
 ## Off the sky
 
-Outlook and Settings have no sky, and they follow the phone's theme. Cards keep the same shape, padding and 1 dp outline. In Settings they are filled with `surfaceContainer` and outlined with `outlineVariant`. Outlook's page is plain white or black and its cards take three quiet colors from the weather, see [Outlook screen](OUTLOOK_SCREEN.md).
+Outlook, Places and Settings have no sky. **The page is white in light mode and black in dark mode, and only glass gets a tint (Marco, 2026-12-28).** The values are in [Design docs](DESIGN.md#shared-by-every-page).
+
+Cards keep the same shape, padding and 1 dp outline. They are filled with `surfaceContainer` and outlined with `outlineVariant`, in Settings and in Outlook's week card. Outlook's advice cards take three quiet colors from the weather instead, see [Outlook screen](OUTLOOK_SCREEN.md). A place's card is its sky.
 
 The [toolbar](TOOLBAR.md), sheets and messages are glass too, but content moves under them, so they need real blur. Their docs own those values.
 

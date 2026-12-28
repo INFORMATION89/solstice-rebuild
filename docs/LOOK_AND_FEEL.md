@@ -6,7 +6,7 @@ How Solstice looks and moves. Skeuomorphism lives in interaction, not in looks (
 
 | Topic | Decision |
 | --- | --- |
-| Color | Material You (wallpaper) color. Sky-blue seed when it's off. Sky colors only drive the atmosphere and what sits directly on it. |
+| Color | Material You (wallpaper) color. Sky-blue seed when it's off. Sky colors only drive the atmosphere and what sits directly on it. Plain pages are white or black and only glass gets a tint (Marco, 2026-12-28), see [Design docs](DESIGN.md#shared-by-every-page). |
 | Type | Google Sans Flex, the Material type scale, named hero styles. Font files need rights evidence before they ship. |
 | Interface icons | Material Symbols, one catalog, weight 500, fill only for on or selected. Rounded by default, with a setting for Rounded, Outlined or Sharp (2026-11-22). |
 | Weather icons | Material Symbols for now, static, no animated icons (2026-11-23). Moon phases are the one exception. Later option: a Solstice set built from Material Symbols' weather shapes with a two or three tone color layer. Check contrast on every sky. |
