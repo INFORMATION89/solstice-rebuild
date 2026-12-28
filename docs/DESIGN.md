@@ -26,6 +26,7 @@ Every part of the app has its page.
 - These pages don't start any work. A visible change still ships through an approved slice.
 - Change a value here first, then in code. Say where the new value comes from.
 - The pictures are mockups with sample data, not screenshots of the app. Where a picture and its page differ, the page wins.
+- Marco edits the mockups on a private canvas. Agents can't rely on it, and it also holds drafts he turned down, so build from the page and picture here. When he changes a mockup, update its page and picture in the same pull request before anyone builds it.
 - `references/options/` holds comparisons shown to Marco, including the ones he turned down. Never build from them. The page says which one was chosen.
 
 ## Where the parts are older
