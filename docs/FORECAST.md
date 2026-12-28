@@ -71,7 +71,7 @@ Cards are optional and reorderable. The default order is Alerts, Rain and snow, 
 Thresholds are tokens, tuned with real use (2026-11-23). Every card has a descriptive heading (2026-12-17).
 
 - **UV.** The UV card opens the sun sheet with UV first: today's index, a timeline of the next hours and what to do at the current level, following WHO guidance. At UV 8 and above (WHO "very high") the card and the sun button turn red, always with a word or icon too.
-- **What to wear.** Covers layers, footwear, rain and sun protection. Suggests sunscreen from the same UV rule. It is Solstice advice built on Meridian facts and never claims personal certainty.
+- **What to wear.** Covers layers, footwear, rain and sun protection. Suggests sunscreen from UV 3, where the WHO starts advising protection (2026-12-28). The UV card still appears from 6. It is Solstice advice built on Meridian facts and never claims personal certainty.
 
 ### The rain rule (2026-11-22)
 

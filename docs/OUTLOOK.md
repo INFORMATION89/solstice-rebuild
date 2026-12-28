@@ -4,19 +4,21 @@ Outlook replaces "This week" (2026-11-23). Marco confirmed the 2026-11-25 direct
 
 ## Layout
 
-A vertical sequence of cards joined by a line. The line shows continuity and that more follows below. Card styling, line treatment, type, spacing and references wait for Marco's visual references (open).
+A vertical sequence of cards joined by a line. The line shows continuity and that more follows below. How it looks is settled in [Outlook screen](OUTLOOK_SCREEN.md): advice on the line, then the week.
 
 ## Order of information
 
 1. **The next hours Forecast doesn't cover**, compact and with less detail.
-2. **The rest of the week:** a short summary for each day, plus extra cards for relevant weather developments.
+2. **The days ahead:** a card for each day that needs something, plain text for the weather in between, and the week's temperatures at the end (Marco, 2026-12-27).
 3. **Relevant developments**, significant and everyday, ranked by importance: storms, heavy precipitation, extreme heat, snow, temperature changes, clearing skies, wind changes.
 
-Daily summaries and event cards each add something different. Never repeat a fact across cards to fill the timeline. On a quiet week, keep the useful daily summaries and don't invent events.
+Cards and the text between them each add something different. Never repeat a fact across them to fill the timeline. On a quiet week, show the week and don't invent events.
 
 The earlier Nov 23 ideas (Up next, Best time to be outside, a 10-day list with picks only in the first five days, Changes ahead, Evenings for the sky, activity planning) are research material for which cards the timeline can hold. They are not separate sections.
 
 ## Context and recommendations
+
+How advice is chosen, ordered and timed is drafted in [Recommendations](RECOMMENDATIONS.md). Marco decided on 2026-12-27 that Outlook leads with what to do and the weather data comes second, and that advice comes both in advance and right before.
 
 - Outlook may explain what a change means when that helps someone decide.
 - Recommendations show up at useful preparation moments, not all the time.
@@ -51,9 +53,10 @@ The preparation system adapts to the person's real routine instead of assuming a
 
 - **Span:** Forecast covers the next 6 hours. Outlook starts right after them and runs 10 days.
 - **Event cards:** storms, heavy rain, heat, cold snaps, big temperature changes and clearing skies. Wind changes wait.
-- **Advice:** what to wear and umbrella notes, placed at the person's preparation time.
+- **Advice:** what to take, what to wear and when to go (2026-12-27), placed at the person's preparation time.
 - **Routine learning:** onboarding may ask when the day starts. Solstice then learns a start time for each weekday from morning weather checks. Settings › Outlook shows what it learned and lets the person correct, pause or reset it.
-- **Later:** calendar weather, evenings for the sky, activity planning.
+- **Calendar:** advice uses the phone's calendar in 1.0 (Marco, 2026-12-27), see [Calendar weather](#calendar-weather).
+- **Later:** evenings for the sky, activity planning.
 
 ## Calendar weather
 
@@ -63,12 +66,11 @@ Decided direction (2026-11-26, placed in Outlook on 2026-12-17): optional, read-
 - Use the phone's [Calendar Provider](https://developer.android.com/identity/providers/calendar-provider) only. No writes, email, account login, Microsoft Graph, Outlook SDK, OAuth or remote calendar connection. Outlook events appear only if they sync into Android's calendar.
 - Use the event's own location field. Only a confidently resolved physical place qualifies. Never guess from the title, organizer, current location or a meeting link. Match the event interval in its own time zone.
 - Turning it off, denying or revoking access leaves the rest of Solstice working. Calendar consent never turns on alerts, location tracking, telemetry, contribution or sync.
-- Proposal: read upcoming occurrences through `CalendarContract.Instances` in a bounded window, with only times, all-day status, zone and location (title only if displayed). Exclude descriptions, attendees, attachments and reminders. Send only the resolved location to the weather source. Keep titles and calendar IDs private.
-- Timing: the old release plan placed it after 1.0, as a 1.1 candidate. No rebuild version is committed.
+- Proposal: read upcoming occurrences through `CalendarContract.Instances` in a bounded window, with only times, all-day status, zone and location (title only if displayed). Exclude descriptions, attendees, attachments and reminders. Send the place text only to the [phone's address lookup](RECOMMENDATIONS.md#finding-the-address) (Marco, 2026-12-28), and only the resolved location to the weather source. Keep titles and calendar IDs private.
+- Timing: in 1.0 (Marco, 2026-12-27). It replaces the old release plan, which had it as a 1.1 candidate. How advice uses it is in [Recommendations](RECOMMENDATIONS.md#the-calendar).
 
 ## Open
 
-- Visual design, from Marco's references.
 - The exact line between what Forecast shows and what Outlook shows.
 - Single time or time range for the onboarding question, chosen through user research.
 - Learning signals, confidence thresholds, minimum samples, adaptation speed and guards against accidental or unusual opens.
@@ -76,6 +78,6 @@ Decided direction (2026-11-26, placed in Outlook on 2026-12-17): optional, read-
 - Lead time for clothing advice and how it changes with forecast confidence and routine.
 - How people inspect, edit, reset or pause learned routines.
 - How "relevant" and "meaningful change" are judged against local conditions, plus ties, missing UV or air quality, and late forecast reversals. Test a steady week, a clear weekend winner, equally poor days and a late reversal.
-- Calendar: placement and priority among timeline cards, whether events without a resolved place appear, which calendars count, confirming ambiguous venues, on-device versus external geocoding, retention, lock-screen redaction, and the tests for denial, revocation, recurring events, all-day dates, daylight saving, travel and offline.
+- Calendar: placement and priority among timeline cards, whether events without a resolved place appear, which calendars count, retention, lock-screen redaction, and the tests for denial, revocation, recurring events, all-day dates, daylight saving, travel and offline.
 
 Solstice owns ranking, advice and copy. Meridian supplies the weather evidence. Never manufacture certainty, treat missing readings as safe or promise an hourly window beyond reliable coverage.

@@ -1,89 +1,44 @@
-# Current handoff · 21 December 2026
+# Current handoff
 
-## Where things stand
+Updated 2026-12-27. Keep this to one page about now: replace old lines, don't add a log. Test results and history go on the pull request.
 
-- **Slice 01** (offline forecast, search, preview, save, reopen) is implemented for review in [PR #8](https://github.com/INFORMATION89/solstice-rebuild/pull/8) (forecast and Android foundation) and [PR #9](https://github.com/INFORMATION89/solstice-rebuild/pull/9) (search and places, stacked on #8). Review #8 first. The places branch is the evaluation build. Exact tested heads and results are on the PRs. Not merged, no release.
-- **Product decisions** from the original Solstice, its unmerged branches and Marco's Dec 17 and Dec 21 answers are consolidated into [PLAN](PLAN.md) and its parts. This replaces the separate decision register proposed in PR #10.
-- [Draft #1](https://github.com/INFORMATION89/solstice-rebuild/pull/1) is a feasibility spike, not product code.
-- The original Solstice repository is frozen for features. Its rebuild-preparation PR #26 merged on 2026-12-12 and #27 points readers here. Don't change it from this repository.
+## Where the work is
+
+| Branch | Holds | State |
+| --- | --- | --- |
+| `main` | Plans, designs, help pages. No app code | Current |
+| `codex/forecast-hierarchy`, [PR #16](https://github.com/INFORMATION89/solstice-rebuild/pull/16) | Offline Forecast, search, preview, Places. Contains [#8](https://github.com/INFORMATION89/solstice-rebuild/pull/8) and [#9](https://github.com/INFORMATION89/solstice-rebuild/pull/9) | Checks passed at `aeb1f5c`. This is the build to install |
+| `codex/pull-to-refresh`, [PR #17](https://github.com/INFORMATION89/solstice-rebuild/pull/17), on top of #16 | Pull to refresh sample in debug builds, plus the Dec 26 [doc edits](https://github.com/INFORMATION89/solstice-rebuild/commit/ada6934) | One Android test fails at `d6fd683` |
+| `codex/forecast-audit`, on Marco's computer only | Clock only when the time differs, summary above the hours, toolbar fit, phone test script | Not pushed |
+
+[#1](https://github.com/INFORMATION89/solstice-rebuild/pull/1) is an early trial, not product code.
 
 ## Next
 
-1. Marco tries the Slice 01 build on his phone: TalkBack, keyboard and gesture feel, text scaling, daylight and golden-hour sky.
-2. Then either refine the journey or qualify a bounded Meridian forecast adapter (roadmap R4).
-3. Settle the 1.0 scope with Marco (see [Releases and 1.0](RELEASE.md)).
+1. Find why `previewBackCancelAddReopenAndColdActivityLaunch` in `JourneyTest` times out on PR #17. Fix the cause. Don't raise the limit or skip the test.
+2. Push `codex/forecast-audit` and add it to PR #17.
+3. Marco tries that build on his phone: how the pull feels, TalkBack, 200% text, Spanish, and the skies in daylight.
+4. After his check and his word, merge #16, then #17. Close #8 and #9 only when he says so.
+5. Bring Forecast up to its design pages, in the order of [The build](FORECAST_SCREEN.md#build).
 
-## Open evidence
+## Where the app still differs from the design
 
-Physical-device behavior, rights for fonts, icons and other assets, dependency licenses, branch protections, a production Meridian Android artifact and provider terms, app signing and distribution. No live weather or release without qualification. PSC is optional.
+[DESIGN.md](DESIGN.md) wins on looks. Don't copy these from the code:
 
-## Forecast refinement · codex/forecast-hierarchy
+| In the build | In the design |
+| --- | --- |
+| Solid hourly card | [Glass that follows the sky](GLASS_AND_CARDS.md) |
+| Five skies | [17 skies](BACKGROUND.md) |
+| Fixed sun or moon on the path | [A path that follows the real times](FORECAST_SCREEN.md#sun-and-moon-path) |
+| Clock always shown, summary inside the hourly card | [Clock only when it differs, summary on its own](FORECAST_SCREEN.md#dont-regress). Fixed on `codex/forecast-audit` |
+| Two buttons, with Search on Forecast | [One toolbar, Search only on Places](TOOLBAR.md) |
 
-Owner authorized development after the 17 December Forecast review (product decisions PR #10).
-Start with the offline hierarchy and atmosphere. Check Tijuana for feels-like first,
-São Paulo for the actual fallback, Tokyo for night contrast and compact widths for
-hourly overflow. Keep the curve decorative until snapshots supply solar events.
-No live data, permissions, new sheets or motion in this pass. Device review pending.
+## When `main` goes into a code branch
 
-Local self-review passed with Gradle offline tasks testDebugUnitTest, assembleDebug,
-assembleDebugAndroidTest, connectedDebugAndroidTest and lintDebug (8 JVM and 5
-API 37 emulator tests, 0 lint errors, 5 version warnings). Inspected the daytime
-Pixel 6 preview. Night, large text, compact layouts and physical-device checks
-remain open. Revert this refinement commit to restore the Places branch layout.
+Expect conflicts in `README.md`, this page and, on `codex/pull-to-refresh`, `wiki/The-forecast.md`. Take the version from `main`, then update the lines your change made untrue. Keep the branch's edits in every other doc.
 
-Atmosphere follow-up uses cached brushes and a small deterministic noise tile over
-the existing sky roles. Static phase compositions keep fixture behavior reproducible
-without a per-frame animation or an invented sunrise time. Check compact and
-large-text previews, night contrast and normal daytime rendering before acceptance.
+## Not proven yet
 
-Follow-up self-review on API 37 covered daytime Tijuana, visiting Tokyo at night
-in light mode and compact 900×1700 px with 150% text. Scrolled to the sixth
-hour and full summary. Night and twilight cards use the darker Material surface
-pair. Offline assembleDebug, testDebugUnitTest, connectedDebugAndroidTest and
-lintDebug passed. Physical display, TalkBack and performance still need review.
-Revert the sky follow-up independently to return to 1d45d25.
-
-## Place time · Forecast
-
-Use the forecast validity instant to compare the selected place and the phone.
-Preserve fractional offsets and omit a zero difference. Keep Visiting exclusive
-to unsaved previews. The fixtures represent different instants, so defer simultaneous
-search and Places clocks until there is a shared reference time. No location access.
-
-Offline assembleDebug, testDebugUnitTest, connectedDebugAndroidTest and lintDebug
-passed on API 37 after one unchanged rerun. The first journey timed out at the
-Paris, Texas Visiting assertion. Manual search and preview showed the correct
-region and +2 h. Root cause unconfirmed. Watch for recurrence before merge.
-No physical phone acceptance. Revert this change to restore the prior header.
-
-## Layout audit follow-up
-Use 16 dp content margins and card padding, 8 dp between related items and 4 dp
-inside close groups. Each section owns a single gap. Hourly readings share the
-available width with intrinsic overflow for enlarged labels. Prefer the Material
-container and content pair to a fixed translucent card tint. Keep the atmospheric
-art separate from layout tokens. Review 320 dp, maximum text and a short IME window.
-
-Verified on API 37. All six hours fit at 320 dp with default text. At 200% text
-the English home actions fit one row, and both Paris results were accessible
-by scrolling beside the keyboard at 640×320 dp. Larger text can still require
-scrolling. The toolbar drops decorative icons on narrow windows with enlarged
-text. The separate time group wraps below the region. Physical phone, TalkBack,
-Spanish layout and other keyboards remain unverified in this pass.
-Offline assembleDebug, testDebugUnitTest (11), connectedDebugAndroidTest (5)
-and lintDebug passed. Revert this layout commit to restore 844941e.
-
-## Spanish and accessibility follow-up
-
-API 37 emulator, 320 dp, es-MX. Observed all six hourly labels at default
-scale, local time at 200% and Tab/Enter opening search. Fixed the truncated
-“Ciudad o país” placeholder by falling back to the localized search label
-when the full hint exceeds the field. Verified “Buscar” with the IME open
-at 200%. Android's accessibility tree included feels-like, actual, high/low
-and hourly conditions. Added a localized range description assertion.
-
-Only LatinIME was installed. No physical device or TalkBack service was
-available. Check spoken order, gesture navigation and a second keyboard on
-a phone before acceptance. Emulator System UI stalled under heavy host load,
-so these checks provide no performance evidence.
-
-Offline assembleDebug, testDebugUnitTest (11), connectedDebugAndroidTest (5) and lintDebug passed with one worker. Lint reported five tooling and dependency warnings. Revert this follow-up to restore 60e3fff.
+- TalkBack, a second keyboard and performance are untested on a real phone.
+- Rights for fonts, icons and sample assets, and the dependency licenses, need a check before release.
+- Live weather waits for Meridian's Android package and its source terms. [Releases and 1.0](RELEASE.md) has the full list.
