@@ -14,7 +14,8 @@ import io.github.information89.solstice.R
 import io.github.information89.solstice.weather.Phase
 
 object Layout {
-    val maxWidth = 600.dp
+    val readingMaxWidth = 600.dp
+    val searchSheetSideBySideMinWidth = 600.dp
     val compactHeight = 480.dp
     val gutter = 16.dp
     val group = 16.dp

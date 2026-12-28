@@ -42,7 +42,7 @@ fun PlacesSheet(state: PlacesState, model: PlacesViewModel) {
     val density = LocalDensity.current
     val compact = with(density) { window.height.toDp() < Layout.compactHeight }
     // Share the space above the IME horizontally when a short window is wide enough.
-    val sideBySide = search && compact && with(density) { window.width.toDp() >= Layout.maxWidth }
+    val sideBySide = search && compact && with(density) { window.width.toDp() >= Layout.searchSheetSideBySideMinWidth }
     ModalBottomSheet(
         onDismissRequest = model::back,
         sheetState = sheet,

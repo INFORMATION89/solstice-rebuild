@@ -11,7 +11,7 @@ The backspace symbol in the search field clears what you typed, and the x beside
 
 ## Preview a place
 
-A preview shows the full forecast for that place. It says **Visiting** at the top if the place isn't on your list yet. Your home place doesn't change.
+A preview shows the full forecast for that place. It says **Visiting** at the top if the place isn't on your list yet. If the time there differs from your phone's, it also shows the place's clock and the difference. Your home place doesn't change.
 
 - **Add** saves the place to your list. If it's already saved, the button says **Open**.
 - **Cancel**, or the phone's Back gesture, takes you back to your search with the text you typed still there.

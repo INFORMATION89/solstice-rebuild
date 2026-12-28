@@ -38,6 +38,7 @@ fun ForecastScreen(
     place: Place,
     forecast: Forecast?,
     visiting: Boolean = false,
+    deviceZone: ZoneId = ZoneId.systemDefault(),
     toolbar: @Composable () -> Unit = {},
 ) {
     val phase = forecast?.takeIf { it.valid != null }?.phase
@@ -61,9 +62,9 @@ fun ForecastScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             val label = if (forecast?.freshness == Freshness.Stale) R.string.stale else R.string.sample
-            Text(stringResource(label), Modifier.padding(vertical = Layout.space), style = MaterialTheme.typography.labelLarge)
+            Text(stringResource(label), Modifier.padding(top = Layout.space), style = MaterialTheme.typography.labelLarge)
             key(place.id) {
-                ForecastBody(place, forecast, visiting, Modifier.weight(1f))
+                ForecastBody(place, forecast, visiting, deviceZone, Modifier.weight(1f))
             }
             toolbar()
         }
@@ -71,49 +72,45 @@ fun ForecastScreen(
 }
 
 @Composable
-private fun ForecastBody(place: Place, forecast: Forecast?, visiting: Boolean, modifier: Modifier) {
+private fun ForecastBody(
+    place: Place,
+    forecast: Forecast?,
+    visiting: Boolean,
+    deviceZone: ZoneId,
+    modifier: Modifier,
+) {
     val format = formatting()
     val type = MaterialTheme.typography
     Column(
-        modifier.widthIn(max = Layout.maxWidth).fillMaxWidth().verticalScroll(rememberScrollState())
-            .padding(horizontal = Layout.gutter, vertical = Layout.space),
+        modifier.widthIn(max = Layout.readingMaxWidth).fillMaxWidth().verticalScroll(rememberScrollState())
+            .padding(start = Layout.gutter, end = Layout.gutter, top = Layout.group, bottom = Layout.space),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         val time = forecast?.valid
-        val offset = time?.let {
-            format.signedOffset(visitOffsetMinutes(it, place.zone, ZoneId.systemDefault()))
+        val clock = time?.let { instant ->
+            format.signedOffset(visitOffsetMinutes(instant, place.zone, deviceZone))?.let { offset ->
+                stringResource(R.string.visit_time, format.time(instant, place.zone), offset)
+            }
         }
-        val showClock = visiting || offset != null
-        if (showClock) {
+        if (visiting || clock != null) {
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(Layout.space, Alignment.CenterHorizontally),
                 itemVerticalAlignment = Alignment.CenterVertically,
             ) {
                 if (visiting) Text(stringResource(R.string.visiting), style = type.titleMedium)
-                if (time != null) {
-                    val clock = format.time(time, place.zone)
-                    Text(if (offset == null) clock else stringResource(R.string.visit_time, clock, offset),
-                        style = type.titleMedium, textAlign = TextAlign.Center)
-                }
+                clock?.let { Text(it, style = type.titleMedium, textAlign = TextAlign.Center) }
             }
             Spacer(Modifier.height(Layout.space))
         }
         Text(place.name, Modifier.semantics { heading() }, style = type.headlineLarge, textAlign = TextAlign.Center)
+        val region = place.region.takeUnless { it.isBlank() || it.equals(place.name, ignoreCase = true) }
+        region?.let {
+            Spacer(Modifier.height(Layout.tight))
+            Text(it, textAlign = TextAlign.Center, style = type.bodyLarge)
+        }
         if (forecast == null || time == null) {
-            Text(place.region)
             Text(stringResource(R.string.unavailable), Modifier.padding(Layout.section), textAlign = TextAlign.Center)
             return@Column
-        }
-        val region = place.region.takeUnless { it.isBlank() || it.equals(place.name, ignoreCase = true) }
-        if (!showClock || region != null) {
-            Spacer(Modifier.height(Layout.tight))
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(Layout.space, Alignment.CenterHorizontally)) {
-                region?.let { Text(it, textAlign = TextAlign.Center, style = type.bodyLarge) }
-                if (!showClock) {
-                    Text(stringResource(R.string.place_time, format.time(time, place.zone)),
-                        textAlign = TextAlign.Center, style = type.bodyLarge)
-                }
-            }
         }
         Spacer(Modifier.height(Layout.group))
         TemperatureHero(forecast, format)
@@ -132,8 +129,15 @@ private fun ForecastBody(place: Place, forecast: Forecast?, visiting: Boolean, m
             Spacer(Modifier.height(Layout.group))
             SkyPath(phase)
         }
-        Spacer(Modifier.height(Layout.group))
-        Hourly(forecast, format)
+        forecast.outlook?.summaryLabel?.let {
+            Spacer(Modifier.height(Layout.group))
+            Text(stringResource(it), style = type.bodyLarge, textAlign = TextAlign.Center)
+        }
+        val hours = forecast.upcoming()
+        if (hours.isNotEmpty()) {
+            Spacer(Modifier.height(Layout.group))
+            Hourly(hours, forecast.place.zone, forecast.phase, format)
+        }
     }
 }
 
@@ -210,12 +214,10 @@ private fun SkyCurve(height: Dp, ink: Color, night: Boolean) {
 }
 
 @Composable
-private fun Hourly(forecast: Forecast, format: Formatting) {
-    val hours = forecast.upcoming()
+private fun Hourly(hours: List<Hour>, zone: ZoneId, phase: Phase?, format: Formatting) {
     val type = MaterialTheme.typography
-    if (hours.isEmpty() && forecast.outlook == null) return
     val colors = MaterialTheme.colorScheme
-    val night = forecast.phase == Phase.Night || forecast.phase == Phase.Twilight
+    val night = phase == Phase.Night || phase == Phase.Twilight
     val invert = night && colors.surface.luminance() > colors.inverseSurface.luminance()
     val container = if (invert) colors.inverseSurface else colors.surfaceContainerHigh
     Surface(
@@ -225,38 +227,32 @@ private fun Hourly(forecast: Forecast, format: Formatting) {
     ) {
         Column(Modifier.fillMaxWidth().padding(Layout.cardInset),
             verticalArrangement = Arrangement.spacedBy(Layout.space)) {
-            if (hours.isNotEmpty()) {
-                Text(stringResource(R.string.next), Modifier.semantics { heading() },
-                    style = type.titleMedium)
-                BoxWithConstraints(Modifier.fillMaxWidth()) {
-                    // Round each share down to a whole pixel so the last reading fits.
-                    val share = with(LocalDensity.current) {
-                        val gaps = Layout.tight.roundToPx() * (hours.size - 1)
-                        ((constraints.maxWidth - gaps).coerceAtLeast(0) / hours.size).toDp()
-                    }
-                    val width = maxWidth
-                    Row(Modifier.horizontalScroll(rememberScrollState()).widthIn(min = width),
-                        horizontalArrangement = Arrangement.spacedBy(Layout.tight, Alignment.CenterHorizontally)) {
-                        hours.forEach { hour ->
-                            Column(Modifier.widthIn(min = share)
-                                .semantics(mergeDescendants = true) {},
-                                horizontalAlignment = Alignment.CenterHorizontally,
-                                verticalArrangement = Arrangement.spacedBy(Layout.tight)) {
-                                Text(hour.temperatureC?.let { stringResource(R.string.temperature, format.degrees(it)) }
-                                    ?: stringResource(R.string.missing), style = type.titleMedium)
-                                val condition = hour.condition
-                                if (condition != null) {
-                                    Icon(painterResource(condition.icon), stringResource(condition.label), Modifier.size(Layout.symbol))
-                                } else Spacer(Modifier.size(Layout.symbol))
-                                Text(format.time(hour.time, forecast.place.zone, compact = true), style = type.labelMedium)
-                            }
+            Text(stringResource(R.string.next), Modifier.semantics { heading() },
+                style = type.titleMedium)
+            BoxWithConstraints(Modifier.fillMaxWidth()) {
+                // Round each share down to a whole pixel so the last reading fits.
+                val share = with(LocalDensity.current) {
+                    val gaps = Layout.tight.roundToPx() * (hours.size - 1)
+                    ((constraints.maxWidth - gaps).coerceAtLeast(0) / hours.size).toDp()
+                }
+                val width = maxWidth
+                Row(Modifier.horizontalScroll(rememberScrollState()).widthIn(min = width),
+                    horizontalArrangement = Arrangement.spacedBy(Layout.tight, Alignment.CenterHorizontally)) {
+                    hours.forEach { hour ->
+                        Column(Modifier.widthIn(min = share)
+                            .semantics(mergeDescendants = true) {},
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(Layout.tight)) {
+                            Text(hour.temperatureC?.let { stringResource(R.string.temperature, format.degrees(it)) }
+                                ?: stringResource(R.string.missing), style = type.titleMedium)
+                            val condition = hour.condition
+                            if (condition != null) {
+                                Icon(painterResource(condition.icon), stringResource(condition.label), Modifier.size(Layout.symbol))
+                            } else Spacer(Modifier.size(Layout.symbol))
+                            Text(format.time(hour.time, zone, compact = true), style = type.labelMedium)
                         }
                     }
                 }
-            }
-            forecast.outlook?.let {
-                HorizontalDivider()
-                Text(stringResource(it.label), style = type.bodyLarge)
             }
         }
     }
@@ -278,9 +274,9 @@ private val Condition.icon get() = when (this) {
     Condition.Rain -> R.drawable.ic_rainy
 }
 
-private val Outlook.label get() = when (this) {
+private val Outlook.summaryLabel get() = when (this) {
     Outlook.Cooling -> R.string.cooling
     Outlook.Showers -> R.string.showers
-    Outlook.Steady -> R.string.steady
+    Outlook.Steady -> null
     Outlook.Warming -> R.string.warming
 }
