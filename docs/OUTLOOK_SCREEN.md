@@ -2,14 +2,14 @@
 
 Status: fourth version, 2026-12-28, **pending until Marco passes it**. He picked the layout ("A: line, then the week") and the card colors ("A, soft areas") on Dec 27, and asked for fixes on Dec 28. Lines marked proposed wait for him. Nothing here is built. [Outlook](OUTLOOK.md) owns what the page is for and [Recommendations](RECOMMENDATIONS.md) owns which advice shows. This page owns how it looks and moves.
 
-Outlook tells you what to do about the days ahead, then shows the week. Advice sits on a line that runs down the page. The week's temperatures close it.
+Outlook tells you what to do about the days ahead, then shows the week. A line beside the text leads from one card to the next. The week's temperatures close it.
 
 Pictures: [Outlook in light and dark mode](references/outlook.jpg), [a quiet week and advice from the calendar](references/outlook-states.jpg), and [the card colors for every weather](references/outlook-card-colors.jpg). The weather and sentences in them are samples.
 
 ## Don't regress
 
 - Action first, data second. A card's title says what to do.
-- The line stays. It joins every card down to the week.
+- The line stays, but only between the cards. It never enters a card or touches one (Marco, 2026-12-28).
 - A card only for a day that needs something. The pills cover the rest.
 - Plain white page in light mode, plain black in dark mode, [like every page without a sky](DESIGN.md#shared-by-every-page). No sky, no grain.
 - The line is quieter than the advice. It was 4 dp in full ink, and it was the first thing you saw.
@@ -120,9 +120,10 @@ Sunscreen, wind and the others get theirs when their rules are settled.
 
 ## The line
 
-- It starts under the first card's icon and stops at the next one, so each icon is a stop on it. It leaves 4 dp free above and below an icon.
-- It passes over the card's edge without a dot or a break.
-- It ends at the top of the week card.
+- It runs in the gaps, beside the text, and lines up with the center of the icons.
+- It stops 4 dp before a card and starts again 4 dp after it, with round ends. Nothing is drawn inside a card.
+- The last piece ends 4 dp above the week card.
+- Two cards with no text between them have no line, only the 8 dp gap (proposed).
 - It's decoration. It never carries a meaning the text doesn't.
 
 ## Text beside the line
@@ -170,7 +171,7 @@ Sheets follow [Sheets](SHEETS_AND_MOON.md), with theme glass, because this page 
 
 ## Movement
 
-- The first time the page opens, the line draws itself down and each card comes in as it arrives.
+- The first time the page opens, each piece of the line draws itself down and the next card comes in as it arrives.
 - When a new forecast changes the order, cards slide to their new place and the line stretches with them. Nothing moves while a finger is on the screen.
 - A card grows into its sheet when it opens.
 - Springs come from the shared [motion tokens](LOOK_AND_FEEL.md). **Reduce Motion:** no entrance, and cards fade to their new place.
@@ -213,6 +214,7 @@ Still to agree before step 3, in OUTLOOK.md: what counts as a big temperature ch
 
 ## Turned down
 
+- The line running through the cards, from icon to icon (Dec 28: "don't like lines bleeding into the cards").
 - A thick line in full ink, bold numbers in every sentence, and a title bigger than on the other pages (Dec 28).
 - Cards with a colored circle, or filled with a sky.
 - A plain first version with a card for every day and one blue tint.

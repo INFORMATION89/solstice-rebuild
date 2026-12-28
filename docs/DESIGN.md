@@ -31,6 +31,8 @@ Every part of the app has its page.
 - Marco edits the mockups on a private canvas. Agents can't rely on it, and it also holds drafts he turned down, so build from the page and picture here. When he changes a mockup, update its page and picture in the same pull request before anyone builds it.
 - `references/options/` holds comparisons shown to Marco, including the ones he turned down. Never build from them. The page says which one was chosen.
 
+Design and behavior work from the original app that may come back is listed in [Work from the original](ORIGINAL_WORK.md). Marco goes through it piece by piece.
+
 ## What Marco has passed
 
 | Design | State on 2026-12-28 |
