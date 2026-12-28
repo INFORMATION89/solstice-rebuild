@@ -122,11 +122,11 @@ Five days comes from the Nov 23 idea of giving picks only in the first five days
 ## The glass tint
 
 - Each card is the same [glass](GLASS_AND_CARDS.md) with no grain, stars or moving light.
-- One flat color from that condition's [sky](BACKGROUND.md), mixed into the page at 25%, half as strong as the alert tint. Never the whole sky, which Marco turned down.
-- Tonight's card uses the night color.
+- Three quiet colors from one Wada combination for each weather, mixed as soft areas (Marco, Dec 27). The table is in [Outlook screen](OUTLOOK_SCREEN.md#card-colors). Never the whole sky, which he turned down.
+- Tonight's card uses the night colors.
 - A severe or extreme warning keeps its [orange or red](ALERTS_AND_MESSAGES.md), because safety comes before the condition.
 - The condition is always written too, and text stays at 4.5:1.
-- On a plain page there's nothing to see through, so the glass reads as a soft flat tint with a thin outline. In dark mode it uses the night version of that condition's sky.
+- On a plain page there's nothing to see through, so the glass reads as a soft tint with a thin outline.
 
 ## Open
 

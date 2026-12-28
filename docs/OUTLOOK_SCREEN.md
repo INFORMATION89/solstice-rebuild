@@ -1,10 +1,10 @@
 # Outlook screen
 
-Status: 2026-12-27, third version. **Marco picked this layout** ("A: line, then the week"). Lines marked proposed wait for him. Nothing here is built. [Outlook](OUTLOOK.md) owns what the page is for and [Recommendations](RECOMMENDATIONS.md) owns which advice shows. This page owns how it looks and moves.
+Status: 2026-12-27, third version. **Marco picked this layout** ("A: line, then the week") **and these card colors** ("A, soft areas"). Lines marked proposed wait for him. Nothing here is built. [Outlook](OUTLOOK.md) owns what the page is for and [Recommendations](RECOMMENDATIONS.md) owns which advice shows. This page owns how it looks and moves.
 
 Outlook tells you what to do about the days ahead, then shows the week. Advice sits on a line that runs down the page. The week's temperatures close it.
 
-Pictures: [Outlook in light and dark mode](references/outlook.jpg), and [a quiet week and advice from the calendar](references/outlook-states.jpg). The weather and sentences in them are samples.
+Pictures: [Outlook in light and dark mode](references/outlook.jpg), [a quiet week and advice from the calendar](references/outlook-states.jpg), and [the card colors for every weather](references/outlook-card-colors.jpg). The weather and sentences in them are samples.
 
 ## Don't regress
 
@@ -12,7 +12,8 @@ Pictures: [Outlook in light and dark mode](references/outlook.jpg), and [a quiet
 - The line stays. It joins every card down to the week.
 - A card only for a day that needs something. The pills cover the rest.
 - Plain white page in light mode, plain black in dark mode. No sky, no grain.
-- The condition tints the card, at 25%. No stronger, no colored circles.
+- The condition tints the card with three colors from one Wada combination, mixed as soft areas, see [Card colors](#card-colors). No stronger, no colored circles.
+- Never a straight fade, corner to corner or top to bottom, and never violet into blue. Marco turned both down for looking like AI design.
 - A card's icon is what to take, wear or do, never the weather.
 - Weather icons only show under the pills, once for each stretch of the same weather.
 - The pills stand upright and go from orange to blue.
@@ -59,7 +60,7 @@ Letters are Google Sans Flex, like the rest of the app.
 | Part | Value |
 | --- | --- |
 | Shape | 28 dp corners, 16 dp inside, 1 dp outline: white at 25% on black, ink at 12% on white |
-| Fill | The page color with 25% of that condition's [sky](BACKGROUND.md) side color. Dark mode uses the night sky of the same condition |
+| Fill | Three quiet colors for that weather, see [Card colors](#card-colors) |
 | Icon | 24 dp, ink color, at the top left |
 | When | 14 over 20 sp, weight 500, quieter text: "Tonight", "Monday" |
 | What to do | 24 over 32 sp, weight 500, two lines at most |
@@ -71,7 +72,39 @@ Letters are Google Sans Flex, like the rest of the app.
 - **No data row.** The numbers that matter are already in the sentence. The rest is under the pills or a tap away.
 - **Too far to be sure:** no card. It goes beside the line as "may", like Friday's storm in the picture.
 - **An official warning** keeps its [own look](ALERTS_AND_MESSAGES.md) and comes first on the line.
-- Text is at least 5.4:1 on every light tint and 9.5:1 on every dark one, calculated for all the skies.
+
+### Card colors
+
+Every card mixes three swatches of one combination from Sanzo Wada's *A Dictionary of Color Combinations*. The first fills the card. The other two sit over it as soft areas.
+
+| Weather | Wada | Fills the card | Second | Third | Areas |
+| --- | --- | --- | --- | --- | --- |
+| Clear | 294 | Salvia Blue `#97ACC8` | Sulpher Yellow `#F5ECC2` | Cream Yellow `#FDBF68` | High |
+| Partly cloudy | 321 | Salvia Blue `#97ACC8` | Sulpher Yellow `#F5ECC2` | Light Brown Drab `#B59392` | High |
+| Clear night | 126 | Deep Lyons Blue `#1C4286` | Ivory Buff `#EBD3A2` | Yellow Ocher `#E2B540` | Low |
+| Partly cloudy night | 199 | Deep Lyons Blue `#1C4286` | Light Brownish Olive `#806E4B` | Ochre Red `#AB544D` | Low |
+| Cloudy | 139 | Neutral Gray `#B6BFC1` | Salvia Blue `#97ACC8` | Deep Indigo `#051230` | Wide |
+| Rain | 279 | Dark Tyrian Blue `#12354E` | Ecru `#C2AE93` | Vinaceous Cinnamon `#EEA78C` | High |
+| Storm | 245 | Slate Color `#34454C` | Oil Green `#819238` | Dark Tyrian Blue `#12354E` | Wide |
+| Snow | 330 | Nile Blue `#BCE4E5` | Olive Buff `#C1C494` | Salvia Blue `#97ACC8` | Wide |
+| Fog | 303 | Neutral Gray `#B6BFC1` | Naples Yellow `#FBE6A0` | Deep Slate Olive `#253122` | Wide |
+
+**How strong.** Each swatch is mixed 25% into the page color. On the black page, swatches darker than L* 35 are mixed 50%, because at 25% they disappear. Both are steps the skies use. The swatches are opaque once mixed, so nothing depends on what's behind the card.
+
+**Where the areas sit.** They show where the light is in that weather. Positions and sizes are quarters of the card.
+
+| Areas | Second: center, radius | Third: center, radius | Why |
+| --- | --- | --- | --- |
+| High | 75%, 0%. 75% by 125% | 100%, 0%. 50% by 100% | The sun, or the break in the clouds after rain |
+| Low | 100%, 100%. 100% by 125% | 100%, 100%. 50% by 75% | Light near the horizon at night |
+| Wide | 50%, 0%. 75% by 125% | 100%, 100%. 50% by 100% | An even sky, light above and heavier below |
+
+- Centers are x then y, from the top left. A radius is a share of the card's width, then of its height.
+- Each area fades from its center as `(1 - d²)²`, the same curve as the [sky](BACKGROUND.md#layers-bottom-to-top). It reaches zero with no visible edge.
+- Cloudy, rain, storm, snow and fog use the same colors day and night.
+- Nothing in the card moves, and there is no grain.
+- **Contrast,** calculated across the whole card in every weather: the quieter text is at least 4.7:1 on white and 6.1:1 on black.
+- Right to left, the areas flip with the card.
 
 ### Card icons
 
@@ -102,12 +135,12 @@ Sunscreen, wind and the others get theirs when their rules are settled.
 
 | Part | Value | Where it comes from |
 | --- | --- | --- |
-| Fill | The page color with 25% of the theme's `surfaceContainer` | Same quarter as the tints |
+| Fill | The page color with 25% of the theme's `surfaceContainer` | Same quarter as the cards. It stays plain so the pills stand out |
 | Days | Seven, today first, in equal columns | Marco's old page |
 | High | 16 over 24 sp, weight 500 | |
 | Pill | 22 dp wide, fully round | Measured on the old page |
 | Pill area | 112 dp tall, from the week's lowest low to its highest high | 8 dp grid |
-| Pill color | [Apricot Orange to Pale King's Blue](BACKGROUND.md), by temperature on the same scale | The sun path's day and night colors |
+| Pill color | Orange `#F37420` to Salvia Blue `#97ACC8`, by temperature on the same scale | Both from Wada 272, picked by eye as the pair closest to the old page |
 | Low | 14 over 20 sp, quieter text | |
 | Weather icon | 24 dp, once for each stretch, centered under it | |
 | Stretch line | 4 dp, outline color, on both sides of the icon when a stretch has two days or more | Same as the main line |
@@ -183,6 +216,10 @@ Still to agree before step 3, in OUTLOOK.md: what counts as a big temperature ch
 - A plain first version with a card for every day and one blue tint.
 - A page with the pills but no line.
 - The whole week on the line, with flat pills. Nothing showed twice, but advice and data mixed.
+- One flat tint a card: "it's too plain".
+- Two colors blended corner to corner, violet to blue: "Subtler so it doesn't look too much like ai design".
+- One color fading down the card: "Not too to bottom gradient, mix three colors from wada, now it looks even more like ai".
+- The three colors as flat shapes with clean edges, drawn next to the soft areas. Marco picked the soft areas.
 
 ## Sources
 

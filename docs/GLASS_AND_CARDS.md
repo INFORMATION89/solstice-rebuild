@@ -69,7 +69,7 @@ TalkBack reads a card as one button: title, reading, detail.
 
 ## Off the sky
 
-Outlook and Settings have no sky, and they follow the phone's theme. Cards keep the same shape, padding and 1 dp outline. In Settings they are filled with `surfaceContainer` and outlined with `outlineVariant`. Outlook's page is plain white or black and its cards take a light tint from the weather, see [Outlook screen](OUTLOOK_SCREEN.md).
+Outlook and Settings have no sky, and they follow the phone's theme. Cards keep the same shape, padding and 1 dp outline. In Settings they are filled with `surfaceContainer` and outlined with `outlineVariant`. Outlook's page is plain white or black and its cards take three quiet colors from the weather, see [Outlook screen](OUTLOOK_SCREEN.md).
 
 The [toolbar](TOOLBAR.md), sheets and messages are glass too, but content moves under them, so they need real blur. Their docs own those values.
 
