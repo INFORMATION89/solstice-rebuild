@@ -13,7 +13,7 @@ From top to bottom:
 - **High and low.** Today's highest temperature (↑) and lowest (↓).
 - **Sky path.** A low curve with a sun by day or a moon by night. In this build it's a drawing and doesn't follow the real sunrise and sunset.
 
-The background follows the time of day in the sample: sunrise, day, sunset, twilight or night.
+The background follows both the time of day and the weather in the sample. A clear or partly cloudy sky goes through sunrise, day, sunset, twilight and night. Cloudy, rain, storm, snow and fog each have a day sky and a night sky. A soft light sits where the sun is, and a clear night has stars.
 
 If there's no feels-like value, the large number is the actual temperature and says **Current** above it. If both are missing, it says **Unavailable**.
 

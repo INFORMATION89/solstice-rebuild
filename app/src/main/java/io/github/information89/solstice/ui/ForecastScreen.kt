@@ -8,6 +8,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalView
@@ -41,11 +42,11 @@ fun ForecastScreen(
     deviceZone: ZoneId = ZoneId.systemDefault(),
     toolbar: @Composable () -> Unit = {},
 ) {
-    val phase = forecast?.takeIf { it.valid != null }?.phase
-    val sky = phase?.let(skies::get)
+    val sky = remember(forecast) { forecast?.let(::resolveSky) }
+    val skyImage = remember { SkyImage() }
     val colors = MaterialTheme.colorScheme
     val background = if (sky != null) {
-        Modifier.forecastSky(sky, phase, forecast.condition)
+        Modifier.forecastSky(sky, skyImage)
     } else Modifier.background(colors.surface)
     val view = LocalView.current
     val activity = LocalActivity.current
@@ -64,7 +65,8 @@ fun ForecastScreen(
             val label = if (forecast?.freshness == Freshness.Stale) R.string.stale else R.string.sample
             Text(stringResource(label), Modifier.padding(top = Layout.sampleGap), style = MaterialTheme.typography.labelLarge)
             key(place.id) {
-                ForecastBody(place, forecast, visiting, deviceZone, Modifier.weight(1f))
+                val lightText = sky != null && sky.foreground.luminance() > .5f
+                ForecastBody(place, forecast, visiting, deviceZone, lightText, Modifier.weight(1f))
             }
             toolbar()
         }
@@ -77,6 +79,7 @@ private fun ForecastBody(
     forecast: Forecast?,
     visiting: Boolean,
     deviceZone: ZoneId,
+    lightText: Boolean,
     modifier: Modifier,
 ) {
     val format = formatting()
@@ -126,9 +129,9 @@ private fun ForecastBody(
                 Text(stringResource(R.string.daily_low, low), style = type.bodyLarge)
             }
         }
-        forecast.phase?.let { phase ->
+        forecast.sun?.let { sun ->
             Spacer(Modifier.height(Layout.pathGap))
-            SkyPath(phase)
+            SkyPath(night = !sun.day)
         }
         forecast.outlook?.summaryLabel?.let {
             Spacer(Modifier.height(Layout.summaryGap))
@@ -137,7 +140,7 @@ private fun ForecastBody(
         val hours = forecast.upcoming()
         if (hours.isNotEmpty()) {
             Spacer(Modifier.height(Layout.cardsGap))
-            Hourly(hours, forecast.place.zone, forecast.phase, format)
+            Hourly(hours, forecast.place.zone, lightText, format)
         }
     }
 }
@@ -180,9 +183,8 @@ private fun TemperatureHero(forecast: Forecast, format: Formatting) {
 }
 
 @Composable
-private fun SkyPath(phase: Phase) {
+private fun SkyPath(night: Boolean) {
     val ink = LocalContentColor.current
-    val night = phase == Phase.Night || phase == Phase.Twilight
     // A low 5:1 silhouette. Bound the height independently on wide windows.
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         val height = (maxWidth / Layout.pathAspect).coerceIn(Layout.orbitMin, Layout.orbitMax)
@@ -215,11 +217,10 @@ private fun SkyCurve(height: Dp, ink: Color, night: Boolean) {
 }
 
 @Composable
-private fun Hourly(hours: List<Hour>, zone: ZoneId, phase: Phase?, format: Formatting) {
+private fun Hourly(hours: List<Hour>, zone: ZoneId, lightText: Boolean, format: Formatting) {
     val type = MaterialTheme.typography
     val colors = MaterialTheme.colorScheme
-    val night = phase == Phase.Night || phase == Phase.Twilight
-    val invert = night && colors.surface.luminance() > colors.inverseSurface.luminance()
+    val invert = lightText && colors.surface.luminance() > colors.inverseSurface.luminance()
     val container = if (invert) colors.inverseSurface else colors.surfaceContainerHigh
     Surface(
         shape = MaterialTheme.shapes.extraLarge,
@@ -265,6 +266,9 @@ private val Condition.label get() = when (this) {
     Condition.Cloudy -> R.string.cloudy
     Condition.PartlyCloudy -> R.string.partly
     Condition.Rain -> R.string.rain
+    Condition.Storm -> R.string.storm
+    Condition.Snow -> R.string.snow
+    Condition.Fog -> R.string.fog
 }
 
 private val Condition.icon get() = when (this) {
@@ -273,6 +277,7 @@ private val Condition.icon get() = when (this) {
     Condition.Cloudy -> R.drawable.ic_cloudy
     Condition.PartlyCloudy -> R.drawable.ic_partly_cloudy_day
     Condition.Rain -> R.drawable.ic_rainy
+    Condition.Storm, Condition.Snow, Condition.Fog -> R.drawable.ic_cloudy
 }
 
 private val Outlook.summaryLabel get() = when (this) {

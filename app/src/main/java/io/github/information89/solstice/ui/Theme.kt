@@ -11,7 +11,6 @@ import androidx.compose.ui.text.font.*
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import io.github.information89.solstice.R
-import io.github.information89.solstice.weather.Phase
 
 object Layout {
     val readingMaxWidth = 600.dp
@@ -45,17 +44,59 @@ object Layout {
     const val glassAlpha = .40f
 }
 
-private val ink = Color(0xff111314)
+private const val darkInk = 0xff111314
+private const val lightInk = 0xffffffff
 
-data class Sky(val stops: List<Color>, val foreground: Color)
+// The 17 skies of docs/BACKGROUND.md: base, upper field, side field, low field, light.
+// Wada colors. MIT notice in assets/licenses.
+enum class SkyName(
+    base: Long, upper: Long, side: Long, low: Long, light: Long,
+    strength: Float, lightSize: Float, ink: Long,
+    val night: Boolean = false,
+) {
+    ClearDay(0xffcbd6e4, 0xff97acc8, 0xfff9d695, 0xfffaf6e1, 0xfff8f1d1,
+        strength = 0.75f, lightSize = 1.0f, ink = darkInk),
+    PartlyCloudyDay(0xffe5eaf1, 0xff97acc8, 0xffd5c0aa, 0xfffaf6e1, 0xfffaf6e1,
+        strength = 0.5f, lightSize = 1.25f, ink = darkInk),
+    CloudyDay(0xffdbdfe0, 0xffa7b6c5, 0xffedeff0, 0xffaebac3, 0xffffffff,
+        strength = 0.25f, lightSize = 1.5f, ink = darkInk),
+    RainDay(0xff2d415a, 0xff17212d, 0xff446286, 0xff2d415a, 0xff88a1ba,
+        strength = 0.25f, lightSize = 1.5f, ink = lightInk),
+    StormDay(0xff38393e, 0xff1c1d1f, 0xff5f386f, 0xff54565d, 0xff70727c,
+        strength = 0.25f, lightSize = 1.5f, ink = lightInk),
+    SnowDay(0xffeef8f9, 0xffcbd6e4, 0xffffffff, 0xffb3d6de, 0xffffffff,
+        strength = 0.25f, lightSize = 1.5f, ink = darkInk),
+    FogDay(0xffdbdfe0, 0xffc8cfd1, 0xfffffbeb, 0xffc8cfd1, 0xfffffbeb,
+        strength = 0.25f, lightSize = 1.5f, ink = darkInk),
+    Sunrise(0xfffdc57e, 0xff97acc8, 0xfff8b6ba, 0xfff5ecc2, 0xfffdc57e,
+        strength = 0.75f, lightSize = 1.0f, ink = darkInk),
+    Sunset(0xfff6b981, 0xffa7a0c3, 0xfff68c50, 0xfff6b981, 0xfff3a257,
+        strength = 0.75f, lightSize = 1.0f, ink = darkInk),
+    Twilight(0xff3b3065, 0xff282043, 0xff775a88, 0xff775a88, 0xff9f7489,
+        strength = 0.5f, lightSize = 1.0f, ink = lightInk, night = true),
+    ClearNight(0xff282043, 0xff7b70a4, 0xff364186, 0xff080410, 0xff7b70a4,
+        strength = 0.25f, lightSize = 1.0f, ink = lightInk, night = true),
+    PartlyCloudyNight(0xff0f0720, 0xff40456a, 0xff2f2a55, 0xff080410, 0xff70748f,
+        strength = 0.25f, lightSize = 1.25f, ink = lightInk, night = true),
+    CloudyNight(0xff2a3956, 0xff313d54, 0xff313d54, 0xff051230, 0xff5e6979,
+        strength = 0.25f, lightSize = 1.5f, ink = lightInk, night = true),
+    RainNight(0xff091b27, 0xff0e283b, 0xff375a6f, 0xff050d14, 0xff5c7f90,
+        strength = 0.25f, lightSize = 1.5f, ink = lightInk, night = true),
+    StormNight(0xff16091b, 0xff000000, 0xff431c50, 0xff1c1d1f, 0xff38393e,
+        strength = 0.25f, lightSize = 1.5f, ink = lightInk, night = true),
+    SnowNight(0xff2a3956, 0xff4e5f7c, 0xff5e6979, 0xff2a3956, 0xff5e6979,
+        strength = 0.25f, lightSize = 1.5f, ink = lightInk, night = true),
+    FogNight(0xff2e3030, 0xff2e3030, 0xff5b6061, 0xff2e3030, 0xff5b6061,
+        strength = 0.25f, lightSize = 1.5f, ink = lightInk, night = true);
 
-// Three equidistant stops per docs/SKY_PALETTES.md. MIT notice in assets/licenses.
-val skies = mapOf(
-    Phase.Day to Sky(listOf(Color(0xff96b3d3), Color(0xffc0e0ec), Color(0xfff8f2d4)), ink),
-    Phase.Sunrise to Sky(listOf(Color(0xff8999c6), Color(0xfff7c877), Color(0xfff5ecc2)), ink),
-    Phase.Sunset to Sky(listOf(Color(0xff7994ad), Color(0xfff68c50), Color(0xfff4c082)), ink),
-    Phase.Twilight to Sky(listOf(Color(0xff333755), Color(0xff40456a), Color(0xff556282)), Color.White),
-    Phase.Night to Sky(listOf(Color(0xff081823), Color(0xff2a2d45), Color(0xff24475e)), Color.White),
+    val colors = SkyColors(Color(base), Color(upper), Color(side), Color(low), Color(light),
+        strength, lightSize, Color(ink))
+}
+
+/** [lightSize] is the light's radius as a share of the width. */
+data class SkyColors(
+    val base: Color, val upper: Color, val side: Color, val low: Color, val light: Color,
+    val strength: Float, val lightSize: Float, val ink: Color,
 )
 
 private val sans = FontFamily(

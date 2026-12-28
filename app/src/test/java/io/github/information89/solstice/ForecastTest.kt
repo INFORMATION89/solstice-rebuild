@@ -1,6 +1,8 @@
 package io.github.information89.solstice
 
 import io.github.information89.solstice.ui.Formatting
+import io.github.information89.solstice.ui.SkyName
+import io.github.information89.solstice.ui.chooseSky
 import io.github.information89.solstice.weather.*
 import java.time.Instant
 import java.util.Locale
@@ -13,7 +15,16 @@ class ForecastTest {
 
     @Test fun snapshotsAreCoherent() {
         assertEquals(Samples.places.size, Samples.places.distinctBy { it.id }.size)
-        assertEquals(Phase.entries.toSet(), data.map { it.phase }.toSet())
+        assertEquals(
+            setOf(SkyName.ClearDay, SkyName.CloudyDay, SkyName.Sunrise, SkyName.Sunset,
+                SkyName.Twilight, SkyName.ClearNight),
+            data.mapTo(mutableSetOf()) {
+                val at = it.valid!!
+                val sun = sunPosition(at, it.place.latitude!!, it.place.longitude!!)
+                val choice = chooseSky(sun.elevation, sun.rising, it.condition)!!
+                if (choice.mix < .5f) choice.from else choice.to
+            },
+        )
         data.forEach {
             assertEquals(Freshness.Sample, it.freshness)
             assertEquals(6, it.upcoming().size)

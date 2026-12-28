@@ -39,17 +39,23 @@ import io.github.information89.solstice.places.PlaceStore
 import io.github.information89.solstice.places.PlacesState
 import io.github.information89.solstice.places.PlacesViewModel
 import io.github.information89.solstice.ui.ForecastScreen
+import io.github.information89.solstice.ui.SkyName
+import io.github.information89.solstice.ui.chooseSky
 import io.github.information89.solstice.ui.Formatting
 import io.github.information89.solstice.ui.SolsticeTheme
 import io.github.information89.solstice.ui.Toolbar
-import io.github.information89.solstice.ui.skies
+import io.github.information89.solstice.ui.resolveSky
+import io.github.information89.solstice.weather.Condition
 import io.github.information89.solstice.weather.Forecast
 import io.github.information89.solstice.weather.Outlook
 import io.github.information89.solstice.weather.Place
 import io.github.information89.solstice.weather.Samples
+import io.github.information89.solstice.weather.SunPath
+import io.github.information89.solstice.weather.sunPosition
 import io.github.information89.solstice.weather.visitOffsetMinutes
 import java.io.File
 import java.time.Instant
+import java.time.OffsetDateTime
 import java.time.ZoneId
 import java.util.Locale
 import kotlinx.coroutines.flow.flowOf
@@ -260,6 +266,64 @@ class ForecastLayoutTest {
         }
     }
 
+    @OptIn(ExperimentalTestApi::class)
+    @Test fun captureEverySky() {
+        val name = mutableStateOf(SkyName.ClearDay)
+        ui.runOnUiThread { ui.activity.enableEdgeToEdge() }
+        show(deviceZone = Samples.home.zone, snapshot = { skyVariant(it, name.value) })
+        for (sky in SkyName.entries) {
+            ui.runOnIdle { name.value = sky }
+            ui.onNodeWithText(Samples.home.name).assertIsDisplayed()
+            val shown = skyVariant(Samples.forecast(Samples.home)!!, sky)
+            val sun = sunPosition(shown.valid!!, shown.place.latitude!!, shown.place.longitude!!)
+            assertEquals(sky, chooseSky(sun.elevation, sun.rising, shown.condition)!!.from)
+            val image = ui.onNodeWithTag("forecast").captureToImage().asAndroidBitmap()
+            val directory = auditDirectory() ?: continue
+            File(directory, "sky-${sky.name}.png").outputStream().use {
+                assertTrue(image.compress(Bitmap.CompressFormat.PNG, 100, it))
+            }
+        }
+    }
+
+    // Tijuana on 2026-09-15, at a time and weather that give the wanted sky.
+    private fun skyVariant(forecast: Forecast, sky: SkyName): Forecast {
+        val time = when (sky) {
+            SkyName.Sunrise -> "06:20"
+            SkyName.Sunset -> "19:00"
+            SkyName.Twilight -> "19:15"
+            else -> if (sky.night) "23:00" else "14:20"
+        }
+        fun at(day: Int, clock: String) = OffsetDateTime.parse("2026-09-${day}T$clock:00-07:00").toInstant()
+        val valid = at(15, time)
+        val path = when {
+            sky == SkyName.Sunrise -> SunPath(at(14, "18:55"), at(15, "06:32"), day = false)
+            sky == SkyName.Sunset || sky.night -> SunPath(at(15, "18:54"), at(16, "06:33"), day = false)
+            else -> SunPath(at(15, "06:32"), at(15, "18:54"), day = true)
+        }
+        val condition = when (sky) {
+            SkyName.ClearDay, SkyName.Sunrise, SkyName.Sunset, SkyName.Twilight -> Condition.Sunny
+            SkyName.ClearNight -> Condition.ClearNight
+            SkyName.PartlyCloudyDay, SkyName.PartlyCloudyNight -> Condition.PartlyCloudy
+            SkyName.CloudyDay, SkyName.CloudyNight -> Condition.Cloudy
+            SkyName.RainDay, SkyName.RainNight -> Condition.Rain
+            SkyName.StormDay, SkyName.StormNight -> Condition.Storm
+            SkyName.SnowDay, SkyName.SnowNight -> Condition.Snow
+            SkyName.FogDay, SkyName.FogNight -> Condition.Fog
+        }
+        return forecast.copy(valid = valid, sun = path, condition = condition,
+            hours = forecast.hours.mapIndexed { index, hour ->
+                hour.copy(time = valid.plusSeconds(3600L * (index + 1)))
+            })
+    }
+
+    private fun auditDirectory(): File? {
+        val run = InstrumentationRegistry.getArguments().getString("forecastAuditRun") ?: return null
+        require(run.matches(Regex("[a-zA-Z0-9-]{8,80}")))
+        val directory = File(ui.activity.cacheDir, "forecast-audit-$run")
+        check(directory.isDirectory || directory.mkdir())
+        return directory
+    }
+
     private fun show(
         width: Int? = null,
         height: Int? = null,
@@ -316,16 +380,14 @@ class ForecastLayoutTest {
     private fun capture(filename: String, scrolled: Boolean = false) {
         val root = ui.onNodeWithTag("forecast")
         val bitmap = root.captureToImage().asAndroidBitmap()
-        val run = InstrumentationRegistry.getArguments().getString("forecastAuditRun")
-        if (run == null) {
+        val directory = auditDirectory()
+        if (directory == null) {
             File(ui.activity.cacheDir, filename).outputStream().use {
                 assertTrue(bitmap.compress(Bitmap.CompressFormat.PNG, 100, it))
             }
             return
         }
-        require(run.matches(Regex("[a-zA-Z0-9-]{8,80}")))
-        val directory = File(ui.activity.cacheDir, "forecast-audit-$run")
-        check(directory.isDirectory || directory.mkdir())
+        val run = requireNotNull(InstrumentationRegistry.getArguments().getString("forecastAuditRun"))
         val (place, isVisiting) = ui.runOnIdle { selectedPlace.value to visiting.value }
         val forecast = requireNotNull(Samples.forecast(place))
         val valid = requireNotNull(forecast.valid)
@@ -372,7 +434,7 @@ class ForecastLayoutTest {
         actions.forEach { (name, text) -> elements[name] = action(text).fetchSemanticsNode() }
 
         val metadata = JSONObject().put("run", run)
-            .put("place", place.name).put("phase", forecast.phase?.name)
+            .put("place", place.name).put("condition", forecast.condition?.name)
             .put("visiting", isVisiting).put("validInstant", valid.toString())
             .put("placeZone", place.zone.id).put("deviceZone", captureZone.id).put("offsetMinutes", offset)
             .put("locale", locale.toLanguageTag()).put("direction", if (captureRtl) "RTL" else "LTR")
@@ -380,10 +442,10 @@ class ForecastLayoutTest {
             .put("deviceModel", Build.MODEL).put("androidApi", Build.VERSION.SDK_INT)
             .put("theme", if (config.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES)
                 "dark" else "light")
-        val phaseCheck = filename in setOf("forecast-day.png", "forecast-sunset.png", "forecast-night.png")
+        val skyCheck = filename in setOf("forecast-day.png", "forecast-sunset.png", "forecast-night.png")
         writeForecastSnapshot(directory, filename, bitmap.copy(Bitmap.Config.ARGB_8888, false),
             root.fetchSemanticsNode(), elements, actions.keys, metadata,
-            if (phaseCheck) skies[forecast.phase]?.foreground?.toArgb() else null)
+            if (skyCheck) resolveSky(forecast)?.foreground?.toArgb() else null)
     }
 
     private fun format(locale: Locale) = Formatting(locale, DateFormat.is24HourFormat(ui.activity),

@@ -30,5 +30,9 @@ for name in preview-same-time preview-distant forecast-compact-rtl forecast-comp
     done
 done
 
+for file in $(adb exec-out run-as "$app" ls -1 "cache/forecast-audit-$run" | tr -d '\r' | grep '^sky-'); do
+    adb exec-out run-as "$app" cat "cache/forecast-audit-$run/$file" > "$output/$file"
+done
+
 python3 scripts/forecast-audit-report.py "$output" "$run" "$(git rev-parse HEAD)"
 echo "Open $output/index.html"

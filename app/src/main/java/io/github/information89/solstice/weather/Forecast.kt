@@ -1,16 +1,32 @@
 package io.github.information89.solstice.weather
 
+import java.time.Duration
 import java.time.Instant
 import java.time.ZoneId
 
-data class Place(val id: String, val name: String, val region: String, val country: String, val zone: ZoneId, val aliases: List<String> = emptyList())
+data class Place(
+    val id: String, val name: String, val region: String, val country: String, val zone: ZoneId,
+    val aliases: List<String> = emptyList(),
+    /** Degrees, north and east positive. Null when unknown. */
+    val latitude: Double? = null,
+    val longitude: Double? = null,
+)
 
-enum class Phase { Day, Sunrise, Sunset, Twilight, Night }
-enum class Condition { Sunny, ClearNight, PartlyCloudy, Cloudy, Rain }
+enum class Condition { Sunny, ClearNight, PartlyCloudy, Cloudy, Rain, Storm, Snow, Fog }
 enum class Outlook { Cooling, Showers, Warming, Steady }
 enum class Freshness { Sample, Stale }
 
 data class Hour(val time: Instant, val temperatureC: Double?, val condition: Condition?)
+
+/** Sunrise to sunset when [day], otherwise sunset to the next sunrise. */
+data class SunPath(val start: Instant, val end: Instant, val day: Boolean) {
+    /** Share of the path already gone, 0 to 1. */
+    fun progress(at: Instant): Float {
+        val total = Duration.between(start, end).toMillis()
+        if (total <= 0) return 0f
+        return (Duration.between(start, at).toMillis().toFloat() / total).coerceIn(0f, 1f)
+    }
+}
 
 data class Forecast(
     val place: Place,
@@ -23,7 +39,7 @@ data class Forecast(
     val highC: Double?,
     val lowC: Double?,
     val condition: Condition?,
-    val phase: Phase?,
+    val sun: SunPath?,
     val outlook: Outlook?,
     val hours: List<Hour>,
 ) {

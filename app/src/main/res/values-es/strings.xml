@@ -14,6 +14,9 @@
     <string name="cloudy">Nublado</string>
     <string name="partly">Parcialmente nublado</string>
     <string name="rain">Lluvia</string>
+    <string name="storm">Tormenta</string>
+    <string name="snow">Nieve</string>
+    <string name="fog">Niebla</string>
     <string name="cooling">Refrescará al anochecer. Lleva un suéter ligero si vas a salir.</string>
     <string name="showers">Habrá chubascos en las próximas horas. Lleva un paraguas.</string>
     <string name="warming">La temperatura subirá durante la mañana.</string>
