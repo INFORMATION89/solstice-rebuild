@@ -7,11 +7,11 @@
 3. When two places share a name, the region and country tell them apart, for example Paris, Île-de-France and Paris, Texas.
 4. Tap a result to preview it.
 
-The x in the search field clears it. The test build only knows a few sample cities, such as Seoul, Paris, Tokyo and Mexico City.
+The backspace symbol in the search field clears what you typed, and the x beside the field closes search. The test build only knows a few sample cities, such as Seoul, Paris, Tokyo and Mexico City.
 
 ## Preview a place
 
-A preview shows the full forecast for that place, marked **Visiting**. Your home place doesn't change.
+A preview shows the full forecast for that place. It says **Visiting** at the top if the place isn't on your list yet. Your home place doesn't change.
 
 - **Add** saves the place to your list. If it's already saved, the button says **Open**.
 - **Cancel**, or the phone's Back gesture, takes you back to your search with the text you typed still there.

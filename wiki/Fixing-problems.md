@@ -10,7 +10,7 @@ Solstice has no forecast for that place. In the test build, San Cristóbal de la
 
 ## "Couldn't save this place"
 
-Solstice couldn't write your list to the phone's storage. Tap **Add** again.
+Solstice couldn't write to the phone's storage. Tap **Add** again. If you were opening a saved place, tap it again.
 
 ## "Couldn't load saved places"
 
