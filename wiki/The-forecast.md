@@ -24,3 +24,5 @@ One or two sentences about what changes next, for example "Showers in the next f
 ## Sample data
 
 The label **Sample data** at the top means the forecast is built into the app for testing. It doesn't change with the real weather. Live forecasts come later, from Meridian, the weather engine Solstice is built on.
+
+In a debug build, pull down from the top of Forecast and release after the tick to try the sample refresh. The page and the sky glow move as you pull. Each refresh advances a seven-step script that includes changed readings, an unchanged reading, a slow response, a failure and a simulated loss of connection.

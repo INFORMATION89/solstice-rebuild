@@ -18,11 +18,14 @@ import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.painterResource
@@ -34,18 +37,22 @@ import io.github.information89.solstice.R
 import io.github.information89.solstice.weather.*
 
 @Composable
-fun ForecastScreen(
+internal fun ForecastScreen(
     place: Place,
     forecast: Forecast?,
     visiting: Boolean = false,
+    pull: ForecastPullVisuals? = null,
     toolbar: @Composable () -> Unit = {},
 ) {
     val phase = forecast?.takeIf { it.valid != null }?.phase
     val sky = phase?.let(skies::get)
     val colors = MaterialTheme.colorScheme
-    val background = if (sky != null) {
+    val movingLight = pull?.light
+    val background = if (sky == null) {
+        Modifier.background(colors.surface)
+    } else if (movingLight == null) {
         Modifier.forecastSky(sky, phase, forecast.condition)
-    } else Modifier.background(colors.surface)
+    } else Modifier
     val view = LocalView.current
     val activity = LocalActivity.current
     if (activity != null) SideEffect {
@@ -56,16 +63,30 @@ fun ForecastScreen(
         }
     }
     Surface(contentColor = sky?.foreground ?: colors.onSurface) {
-        Column(
-            background.fillMaxSize().safeDrawingPadding(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            val label = if (forecast?.freshness == Freshness.Stale) R.string.stale else R.string.sample
-            Text(stringResource(label), Modifier.padding(vertical = Layout.space), style = MaterialTheme.typography.labelLarge)
-            key(place.id) {
-                ForecastBody(place, forecast, visiting, Modifier.weight(1f))
+        Box(Modifier.fillMaxSize().then(background)) {
+            if (sky != null && movingLight != null) {
+                Box(Modifier.matchParentSize().forecastSkyBackdrop(sky, phase)) {
+                    Box(Modifier.matchParentSize().forecastSkyLight(sky, phase, forecast.condition, movingLight))
+                }
             }
-            toolbar()
+            Column(
+                Modifier.fillMaxSize().safeDrawingPadding(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                val label = if (forecast?.freshness == Freshness.Stale) R.string.stale else R.string.sample
+                Text(stringResource(label), Modifier.padding(vertical = Layout.space), style = MaterialTheme.typography.labelLarge)
+                key(place.id) {
+                    val gesture = if (pull == null) Modifier else Modifier.clipToBounds().then(pull.modifier)
+                    Box(Modifier.weight(1f).fillMaxWidth().then(gesture),
+                        contentAlignment = Alignment.TopCenter) {
+                        val foreground = if (pull == null) Modifier else Modifier.graphicsLayer {
+                            translationY = pull.pageOffsetDp().dp.toPx()
+                        }
+                        ForecastBody(place, forecast, visiting, foreground.fillMaxHeight())
+                    }
+                }
+                toolbar()
+            }
         }
     }
 }

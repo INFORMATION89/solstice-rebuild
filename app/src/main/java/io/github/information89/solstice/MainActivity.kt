@@ -53,8 +53,10 @@ private fun Solstice(model: PlacesViewModel) {
     val source = model.source
     val place = state.preview ?: source.places.first { it.id == saved.selected }
     BackHandler(enabled = state.overlay == Overlay.Preview, onBack = model::back)
-    ForecastScreen(place, source.forecast(place), visiting = place.id !in saved.ids) {
-        Toolbar(state, model)
+    ForecastRefreshPrototype(source.forecast(place), enabled = state.overlay == Overlay.None) { forecast, pull ->
+        ForecastScreen(place, forecast, visiting = place.id !in saved.ids, pull = pull) {
+            Toolbar(state, model)
+        }
     }
     if (state.overlay == Overlay.Search || state.overlay == Overlay.Places) {
         PlacesSheet(state, model)

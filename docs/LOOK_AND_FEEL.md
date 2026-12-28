@@ -11,7 +11,7 @@ How Solstice looks and moves. Skeuomorphism lives in interaction, not in looks (
 | Interface icons | Material Symbols, one catalog, weight 500, fill only for on or selected. Rounded by default, with a setting for Rounded, Outlined or Sharp (2026-11-22). |
 | Weather icons | Material Symbols for now, static, no animated icons (2026-11-23). Moon phases are the one exception. Later option: a Solstice set built from Material Symbols' weather shapes with a two or three tone color layer. Check contrast on every sky. |
 | Glass | `surfaceContainerHigh` at 40% for the toolbar, buttons and sheets. Cards get a thicker material (values open). Always keep a readable backing or fallback. |
-| Toolbar | One toolbar at shell level: a pages pill (navigation only) plus one contextual accessory (Search on Home, Pin in a place window). Contexts are data. Its animation stays (2026-11-22). |
+| Toolbar | One toolbar at shell level with a navigation pill and one contextual accessory. Search on Home. Keep the animation (2026-11-22). Pin was the original window accessory. Its role remains open under the [later preview decision](PLACES.md#search-2026-11-22-and-2026-12-17). Slice 01 retains Cancel and Add or Open. |
 | Close button | ✕ at the **end** of the header by default (2026-11-22, easier to reach), mirrored for right-to-left. A Motion setting swaps it to the start. Back, predictive back and pull-down still close. |
 | Handles | On the moon card and search, without tap actions. Sheet grabbers are different: they resize and have a TalkBack action. Reconcile the two before building (open). |
 | Cards | Standard, readable design. The old postcards go first. |

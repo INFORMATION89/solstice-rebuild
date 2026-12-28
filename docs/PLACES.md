@@ -13,8 +13,17 @@
 ## Places list
 
 - A plain saved list the person can reorder. No star (2026-11-22).
-- A place's local time shows wherever it differs from the phone's, saved or previewed, from one shared place-time component. The top line of a window combines Visiting, local time and the signed offset from the phone. Keep fractional offsets (2026-12-17).
 - Reorder works by drag with an accessible alternative (move up, move down). Floating Places motion is in [Look and feel](LOOK_AND_FEEL.md#signature-interactions).
+- Show the place's local time and signed offset together only when its local time differs from the phone's. Compare both at the same instant and keep fractional offsets. Use one shared place-time component for saved places and previews (2026-12-17, confirmed by Marco 2026-12-26).
+
+### Forecast header
+
+| Place | Same time as the phone | Different time from the phone |
+| --- | --- | --- |
+| Home, saved place or preview of a saved place | Omit the time row | Local time and signed offset |
+| Unsaved preview | Visiting alone | Visiting, local time and signed offset |
+
+Different time zones can share an offset. A sample's timestamp can differ from the phone's current clock even in the same city. Compare offsets at the sample instant. With no valid instant, omit the clock and keep Visiting for an unsaved preview. Leave no gap for an omitted row. Hourly forecast labels still use the place's time.
 
 ## Travel (2026-11-25)
 

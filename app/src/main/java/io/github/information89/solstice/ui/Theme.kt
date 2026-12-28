@@ -29,6 +29,24 @@ object Layout {
     const val glassAlpha = .40f
 }
 
+internal object RefreshMotion {
+    const val threshold = 120f
+    const val disarmFraction = .85f
+    const val hapticIntervalMillis = 150L
+    private const val pageLimit = 300f
+    private const val pageResistance = .55f
+    const val lightLimit = 260f
+    private const val lightResistance = 1f
+    private const val maxLightDimming = .35f
+
+    private fun rubberBand(travelDp: Float, limit: Float, resistance: Float) =
+        (1f - 1f / (1f + travelDp.coerceAtLeast(0f) * resistance / limit)) * limit
+
+    fun pageOffset(travelDp: Float) = rubberBand(travelDp, pageLimit, pageResistance)
+    fun lightDrop(travelDp: Float) = rubberBand(travelDp, lightLimit, lightResistance)
+    fun lightIntensity(travelDp: Float) = 1f - maxLightDimming * lightDrop(travelDp) / lightLimit
+}
+
 private val ink = Color(0xff111314)
 
 data class Sky(val stops: List<Color>, val foreground: Color)

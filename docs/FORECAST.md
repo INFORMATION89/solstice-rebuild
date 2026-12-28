@@ -7,12 +7,19 @@ Each line below says when it was decided. "Open" means it still needs a proposal
 ## Hero (2026-12-17)
 
 - **Place.** For the current device location, the neighborhood first and the city below when available. The location indicator appears only in that case. A manually chosen city leads with the city. Drop redundant secondary names.
+- **Place time.** Follow the [Forecast header table](PLACES.md#forecast-header). Show the clock and signed difference only when the place's time differs from the phone's. Visiting depends on whether the preview is saved.
 - **Temperature.** Feels-like is the large primary reading, labeled as feels-like. Actual temperature and condition sit together on the row below. Under that, on its own centered line, the daily high (↑) then the daily low (↓). If feels-like is missing, promote actual temperature and label it.
 - **Sun and moon path.** A low bell curve that flattens into the horizon, a soft gradient below it, a highlight for the elapsed part and a marker at the current time. Sunrise to sunset by day, sunset to sunrise by night. The center text adapts: UV, the next sunrise or sunset, or moon phase and illumination. Tapping it opens the matching sheet.
 - **Sun and moon buttons.** Sun and moon are not cards (2026-11-23). Each has its own entry in the hero. The sun sheet holds sunrise, sunset, daylight and UV through the day. The moon keeps its interactive date dial (see [Look and feel](LOOK_AND_FEEL.md#signature-interactions)).
 - **Moon dial references (2026-12-17).** A fixed center marker, a Today control and illumination that changes as the date moves. Phase presentation, grouping, the moon sheet layout and the exact transition are open. No legacy texture or renderer is cleared for reuse.
 - **References.** [Original daylight background](references/forecast-daylight.jpg), owner-supplied for atmosphere only. Its old temperature hierarchy and cards don't apply. Marco's Dec 17 screenshots: Azcona (light numeral, secondary locality, condition above feels-like, the low curve with elapsed progress, endpoint times, a center note) and London (the night version from sunset to sunrise, a phase marker and illumination, a trailing close control).
 - **Open.** Type scale, path geometry, rendering, card designs, spacing and shape tokens. Validate against long names, large fonts and short windows.
+
+### Checking a rebuild against the original
+
+Preserve the centered composition, light numeral, low path, compact hourly strip and layered atmosphere. Read the [place header](PLACES.md#forecast-header), [summary placement](#summary-under-the-hero-2026-12-17) and [toolbar decisions](LOOK_AND_FEEL.md#identity) together. The original screenshots show the visual relationships. The December 17 decisions above govern the reading order.
+
+For the offline slice, keep the sample label and the decorative path until real event data supports the marker and times. The [daylight reference](references/forecast-daylight.jpg) shows a cool blue edge and broad warm light blending into cream with fine grain. Use the [Wada roles](SKY_PALETTES.md). Check rendered text in both system themes, including Expanded dark theme where available. Measure battery cost before adopting continuous motion. Lighting blends and unusual daylight cycles still need design review.
 
 ## Living sky
 
@@ -33,7 +40,7 @@ Decided (2026-11-24 and 2026-12-17):
 
 No animated precipitation, drifting cloud objects or lightning (2026-12-17, confirmed 2026-12-21 over the Nov 24 idea of rain streaks). Rain shows through the sky's color and softness.
 
-**Pull to refresh (2026-12-21): ideas A and C together.** Pulling down lowers the sun's light toward the horizon, with a haptic tick at the threshold. On release it springs back up and breathes slowly while loading. When data arrives the light pulses once and the big temperature's digits roll to the new value. No spinner icon. TalkBack gets a Refresh action, Reduce Motion a plain fade. Tune the feel on Marco's phone. The proposed build spec is [Pull to refresh](PULL_TO_REFRESH.md).
+**Pull to refresh (2026-12-21): ideas A and C together.** Pulling down lowers the sun's light toward the horizon, with a haptic tick at the threshold. On release it springs back up and breathes slowly while loading. When data arrives the light pulses once and the big temperature's digits roll to the new value. No spinner icon. TalkBack gets a Refresh action, Reduce Motion a plain fade. Tune the feel on Marco's phone. Follow the [approved build order](PULL_TO_REFRESH.md#prototype-first).
 
 Open: the amount of parallax and haze waits for readability and performance checks on real devices. A warmer light from feels-like needs a device test first, since it can look like sunrise or sunset.
 
