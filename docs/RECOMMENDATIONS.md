@@ -1,6 +1,6 @@
 # Recommendations and how Outlook uses them
 
-Status: draft for Marco, 2026-12-27, written before any new Outlook drawing. Only lines marked decided are in force. The rest is proposed. Nothing here is built.
+Status: draft for Marco, 2026-12-27. Only lines marked decided are in force. The rest is proposed. Nothing here is built.
 
 ## Decided
 
@@ -10,6 +10,7 @@ Status: draft for Marco, 2026-12-27, written before any new Outlook drawing. Onl
 - **Outlook leads with the action.** The weather data comes second (Marco, Dec 27).
 - **The look:** the condition tints the card, and the card stays glass with no grain (Marco, Dec 27).
 - **The page:** plain white in light mode and plain black in dark mode, no sky (Marco, Dec 27).
+- **The layout:** advice on a line, then the week's temperatures (Marco, Dec 27).
 
 ## What was already written
 
@@ -33,30 +34,27 @@ Each card says what to do about the days ahead. The weather that explains it com
 
 ## What a card says
 
-1. **What to do**, as the title: "Take an umbrella on Tuesday".
-2. **Why and when**, one line: "Rain from 2 to 6 PM".
-3. **The data**, small: condition, low and high. Hours, amounts and wind are a tap away.
+1. **What to do**, as the title: "Take an umbrella".
+2. **Why and when**, one or two lines: "Heavy rain from 2 to 7 PM, so go out before 2".
 
-A day with nothing to do doesn't get invented advice. Those days share one card: "Nothing to prepare for, Wednesday to Friday", with their temperatures.
-
-The text between cards stays only for a change that asks nothing of you, like "Clearing overnight". Most weeks have little or none.
+The rest of the data sits in the week card at the end of the page. A day with nothing to do gets no card. The plain text beside the line covers it: "Dry until Monday afternoon". How it looks is in [Outlook screen](OUTLOOK_SCREEN.md).
 
 ### A sample week
 
-| Card | Why and when | Data |
+| When | On the page | Why and when |
 | --- | --- | --- |
-| Take a jacket tonight | It drops to 11° after 9 PM | Clear, 11° |
-| Take an umbrella and boots on Monday | Heavy rain from 2 to 7 PM. Mornings stay dry | Rain, 13° to 17° |
-| Nothing to prepare for, Tuesday to Thursday | | Partly cloudy, 12° to 22° |
-| Friday may be stormy | It could still change. Check again Wednesday | Storm, 12° to 16° |
-| The weekend and after | Cooler, no rain expected | 9° to 18° |
+| Tonight | Card: Take a jacket to dinner | It feels like 11° by 10 PM |
+| Until Monday | Beside the line: Dry until Monday afternoon | |
+| Monday | Card: Take an umbrella | Wear boots. Heavy rain from 2 to 7 PM, so go out before 2 |
+| The rest | Beside the line: Dry again from Tuesday, and warmest on Wednesday at 22°. Friday may be stormy, but that could still change | |
+| The week | Temperatures and weather for each day | |
 
 ## How the advice is chosen
 
 1. **Collect.** Meridian's facts for when and where you'll be out: feels-like, rain, UV, gusts and official warnings. Calendar events come first, then your usual routine, then the whole day.
 2. **Match.** Each rule below that fires makes one piece of advice.
 3. **Order.** Safety first, then what to take, what to wear, protection from the sun, and the best time to go.
-4. **Combine.** Things that go together become one sentence: "Take a jacket and an umbrella". One title for each card, two actions at most.
+4. **Combine.** Things that go together become one sentence: "Take a jacket and an umbrella". One card for each day, two actions at most.
 5. **Soften or stay quiet.** If the forecast is unsure or far away, say less. If nothing fires, say nothing.
 
 The same rules feed What to wear on Forecast and the evening note, so the three never disagree.
@@ -124,19 +122,11 @@ Five days comes from the Nov 23 idea of giving picks only in the first five days
 ## The glass tint
 
 - Each card is the same [glass](GLASS_AND_CARDS.md) with no grain, stars or moving light.
-- One flat color from that condition's [sky](BACKGROUND.md), mixed in like the alert tint. Never the whole sky, which Marco turned down.
-- Days that share a card share its tint. Tonight's card uses the night color.
+- One flat color from that condition's [sky](BACKGROUND.md), mixed into the page at 25%, half as strong as the alert tint. Never the whole sky, which Marco turned down.
+- Tonight's card uses the night color.
 - A severe or extreme warning keeps its [orange or red](ALERTS_AND_MESSAGES.md), because safety comes before the condition.
 - The condition is always written too, and text stays at 4.5:1.
 - On a plain page there's nothing to see through, so the glass reads as a soft flat tint with a thin outline. In dark mode it uses the night version of that condition's sky.
-
-## Learned from Weather Timeline (proposed)
-
-- The page stays plain, so the card's color is what tells you the weather.
-- Days in a row with the same weather share one block. A color change means the weather changes.
-- Text straight on the page joins two cards with what happens in between.
-- Detail fades with distance: hours first, then days, then the rest of the week.
-- What we leave: its strong solid colors, the thick links, white text on yellow, and leading with a description instead of what to do.
 
 ## Open
 

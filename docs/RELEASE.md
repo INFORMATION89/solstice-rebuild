@@ -82,4 +82,4 @@ Signed APKs on GitHub releases, installable and kept up to date through Obtainiu
 
 - Launcher icon artwork.
 - The first 3 to 5 alpha testers (Marco names them).
-- Design items decided at each slice's phone review: card material, Outlook's visual design (from Marco's references), each card's sheet contents, final app text in both languages.
+- Design items decided at each slice's phone review: card material, each card's sheet contents, final app text in both languages.

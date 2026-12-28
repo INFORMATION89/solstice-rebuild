@@ -11,13 +11,13 @@ One page for each part of the app: how it looks and moves, with every value and 
 | [Toolbar](TOOLBAR.md) | The pill, Search, moving between pages | [Toolbar](references/toolbar.jpg) |
 | [Places and search](PLACES_AND_SEARCH.md) | Place cards, the search sheet, previews | [Places](references/places-and-search.jpg) |
 | [Sheets and the moon](SHEETS_AND_MOON.md) | Every sheet, the sun sheet, the moon and its dial | [Sheets](references/sheets-and-moon.jpg) |
-| [Outlook screen](OUTLOOK_SCREEN.md) | The timeline, days and events | [Outlook](references/outlook.jpg) |
+| [Outlook screen](OUTLOOK_SCREEN.md) | Advice on the line, then the week | [Outlook](references/outlook.jpg), [quiet week and calendar](references/outlook-states.jpg) |
 | [Alerts and messages](ALERTS_AND_MESSAGES.md) | Official warnings, very high UV, messages from the toolbar | [Alerts](references/alerts.jpg) |
 | [Settings and first screens](SETTINGS_SCREENS.md) | Settings, its sections, the first screen, the rain heads-up | [Settings](references/settings-and-first-screens.jpg) |
 
 Every part of the app has its page.
 
-[Recommendations](RECOMMENDATIONS.md) is a draft of how Solstice picks its advice. Outlook will be redrawn from it.
+[Recommendations](RECOMMENDATIONS.md) is a draft of how Solstice picks its advice.
 
 ## How to use them
 
@@ -39,4 +39,4 @@ Marco's Dec 27 decisions changed these lines. Until each part is updated, the de
 | [Look and feel](LOOK_AND_FEEL.md) | Glass from the theme on every page | On Forecast, glass [follows the sky](GLASS_AND_CARDS.md) |
 | [Look and feel](LOOK_AND_FEEL.md) | Search on Home, Pin in a place window | [Search only on Places](TOOLBAR.md) |
 | [Sky palettes](SKY_PALETTES.md) | Five skies with three color stops | The [17 skies](BACKGROUND.md) |
-| [Outlook](OUTLOOK.md) | Card styling waits for references | Plain stacked cards with text between them, from Marco's reference: [Outlook screen](OUTLOOK_SCREEN.md). Color is still open |
+| [Outlook](OUTLOOK.md) | Card styling waits for references | Advice on a line, then the week's pills. The condition tints each card: [Outlook screen](OUTLOOK_SCREEN.md) |

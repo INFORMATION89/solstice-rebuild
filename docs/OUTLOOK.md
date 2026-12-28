@@ -4,15 +4,15 @@ Outlook replaces "This week" (2026-11-23). Marco confirmed the 2026-11-25 direct
 
 ## Layout
 
-A vertical sequence of cards joined by a line. The line shows continuity and that more follows below. Card styling, line treatment, type, spacing and references wait for Marco's visual references (open).
+A vertical sequence of cards joined by a line. The line shows continuity and that more follows below. How it looks is settled in [Outlook screen](OUTLOOK_SCREEN.md): advice on the line, then the week.
 
 ## Order of information
 
 1. **The next hours Forecast doesn't cover**, compact and with less detail.
-2. **The rest of the week:** a short summary for each day, plus extra cards for relevant weather developments.
+2. **The days ahead:** a card for each day that needs something, plain text for the weather in between, and the week's temperatures at the end (Marco, 2026-12-27).
 3. **Relevant developments**, significant and everyday, ranked by importance: storms, heavy precipitation, extreme heat, snow, temperature changes, clearing skies, wind changes.
 
-Daily summaries and event cards each add something different. Never repeat a fact across cards to fill the timeline. On a quiet week, keep the useful daily summaries and don't invent events.
+Cards and the text between them each add something different. Never repeat a fact across them to fill the timeline. On a quiet week, show the week and don't invent events.
 
 The earlier Nov 23 ideas (Up next, Best time to be outside, a 10-day list with picks only in the first five days, Changes ahead, Evenings for the sky, activity planning) are research material for which cards the timeline can hold. They are not separate sections.
 
@@ -71,7 +71,6 @@ Decided direction (2026-11-26, placed in Outlook on 2026-12-17): optional, read-
 
 ## Open
 
-- Visual design, from Marco's references.
 - The exact line between what Forecast shows and what Outlook shows.
 - Single time or time range for the onboarding question, chosen through user research.
 - Learning signals, confidence thresholds, minimum samples, adaptation speed and guards against accidental or unusual opens.
