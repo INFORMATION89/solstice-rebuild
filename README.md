@@ -2,36 +2,62 @@
 
 An Android weather app that helps people prepare for the next hours and days, with feels-like temperature up front. This repository is the independent rebuild of [the original Solstice](https://github.com/INFORMATION89/Solstice).
 
-**Status:** in development, with no code on `main` yet. Slice 01, the first usable journey, was approved on 2026-12-07 and is in review as [PR #8](https://github.com/INFORMATION89/solstice-rebuild/pull/8) (forecast and Android foundation) and [PR #9](https://github.com/INFORMATION89/solstice-rebuild/pull/9) (search and saved places). It runs on sample data and is not a public weather release.
+**Status:** in development, with no release. The test build shows sample weather, not a real forecast. `main` holds the plans and designs, and the code is in review as [PR #16](https://github.com/INFORMATION89/solstice-rebuild/pull/16).
 
 ## What it does
 
-Slice 01 covers:
+The test build has:
 
-- **Forecast:** place, current and feels-like temperature, condition, sun and moon path, local time, daily high and low, the next six hours and a short weather summary. A sample-data label is always visible.
-- **Search:** find a place from the toolbar, with clear and no-results states.
-- **Preview:** see a place's forecast before saving it, marked as Visiting.
-- **Places:** a saved list that reopens a place and survives an app restart.
+- **Forecast:** feels-like as the big number, then the actual temperature, condition, high and low, the next six hours and a short summary.
+- **Skies:** a background that changes with the time of day at that place.
+- **Search:** find a city, read its forecast, then add it or go back.
+- **Places:** a saved list that survives closing the app.
+- **No connection needed:** no account, internet access or location permission. Nine sample places are built in, and your list stays on the phone.
 
-Later directions include Outlook, alerts, practical recommendations and widgets. Their design direction is in the [product plan](docs/PLAN.md); none is scheduled yet.
+Designed but not built: live weather, the rain card, Outlook, alerts, settings and the new look for Forecast. The [design pages](docs/DESIGN.md) have a picture of each, and [Releases and 1.0](docs/RELEASE.md) says what the first release needs.
+
+## Try it
+
+You need JDK 21, Android SDK 37.1, Build Tools 36.0.0 and a phone or emulator. Set `ANDROID_HOME` or add a `local.properties` file.
+
+```sh
+git clone https://github.com/INFORMATION89/solstice-rebuild.git
+cd solstice-rebuild
+git switch codex/forecast-hierarchy
+./gradlew :app:assembleDebug
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
+
+Search for **Paris** to see two cities share a name, **Tokyo** for night or **São Paulo** for a place with no feels-like value.
+
+If Android refuses the install because the signature differs, uninstall the old build first. That deletes its saved places.
 
 ## Platforms
 
-Android 10 (API 29) and later, phone first.
+Android 10 (API 29) and later, designed for phones first. The app is in English and Spanish.
 
 ## Documentation
 
 | If you want to… | Read |
 | --- | --- |
-| Understand the product | [Product plan](docs/PLAN.md), which links each area: [Forecast](docs/FORECAST.md), [Outlook](docs/OUTLOOK.md), [Places](docs/PLACES.md), [Alerts](docs/ALERTS.md), [Look and motion](docs/LOOK_AND_FEEL.md) and more |
-| See what is being built | [Slice 01](docs/SLICE_01.md) · [Roadmap](docs/ROADMAP.md) · [Handoff](docs/CONTINUE.md) |
-| See releases and 1.0 | [Releases and 1.0](docs/RELEASE.md) |
-| See the history | [Decision history](docs/PLAN.md#decision-history) · [Product development audit](docs/PRODUCT_DEVELOPMENT_AUDIT.md) |
+| Use the app | [Help](wiki/Home.md) |
+| Understand the product | [Product plan](docs/PLAN.md), which links each area |
+| See how each screen should look | [Design](docs/DESIGN.md) |
+| See what comes next | [Handoff](docs/CONTINUE.md) · [Roadmap](docs/ROADMAP.md) · [Releases and 1.0](docs/RELEASE.md) |
 | Change the code | [AGENTS.md](AGENTS.md) |
 
 ## Development
 
-Meridian is the planned weather engine. Until it is qualified for production, the app uses fixed sample data, so app work doesn't depend on it. Sync through PSC is optional and not planned for the first slices.
+Kotlin, Jetpack Compose and Material 3, in one app module. Run the checks on the code branch:
+
+```sh
+./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleRelease
+./gradlew :app:connectedDebugAndroidTest
+```
+
+The second line needs a phone or emulator. Read [AGENTS.md](AGENTS.md) before you change anything.
+
+Meridian, a separate weather engine, will supply the live weather once its Android package is ready. Until then the app uses its sample data.
 
 ## License
 
