@@ -1,0 +1,258 @@
+package io.github.information89.solstice.ui
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.layout.Layout as CustomLayout
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.LayoutDirection
+import io.github.information89.solstice.R
+import io.github.information89.solstice.weather.Forecast
+import io.github.information89.solstice.weather.SunPath
+import java.time.Duration
+import java.time.Instant
+import kotlin.math.PI
+import kotlin.math.abs
+import kotlin.math.cos
+import kotlin.math.roundToInt
+
+// The share of the width that lies flat on the horizon at each end.
+private const val flatEnd = .12f
+// Straight lines in the curve. A hundred puts a point where each flat end stops.
+private const val curveSteps = 100
+
+/** The curve's height at [x], both from 0 to 1. */
+internal fun pathHeight(x: Float): Float {
+    if (x <= flatEnd || x >= 1 - flatEnd) return 0f
+    val along = (x - flatEnd) / (1 - 2 * flatEnd)
+    return ((1 - cos(2 * PI * along)) / 2).toFloat()
+}
+
+internal enum class UvLevel(val label: Int) {
+    Low(R.string.uv_low), Moderate(R.string.uv_moderate), High(R.string.uv_high), VeryHigh(R.string.uv_very_high)
+}
+
+internal enum class MoonName(val label: Int) {
+    New(R.string.moon_new), WaxingCrescent(R.string.moon_waxing_crescent),
+    FirstQuarter(R.string.moon_first_quarter), WaxingGibbous(R.string.moon_waxing_gibbous),
+    Full(R.string.moon_full), WaningGibbous(R.string.moon_waning_gibbous),
+    LastQuarter(R.string.moon_last_quarter), WaningCrescent(R.string.moon_waning_crescent),
+}
+
+/** What the pill between the two times says. */
+internal sealed interface PathNote {
+    data class Ending(val minutes: Int, val sunset: Boolean) : PathNote
+    data class Uv(val index: Int, val level: UvLevel) : PathNote
+    data class Moon(val name: MoonName, val light: Float) : PathNote
+}
+
+private val endingSoon = Duration.ofMinutes(60)
+// Half a day either side of a main phase, as a share of the 29.53-day month.
+private const val mainPhaseWindow = .5 / 29.53
+
+/** The share of the moon's face that is lit, 0 to 1. */
+private fun moonLight(phase: Double) = ((1 - cos(2 * PI * phase)) / 2).toFloat()
+
+private fun moonName(phase: Double): MoonName {
+    val quarters = phase.mod(1.0) * 4
+    val nearest = quarters.roundToInt()
+    // The names alternate: a main phase, then the stretch after it.
+    val index = if (abs(quarters - nearest) <= mainPhaseWindow * 4) nearest % 4 * 2
+        else quarters.toInt() * 2 + 1
+    return MoonName.entries[index]
+}
+
+/** Null when there is nothing to say. */
+internal fun pathNote(path: SunPath, at: Instant, uv: Double?, moonPhase: Double?): PathNote? {
+    val left = Duration.between(at, path.end)
+    if (!left.isNegative && left <= endingSoon) {
+        val minutes = ((left.seconds + 59) / 60).toInt().coerceAtLeast(1)
+        return PathNote.Ending(minutes, sunset = path.day)
+    }
+    if (!path.day) return moonPhase?.let { PathNote.Moon(moonName(it), moonLight(it)) }
+    val index = uv?.roundToInt() ?: return null
+    val level = when {
+        index < 3 -> UvLevel.Low
+        index < 6 -> UvLevel.Moderate
+        index < 8 -> UvLevel.High
+        else -> UvLevel.VeryHigh
+    }
+    return PathNote.Uv(index, level)
+}
+
+@Composable
+private fun PathNote.text(format: Formatting) = when (this) {
+    is PathNote.Ending ->
+        stringResource(if (sunset) R.string.sunset_in else R.string.sunrise_in, format.whole(minutes))
+    is PathNote.Uv -> stringResource(R.string.uv_note, format.whole(index), stringResource(level.label))
+    is PathNote.Moon -> stringResource(R.string.moon_note, stringResource(name.label), format.percent(light))
+}
+
+/** The sun or moon path with its times and pill (docs/FORECAST_SCREEN.md). Read as one item. */
+@Composable
+internal fun SkyPath(forecast: Forecast, path: SunPath, at: Instant, format: Formatting) {
+    val progress = path.progress(at)
+    val zone = forecast.place.zone
+    val start = format.time(path.start, zone)
+    val end = format.time(path.end, zone)
+    val note = pathNote(path, at, forecast.uv, forecast.moonPhase)?.text(format)
+    val summary = stringResource(
+        if (path.day) R.string.path_day else R.string.path_night, start, end, format.percent(progress),
+    )
+    val description = note?.let { stringResource(R.string.path_with_note, summary, it) } ?: summary
+    // Time runs left to right in every language.
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+        Column(
+            Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = description },
+            verticalArrangement = Arrangement.spacedBy(Layout.pathTimesGap),
+        ) {
+            Curve(progress, moonPhase = forecast.moonPhase.takeUnless { path.day },
+                southern = (forecast.place.latitude ?: 0.0) < 0)
+            val sunrise = R.string.sunrise
+            val sunset = R.string.sunset
+            Times(
+                start = { PathTime(start, stringResource(if (path.day) sunrise else sunset), Alignment.Start) },
+                end = { PathTime(end, stringResource(if (path.day) sunset else sunrise), Alignment.End) },
+                pill = note?.let { { Pill(it) } },
+            )
+        }
+    }
+}
+
+/** [moonPhase] is null for a plain dot. */
+@Composable
+private fun Curve(progress: Float, moonPhase: Double?, southern: Boolean) {
+    val ink = LocalContentColor.current
+    val backdrop = LocalSkyBackdrop.current
+    val gone = backdrop?.sky?.gone ?: ink
+    val behind = backdrop?.sky?.base ?: MaterialTheme.colorScheme.surface
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val height = (maxWidth / Layout.pathAspect).coerceIn(Layout.pathMinHeight, Layout.pathMaxHeight)
+        Spacer(Modifier.fillMaxWidth().height(height).drawWithCache {
+            val radius = Layout.pathMarker.toPx() / 2
+            // The marker's radius is left free above the top and below the horizon.
+            val base = size.height - radius
+            fun y(x: Float) = base - pathHeight(x) * (base - radius)
+            val curve = Path().apply {
+                moveTo(0f, base)
+                for (step in 1..curveSteps) {
+                    val x = step.toFloat() / curveSteps
+                    lineTo(x * size.width, y(x))
+                }
+            }
+            val area = Path().apply { addPath(curve); close() }
+            val fill = Brush.verticalGradient(
+                listOf(gone.copy(alpha = Layout.pathFillAlpha), gone.copy(alpha = 0f)),
+                startY = radius, endY = base,
+            )
+            val marker = Offset(progress * size.width, y(progress))
+            onDrawBehind {
+                drawPath(area, fill)
+                drawLine(ink.copy(alpha = Layout.horizonAlpha), Offset(0f, base), Offset(size.width, base),
+                    strokeWidth = Layout.horizonStroke.toPx())
+                clipRect(left = marker.x) {
+                    drawPath(curve, ink.copy(alpha = Layout.pathAheadAlpha),
+                        style = Stroke(Layout.pathAheadStroke.toPx()))
+                }
+                clipRect(right = marker.x) {
+                    drawPath(curve, gone, style = Stroke(Layout.pathGoneStroke.toPx()))
+                }
+                if (moonPhase == null) drawCircle(ink, radius, marker)
+                else drawMoon(marker, radius, moonPhase, southern, ink, behind)
+            }
+        })
+    }
+}
+
+private fun DrawScope.drawMoon(
+    center: Offset, radius: Float, phase: Double, southern: Boolean, ink: Color, behind: Color,
+) {
+    // Hides the path behind the dark part.
+    drawCircle(behind, radius, center)
+    drawCircle(ink, radius, center, alpha = Layout.moonDarkAlpha)
+    val rim = Layout.moonRim.toPx()
+    drawCircle(ink, radius - rim / 2, center, alpha = Layout.moonRimAlpha, style = Stroke(rim))
+    // The edge between light and dark is half an ellipse, bulging toward the lit side until half moon.
+    val edge = cos(2 * PI * phase).toFloat()
+    val disc = Rect(center, radius)
+    val lit = Path().apply {
+        arcTo(disc, -90f, 180f, true)
+        arcTo(Rect(center.x - radius * abs(edge), disc.top, center.x + radius * abs(edge), disc.bottom),
+            90f, if (edge > 0) -180f else 180f, false)
+        close()
+    }
+    // Waxing is lit on the right in the north and on the left in the south.
+    val right = (phase.mod(1.0) < .5) != southern
+    scale(if (right) 1f else -1f, 1f, center) { drawPath(lit, ink) }
+}
+
+@Composable
+private fun PathTime(time: String, label: String, alignment: Alignment.Horizontal) {
+    val type = MaterialTheme.typography
+    Column(horizontalAlignment = alignment) {
+        Text(time, style = type.titleMedium)
+        Text(label, style = type.labelMedium)
+    }
+}
+
+@Composable
+private fun Pill(text: String) {
+    Box(
+        Modifier.heightIn(min = Layout.pillMinHeight)
+            .glass(LocalSkyBackdrop.current, MaterialTheme.shapes.extraLarge)
+            .padding(horizontal = Layout.pillInset, vertical = Layout.tight),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(text, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
+    }
+}
+
+/** The times at both ends, with the pill between them when it fits and below them when it doesn't. */
+@Composable
+private fun Times(
+    start: @Composable () -> Unit,
+    end: @Composable () -> Unit,
+    pill: (@Composable () -> Unit)?,
+) {
+    CustomLayout(listOf(start, end, pill ?: {}), Modifier.fillMaxWidth()) { (starts, ends, pills), constraints ->
+        val width = constraints.maxWidth
+        val gap = Layout.pathTimesGap.roundToPx()
+        val half = Constraints(maxWidth = ((width - gap) / 2).coerceAtLeast(0))
+        val first = starts.single().measure(half)
+        val last = ends.single().measure(half)
+        val middle = pills.singleOrNull()?.measure(Constraints(maxWidth = width))
+        val times = maxOf(first.height, last.height)
+        // Centered on the screen, so the wider time sets the room on both sides.
+        val between = middle != null && middle.width + 2 * (maxOf(first.width, last.width) + gap) <= width
+        val height = when {
+            middle == null -> times
+            between -> maxOf(times, middle.height)
+            else -> times + gap + middle.height
+        }
+        layout(width, height) {
+            first.place(0, 0)
+            last.place(width - last.width, 0)
+            middle?.place((width - middle.width) / 2, if (between) (height - middle.height) / 2 else times + gap)
+        }
+    }
+}

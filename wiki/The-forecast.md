@@ -11,7 +11,7 @@ From top to bottom:
 - **Feels like.** The large number: how warm it feels once wind and humidity are counted. It's often the number that decides what you wear.
 - **Current and conditions.** The actual temperature, then sunny, cloudy, rain and so on.
 - **High and low.** Today's highest temperature (↑) and lowest (↓).
-- **Sky path.** A low curve with a sun by day or a moon by night. In this build it's a drawing and doesn't follow the real sunrise and sunset.
+- **Sun and moon path.** A low curve from sunrise to sunset by day, and from sunset to sunrise by night. The dot by day, or the moon's phase by night, shows how much of that time had passed in the sample. Between the two times you see the UV index by day or the moon's phase by night, and in the last hour, the minutes left.
 
 The background follows both the time of day and the weather in the sample. A clear or partly cloudy sky goes through sunrise, day, sunset, twilight and night. Cloudy, rain, storm, snow and fog each have a day sky and a night sky. A soft light sits where the sun is, and a clear night has stars.
 

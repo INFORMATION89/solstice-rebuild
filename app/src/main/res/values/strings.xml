@@ -53,4 +53,25 @@
         <item quantity="one">It will stay around %1$s° for the next hour</item>
         <item quantity="other">It will stay around %1$s° for the next %2$d hours</item>
     </plurals>
+    <string name="sunrise">Sunrise</string>
+    <string name="sunset">Sunset</string>
+    <string name="sunrise_in">Sunrise in %1$s min</string>
+    <string name="sunset_in">Sunset in %1$s min</string>
+    <string name="uv_note" translatable="false">UV %1$s, %2$s</string>
+    <string name="uv_low">low</string>
+    <string name="uv_moderate">moderate</string>
+    <string name="uv_high">high</string>
+    <string name="uv_very_high">very high</string>
+    <string name="moon_note" translatable="false">%1$s, %2$s</string>
+    <string name="moon_new">New moon</string>
+    <string name="moon_waxing_crescent">Waxing crescent</string>
+    <string name="moon_first_quarter">First quarter</string>
+    <string name="moon_waxing_gibbous">Waxing gibbous</string>
+    <string name="moon_full">Full moon</string>
+    <string name="moon_waning_gibbous">Waning gibbous</string>
+    <string name="moon_last_quarter">Last quarter</string>
+    <string name="moon_waning_crescent">Waning crescent</string>
+    <string name="path_day">Sunrise %1$s, sunset %2$s. %3$s of the day has passed.</string>
+    <string name="path_night">Sunset %1$s, sunrise %2$s. %3$s of the night has passed.</string>
+    <string name="path_with_note" translatable="false">%1$s %2$s.</string>
 </resources>

@@ -22,12 +22,24 @@ object Layout {
     val space = 8.dp
     val tight = 4.dp
     val symbol = 24.dp
-    val orbitMin = 56.dp
-    val orbitMax = 88.dp
-    val pathStroke = 2.dp
-    val horizonStroke = 1.dp
-    // The sun and moon path is this many times as wide as it is tall.
+    // Sun and moon path (docs/FORECAST_SCREEN.md).
+    val pathMinHeight = 56.dp
+    val pathMaxHeight = 88.dp
+    // The path is this many times as wide as it is tall.
     const val pathAspect = 5f
+    val horizonStroke = 1.dp
+    val pathAheadStroke = 2.dp
+    val pathGoneStroke = 3.dp
+    const val horizonAlpha = .25f
+    const val pathAheadAlpha = .50f
+    const val pathFillAlpha = .25f
+    val pathMarker = 16.dp
+    val moonRim = 1.dp
+    const val moonRimAlpha = .50f
+    const val moonDarkAlpha = .15f
+    val pathTimesGap = space
+    val pillMinHeight = 32.dp
+    val pillInset = 16.dp
     // Forecast, top to bottom (docs/FORECAST_SCREEN.md). A gap is the space above its row.
     val sampleGap = space
     val visitingGap = space
@@ -52,18 +64,21 @@ object Layout {
 
 private const val darkInk = 0xff111314
 private const val lightInk = 0xffffffff
+// The part of the sun or moon path already gone, on clear and partly cloudy skies.
+private const val dayPath = 0xfff68c50
+private const val nightPath = 0xffa7d4e4
 
 // The 17 skies of docs/BACKGROUND.md: base, upper field, side field, low field, light.
 // Wada colors. MIT notice in assets/licenses.
 enum class SkyName(
     base: Long, upper: Long, side: Long, low: Long, light: Long,
     strength: Float, lightSize: Float, ink: Long,
-    val night: Boolean = false,
+    val night: Boolean = false, gone: Long = ink,
 ) {
     ClearDay(0xffcbd6e4, 0xff97acc8, 0xfff9d695, 0xfffaf6e1, 0xfff8f1d1,
-        strength = 0.75f, lightSize = 1.0f, ink = darkInk),
+        strength = 0.75f, lightSize = 1.0f, ink = darkInk, gone = dayPath),
     PartlyCloudyDay(0xffe5eaf1, 0xff97acc8, 0xffd5c0aa, 0xfffaf6e1, 0xfffaf6e1,
-        strength = 0.5f, lightSize = 1.25f, ink = darkInk),
+        strength = 0.5f, lightSize = 1.25f, ink = darkInk, gone = dayPath),
     CloudyDay(0xffdbdfe0, 0xffa7b6c5, 0xffedeff0, 0xffaebac3, 0xffffffff,
         strength = 0.25f, lightSize = 1.5f, ink = darkInk),
     RainDay(0xff2d415a, 0xff17212d, 0xff446286, 0xff2d415a, 0xff88a1ba,
@@ -81,9 +96,9 @@ enum class SkyName(
     Twilight(0xff3b3065, 0xff282043, 0xff775a88, 0xff775a88, 0xff9f7489,
         strength = 0.5f, lightSize = 1.0f, ink = lightInk, night = true),
     ClearNight(0xff282043, 0xff7b70a4, 0xff364186, 0xff080410, 0xff7b70a4,
-        strength = 0.25f, lightSize = 1.0f, ink = lightInk, night = true),
+        strength = 0.25f, lightSize = 1.0f, ink = lightInk, night = true, gone = nightPath),
     PartlyCloudyNight(0xff0f0720, 0xff40456a, 0xff2f2a55, 0xff080410, 0xff70748f,
-        strength = 0.25f, lightSize = 1.25f, ink = lightInk, night = true),
+        strength = 0.25f, lightSize = 1.25f, ink = lightInk, night = true, gone = nightPath),
     CloudyNight(0xff2a3956, 0xff313d54, 0xff313d54, 0xff051230, 0xff5e6979,
         strength = 0.25f, lightSize = 1.5f, ink = lightInk, night = true),
     RainNight(0xff091b27, 0xff0e283b, 0xff375a6f, 0xff050d14, 0xff5c7f90,
@@ -96,13 +111,15 @@ enum class SkyName(
         strength = 0.25f, lightSize = 1.5f, ink = lightInk, night = true);
 
     val colors = SkyColors(Color(base), Color(upper), Color(side), Color(low), Color(light),
-        strength, lightSize, Color(ink))
+        strength, lightSize, Color(ink), Color(gone))
 }
 
 /** [lightSize] is the light's radius as a share of the width. */
 data class SkyColors(
     val base: Color, val upper: Color, val side: Color, val low: Color, val light: Color,
     val strength: Float, val lightSize: Float, val ink: Color,
+    /** The part of the sun or moon path already gone. */
+    val gone: Color,
 )
 
 private val sans = FontFamily(

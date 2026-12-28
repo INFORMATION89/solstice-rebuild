@@ -42,6 +42,9 @@ data class Forecast(
     val sun: SunPath?,
     val outlook: Outlook?,
     val hours: List<Hour>,
+    val uv: Double? = null,
+    /** 0 new, .25 first quarter, .5 full, .75 last quarter. */
+    val moonPhase: Double? = null,
 ) {
     fun upcoming(): List<Hour> {
         val start = valid ?: return emptyList()

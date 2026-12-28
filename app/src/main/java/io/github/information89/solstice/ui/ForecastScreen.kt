@@ -20,13 +20,6 @@ import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -133,7 +126,7 @@ private fun ForecastBody(
         }
         forecast.sun?.let { sun ->
             Spacer(Modifier.height(Layout.pathGap))
-            SkyPath(night = !sun.day)
+            SkyPath(forecast, sun, time, format)
         }
         val hours = forecast.upcoming()
         val trend = hourlyTrend(forecast.currentC, hours)
@@ -184,40 +177,6 @@ private fun TemperatureHero(forecast: Forecast, format: Formatting) {
         forecast.condition?.let {
             Text(stringResource(it.label), style = type.titleMedium, textAlign = TextAlign.Center)
         }
-    }
-}
-
-@Composable
-private fun SkyPath(night: Boolean) {
-    val ink = LocalContentColor.current
-    // A low 5:1 silhouette. Bound the height independently on wide windows.
-    BoxWithConstraints(Modifier.fillMaxWidth()) {
-        val height = (maxWidth / Layout.pathAspect).coerceIn(Layout.orbitMin, Layout.orbitMax)
-        SkyCurve(height, ink, night)
-    }
-}
-
-@Composable
-private fun SkyCurve(height: Dp, ink: Color, night: Boolean) {
-    Box(Modifier.fillMaxWidth().height(height).drawBehind {
-        val w = size.width
-        val base = size.height - Layout.pathStroke.toPx()
-        val peak = Layout.tight.toPx()
-        val curve = Path().apply {
-            moveTo(0f, base)
-            lineTo(w * .12f, base)
-            cubicTo(w * .27f, base, w * .36f, peak, center.x, peak)
-            cubicTo(w * .64f, peak, w * .73f, base, w * .88f, base)
-            lineTo(w, base)
-        }
-        drawLine(ink.copy(alpha = .24f), Offset(0f, base), Offset(w, base),
-            strokeWidth = Layout.horizonStroke.toPx())
-        drawPath(curve, ink.copy(alpha = .55f), style = Stroke(Layout.pathStroke.toPx()))
-        curve.close()
-        drawPath(curve, Brush.verticalGradient(listOf(ink.copy(alpha = .12f), ink.copy(alpha = 0f))))
-    }, contentAlignment = Alignment.Center) {
-        Icon(painterResource(if (night) R.drawable.ic_dark_mode else R.drawable.ic_sunny),
-            null, Modifier.size(Layout.symbol))
     }
 }
 

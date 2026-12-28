@@ -12,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.luminance
@@ -35,24 +36,28 @@ internal val secondaryContentColor: Color
 @Composable
 internal fun GlassCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     val backdrop = LocalSkyBackdrop.current
-    val colors = MaterialTheme.colorScheme
-    val shape = MaterialTheme.shapes.extraLarge
-    val ink = backdrop?.sky?.foreground ?: colors.onSurface
-    val outline = when {
-        backdrop == null -> colors.outlineVariant
-        ink.luminance() > .5f -> Color.White.copy(alpha = Layout.outlineOnLightText)
-        else -> Color.White.copy(alpha = Layout.outlineOnDarkText)
-    }
-    val fill = if (backdrop != null) Modifier.then(SkyGlassElement(backdrop))
-        else Modifier.background(colors.surfaceContainer)
+    val ink = backdrop?.sky?.foreground ?: MaterialTheme.colorScheme.onSurface
     CompositionLocalProvider(LocalContentColor provides ink) {
         Column(
-            modifier.fillMaxWidth().clip(shape).then(fill)
-                .border(Layout.cardOutline, outline, shape).padding(Layout.cardInset),
+            modifier.fillMaxWidth().glass(backdrop, MaterialTheme.shapes.extraLarge).padding(Layout.cardInset),
             verticalArrangement = Arrangement.spacedBy(Layout.space),
             content = content,
         )
     }
+}
+
+/** The card's glass: the sky behind, its tint and a white outline, cut to [shape]. Plain off the sky. */
+@Composable
+internal fun Modifier.glass(backdrop: SkyBackdrop?, shape: Shape): Modifier {
+    val colors = MaterialTheme.colorScheme
+    val outline = when {
+        backdrop == null -> colors.outlineVariant
+        backdrop.sky.foreground.luminance() > .5f -> Color.White.copy(alpha = Layout.outlineOnLightText)
+        else -> Color.White.copy(alpha = Layout.outlineOnDarkText)
+    }
+    val fill = if (backdrop != null) Modifier.then(SkyGlassElement(backdrop))
+        else Modifier.background(colors.surfaceContainer)
+    return clip(shape).then(fill).border(Layout.cardOutline, outline, shape)
 }
 
 private data class SkyGlassElement(val backdrop: SkyBackdrop) : ModifierNodeElement<SkyGlassNode>() {

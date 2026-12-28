@@ -14,6 +14,7 @@ import java.util.Locale
 
 class Formatting(private val locale: Locale, use24h: Boolean, private val fahrenheit: Boolean) {
     private val number = NumberFormat.getIntegerInstance(locale)
+    private val share = NumberFormat.getPercentInstance(locale)
     private val clock = DateTimeFormatter.ofPattern(if (use24h) "HH:mm" else "h:mm a", locale)
     private val hour = DateTimeFormatter.ofPattern(if (use24h) "HH:mm" else "h a", locale)
 
@@ -29,6 +30,8 @@ class Formatting(private val locale: Locale, use24h: Boolean, private val fahren
         return (if (minutes < 0) "−" else "+") + hours + suffix
     }
 
+    fun whole(value: Int): String = number.format(value)
+    fun percent(fraction: Float): String = share.format(fraction.toDouble())
     fun degrees(celsius: Double): String = number.format(if (fahrenheit) celsius * 1.8 + 32 else celsius)
     val unit get() = if (fahrenheit) "°F" else "°C"
 }

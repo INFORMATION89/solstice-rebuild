@@ -31,21 +31,21 @@ object Samples : ForecastSource {
 
     private val snapshots = listOf(
         sample(home, "14:20", daylight("2026-09-15T13:32:00Z", "2026-09-16T01:54:00Z"), Sunny, 24, 26, 25, 16, Outlook.Cooling,
-            25 to Sunny, 24 to Sunny, 23 to PartlyCloudy, 22 to PartlyCloudy, 20 to Sunny, 18 to ClearNight),
+            25 to Sunny, 24 to Sunny, 23 to PartlyCloudy, 22 to PartlyCloudy, 20 to Sunny, 18 to ClearNight).copy(uv = 6.0),
         sample(seoul, "18:35", daylight("2026-09-14T21:14:00Z", "2026-09-15T09:41:00Z"), PartlyCloudy, 22, 23, 27, 15, Outlook.Cooling,
-            21 to PartlyCloudy, 20 to ClearNight, 19 to ClearNight, 18 to ClearNight, 17 to Cloudy, 16 to Cloudy),
+            21 to PartlyCloudy, 20 to ClearNight, 19 to ClearNight, 18 to ClearNight, 17 to Cloudy, 16 to Cloudy).copy(uv = 0.0),
         sample(mexico, "18:55", night("2026-09-16T00:39:00Z", "2026-09-16T12:24:00Z"), PartlyCloudy, 17, 16, 23, 12, Outlook.Showers,
-            16 to Rain, 15 to Rain, 14 to Cloudy, 14 to Cloudy, 13 to ClearNight, 13 to ClearNight),
+            16 to Rain, 15 to Rain, 14 to Cloudy, 14 to Cloudy, 13 to ClearNight, 13 to ClearNight).copy(moonPhase = .158),
         sample(tokyo, "23:50", night("2026-09-15T08:49:00Z", "2026-09-15T20:24:00Z"), ClearNight, 18, 18, 24, 16, Outlook.Steady,
-            18 to ClearNight, 17 to ClearNight, 17 to ClearNight, 17 to Cloudy, 17 to Cloudy, 18 to PartlyCloudy),
+            18 to ClearNight, 17 to ClearNight, 17 to ClearNight, 17 to Cloudy, 17 to Cloudy, 18 to PartlyCloudy).copy(moonPhase = .145),
         sample(paris, "07:10", night("2026-09-14T18:06:00Z", "2026-09-15T05:27:00Z"), Sunny, 12, 10, 21, 9, Outlook.Warming,
-            13 to Sunny, 14 to Sunny, 16 to PartlyCloudy, 17 to PartlyCloudy, 18 to Sunny, 19 to Sunny),
+            13 to Sunny, 14 to Sunny, 16 to PartlyCloudy, 17 to PartlyCloudy, 18 to Sunny, 19 to Sunny).copy(moonPhase = .132),
         sample(texas, "12:15", daylight("2026-09-15T12:06:00Z", "2026-09-16T00:28:00Z"), Sunny, 31, 35, 34, 23, Outlook.Steady,
-            32 to Sunny, 33 to Sunny, 34 to Sunny, 34 to Sunny, 33 to Sunny, 32 to Sunny),
+            32 to Sunny, 33 to Sunny, 34 to Sunny, 34 to Sunny, 33 to Sunny, 32 to Sunny).copy(uv = 7.0),
         sample(sao, "09:45", daylight("2026-09-15T09:03:00Z", "2026-09-15T21:00:00Z"), Cloudy, 19, null, 24, 15, Outlook.Showers,
-            20 to Cloudy, 21 to Rain, 21 to Rain, 22 to Cloudy, 23 to PartlyCloudy, 24 to PartlyCloudy),
+            20 to Cloudy, 21 to Rain, 21 to Rain, 22 to Cloudy, 23 to PartlyCloudy, 24 to PartlyCloudy).copy(uv = 3.0),
         sample(kathmandu, "05:50", daylight("2026-09-15T00:04:00Z", "2026-09-15T12:24:00Z"), Sunny, 14, 13, 24, 12, Outlook.Warming,
-            15 to Sunny, 16 to Sunny, 18 to Sunny, 19 to PartlyCloudy, 21 to PartlyCloudy, 22 to Sunny),
+            15 to Sunny, 16 to Sunny, 18 to Sunny, 19 to PartlyCloudy, 21 to PartlyCloudy, 22 to Sunny).copy(uv = 0.0),
     ).associateBy { it.place.id }
 
     override fun forecast(place: Place) = snapshots[place.id]

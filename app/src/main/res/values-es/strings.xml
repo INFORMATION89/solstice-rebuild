@@ -54,4 +54,22 @@
         <item quantity="many">Se mantendrá cerca de %1$s° durante las próximas %2$d horas</item>
         <item quantity="other">Se mantendrá cerca de %1$s° durante las próximas %2$d horas</item>
     </plurals>
+    <string name="sunrise">Amanecer</string>
+    <string name="sunset">Atardecer</string>
+    <string name="sunrise_in">Amanecer en %1$s min</string>
+    <string name="sunset_in">Atardecer en %1$s min</string>
+    <string name="uv_low">bajo</string>
+    <string name="uv_moderate">moderado</string>
+    <string name="uv_high">alto</string>
+    <string name="uv_very_high">muy alto</string>
+    <string name="moon_new">Luna nueva</string>
+    <string name="moon_waxing_crescent">Luna creciente</string>
+    <string name="moon_first_quarter">Cuarto creciente</string>
+    <string name="moon_waxing_gibbous">Gibosa creciente</string>
+    <string name="moon_full">Luna llena</string>
+    <string name="moon_waning_gibbous">Gibosa menguante</string>
+    <string name="moon_last_quarter">Cuarto menguante</string>
+    <string name="moon_waning_crescent">Luna menguante</string>
+    <string name="path_day">Amanecer a las %1$s, atardecer a las %2$s. Ha pasado el %3$s del día.</string>
+    <string name="path_night">Atardecer a las %1$s, amanecer a las %2$s. Ha pasado el %3$s de la noche.</string>
 </resources>

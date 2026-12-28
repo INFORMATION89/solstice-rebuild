@@ -54,6 +54,8 @@ internal data class Sky(
     val side: Color,
     val low: Color,
     val foreground: Color,
+    /** The part of the sun or moon path already gone. */
+    val gone: Color,
     val lights: List<Light>,
     /** How visible the stars are, 0 to 1. */
     val stars: Float,
@@ -132,7 +134,7 @@ internal fun composeSky(
     fun flag(value: Boolean) = if (value) 1f else 0f
     return Sky(
         blend(a.base, b.base), blend(a.upper, b.upper), blend(a.side, b.side), blend(a.low, b.low),
-        a.ink, lights,
+        a.ink, blend(a.gone, b.gone), lights,
         stars = lerp(flag(from == SkyName.ClearNight), flag(to == SkyName.ClearNight), mix),
         night = lerp(flag(from.night), flag(to.night), mix),
     )
