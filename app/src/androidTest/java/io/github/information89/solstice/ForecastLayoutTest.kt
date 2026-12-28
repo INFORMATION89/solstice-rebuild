@@ -41,6 +41,8 @@ import io.github.information89.solstice.places.PlacesViewModel
 import io.github.information89.solstice.ui.ForecastScreen
 import io.github.information89.solstice.ui.SkyName
 import io.github.information89.solstice.ui.chooseSky
+import io.github.information89.solstice.ui.hourlyTrend
+import io.github.information89.solstice.ui.title
 import io.github.information89.solstice.ui.Formatting
 import io.github.information89.solstice.ui.SolsticeTheme
 import io.github.information89.solstice.ui.Toolbar
@@ -187,7 +189,7 @@ class ForecastLayoutTest {
     @Test fun usefulSummaryPrecedesHourlyHeadingInLayoutAndSemantics() {
         show()
         val summary = ui.activity.getString(R.string.cooling)
-        val heading = ui.activity.getString(R.string.next)
+        val heading = homeTitle()
         val summaryNode = ui.onNodeWithText(summary).assertIsDisplayed()
         val headingNode = ui.onNodeWithText(heading).assertIsDisplayed()
         assertTrue(summaryNode.getUnclippedBoundsInRoot().bottom < headingNode.getUnclippedBoundsInRoot().top)
@@ -202,7 +204,7 @@ class ForecastLayoutTest {
             it.copy(outlook = outlook.value, hours = if (withHours.value) it.hours else emptyList())
         })
         val summary = ui.onNodeWithText(ui.activity.getString(R.string.cooling))
-        val heading = ui.onNodeWithText(ui.activity.getString(R.string.next))
+        val heading = ui.onNodeWithText(homeTitle())
         summary.assertIsDisplayed()
         heading.assertDoesNotExist()
         hourlyRow().assertDoesNotExist()
@@ -417,7 +419,10 @@ class ForecastLayoutTest {
             "actual" to hasText(label(R.string.current, current, format.unit)),
             "range" to hasContentDescription(label(R.string.range, format.degrees(requireNotNull(forecast.highC)),
                 format.degrees(requireNotNull(forecast.lowC)))),
-            "hourlyHeading" to hasText(label(R.string.next)),
+            "hourlyHeading" to hasText(requireNotNull(hourlyTrend(forecast.currentC, hours)).let {
+                captureContext.resources.getQuantityString(
+                    it.change.title, hours.size, format.degrees(it.celsius), hours.size)
+            }),
             "hourlyStrip" to SemanticsMatcher.keyIsDefined(SemanticsProperties.HorizontalScrollAxisRange),
             "firstHour" to hasText(format.time(hours.first().time, place.zone, compact = true)),
             "lastHour" to hasText(format.time(hours.last().time, place.zone, compact = true)),
@@ -476,6 +481,9 @@ class ForecastLayoutTest {
         assertEquals(leading.top, trailing.top, 1f)
         assertTrue(if (rtl) leading.left >= trailing.right else trailing.left >= leading.right)
     }
+
+    private fun homeTitle() = ui.activity.resources.getQuantityString(
+        R.plurals.hourly_drop, 6, format(english).degrees(18.0), 6)
 
     private fun hourlyRow() = ui.onNode(
         SemanticsMatcher.keyIsDefined(SemanticsProperties.HorizontalScrollAxisRange), useUnmergedTree = true

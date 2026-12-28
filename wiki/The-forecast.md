@@ -21,6 +21,8 @@ If there's no feels-like value, the large number is the actual temperature and s
 
 When there's something useful to say about what changes next, a sentence or two appears under the sky path and above the hours, for example "Showers in the next few hours. Bring an umbrella."
 
-## Next six hours
+## The next hours
+
+A glass card lets the sky show through. Its title says what the temperature will do, such as "It will drop to 18° in the next 6 hours". A change under 2 °C counts as staying the same. When the title already says it will rise, there's no warming summary.
 
 One column per hour with the temperature, the conditions and the time, so you can see whether it gets colder before you head home. With large text, swipe the row sideways to see the later hours.

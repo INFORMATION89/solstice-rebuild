@@ -1,6 +1,7 @@
 package io.github.information89.solstice
 
 import androidx.compose.ui.graphics.Color
+import io.github.information89.solstice.ui.Layout
 import io.github.information89.solstice.ui.Sky
 import io.github.information89.solstice.ui.SkyChoice
 import io.github.information89.solstice.ui.SkyName
@@ -116,6 +117,20 @@ class SkyTest {
         }
     }
 
+    @Test fun cardTextStaysReadableOnEverySky() {
+        val lowest = listOf(1f, Layout.secondaryTextAlpha).map { alpha ->
+            SkyName.entries.map { name ->
+                val elevation = if (name.night) -30.0 else 30.0
+                val sky = composeSky(SkyChoice(name), elevation, false, null, Instant.EPOCH)
+                name to worstContrast(sky, Layout.cardTintAlpha, alpha)
+            }.minBy { it.second }
+        }
+        lowest.forEach { (name, worst) ->
+            println("card lowest $name %.2f".format(worst))
+            assertTrue("$name $worst", worst >= 4.5)
+        }
+    }
+
     @Test fun textStaysReadableHalfwayThroughEveryBlend() {
         val path = SunPath(Instant.EPOCH, Instant.ofEpochSecond(100), day = false)
         for (rising in listOf(true, false)) {
@@ -134,13 +149,17 @@ class SkyTest {
      * The lowest contrast 16 dp in from the edges of a 412 x 915 dp screen, without
      * grain or stars. The first light (the only one, or the moon when there are two)
      * visits every position it can take. A set or unrisen sun stays on either edge.
+     *
+     * [tint] is how much of the sky's Base lies over it, as on a card, and
+     * [textAlpha] how solid the text is.
      */
-    private fun worstContrast(sky: Sky): Double {
+    private fun worstContrast(sky: Sky, tint: Float = 0f, textAlpha: Float = 1f): Double {
         val width = 412f
         val height = 915f
         val moving = sky.lights.last()
         val resting = sky.lights.dropLast(1).singleOrNull()
-        val ink = luminance(sky.foreground.red, sky.foreground.green, sky.foreground.blue)
+        val text = floatArrayOf(sky.foreground.red, sky.foreground.green, sky.foreground.blue)
+        val base = floatArrayOf(sky.base.red, sky.base.green, sky.base.blue)
         var worst = 21.0
         fun over(under: FloatArray, color: Color, strength: Float, dx: Float, dy: Float) {
             val d2 = dx * dx + dy * dy
@@ -169,7 +188,10 @@ class SkyTest {
                     val r = width * moving.size
                     over(pixel, moving.color, moving.strength,
                         (x - column / 20f * width) / r, (y - row / 20f * height) / r)
+                    for (i in 0..2) pixel[i] += (base[i] - pixel[i]) * tint
                     val sample = luminance(pixel[0], pixel[1], pixel[2])
+                    fun drawn(i: Int) = pixel[i] + (text[i] - pixel[i]) * textAlpha
+                    val ink = luminance(drawn(0), drawn(1), drawn(2))
                     val ratio = (maxOf(ink, sample) + .05) / (minOf(ink, sample) + .05)
                     if (ratio < worst) worst = ratio
                 }

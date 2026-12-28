@@ -7,6 +7,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.SideEffect
@@ -27,6 +28,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.style.TextAlign
@@ -65,8 +67,9 @@ fun ForecastScreen(
             val label = if (forecast?.freshness == Freshness.Stale) R.string.stale else R.string.sample
             Text(stringResource(label), Modifier.padding(top = Layout.sampleGap), style = MaterialTheme.typography.labelLarge)
             key(place.id) {
-                val lightText = sky != null && sky.foreground.luminance() > .5f
-                ForecastBody(place, forecast, visiting, deviceZone, lightText, Modifier.weight(1f))
+                CompositionLocalProvider(LocalSkyBackdrop provides sky?.let { SkyBackdrop(it, skyImage) }) {
+                    ForecastBody(place, forecast, visiting, deviceZone, Modifier.weight(1f))
+                }
             }
             toolbar()
         }
@@ -79,7 +82,6 @@ private fun ForecastBody(
     forecast: Forecast?,
     visiting: Boolean,
     deviceZone: ZoneId,
-    lightText: Boolean,
     modifier: Modifier,
 ) {
     val format = formatting()
@@ -133,14 +135,17 @@ private fun ForecastBody(
             Spacer(Modifier.height(Layout.pathGap))
             SkyPath(night = !sun.day)
         }
-        forecast.outlook?.summaryLabel?.let {
+        val hours = forecast.upcoming()
+        val trend = hourlyTrend(forecast.currentC, hours)
+        // A summary never repeats a card: a rise title already says it will warm up.
+        val outlook = forecast.outlook.takeUnless { it == Outlook.Warming && trend?.change == Change.Rise }
+        outlook?.summaryLabel?.let {
             Spacer(Modifier.height(Layout.summaryGap))
             Text(stringResource(it), style = type.bodyLarge, textAlign = TextAlign.Center)
         }
-        val hours = forecast.upcoming()
         if (hours.isNotEmpty()) {
             Spacer(Modifier.height(Layout.cardsGap))
-            Hourly(hours, forecast.place.zone, lightText, format)
+            Hourly(hours, trend, forecast.place.zone, format)
         }
     }
 }
@@ -217,47 +222,68 @@ private fun SkyCurve(height: Dp, ink: Color, night: Boolean) {
 }
 
 @Composable
-private fun Hourly(hours: List<Hour>, zone: ZoneId, lightText: Boolean, format: Formatting) {
+private fun Hourly(hours: List<Hour>, trend: Trend?, zone: ZoneId, format: Formatting) {
     val type = MaterialTheme.typography
-    val colors = MaterialTheme.colorScheme
-    val invert = lightText && colors.surface.luminance() > colors.inverseSurface.luminance()
-    val container = if (invert) colors.inverseSurface else colors.surfaceContainerHigh
-    Surface(
-        shape = MaterialTheme.shapes.extraLarge,
-        color = container,
-        contentColor = if (invert) colors.inverseOnSurface else colors.onSurface,
-    ) {
-        Column(Modifier.fillMaxWidth().padding(Layout.cardInset),
-            verticalArrangement = Arrangement.spacedBy(Layout.space)) {
-            Text(stringResource(R.string.next), Modifier.semantics { heading() },
-                style = type.titleMedium)
-            BoxWithConstraints(Modifier.fillMaxWidth()) {
-                // Round each share down to a whole pixel so the last reading fits.
-                val share = with(LocalDensity.current) {
-                    val gaps = Layout.tight.roundToPx() * (hours.size - 1)
-                    ((constraints.maxWidth - gaps).coerceAtLeast(0) / hours.size).toDp()
-                }
-                val width = maxWidth
-                Row(Modifier.horizontalScroll(rememberScrollState()).widthIn(min = width),
-                    horizontalArrangement = Arrangement.spacedBy(Layout.tight, Alignment.CenterHorizontally)) {
-                    hours.forEach { hour ->
-                        Column(Modifier.widthIn(min = share)
-                            .semantics(mergeDescendants = true) {},
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(Layout.tight)) {
-                            Text(hour.temperatureC?.let { stringResource(R.string.temperature, format.degrees(it)) }
-                                ?: stringResource(R.string.missing), style = type.titleMedium)
-                            val condition = hour.condition
-                            if (condition != null) {
-                                Icon(painterResource(condition.icon), stringResource(condition.label), Modifier.size(Layout.symbol))
-                            } else Spacer(Modifier.size(Layout.symbol))
-                            Text(format.time(hour.time, zone, compact = true), style = type.labelMedium)
-                        }
+    GlassCard {
+        val secondary = secondaryContentColor
+        if (trend != null) {
+            Text(pluralStringResource(trend.change.title, hours.size, format.degrees(trend.celsius), hours.size),
+                Modifier.semantics { heading() }, style = type.titleMedium)
+        }
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            // Round each share down to a whole pixel so the last reading fits.
+            val share = with(LocalDensity.current) {
+                val gaps = Layout.tight.roundToPx() * (hours.size - 1)
+                ((constraints.maxWidth - gaps).coerceAtLeast(0) / hours.size).toDp()
+            }
+            val width = maxWidth
+            Row(Modifier.horizontalScroll(rememberScrollState()).widthIn(min = width),
+                horizontalArrangement = Arrangement.spacedBy(Layout.tight, Alignment.CenterHorizontally)) {
+                hours.forEach { hour ->
+                    Column(Modifier.widthIn(min = share)
+                        .semantics(mergeDescendants = true) {},
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(Layout.tight)) {
+                        Text(hour.temperatureC?.let { stringResource(R.string.temperature, format.degrees(it)) }
+                            ?: stringResource(R.string.missing), style = type.titleMedium)
+                        val condition = hour.condition
+                        if (condition != null) {
+                            Icon(painterResource(condition.icon), stringResource(condition.label), Modifier.size(Layout.symbol))
+                        } else Spacer(Modifier.size(Layout.symbol))
+                        Text(format.time(hour.time, zone, compact = true), color = secondary, style = type.labelMedium)
                     }
                 }
             }
         }
     }
+}
+
+internal enum class Change { Drop, Rise, Steady }
+
+/** What the hourly title says: the change and the temperature it names. */
+internal data class Trend(val change: Change, val celsius: Double)
+
+// A smaller change than this reads as steady.
+private const val trendStepC = 2.0
+
+/** The larger of the drop and the rise from now. Null when no hour has a temperature. */
+internal fun hourlyTrend(currentC: Double?, hours: List<Hour>): Trend? {
+    val ahead = hours.mapNotNull { it.temperatureC }
+    if (ahead.isEmpty()) return null
+    val now = currentC ?: ahead.first()
+    val drop = now - ahead.min()
+    val rise = ahead.max() - now
+    return when {
+        maxOf(drop, rise) < trendStepC -> Trend(Change.Steady, now)
+        drop >= rise -> Trend(Change.Drop, ahead.min())
+        else -> Trend(Change.Rise, ahead.max())
+    }
+}
+
+internal val Change.title get() = when (this) {
+    Change.Drop -> R.plurals.hourly_drop
+    Change.Rise -> R.plurals.hourly_rise
+    Change.Steady -> R.plurals.hourly_steady
 }
 
 private val Condition.label get() = when (this) {

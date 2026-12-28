@@ -8,7 +8,6 @@
     <string name="current">Current %1$s%2$s</string>
     <string name="feels">Feels like %1$s%2$s</string>
     <string name="range">High %1$s°   Low %2$s°</string>
-    <string name="next">Next six hours</string>
     <string name="sunny">Sunny</string>
     <string name="clear">Clear</string>
     <string name="cloudy">Cloudy</string>
@@ -42,4 +41,16 @@
     <string name="actual_label">Current</string>
     <string name="daily_high" translatable="false">↑ %1$s°</string>
     <string name="daily_low" translatable="false">↓ %1$s°</string>
+    <plurals name="hourly_drop">
+        <item quantity="one">It will drop to %1$s° in the next hour</item>
+        <item quantity="other">It will drop to %1$s° in the next %2$d hours</item>
+    </plurals>
+    <plurals name="hourly_rise">
+        <item quantity="one">It will rise to %1$s° in the next hour</item>
+        <item quantity="other">It will rise to %1$s° in the next %2$d hours</item>
+    </plurals>
+    <plurals name="hourly_steady">
+        <item quantity="one">It will stay around %1$s° for the next hour</item>
+        <item quantity="other">It will stay around %1$s° for the next %2$d hours</item>
+    </plurals>
 </resources>
