@@ -6,6 +6,8 @@ Product and design decisions belong to Marco. Technical decisions are delegated 
 
 ## Parts
 
+For Forecast work, start with the [hero and reference rules](FORECAST.md#checking-a-rebuild-against-the-original), [place-time table](PLACES.md#forecast-header) and [Slice 01 scope](SLICE_01.md#approved-visible-scope). Check [motion and accessibility](LOOK_AND_FEEL.md#motion-rules) and [sky colors](SKY_PALETTES.md) before changing presentation. The [pull prototype](PULL_TO_REFRESH.md#prototype-first) has its own staged scope.
+
 | Part | What it decides |
 | --- | --- |
 | [What Solstice is for](PRODUCT.md) | The product's opinion, fixed facts, who owns what, the 15 design checks |
@@ -34,6 +36,8 @@ Where these decisions came from, so an agent can check a source:
 - **Rebuild decisions:** no lab (2026-12-07), delegated engineering and Slice 01 (2026-12-07), Wada palettes (2026-12-07), Marco's Forecast review and calendar placement (2026-12-17, first written up in PR #10).
 - **2026-12-21, conflicts settled with Marco:** Outlook follows the Nov 25 timeline as written, with adaptive preparation; no animated rain in the sky; Settings gets search; sources are Automatic only; onboarding offers the rain heads-up; 1.0 waits for Meridian's Android package; agents sign with the actual model that did the work.
 - The [product development audit](PRODUCT_DEVELOPMENT_AUDIT.md) records the Dec 7 review of the rebuild.
+
+- **2026-12-26, Forecast review:** Marco confirmed that the clock appears only for a different local time. Keep the original atmosphere and overall layout alongside the December 17 hierarchy. See the [header cases](PLACES.md#forecast-header).
 
 ### Superseded
 

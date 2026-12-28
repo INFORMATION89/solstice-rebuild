@@ -1,5 +1,22 @@
 # Current handoff · 21 December 2026
 
+**26 December 2026.** The [Pixel 7 Forecast review](FORECAST_VISUAL_REVIEW.md)
+records the daylight fix and layout checks on local branch `codex/forecast-audit`.
+Correct the same-time clock first, then review summary placement. See the
+[header cases and design discrepancies](FORECAST_VISUAL_REVIEW.md#design-decision-review--26-december-2026).
+
+### Forecast corrections · starting at 7cafa63
+
+1. Apply the [header table](PLACES.md#forecast-header) to saved places and previews.
+   Verify both visible text and accessibility semantics. Cover equal offsets across
+   zone IDs, fractional offsets, daylight saving, missing time and duplicate regions.
+2. Move the [optional summary](FORECAST.md#summary-under-the-hero-2026-12-17)
+   below the path and ahead of the cards. Verify reading order, no empty gap or
+   orphan divider, and independent handling of missing hours and missing summaries.
+3. Update the matching help pages and repeat the compact, large-text, RTL and
+   three-sky checks. Preserve the theme fix, sample label, hero order and pull.
+   Record the tested revision and any remaining gaps before closing the task.
+
 ## Where things stand
 
 - **Slice 01** (offline forecast, search, preview, save, reopen) is implemented for review in [PR #8](https://github.com/INFORMATION89/solstice-rebuild/pull/8) (forecast and Android foundation) and [PR #9](https://github.com/INFORMATION89/solstice-rebuild/pull/9) (search and places, stacked on #8). Review #8 first. The places branch is the evaluation build. Exact tested heads and results are on the PRs. Not merged, no release.

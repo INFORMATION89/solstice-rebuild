@@ -1,6 +1,6 @@
 # Pull to refresh: build spec
 
-Status: approved by Marco on 2026-12-21 with both defaults below. Not built yet. The behavior comes from Marco's pick (ideas A and C together, 2026-12-21), recorded in [Forecast, living sky](FORECAST.md#living-sky). This file turns that decision into states, starting values, edge cases and a build order so the first device build is close to right. The numbers are starting points for tuning on Marco's phone, not final values.
+Marco approved both defaults on 2026-12-21. [Draft PR #17](https://github.com/INFORMATION89/solstice-rebuild/pull/17) implements prototype steps 1 and 2 in debug builds. The [living sky decision](FORECAST.md#living-sky) sets the behavior. Tune the starting values on Marco's phone.
 
 ## What the person sees
 
@@ -24,10 +24,10 @@ Reduce Motion, TalkBack, failure and the other edge cases are below.
 | Android [haptics UX principles](https://source.android.com/devices/input/haptics/haptics-ux-foundation) | One clear effect per event, not a buzz | Repeated ticks while dragging |
 | Compose [performance best practices](https://developer.android.com/develop/ui/compose/performance/bestpractices) | Read fast-changing state inside lambda modifiers (`offset {}`, `graphicsLayer {}`, `drawBehind {}`) so a frame skips composition | Passing animated values as plain parameters |
 
-## Facts about the current code (Slice 01 branch, checked 2026-12-21)
+## Implementation baseline
 
-- The sky is a three-stop `Brush.verticalGradient` from [Sky palettes](SKY_PALETTES.md). There is no light renderer yet, so the light this spec moves is new work. The living-sky slice owns where the light rests (solar elevation, sun path). This spec only adds an offset and an intensity on top of it.
-- The hero is a `BasicText` at 92 sp in Google Sans Flex with `TextAutoSize.StepBased(36.sp, 92.sp)` and one content description for the whole reading.
+- The prototype reuses the existing cached glow and grain in ForecastSky.kt. The atmosphere owns the rest position. Pull adds displacement and dimming.
+- The hero uses Google Sans Flex, the theme's hero style and a displaySmall autosize minimum. Keep one content description for the reading. Use the active theme when measuring digits.
 - Google Sans Flex in the repo has proportional digits by default (the "1" is 735 units wide, the "0" is 1290, out of 2000) and a `tnum` feature that makes every digit 1290. At rest the hero keeps proportional digits, so a roll has to animate each slot's width.
 - Compose BOM 2026.11.01, Material 3 1.5.0, minSdk 29.
 
@@ -148,7 +148,7 @@ Material comes first (AGENTS), so start with Material 3's `Modifier.pullToRefres
 
 If any fails, write a small app-owned `NestedScrollConnection` instead (about 100 lines): consume downward `onPostScroll` deltas from user input when the content is at the top, give back upward deltas in `onPreScroll` while pulled, and decide on `onPreFling`. Record the result as an engineering decision in the PR.
 
-I couldn't read Material 3's source for this spec, so its internal drag multiplier is unverified. Check it in the source before step 1.
+[Draft PR #17](https://github.com/INFORMATION89/solstice-rebuild/pull/17) records the source review and the choice of nested scroll. The prototype needs raw travel and distinct arm and disarm thresholds.
 
 ### Light
 
@@ -177,7 +177,7 @@ On a 120 Hz phone, a frame has 8.3 ms. During a pull, a pulse and a roll, no fra
 No lab (AGENTS). The prototype is the real Forecast screen in a debug build.
 
 1. **Scripted refresh, debug build only.** Each refresh returns the next outcome from a fixed script, with a visible sample label: +2° (21 → 23), no change, failure, slow (4 s) and +1°, digit count change (9 → 10), sign change (−1 → 2), no connection. This exercises every edge case in seven pulls and keeps fixtures out of the production path.
-2. **Pull only.** Page offset, light drop with a placeholder glow at a fixed rest height, threshold, haptic. Check on the phone that it follows the finger and the threshold feels right.
+2. **Pull only.** Page offset, existing glow displacement and dimming, threshold, haptic. Check on the phone that it follows the finger and the threshold feels right.
 3. **Release, breathing, pulse.**
 4. **Rolling number** on the hero.
 5. **Reduce Motion, TalkBack and failure paths.**
