@@ -66,7 +66,7 @@ The same rules feed What to wear on Forecast and the evening note, so the three 
 | Official warning | From severe up | Decided, [ALERTS](ALERTS.md) |
 | Umbrella or rain jacket | The rain rule is met while you're out | Decided, [FORECAST](FORECAST.md) |
 | Boots too | The rain is heavy | Starting value, to confirm with Marco |
-| Short sleeves | Feels like 21° or more | Starting value, to confirm with Marco |
+| Short sleeves | Feels like 21° or more | Starting value, being checked against [research](#open) |
 | Long sleeves | Feels like 20° or less | Same |
 | Jacket for later | Feels under 19° in the evening | Same |
 | Sunscreen | UV 3 or above | Decided by Marco, Dec 28. The WHO advises protection from 3 |
@@ -131,4 +131,13 @@ Five days comes from the Nov 23 idea of giving picks only in the first five days
 ## Open
 
 1. How a street address in an event becomes a place on the map, who does that lookup, and what it sends. Searching for a city isn't enough. This has to be settled before the calendar is built.
-2. Whether the clothing temperatures above are the starting values for everyone.
+2. The clothing temperatures. Marco asked for research on Dec 28, and it points to other values (proposed):
+
+| Advice | Now | Proposed | Source |
+| --- | --- | --- | --- |
+| Short sleeves | 21° or more | 24° or more | Half of the answers chose short sleeves from 24° in a [Weathernews survey](https://weathernews.jp/news/202610/060141/), 58,000 answers across Japan |
+| Long sleeves | 20° or less | Under 24° | Same survey |
+| Jacket | Under 19°, evenings only | Under 18°, any time you're out | Same survey: 75% chose a jacket below 18° |
+| Winter coat | No value | Under 8° | Weathernews' [clothing guide](https://weathernews.jp/news/202610/280271/). The [UTCI scale](https://climate-adapt.eea.europa.eu/en/metadata/indicators/thermal-comfort-indices-universal-thermal-climate-index-1979-2019) puts the start of cold stress close by, at 9° |
+
+The survey used the average daytime air temperature, not feels-like, and people in Japan in autumn. No study with garment temperatures for Mexico or the United States turned up.
