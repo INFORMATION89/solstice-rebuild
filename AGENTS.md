@@ -65,7 +65,7 @@ Pick by the files changed. If two rows fit, do both.
 ## CI
 
 - Work in draft PRs. Drafts run nothing. Mark the PR ready once, when it's finished.
-- Don't wait for or poll CI. Look once before merging.
+- Don't wait for or poll CI, unless Marco asks you to watch a pull request. Look once before merging.
 - If it's red, fix the cause, push, and start only the failed job by hand: Actions, Android, Run workflow on your branch, then `unit` or `phone`. Use `touched` or `everything` for the lint and release job.
 - The full run is for a release, or when Marco asks.
 
@@ -90,6 +90,20 @@ Pick by the files changed. If two rows fit, do both.
 - **Sign agent work with the actual model that did it** (Marco, 2026-12-21), in commits and PR descriptions, using the tool's own attribution format where it has one (for example a `Co-Authored-By` trailer). Never sign with a model that didn't do the work. This replaces the old "Made by ChatGPT" rule.
 
 Successful experiments are not production adoption. Draft #1 stays reference evidence until it is evaluated against the foundation criteria.
+
+## Skills
+
+Before you start a task, check the skills your tool lists and use the one that fits, even when Marco doesn't name it (Marco, 2026-12-29). His own:
+
+| Skill | Use it when |
+| --- | --- |
+| `/catch-up` | He says "catch up" or "catch me up" |
+| `/babysit-pr` | He asks you to watch a pull request |
+| `/file-pr` | You open a pull request |
+| `/modernize` | An old pull request needs updating or a rebase |
+| `/leaving-pr-comments` | You write any comment on GitHub |
+
+If a skill and this file disagree, this file wins. For example, `/file-pr` opens a finished pull request, but here it starts as a [draft](#ci). Skip a skill your tool doesn't have.
 
 ## Writing
 
