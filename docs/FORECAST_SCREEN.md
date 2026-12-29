@@ -104,7 +104,7 @@ Advice never repeats a card. If a card already says it, the advice goes away.
 ## Open
 
 - The setting that makes the actual temperature the big number. Marco wants it as an option, with feels-like as the default (2026-12-28). Its name and place in Settings aren't designed.
-- "Updated 12 min ago · {source}" at the bottom, 12 over 16 sp. The final design leaves it out. Keeping it is proposed, because it tells an old forecast from a new one.
+- "Updated 12 min ago · {source}" at the bottom, 12 over 16 sp. Marco wants this wording for an old forecast, "like in the old app and standard weather apps" (2026-12-28). Whether it also shows when the forecast is fresh is still open.
 - How to open the moon by day and the sun at night. The original gave each its own button.
 - How much slower the sky scrolls than the page.
 

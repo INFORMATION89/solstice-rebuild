@@ -32,7 +32,7 @@ Turned down since: the star, postcards, stamps, tape, paper and the red current 
 
 | Original work | In the rebuild | Marco's answer |
 | --- | --- | --- |
-| Search never looks like it's loading. Known cities show at once, then online results settle into the same rows (built Nov 18) | Conflict. [Search](PLACES_AND_SEARCH.md#search) shows a progress sign after 300 ms, and there is no city list | |
+| Search never looks like it's loading. Known cities show at once, then online results settle into the same rows (built Nov 18) | Here | Keep, with the rows fading in and out (Dec 28) |
 | The keyboard's key is a check mark, and the best match says "Select" (built) | Partly. The key opens the best match | |
 | Popular places before you type: five in your country, five in the world (built) | Partly. Waits for a city list and its license | |
 | Rows rise in one after another, from the field up (built) | Partly. New rows rise in | |

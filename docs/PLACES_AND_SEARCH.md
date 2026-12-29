@@ -82,6 +82,16 @@ The clock icon before a place's time shows the real time there: at 2:33 PM its h
 - The keyboard's action key opens the best match.
 - **Already saved places** say "Saved" in place of the clock's difference, and open instead of previewing.
 
+### Cities show at once
+
+**Search never looks like it's loading (Marco, 2026-12-28).** The app ships a list of cities, so matches show with the first letters, even offline. Online results join them after a short pause in typing.
+
+- A row that's still a match keeps its place or slides to its new one. New rows fade in with a small rise. Rows that no longer match fade out. The sheet's height eases with them. The original did this and Marco wants it back.
+- When an online result is the same city as a built-in one, it takes over that row. The city never shows twice, and the row doesn't blink.
+- **The list:** [GeoNames](https://download.geonames.org/export/dump/readme.txt) cities over 15,000 people, about 25,000 of them, under CC BY 4.0. Credit GeoNames in About. The download is 3.4 MB compressed with columns we don't need. The original's trimmed copy was about 0.7 MB. Make a new one from GeoNames, don't reuse that file.
+- Accents don't matter, and names in Spanish have to work too. GeoNames keeps those in a separate, bigger file, so check the size before adding it.
+- **Reduce Motion:** rows fade in place, with no rise or slide.
+
 ### Before typing
 
 Recent searches, newest nearest the field, with Clear. They stay on the phone. **Open in PLACES.md, recommended:** Marco's reference screenshots show them, and without them the sheet opens empty. Suggested cities wait. The original had them, but they need a city list and its license.
@@ -91,9 +101,9 @@ Recent searches, newest nearest the field, with Clear. They stay on the phone. *
 | State | What shows |
 | --- | --- |
 | No recents yet | Only the field, and one line saying what you can type |
-| Searching | Old rows stay. A small progress sign in the field if it takes over 300 ms |
+| Searching | Cities from the [built-in list](#cities-show-at-once) show at once. No progress sign |
 | No results | "No places called …", then try a nearby city or coordinates. Only once the search has answered |
-| Offline | One line, and recents still open |
+| Offline | One line. Built-in cities and recents still show |
 
 ## Preview
 
@@ -106,7 +116,7 @@ Recent searches, newest nearest the field, with Clear. They stay on the phone. *
 | What | How |
 | --- | --- |
 | Search opens | It grows out of the Search button while the keyboard rises. One movement, and it can reverse at any point |
-| Results change | Rows that stay slide to their new spot, new ones rise in, old ones fade |
+| Results change | Rows that stay slide to their new spot, new ones fade in with a small rise, old ones fade out. [Decided Dec 28](#cities-show-at-once) |
 | Sheet drag | Pull up to grow it, pull down to close. The list scrolls once the sheet is full |
 | Place opens and closes | The card's sky becomes the page's sky, then the forecast fades in |
 

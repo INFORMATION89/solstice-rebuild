@@ -61,10 +61,10 @@ Rewritten and **approved by Marco, 2026-12-28**. "In the app" means the test bui
 | Where | English | Español (México) | |
 | --- | --- | --- | --- |
 | Forecast, cooler evening | Take a light jacket if you'll be out this evening. It will get cooler. | Lleva una chamarra ligera si vas a estar fuera en la noche. Va a hacer más frío. | In the app |
-| Forecast, showers | Take an umbrella. It will rain on and off in the next few hours. | Lleva paraguas. Va a llover por ratos en las próximas horas. | In the app |
+| Forecast, showers | Take an umbrella. It will rain on and off in the next few hours. | Lleva paraguas. Va a llover a ratos en las próximas horas. | In the app |
 | Forecast, warmer | It will get warmer through the morning. | Va a subir la temperatura durante la mañana. | In the app |
 | Hourly title | It will drop to {temp} in the next {hours} hours | Va a bajar a {temp} en las próximas {hours} horas | In the app |
-| Old data | This forecast is out of date | Este pronóstico no está al día | In the app |
+| Age of the forecast | Updated {minutes} min ago | Actualizado hace {minutes} min | Marco, Dec 28. It replaces "This forecast is out of date", which the test build still has but never shows |
 | No forecast | There's no forecast for this place | No hay pronóstico para este lugar | In the app |
 | One value missing | No data | Sin datos | In the app |
 | Places didn't load | Couldn't load your places. Button: Try again | No se pudieron cargar tus lugares. Botón: Intentar de nuevo | In the app |
