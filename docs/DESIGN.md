@@ -33,6 +33,8 @@ Every part of the app has its page.
 
 Design and behavior work from the original app that may come back is listed in [Work from the original](ORIGINAL_WORK.md). Marco goes through it piece by piece.
 
+[Design review](DESIGN_REVIEW.md) checks the main decisions against studies. Its suggestions wait for Marco.
+
 ## What Marco has passed
 
 | Design | State on 2026-12-28 |

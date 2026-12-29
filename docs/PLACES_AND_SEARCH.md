@@ -27,7 +27,7 @@ The current build lists places in a sheet, as text. The page below replaces it.
 | Inside | 16 dp on every side | Same |
 | Name | 20 over 28 sp, weight 500 | [Shared sizes](DESIGN.md#shared-by-every-page) |
 | Region or country, or "Home" | `bodyMedium`, under the name | Material |
-| Clock and difference | `bodyMedium`, bottom left: "5:00 PM, +2 h" | PLACES.md, Dec 17 |
+| Clock and difference | `bodyMedium`, bottom left: "5:00 PM, +2 h". The [small clock](#the-small-clock) before it isn't in the picture yet | PLACES.md, Dec 17 |
 | Condition | 20 dp icon, 8 dp, and `bodyMedium`, bottom right | Material |
 | Temperature | 32 over 40 sp, top right | [Shared sizes](DESIGN.md#shared-by-every-page) |
 
@@ -38,12 +38,16 @@ The current build lists places in a sheet, as text. The page below replaces it.
 
 **Sky cards (2026-12-27).** Each card is that place's own sky right now, from the [17 skies](BACKGROUND.md). You see day, night and rain before you read, and the card can grow straight into Forecast. Text uses the sky's color at full strength, and every sky passes 4.5:1 inside a card. The skies stand still here, because moving ones cost battery and compete.
 
+### The small clock
+
+The clock icon before a place's time shows the real time there: at 2:33 PM its hands point to 2:33 (Marco, 2026-12-28). It's the same on Forecast, on a place's card and in search. TalkBack skips it, because the time is written beside it.
+
 ### What you can do
 
 | Action | Result | Status |
 | --- | --- | --- |
 | Tap | The card grows into that place's Forecast. Back or ✕ shrinks it into the same card | Decided for the original, adapted |
-| Hold, then drag | The card lifts and reorders. The others nudge away, then settle | Decided |
+| Hold, then drag | The card lifts a little larger and tilts with your speed. The others move out of its way before it arrives, then settle | Decided, tilt and size confirmed Dec 28 |
 | Swipe toward the start | Removes the place, with Undo in the message | Decided for the original, minus the star |
 | Move up, Move down, Remove | The same actions for TalkBack | Decided for reorder, added for remove |
 

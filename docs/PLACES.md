@@ -16,6 +16,7 @@
 
 - A plain saved list the person can reorder. No star (2026-11-22).
 - A place's local time shows wherever it differs from the phone's, saved or previewed, from one shared place-time component. The top line of a window combines Visiting, local time and the signed offset from the phone. Keep fractional offsets (2026-12-17).
+- Places opens at the top every time you come back to it (Marco, 2026-12-28).
 - Reorder works by drag with an accessible alternative (move up, move down). Floating Places motion is in [Look and feel](LOOK_AND_FEEL.md#signature-interactions).
 
 ## Travel (2026-11-22, confirmed 2026-12-28)
@@ -26,7 +27,7 @@
 - With Forecast set to always Home, how Places shows where you are is open.
 - This replaces the Nov 25 rule that put the current location on top.
 - The current location is never saved on its own. The person can choose Add to Places. If an equivalent place is already saved, open that one instead of adding a duplicate.
-- Open: distance and time thresholds, and hysteresis, for deciding the person is travelling. Research and agree them before building.
+- **Away means a different city** (Marco, 2026-12-28). Moving around your own city changes nothing. It switches after a little while in another city, so driving through one doesn't count. The exact time and distance are open. Research and agree them before building.
 - Slice 01 has no automatic location switching.
 
 ## Search (2026-11-22 and 2026-12-17)

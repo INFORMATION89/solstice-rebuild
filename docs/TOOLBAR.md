@@ -107,7 +107,7 @@ Pages scroll under the toolbar, so its glass is blurred, unlike cards.
 
 - Tapping the selected tab scrolls that page to the top (proposed).
 - Back from Outlook or Places goes to Forecast, then leaves the app (proposed).
-- Each page keeps its scroll position.
+- Outlook and Forecast keep their scroll position. Places goes back to the top (Marco, 2026-12-28).
 - Refresh is a pull on Forecast. The toolbar has no refresh button.
 - When the keyboard or a sheet is open, the toolbar stays behind it.
 - Portrait only on phones under 600 dp. On wider screens the toolbar keeps its size and stays centered.

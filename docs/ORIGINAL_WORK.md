@@ -17,14 +17,14 @@ It covers design and behavior, read from the original's docs and seen in its las
 | --- | --- | --- |
 | Away from Home, Forecast switches to where you are, Home goes to the top of Places with its time, and it swaps back when you return (decided Nov 22, not built) | Here, in [Places](PLACES.md#travel-2026-11-22-confirmed-2026-12-28). It replaces the Nov 25 notes, which put the current location on top | Keep (Dec 28). Solstice remembers Home, Home goes on top, and it learns Home from the first place and asks if you moved |
 | The current location as one slim line above the cards, with its weather (built Nov 19) | Not used | No (Dec 28). Home goes on top instead |
-| How far or how long counts as away | Open in both | |
+| How far or how long counts as away | Here. The exact time and distance are open | A different city, after a little while (Dec 28) |
 | A place opens in its own window with its Forecast and Outlook, and pull to refresh inside (built) | Partly, in [Toolbar](TOOLBAR.md#parts), proposed | |
 | Closing the window lands on its card, even if the list moved (built) | Partly. It shrinks into the same card | |
-| Holding a card lifts it a little larger, and it tilts with your speed. Neighbors move before it arrives (built Nov 18) | Partly. The tilt and size are missing | |
-| A small clock whose hands show the place's real time (built Nov 21) | Missing. The clock icon is fixed | |
+| Holding a card lifts it a little larger, and it tilts with your speed. Neighbors move before it arrives (built Nov 18) | Here | Keep, tilt included (Dec 28) |
+| A small clock whose hands show the place's real time (built Nov 21) | Here | Keep (Dec 28) |
 | A place that loads shows "Visiting Tokyo · 2:33 PM, 14 hours ahead" first, then its parts move into place (idea) | Partly. A new card shows its name with no weather | |
 | Telling apart places with the same sky, such as with a faint map (idea) | Missing | |
-| Places goes back to the top when you leave it (planned) | Conflict. [Toolbar](TOOLBAR.md#behavior) keeps each page's position | |
+| Places goes back to the top when you leave it (planned) | Here | Back to the top (Dec 28) |
 
 Turned down since: the star, postcards, stamps, tape, paper and the red current location.
 

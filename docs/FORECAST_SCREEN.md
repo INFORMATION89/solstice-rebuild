@@ -23,7 +23,7 @@ Line heights are Material's. "Gap" is the space above the row.
 
 | # | Row | Style | Gap |
 | --- | --- | --- | --- |
-| 1 | Clock icon, time and difference: "11:00 PM, +8 h". Only for a place in another time zone. Its 20 dp stay empty otherwise, so the place never jumps | 14 over 20 sp, weight 500 | 0 |
+| 1 | [Clock with real hands](PLACES_AND_SEARCH.md#the-small-clock), time and difference: "11:00 PM, +8 h". Only for a place in another time zone. Its 20 dp stay empty otherwise, so the place never jumps | 14 over 20 sp, weight 500 | 0 |
 | 2 | Place, with a 20 dp location arrow before it when it's where you are, 8 dp apart | 24 over 32 sp, weight 500 | 24 dp |
 | 3 | Region, or city under a neighborhood | 16 over 24 sp | 4 dp |
 | 4 | "Feels like" | 16 over 24 sp | 16 dp |
