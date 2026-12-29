@@ -1,6 +1,6 @@
 # Slice 01 — Forecast and place search
 
-Status: owner-approved first development target, 2026-12-07. Implementation authorized within this scope; technical decisions delegated. Actual visual acceptance and release approval remain pending.
+Status: owner-approved first development target, 2026-12-07. Implemented for stack review on 2026-12-17. See [verification and remaining checks](CONTINUE.md). Actual visual acceptance and release approval remain pending.
 
 ## Outcome
 A person can open Solstice, understand the weather at a selected place, search for another place, preview its forecast, add it and reopen it from Places. This is an offline, fixture-backed development slice, not a public weather release.
@@ -23,3 +23,12 @@ One app module with feature/UI and data packages. Use Compose Material public AP
 - Inspect exact diff, dependency inventory, license and asset provenance, test results, fixture labeling, accessibility and failure paths before merge. Record actual evidence and gaps; no passing claim based on planned tests. Revert the slice PR if needed; #1 stays untouched.
 - Stop after this journey is working and reviewed; do not implement Outlook, full moon dial, progressive page blur, final toolbar morph, notifications, widgets, GPS, calendar, sync, live forecast integration or final release packaging. These remain product directions, not discarded features. Sun/moon path may be static/fixture-driven in this slice; no astronomy algorithm until needed.
 - The owner approved this visible scope on 2026-12-07. Implement and audit without additional technical approval gates; material scope or design changes still require owner input.
+
+## Implementation decisions · 17 December 2026
+
+- First head must open a labeled offline forecast with six upcoming local hours, separate actual and apparent readings, static path, summary and graceful missing fields. Second head must complete the journey above. Cold launch restores a committed selection, system recreation restores the overlay and query. A failed write must keep the preview or list recoverable.
+- [Pixel](https://support.google.com/pixelphone/answer/15266029), [Apple](https://support.apple.com/guide/iphone/check-the-weather-in-other-locations-ipha39110aad/ios) and [Samsung](https://www.samsung.com/us/support/answer/ANS10007276/) separate discovery from saved locations. Follow Apple's explicit Add from preview. Keep home first, Add selects the new place, Cancel keeps the previous selection. Weather Today's [Material You](https://play.google.com/store/apps/details?id=com.kokoschka.michael.weather) supports keeping functional colors independent of atmospheric tokens. These are public behaviors only. No cleared recording for a motion comparison.
+- [Now in Android search](https://github.com/android/nowinandroid/tree/2982e63cb691ad49cd009aab43dc206fee6699c2/feature/search/impl/src) exercises focus and empty states and keeps a saved query. Use one activity, a lifecycle ViewModel, [saved UI keys](https://developer.android.com/develop/ui/compose/state-saving) and Material modal sheets with [IME insets](https://developer.android.com/develop/ui/compose/system/keyboard-animations). One page with mutually exclusive overlays needs no navigation graph. Prefer atomic [Preferences DataStore](https://developer.android.com/topic/libraries/architecture/datastore) edits for two keys over a relational schema. Bound reading width, wrap large text, scroll short windows, respect system animation scale and test semantics per [Compose guidance](https://developer.android.com/develop/ui/compose/accessibility/testing).
+- [Meridian Forecast](https://github.com/INFORMATION89/Meridian-Engine/blob/5e70b9d53ab5f100f0c4973dcf3766c7ee0a0cb0/engine/src/commonMain/kotlin/io/meridian/Forecast.kt) and its Android consumer use nullable Celsius fields, instants, zone and outcome metadata. Keep that information behind a Solstice interface. Bundled examples are snapshots, with no refresh clock. A live adapter will also need provider attribution, expiry and error policy.
+
+OpenAI GPT-6 (Codex)
