@@ -34,7 +34,7 @@ Status: steps 1 and 2 decided (2026-11-23 and 2026-11-24, confirmed 2026-12-21).
 
 **Possible later steps,** each a small sheet after the forecast has loaded so nothing stands between the person and the weather:
 
-- **Step 2, the rain heads-up (decided).** A sheet: "Get a heads-up before it rains?" with Turn on and Not now. Turn on switches on the 15-minute countdown for this place and only then asks for notification permission. Wording is in [Copy](COPY.md#alert-wording-draft) (first-time hint, permission reason).
+- **Step 2, the rain heads-up (decided).** A sheet: "Get a heads-up before it rains?" with Turn on and Not now. Turn on switches on the 15-minute countdown for this place and only then asks for notification permission. Wording is in [Copy](COPY.md#alert-wording) (first-time hint, permission reason).
 - Optional routine questions for Outlook: when the day starts and when the person usually leaves home ([Outlook](OUTLOOK.md#adaptive-daily-preparation)).
 - Contribution opt-in, only once a contribution service exists ([Data and privacy](DATA_AND_PRIVACY.md#data-contribution-and-transparency-2026-11-25)). It shows a real example of what would be sent and the path it takes, with equal "Share" and "Not now" buttons.
 

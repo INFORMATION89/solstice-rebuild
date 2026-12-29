@@ -87,7 +87,7 @@ Android draws them, so they use its standard layout: no custom views, colors or 
 | Part | Value |
 | --- | --- |
 | Icon | The Solstice symbol, one color. Warnings use the warning icon |
-| Title and text | From the table in [Text in the app](COPY.md#alert-wording-draft) |
+| Title and text | From the table in [Text in the app](COPY.md#alert-wording) |
 | Rain countdown | A Live Update with the minutes, a progress line and Stop. An ongoing notification on older Android |
 | Channels | One for each alert, so each can be silenced in the phone's settings |
 | Tap | Opens that card's sheet |
@@ -117,7 +117,7 @@ A glass pill that rises from behind the toolbar and sinks back.
 - It leaves by itself, with Android's accessibility timeout, or with a swipe to either side. With TalkBack on, a message with an action waits.
 - Never use a message for weather, for something the page already shows, or to say that a tap worked.
 - An old forecast also has its own line on the page, so the information isn't lost when the message leaves.
-- Examples are drafts. Marco approves the words.
+- Marco approved these words on 2026-12-28. [Text in the app](COPY.md) has them in Spanish too.
 
 ## Movement
 

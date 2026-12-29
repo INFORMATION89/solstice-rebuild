@@ -28,9 +28,9 @@ Rules for every sentence Solstice shows. [WRITING.md](WRITING.md) covers prose i
 - Official warnings use the agency's own title.
 - Weblate opens for community translations after the first public release (2026-11-24).
 
-## Alert wording (draft)
+## Alert wording
 
-Proposal from 2026-11-23, rewritten on 2026-12-28 with [WRITING.md](WRITING.md). Not yet approved.
+Proposal from 2026-11-23, rewritten on 2026-12-28 with [WRITING.md](WRITING.md). **Approved by Marco, 2026-12-28.** This covers the words only. A design that is [still pending](DESIGN.md#what-marco-has-passed), such as UV, stays pending.
 
 | Alert | English | Español (México) |
 | --- | --- | --- |
@@ -54,13 +54,13 @@ Proposal from 2026-11-23, rewritten on 2026-12-28 with [WRITING.md](WRITING.md).
 | First-time hint | Get a heads-up before it rains. | Recibe un aviso antes de que llueva. |
 | Permission reason | To tell you before it rains, Solstice needs to send notifications. | Para avisarte antes de que llueva, Solstice necesita enviar notificaciones. |
 
-## Everything else the app says (draft)
+## Everything else the app says
 
-Rewritten on 2026-12-28 and waiting for Marco. "In the app" means the test build in the open Forecast pull request. The pictures in the design docs keep the old words until he approves these.
+Rewritten and **approved by Marco, 2026-12-28**. "In the app" means the test build in the open Forecast pull request.
 
 | Where | English | Español (México) | |
 | --- | --- | --- | --- |
-| Forecast, cooler evening | Take a light jacket if you'll be out this evening. It will get cooler. | Lleva una chamarra ligera si vas a estar fuera en la noche. Va a refrescar. | In the app |
+| Forecast, cooler evening | Take a light jacket if you'll be out this evening. It will get cooler. | Lleva una chamarra ligera si vas a estar fuera en la noche. Va a hacer más frío. | In the app |
 | Forecast, showers | Take an umbrella. It will rain on and off in the next few hours. | Lleva paraguas. Va a llover por ratos en las próximas horas. | In the app |
 | Forecast, warmer | It will get warmer through the morning. | Va a subir la temperatura durante la mañana. | In the app |
 | Hourly title | It will drop to {temp} in the next {hours} hours | Va a bajar a {temp} en las próximas {hours} horas | In the app |

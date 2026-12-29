@@ -66,11 +66,12 @@ Letters are Google Sans Flex, like the rest of the app.
 | When | 14 over 20 sp, weight 500, quieter text: "Tonight", "Monday" |
 | What to do | 20 over 28 sp, weight 500, two lines at most |
 | Why and when | 14 over 20 sp, quieter text |
+| Chance, on rain advice | The same style, on its own line: "80% chance" (Marco, 2026-12-28) |
 
 - **Glass:** on a plain page there's nothing behind the card to blur, so the glass reads as a soft tint with a thin outline. The toolbar still blurs what scrolls under it.
 - **Weight 700 for the title** only on a day with heavy rain, a storm, dangerous heat or a cold snap. Everything else is 500.
 - **One card for each day.** Two pieces of advice for the same day become one: the bigger one is the title and the other opens the sentence, "Wear boots. Heavy rain from 2 to 7 PM".
-- **No data row.** The numbers that matter are already in the sentence. The rest is under the pills or a tap away.
+- **No data row,** apart from the chance of rain. The other numbers that matter are already in the sentence. The rest is under the pills or a tap away.
 - **Too far to be sure:** no card. It goes beside the line as "may", like Friday's storm in the picture.
 - **An official warning** keeps its [own look](ALERTS_AND_MESSAGES.md) and comes first on the line.
 
