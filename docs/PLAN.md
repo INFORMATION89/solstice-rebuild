@@ -4,6 +4,18 @@ This is the hub for Solstice's product decisions. Each part below holds the deci
 
 Product and design decisions belong to Marco. Technical decisions are delegated to engineering (see [AGENTS.md](../AGENTS.md)). Nothing here authorizes building a visible feature: each one ships through an approved slice like [Slice 01](SLICE_01.md).
 
+## Must stay true
+
+Going against one of these is always Marco's decision. The details and dates are in [the fixed product facts](PRODUCT.md#fixed-product-facts).
+
+- **Inform, don't inundate.** Show the least that answers the question ([Marco's words](PRODUCT.md#the-products-opinion)).
+- **Native Android.** Jetpack Compose and Material 3, Android 10 and newer, phone first.
+- **Original.** Nothing copied from Breezy Weather or the old Solstice.
+- **Non-commercial.** No ads, subscriptions, paid features or in-app purchases.
+- **No account, no app server, no telemetry.** The weather works without any of them.
+- **Meridian computes the weather, Solstice gives the advice.** PSC is optional.
+- **Honest data.** Missing or old weather is never shown as current ([data and privacy](DATA_AND_PRIVACY.md)).
+
 ## Parts
 
 | Part | What it decides |
