@@ -108,10 +108,10 @@ A glass pill that rises from behind the toolbar and sinks back.
 
 | Kind | Icon | Example | Action |
 | --- | --- | --- | --- |
-| Place removed | `delete` | "Removed Tokyo" | Undo |
-| Offline | `cloud_off` | "You're offline. This is from 11:20 PM." | Retry |
+| Place removed | `delete` | "Tokyo removed" | Undo |
+| Offline | `cloud_off` | "You're offline. This forecast is from 11:20 PM." | Try again |
 | Location is off | `location_off` | "Location is off." | Turn on |
-| Alert switched on | `notifications` | "We'll tell you 15 minutes before it rains." | None |
+| Alert switched on | `notifications` | "You'll get a notification 15 minutes before it rains." | None |
 
 - **Order when several wait:** something broke, then something you can undo, then a confirmation. One shows at a time, repeats merge, and each morphs into the next.
 - It leaves by itself, with Android's accessibility timeout, or with a swipe to either side. With TalkBack on, a message with an action waits.

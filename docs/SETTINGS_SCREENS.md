@@ -82,7 +82,7 @@ Decided Dec 27: each group has its own color, all from the phone's theme. Marco 
 - Tapping the field opens the keyboard and the groups give way to results as you type.
 - A result is the same row, with its section under the name.
 - Opening one scrolls to the row and fills it with `secondaryContainer`, which then fades (decided Nov 24).
-- Nothing found: "No settings match", and the word stays in the field.
+- Nothing found: 'No settings match "{text}"', and the word stays in the field.
 
 ## First screen
 
@@ -94,7 +94,7 @@ Decided Dec 27: each group has its own color, all from the phone's theme. Marco 
 | Buttons | Full width, 56 dp tall, fully round, 8 dp apart, at the bottom | Material medium button, near the thumb |
 | Main button | "Use my location", in the sky's Side color | Same as the selected tab in the [toolbar](TOOLBAR.md) |
 | Second button | "Choose a place", glass at 50% with the outline | [Glass and cards](GLASS_AND_CARDS.md) |
-| Small line | "Approximate location is enough.", `bodyMedium` | Proposed |
+| Small line | "Your approximate location is enough.", `bodyMedium` | Proposed |
 
 - **Use my location** opens Android's own prompt. On yes, the name shrinks into the place's name, the buttons sink, and Forecast is there, already loading.
 - **Choose a place** opens the [search sheet](PLACES_AND_SEARCH.md). The preview's button says "Use this place" (proposed), and that place becomes Home.
@@ -107,7 +107,7 @@ Decided Dec 27: each group has its own color, all from the phone's theme. Marco 
 Decided: it's the second step, after the forecast has loaded. It's a [glass sheet](SHEETS_AND_MOON.md) as tall as its text.
 
 - Title in `headlineSmall` at weight 500, one `bodyLarge` line, then two buttons of the same size side by side.
-- **Turn on** asks for Android's permission, and the message "We'll tell you 15 minutes before it rains." confirms it.
+- **Turn on** asks for Android's permission, and the message "You'll get a notification 15 minutes before it rains." confirms it.
 - **Not now**, ✕ and swiping down all do the same. It never comes back by itself. The switch stays in the rain sheet and in Settings.
 - At large text the buttons stack, "Turn on" first.
 - It waits until the person has stopped scrolling, and it doesn't show while a warning is active (proposed).

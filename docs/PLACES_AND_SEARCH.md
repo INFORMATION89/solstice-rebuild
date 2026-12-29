@@ -60,9 +60,9 @@ The clock icon before a place's time shows the real time there: at 2:33 PM its h
 | --- | --- |
 | Loading a place | The card with its name and no weather, on theme `surfaceContainerLow` |
 | Old data | The last weather, with its time in place of the condition |
-| No data | "Forecast unavailable for this place" |
+| No data | "There's no forecast for this place" |
 | Only Home | Home's card alone. No empty message, because the Search button is right there |
-| Couldn't save | The message from the toolbar, with Retry |
+| Couldn't save | The message from the toolbar, with Try again |
 
 ## Search
 

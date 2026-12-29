@@ -12,6 +12,7 @@ Rules for every sentence Solstice shows. [WRITING.md](WRITING.md) covers prose i
 - **Rain, snow or precipitation.** Rain only says "rain", snow only says "snow", either says "precipitation". Same on every screen.
 - **Same voice everywhere:** calm, a little warm, never alarmist, except real alerts.
 - **The moon is "the moon"**, never "it".
+- **The temperature that isn't feels-like is "Actual"**, and "Real" in Spanish, because "actual" means "current" there.
 - **Advice leads with the action**, then the reason and the time (2026-11-25): "Lleva paraguas: se espera lluvia entre las 16:00 y las 18:00".
 - **Facts, uncertainty and advice stay distinguishable.** Advice never claims personal certainty.
 - **Units, times and language come from the system and settings.** 12 or 24 hour follows the phone. Placeholders: `{temp}`, `{time}`, `{minutes}`, `{hours}`, `{day}`, `{place}`.
@@ -21,35 +22,63 @@ Rules for every sentence Solstice shows. [WRITING.md](WRITING.md) covers prose i
 
 - Use **tú** (to review later).
 - "Paraguas", not "sombrilla" (which is also a sun umbrella in Mexico City).
+- "Chamarra" for a jacket, and "medio nublado" for partly cloudy.
+- "Va a llover" more than "lloverá", as people say it.
 - "Bloqueador" for sunscreen, the everyday word in Mexico.
 - Official warnings use the agency's own title.
 - Weblate opens for community translations after the first public release (2026-11-24).
 
 ## Alert wording (draft)
 
-Proposal from 2026-11-23, not yet approved.
+Proposal from 2026-11-23, rewritten on 2026-12-28 with [WRITING.md](WRITING.md). Not yet approved.
 
 | Alert | English | Español (México) |
 | --- | --- | --- |
-| Countdown, title | Rain in {minutes} min | Lluvia en {minutes} min |
+| Countdown, title | Rain in {minutes} min, or Rain around {time} when the data isn't that exact | Lluvia en {minutes} min, o Lluvia cerca de las {time} |
 | Countdown, text | It should start around {time} and last about {duration}. | Debería empezar cerca de las {time} y durar unos {duration}. |
 | Countdown, snow or mixed | Precipitation in {minutes} min | Precipitación en {minutes} min |
 | Countdown, starting | Rain is starting now | Ya está empezando a llover |
-| Countdown, passed | The rain went around you | La lluvia ya no pasará por aquí |
+| Countdown, passed | It won't rain here after all | Al final no va a llover aquí |
 | Countdown, stop button | Stop | Detener |
 | Official warning, title | {agency title} | {título de la agencia} |
 | Official warning, text | From {agency}, until {time}. {first instruction} | De {agency}, hasta las {time}. {primera instrucción} |
 | Warning updated | {agency title}, updated | {título de la agencia}, actualizado |
 | Tomorrow, title | Tomorrow: {high}°, {condition} | Mañana: {high}°, {condition} |
-| Tomorrow, rain | You'll need an umbrella in the {part of day}. | Vas a necesitar paraguas en la {parte del día}. |
+| Tomorrow, rain | Take an umbrella in the {part of day}. | Lleva paraguas en la {parte del día}. |
 | Tomorrow, colder | It will be {difference}° colder than today. | Va a hacer {difference}° menos que hoy. |
 | Tomorrow, warmer | It will be {difference}° warmer than today. | Va a hacer {difference}° más que hoy. |
 | Very high UV, title | Very high UV from {time} | UV muy alto desde las {time} |
 | Very high UV, text | Wear sunscreen and look for shade around midday. | Usa bloqueador y busca sombra cerca del mediodía. |
-| Frost, title | Frost possible tonight | Posible helada esta noche |
-| Frost, text | It will go down to {temp} around {time}. Cover your plants. | Bajará a {temp} cerca de las {time}. Cubre tus plantas. |
+| Frost, title | There may be frost tonight | Puede helar esta noche |
+| Frost, text | Cover your plants. It will go down to {temp} around {time}. | Cubre tus plantas. Va a bajar a {temp} cerca de las {time}. |
 | First-time hint | Get a heads-up before it rains. | Recibe un aviso antes de que llueva. |
 | Permission reason | To tell you before it rains, Solstice needs to send notifications. | Para avisarte antes de que llueva, Solstice necesita enviar notificaciones. |
+
+## Everything else the app says (draft)
+
+Rewritten on 2026-12-28 and waiting for Marco. "In the app" means the test build in the open Forecast pull request. The pictures in the design docs keep the old words until he approves these.
+
+| Where | English | Español (México) | |
+| --- | --- | --- | --- |
+| Forecast, cooler evening | Take a light jacket if you'll be out this evening. It will get cooler. | Lleva una chamarra ligera si vas a estar fuera en la noche. Va a refrescar. | In the app |
+| Forecast, showers | Take an umbrella. It will rain on and off in the next few hours. | Lleva paraguas. Va a llover por ratos en las próximas horas. | In the app |
+| Forecast, warmer | It will get warmer through the morning. | Va a subir la temperatura durante la mañana. | In the app |
+| Hourly title | It will drop to {temp} in the next {hours} hours | Va a bajar a {temp} en las próximas {hours} horas | In the app |
+| Old data | This forecast is out of date | Este pronóstico no está al día | In the app |
+| No forecast | There's no forecast for this place | No hay pronóstico para este lugar | In the app |
+| One value missing | No data | Sin datos | In the app |
+| Places didn't load | Couldn't load your places. Button: Try again | No se pudieron cargar tus lugares. Botón: Intentar de nuevo | In the app |
+| Outlook, rain advice | Take an umbrella. Heavy rain from 2 to 7 PM, so go out before 2. 80% chance. | Lleva paraguas. Va a llover fuerte de 2 a 7 PM, así que sal antes de las 2. 80% de probabilidad. | |
+| Outlook, quiet week | Nothing to prepare for | No hay nada que preparar | |
+| Offline | You're offline. This forecast is from {time}. | No tienes conexión. Este pronóstico es de las {time}. | |
+| Place removed | {place} removed. Button: Undo | Se quitó {place}. Botón: Deshacer | |
+| Location is off | Location is off. Button: Turn on | La ubicación está apagada. Botón: Activar | |
+| Rain alert on | You'll get a notification 15 minutes before it rains. | Te va a llegar un aviso 15 minutos antes de que llueva. | |
+| Search, nothing found | No places called "{text}". Try a nearby city. | No hay lugares con el nombre "{text}". Prueba con una ciudad cercana. | |
+| Settings search, nothing found | No settings match "{text}" | Ningún ajuste coincide con "{text}" | |
+| First screen | Where do you want to see the weather? | ¿De dónde quieres ver el clima? | |
+| First screen, buttons | Use my location. Choose a place | Usar mi ubicación. Elegir un lugar | |
+| First screen, small line | Your approximate location is enough. | Basta con tu ubicación aproximada. | |
 
 ## Conditional texts (reference)
 
