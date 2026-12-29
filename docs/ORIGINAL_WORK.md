@@ -43,12 +43,12 @@ Turned down since: the star, postcards, stamps, tape, paper and the red current 
 
 | Original work | In the rebuild | Marco's answer |
 | --- | --- | --- |
-| A setting for how much the sky moves: Still, Calm, Gentle, Lively (planned) | Missing | |
-| While data loads, Forecast is faint and develops like a photo (built) | Partly. The light rises on a cold start | |
-| Add, remove and move cards on Forecast itself (planned) | Partly. Cards can be reordered, and where isn't said | |
-| The moon icon on the path tilts like the real moon (built Nov 21) | Missing | |
-| The path fades out around the sun and moon (built Nov 19) | Partly. The line stops 13 dp away | |
-| Feels-like in the hours and the week too (planned) | Partly. Only the big number and Places | |
+| A setting for how much the sky moves: Still, Calm, Gentle, Lively (planned) | Here, as one switch, in [Background](BACKGROUND.md#movement) | One switch, on or off (Dec 29) |
+| While data loads, Forecast is faint and develops like a photo (built) | Here, in [Forecast screen](FORECAST_SCREEN.md#first-load) | Keep (Dec 29) |
+| Add, remove and move cards on Forecast itself (planned) | Here, in [Forecast screen](FORECAST_SCREEN.md#editing-cards). How it looks is open | Keep, with a button and by holding a card (Dec 29) |
+| The moon icon on the path tilts like the real moon (built Nov 21) | Here | Keep (Dec 29) |
+| The path fades out around the sun and moon (built Nov 19) | Here | Keep, in place of the clean gap (Dec 29) |
+| Feels-like in the hours and the week too (planned) | Here, in [Forecast screen](FORECAST_SCREEN.md#one-kind-of-temperature) | Keep. They follow the big number, high and low included (Dec 29) |
 | Summary, evening switch, card order and the rain rule | Here | |
 
 Turned down since: rain, snow and lightning drawn on the sky.

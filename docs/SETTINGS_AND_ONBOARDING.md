@@ -7,11 +7,11 @@ Rules: a setting exists only for a real choice people disagree on ([design check
 **Structure (proposal, 2026-11-23; the Outlook section is decided):**
 
 1. **Places:** Home (current location or a fixed place), the saved list.
-2. **Forecast:** card order, each card on, off or "when it matters", whether important cards move to the top, the evening switch time.
+2. **Forecast:** a way into [editing the cards](FORECAST_SCREEN.md#editing-cards) on the page (2026-12-29), each card on, off or "when it matters", whether important cards move to the top, the evening switch time, feels-like or actual as the big number.
 3. **Outlook** (its own section, decided 2026-11-23): preparation times, learned routines (inspect, correct, pause, reset), the calendar switch and which calendars count (in 1.0, 2026-12-27).
 4. **Notifications:** rain, official warnings, the evening brief, UV, frost, Live Updates. Each opens its own options.
 5. **Units and language:** follow the system by default.
-6. **Appearance:** theme, icon style (Rounded, Outlined, Sharp), close button side.
+6. **Appearance:** theme, the moving sky on or off (decided 2026-12-29, its place here is proposed), icon style (Rounded, Outlined, Sharp), close button side.
 7. **Data and sources:** which sources Meridian uses and their credits (Automatic only, no picker), background refresh.
 8. **Privacy:** contribution choice (same screen as onboarding, only once it exists), what's stored on the phone, clearing it.
 9. **About:** version, credits and licenses, required source credits, source code link.

@@ -44,12 +44,18 @@ On Places and Outlook, sheets use the theme glass from [Toolbar](TOOLBAR.md).
 **Pending (Marco, 2026-12-28).** Everything below is a proposal, UV included.
 
 - Opens from the sun path and from the UV card. UV comes first.
-- **Medium:** the index and its level, what to do, UV through the day, and Moon tonight.
+- **Medium:** the index and its level, what to do, and UV through the day.
 - **Large adds:** sunrise, sunset, daylight, golden hour, the explanation and the source.
 - Levels are the WHO's: low under 3, moderate 3 to 5, high 6 to 7, very high from 8.
 - From 8 up the level turns red, always with its word. The alerts doc sets that red on every sky.
 
-**Opening the moon by day (2026-12-27).** The sun sheet has a row, Moon tonight, with the phase and when the moon rises. Tapping it turns this sheet into the moon's, so there's still only one. The hero gets no extra button. At night the path's center shows the moon and opens it.
+### Sun and moon in one sheet
+
+**A switch at the top goes between Sun and Moon (Marco, 2026-12-29).** The sheet opens on whichever is up: Sun by day, Moon at night. It replaces the Moon tonight row of Dec 27, which the picture still shows. The hero gets no extra button.
+
+- The switch is Material's connected buttons, two halves of the same width, under the ✕ (proposed).
+- From the UV card it always opens on Sun.
+- **Open:** Sun has two heights and Moon has one, full screen. What happens to the height when you switch needs an answer before this is drawn.
 
 ## Moon sheet
 
@@ -104,7 +110,7 @@ Nothing from the original can be reused. Use NASA's CGI Moon Kit, a map of the m
 | Opening | The card or pill becomes the sheet: one piece of glass that grows, no fade between two |
 | Dragging | Follows the finger. Past the top it stretches, and letting go settles on the nearest height in the direction of the throw |
 | Catching it | Touch it while it moves and it stops there |
-| Sun to moon | The glass clears into the night sky, and the small moon grows into the big one |
+| Sun to moon, with the switch | The glass clears into the night sky, and the small moon grows into the big one |
 | Phase changes | The words cross over without moving anything else |
 
 - Springs come from the shared [motion tokens](LOOK_AND_FEEL.md). **Reduce Motion:** the sheet fades in place, the page doesn't step back, and the moon steps a day at a time.
@@ -138,7 +144,7 @@ Start from Material's bottom sheet and check that its two heights, its drag and 
 ## Other docs to change with this
 
 - **LOOK_AND_FEEL.md:** the glass row for sheets, and the handles row.
-- **FORECAST.md:** the moon entry by day, and next phases in the moon sheet with one height.
+- **FORECAST.md:** next phases in the moon sheet with one height.
 
 ## Done when
 

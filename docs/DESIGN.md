@@ -51,9 +51,9 @@ Design and behavior work from the original app that may come back is listed in [
 
 ## What Marco has passed
 
-| Design | State on 2026-12-28 |
+| Design | State on 2026-12-29 |
 | --- | --- |
-| [Forecast screen](FORECAST_SCREEN.md), second pass | Passed. He called it the final design. Building it waits for his word |
+| [Forecast screen](FORECAST_SCREEN.md), second pass | Passed. He called it the final design, then changed parts of it on Dec 29. The new picture waits for his check, and building waits for his word |
 | White and black pages, tint only on glass | [Decided](#shared-by-every-page) |
 | [Outlook screen](OUTLOOK_SCREEN.md) | Pending. Fixed on Dec 28 and waiting for his check |
 | UV: the button, the card and the [sun sheet](SHEETS_AND_MOON.md#sun-sheet) | Pending |

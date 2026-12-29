@@ -142,6 +142,7 @@ Sunscreen, wind and the others get theirs when their rules are settled.
 | Days | Seven, today first, in equal columns | Marco's old page |
 | High | 16 over 24 sp, weight 500 | |
 | Pill | 22 dp wide, fully round | Measured on the old page |
+| Temperatures | Feels-like, or actual if that's the big number on Forecast (Marco, 2026-12-29) | [Forecast screen](FORECAST_SCREEN.md#one-kind-of-temperature) |
 | Pill area | 112 dp tall, from the week's lowest low to its highest high | 8 dp grid |
 | Pill color | Orange `#F37420` to Salvia Blue `#97ACC8`, by temperature on the same scale | Both from Wada 272, picked by eye as the pair closest to the old page |
 | Low | 14 over 20 sp, quieter text | |
