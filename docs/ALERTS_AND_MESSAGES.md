@@ -109,7 +109,7 @@ A glass pill that rises from behind the toolbar and sinks back.
 | Kind | Icon | Example | Action |
 | --- | --- | --- | --- |
 | Place removed | `delete` | "Tokyo removed" | Undo |
-| Card removed | `delete` | "Wind removed" | Undo |
+| Card removed | `delete` | "Wind removed", or "2 cards removed" | Undo, for all of them |
 | Offline | `cloud_off` | "You're offline. This forecast is from 11:20 PM." | Try again |
 | Location is off | `location_off` | "Location is off." | Turn on |
 | Alert switched on | `notifications` | "You'll get a notification 15 minutes before it rains." | None |

@@ -100,35 +100,39 @@ Advice never repeats a card. If a card already says it, the advice goes away.
 
 **Cards are edited on Forecast itself (Marco, 2026-12-29).** The Edit cards button under the last card starts it, and so does holding any card. The button is there because holding is hard to find on your own. Forecast's section in Settings opens the same thing.
 
-Picture: [editing by day, and moving a card at night](references/forecast-editing.jpg). It waits for Marco's check.
+Picture: [editing in light mode, and moving a card in dark mode](references/forecast-editing.jpg). It waits for Marco's check.
 
 Decided (Marco, 2026-12-29):
 
-- **Cards shrink to rows.** Each card shrinks in place to one glass row with its icon and name, so they all fit and moving one is a short drag. They grow back at the end.
+- **The sky fades to a plain page,** white in light mode and black in dark mode. The cards follow it, with the [plain page's glass](DESIGN.md#shared-by-every-page). The sky fades back in at the end.
+- **No heading.** The place and temperature fade out with the sky, and the list starts at the top.
+- **Cards shrink to rows.** Each card shrinks to one glass row with its icon and name, so they all fit and moving one is a short drag. They grow back at the end.
 - **Cards that aren't showing today are in the list too,** with "Shows when it matters" under the name. You can move or remove the rain card on a dry day.
-- **More cards** sits below your list, with a plus on each. Removing a card sends its row there, and adding one brings it up to the end of your list.
+- **More cards** sits below your list, with a plus on each. Removing a card sends its row there, and adding one brings it up to the end of your list. The group fades in with the first removed card and fades out when it's empty.
 - **The toolbar becomes Done,** the way it becomes Cancel and Add in a preview. Back does the same. Every change is already saved, and removing a card shows a [message](ALERTS_AND_MESSAGES.md#messages) with Undo.
 
 | Part | Value (proposed) |
 | --- | --- |
-| Top of the page | The header shrinks to one line with the place and the big number, both 24 over 32 sp |
+| Top of the page | The first row is 16 dp under the status bar |
 | Row | [Glass card](GLASS_AND_CARDS.md), at least 56 dp tall, 8 dp apart |
 | In a row | Remove or add, the card's icon, its name, the handle. Icons 24 dp, 16 dp apart, each button with a 48 dp touch area |
 | Name | 16 over 24 sp, weight 500 |
 | Line under it | 14 over 20 sp, at 75% |
 | Icons | `do_not_disturb_on` to remove, `add_circle` to add, `drag_handle` to move |
-| More cards | A title like a card's, 24 dp above and 8 dp below. With nothing in the group, the title goes too |
-| Done | The sky's Side color, like [Add](TOOLBAR.md#color) |
+| More cards | A title like a card's, 24 dp above and 8 dp below |
+| Done, and the message | The [toolbar's colors](TOOLBAR.md#color) on a plain page. Done is `secondaryContainer` |
 
 Also proposed:
 
+- **Removing several cards quickly:** each one goes right away. There's one message, and it counts: "Wind removed" becomes "2 cards removed", and its time starts over. Undo brings them all back to their old places. Once the message leaves, the plus still adds them, at the end of the list.
+- TalkBack says "Edit cards" when editing starts, since the page has no heading.
 - **Alerts** stays first with no buttons, and says "Always first". It can't be moved or turned off.
 - **Moving:** the handle drags at once, and holding anywhere on the row works too. It lifts and tilts like [a card on Places](PLACES_AND_SEARCH.md), and the others make room.
 - **Starting by holding a card:** it shrinks under your finger, so you can drag it without letting go.
 - Cards don't move to the top by themselves while you edit.
 - The order you set is where a card lives. One that matters now still moves to the top afterwards, and then goes back.
 - **TalkBack** has Move up, Move down, and Remove or Add on each row, and says the new position. People who can't drag need the same without TalkBack, and where it goes is open.
-- **Reduce Motion:** cards fade into rows, and nothing tilts.
+- **Reduce Motion:** cards fade into rows, and nothing tilts. The page still fades.
 - At 200% text a row grows, and the list scrolls.
 
 ## States

@@ -71,7 +71,7 @@ Rewritten and **approved by Marco, 2026-12-28**. "In the app" means the test bui
 | Outlook, rain advice | Take an umbrella. Heavy rain from 2 to 7 PM, so go out before 2. 80% chance. | Lleva paraguas. Va a llover fuerte de 2 a 7 PM, así que sal antes de las 2. 80% de probabilidad. | |
 | Outlook, quiet week | Nothing to prepare for | No hay nada que preparar | |
 | Offline | You're offline. This forecast is from {time}. | No tienes conexión. Este pronóstico es de las {time}. | |
-| Place removed | {place} removed. Button: Undo | Se quitó {place}. Botón: Deshacer | |
+| Place removed | {place} removed. Button: Undo | Quitaste {place}. Botón: Deshacer | Spanish changed Dec 29. Marco found "Se quitó" weird |
 | Location is off | Location is off. Button: Turn on | La ubicación está apagada. Botón: Activar | |
 | Rain alert on | You'll get a notification 15 minutes before it rains. | Te va a llegar un aviso 15 minutos antes de que llueva. | |
 | Search, nothing found | No places called "{text}". Try a nearby city. | No hay lugares con el nombre "{text}". Prueba con una ciudad cercana. | |
@@ -80,7 +80,7 @@ Rewritten and **approved by Marco, 2026-12-28**. "In the app" means the test bui
 | First screen, buttons | Use my location. Choose a place | Usar mi ubicación. Elegir un lugar | |
 | First screen, small line | Your approximate location is enough. | Basta con tu ubicación aproximada. | |
 
-**New on Dec 29, waiting for Marco:** Edit cards (Editar tarjetas), More cards (Más tarjetas), Shows when it matters (Aparece cuando importa), Always first (Siempre primero), Done (Listo), {card} removed (Se quitó {card}), Moving sky (Cielo en movimiento), and Sun and Moon (Sol, Luna) on the sheet's switch.
+**New on Dec 29, waiting for Marco:** Edit cards (Editar tarjetas), More cards (Más tarjetas), Shows when it matters (Aparece cuando importa), Always first (Siempre primero), Done (Listo), {card} removed (Quitaste {card}), {count} cards removed (Quitaste {count} tarjetas), Moving sky (Cielo en movimiento), and Sun and Moon (Sol, Luna) on the sheet's switch.
 
 **New on Dec 28, waiting for Marco:** Popular (Populares), Recent (Recientes), Clear (Borrar) and Select (Elegir), in search.
 
