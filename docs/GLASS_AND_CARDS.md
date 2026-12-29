@@ -1,6 +1,6 @@
 # Glass and cards
 
-Status: draft for Marco, 2026-12-27. Decided: cards are glass with a thin outline ("Back to glass", Dec 26), and glass follows the sky (Dec 27). The values wait for his check on the phone. The app still has a solid hourly card.
+Status: draft for Marco, 2026-12-27. Decided: cards are glass with a thin outline ("Back to glass", Dec 26), and glass follows the sky (Dec 27). The values wait for his check on the phone. The hourly card is glass on `claude/forecast-design`.
 
 A card is a pane of glass over the [background](BACKGROUND.md). The sky shows through it, the grain and stars don't, and a thin white line marks its edge.
 

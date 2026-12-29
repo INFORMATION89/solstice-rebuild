@@ -16,7 +16,15 @@ class ForecastScreenTest {
     @Test fun homeDisplaysSampleForecast() {
         compose.onNodeWithText(compose.activity.getString(R.string.sample)).assertIsDisplayed()
         compose.onNodeWithText("Tijuana").assertIsDisplayed()
-        compose.onNodeWithText(compose.activity.getString(R.string.next)).assertExists()
+        val activity = compose.activity
+        val locale = activity.resources.configuration.locales[0]
+        val format = Formatting(
+            locale,
+            DateFormat.is24HourFormat(activity),
+            LocalePreferences.getTemperatureUnit(locale) == LocalePreferences.TemperatureUnit.FAHRENHEIT,
+        )
+        compose.onNodeWithText(activity.resources.getQuantityString(R.plurals.hourly_drop, 6, format.degrees(18.0), 6))
+            .assertExists()
     }
 
     @Test fun homeDisplaysFeelsLikeHeroAndActualTemperature() {

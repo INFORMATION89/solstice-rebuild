@@ -1,24 +1,24 @@
 <resources>
     <string name="app_name">Solstice</string>
     <string name="sample">Sample data</string>
-    <string name="stale">Outdated forecast</string>
-    <string name="unavailable">Forecast unavailable for this place</string>
-    <string name="missing">Unavailable</string>
-    <string name="place_time">%1$s local time</string>
+    <string name="stale">This forecast is out of date</string>
+    <string name="unavailable">There’s no forecast for this place</string>
+    <string name="missing">No data</string>
     <string name="temperature">%1$s°</string>
-    <string name="current">Current %1$s%2$s</string>
+    <string name="current">Actual %1$s%2$s</string>
     <string name="feels">Feels like %1$s%2$s</string>
-    <string name="range">High %1$s°   Low %2$s°</string>
-    <string name="next">Next six hours</string>
+    <string name="range">High %1$s°, low %2$s°</string>
     <string name="sunny">Sunny</string>
     <string name="clear">Clear</string>
     <string name="cloudy">Cloudy</string>
     <string name="partly">Partly cloudy</string>
     <string name="rain">Rain</string>
-    <string name="cooling">It’ll cool down this evening. Take a light layer if you’re staying out.</string>
-    <string name="showers">Showers in the next few hours. Bring an umbrella.</string>
-    <string name="steady">Temperatures will stay close to the current reading.</string>
-    <string name="warming">It’ll warm up through the morning.</string>
+    <string name="storm">Storm</string>
+    <string name="snow">Snow</string>
+    <string name="fog">Fog</string>
+    <string name="cooling">Take a light jacket if you’ll be out this evening. It will get cooler.</string>
+    <string name="showers">Take an umbrella. It will rain on and off in the next few hours.</string>
+    <string name="warming">It will get warmer through the morning.</string>
     <string name="visit_time">%1$s · %2$s h</string>
     <string name="visiting">Visiting</string>
     <string name="search">Search</string>
@@ -26,7 +26,7 @@
     <string name="places">Places</string>
     <string name="clear_query">Clear search</string>
     <string name="empty">Search for a sample city, such as Seoul or Paris.</string>
-    <string name="no_results">No matching sample places</string>
+    <string name="no_results">No sample places match your search</string>
     <string name="cancel">Cancel</string>
     <string name="close">Close</string>
     <string name="add">Add</string>
@@ -35,10 +35,43 @@
     <string name="area">%1$s, %2$s</string>
     <string name="saved">Saved</string>
     <string name="save_error">Couldn’t save this place. Try again.</string>
-    <string name="load_error">Couldn’t load saved places.</string>
-    <string name="retry">Retry</string>
+    <string name="load_error">Couldn’t load your places.</string>
+    <string name="retry">Try again</string>
     <string name="feels_label">Feels like</string>
-    <string name="actual_label">Current</string>
+    <string name="actual_label">Actual</string>
     <string name="daily_high" translatable="false">↑ %1$s°</string>
     <string name="daily_low" translatable="false">↓ %1$s°</string>
+    <plurals name="hourly_drop">
+        <item quantity="one">It will drop to %1$s° in the next hour</item>
+        <item quantity="other">It will drop to %1$s° in the next %2$d hours</item>
+    </plurals>
+    <plurals name="hourly_rise">
+        <item quantity="one">It will rise to %1$s° in the next hour</item>
+        <item quantity="other">It will rise to %1$s° in the next %2$d hours</item>
+    </plurals>
+    <plurals name="hourly_steady">
+        <item quantity="one">It will stay around %1$s° for the next hour</item>
+        <item quantity="other">It will stay around %1$s° for the next %2$d hours</item>
+    </plurals>
+    <string name="sunrise">Sunrise</string>
+    <string name="sunset">Sunset</string>
+    <string name="sunrise_in">Sunrise in %1$s min</string>
+    <string name="sunset_in">Sunset in %1$s min</string>
+    <string name="uv_note" translatable="false">UV %1$s, %2$s</string>
+    <string name="uv_low">low</string>
+    <string name="uv_moderate">moderate</string>
+    <string name="uv_high">high</string>
+    <string name="uv_very_high">very high</string>
+    <string name="moon_note" translatable="false">%1$s, %2$s</string>
+    <string name="moon_new">New moon</string>
+    <string name="moon_waxing_crescent">Waxing crescent</string>
+    <string name="moon_first_quarter">First quarter</string>
+    <string name="moon_waxing_gibbous">Waxing gibbous</string>
+    <string name="moon_full">Full moon</string>
+    <string name="moon_waning_gibbous">Waning gibbous</string>
+    <string name="moon_last_quarter">Last quarter</string>
+    <string name="moon_waning_crescent">Waning crescent</string>
+    <string name="path_day">Sunrise %1$s, sunset %2$s. %3$s of the day has passed.</string>
+    <string name="path_night">Sunset %1$s, sunrise %2$s. %3$s of the night has passed.</string>
+    <string name="path_with_note" translatable="false">%1$s %2$s.</string>
 </resources>
