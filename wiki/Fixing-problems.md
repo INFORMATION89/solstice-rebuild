@@ -1,10 +1,10 @@
 # Fixing problems
 
-## "No matching sample places"
+## "No sample places match your search"
 
 The test build knows only a few sample cities. Try Seoul, Paris, Tokyo, São Paulo, Kathmandu or Mexico City.
 
-## "Forecast unavailable for this place"
+## "There's no forecast for this place"
 
 Solstice has no forecast for that place. In the test build, San Cristóbal de las Casas shows this on purpose so the message can be checked.
 
@@ -12,9 +12,9 @@ Solstice has no forecast for that place. In the test build, San Cristóbal de la
 
 Solstice couldn't write to the phone's storage. Tap **Add** again. If you were opening a saved place, tap it again.
 
-## "Couldn't load saved places"
+## "Couldn't load your places"
 
-Solstice couldn't read your list. Tap **Retry**.
+Solstice couldn't read your list. Tap **Try again**.
 
 ## Search results are hidden behind the keyboard
 
