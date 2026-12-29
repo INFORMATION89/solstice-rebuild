@@ -110,6 +110,7 @@ Decided (Marco, 2026-12-29):
 - **Cards that aren't showing today are in the list too,** with "Shows when it matters" under the name. You can move or remove the rain card on a dry day.
 - **More cards** sits below your list, with a plus on each. Removing a card sends its row there, and adding one brings it up to the end of your list. The group fades in with the first removed card and fades out when it's empty.
 - **The toolbar becomes Done,** the way it becomes Cancel and Add in a preview. Back does the same. Every change is already saved, and removing a card shows a [message](ALERTS_AND_MESSAGES.md#messages) with Undo.
+- **Removing several cards quickly:** each one goes right away. There's one message, and it counts: "Wind removed" becomes "2 cards removed", and its time starts over. Undo brings them all back to their old places. Once the message leaves, the plus still adds them, at the end of the list.
 
 | Part | Value (proposed) |
 | --- | --- |
@@ -124,7 +125,6 @@ Decided (Marco, 2026-12-29):
 
 Also proposed:
 
-- **Removing several cards quickly:** each one goes right away. There's one message, and it counts: "Wind removed" becomes "2 cards removed", and its time starts over. Undo brings them all back to their old places. Once the message leaves, the plus still adds them, at the end of the list.
 - TalkBack says "Edit cards" when editing starts, since the page has no heading.
 - **Alerts** stays first with no buttons, and says "Always first". It can't be moved or turned off.
 - **Moving:** the handle drags at once, and holding anywhere on the row works too. It lifts and tilts like [a card on Places](PLACES_AND_SEARCH.md), and the others make room.
