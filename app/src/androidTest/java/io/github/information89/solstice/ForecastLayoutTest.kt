@@ -104,7 +104,7 @@ class ForecastLayoutTest {
         show(width = 320, height = 640, fontScale = 2f, locale = spanish)
         ui.onNodeWithText("Datos de ejemplo").assertIsDisplayed()
         hero(Samples.home, spanish).performScrollTo().assertIsDisplayed()
-        ui.onNodeWithText("Refrescará al anochecer. Lleva un suéter ligero si vas a salir.",
+        ui.onNodeWithText(captureContext.getString(R.string.cooling),
             useUnmergedTree = true).performScrollTo().assertIsDisplayed()
         reachLastHour(spanish)
         assertHomeActions("Lugares", "Buscar", rtl = false)
@@ -143,6 +143,7 @@ class ForecastLayoutTest {
         ui.runOnIdle { visiting.value = false }
         assertEquals(original, place.getUnclippedBoundsInRoot())
         val first = snapshot.upcoming().first()
+        hourlyRow().performScrollTo()
         ui.onNodeWithText(format(english).time(first.time, home.zone, compact = true), useUnmergedTree = true)
             .performScrollTo().assertIsDisplayed()
     }
@@ -190,8 +191,8 @@ class ForecastLayoutTest {
         show()
         val summary = ui.activity.getString(R.string.cooling)
         val heading = homeTitle()
-        val summaryNode = ui.onNodeWithText(summary).assertIsDisplayed()
-        val headingNode = ui.onNodeWithText(heading).assertIsDisplayed()
+        val summaryNode = ui.onNodeWithText(summary).performScrollTo().assertIsDisplayed()
+        val headingNode = ui.onNodeWithText(heading).performScrollTo().assertIsDisplayed()
         assertTrue(summaryNode.getUnclippedBoundsInRoot().bottom < headingNode.getUnclippedBoundsInRoot().top)
         val ordered = ui.onAllNodes(hasText(summary) or hasText(heading)).fetchSemanticsNodes()
         assertEquals(listOf(summary, heading), ordered.map { it.config[SemanticsProperties.Text].single().text })
@@ -229,7 +230,7 @@ class ForecastLayoutTest {
         ui.onNodeWithText("Datos de ejemplo").assertIsDisplayed()
         assertHomeActions("Lugares", "Buscar", rtl = true)
         capture("forecast-compact-rtl.png")
-        ui.onNodeWithText("Refrescará al anochecer. Lleva un suéter ligero si vas a salir.")
+        ui.onNodeWithText(captureContext.getString(R.string.cooling))
             .performScrollTo().assertIsDisplayed()
         capture("forecast-compact-rtl-summary.png", scrolled = true)
     }
