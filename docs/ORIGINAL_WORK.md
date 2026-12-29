@@ -15,8 +15,8 @@ It covers design and behavior, read from the original's docs and seen in its las
 
 | Original work | In the rebuild | Marco's answer |
 | --- | --- | --- |
-| Away from Home, Forecast switches to where you are, Home goes to the top of Places with its time, and it swaps back when you return (decided Nov 22, not built) | Conflict. The Nov 25 notes in [Places](PLACES.md#travel-2026-11-25) put the current location on top and leave Home in the list. "Follow device" also makes the phone's location Home, so there is no other place to be away from | |
-| The current location as one slim line above the cards, with its weather (built Nov 19) | Missing. It gets a full card | |
+| Away from Home, Forecast switches to where you are, Home goes to the top of Places with its time, and it swaps back when you return (decided Nov 22, not built) | Here, in [Places](PLACES.md#travel-2026-11-22-confirmed-2026-12-28). It replaces the Nov 25 notes, which put the current location on top | Keep (Dec 28). Solstice remembers Home, Home goes on top, and it learns Home from the first place and asks if you moved |
+| The current location as one slim line above the cards, with its weather (built Nov 19) | Not used | No (Dec 28). Home goes on top instead |
 | How far or how long counts as away | Open in both | |
 | A place opens in its own window with its Forecast and Outlook, and pull to refresh inside (built) | Partly, in [Toolbar](TOOLBAR.md#parts), proposed | |
 | Closing the window lands on its card, even if the list moved (built) | Partly. It shrinks into the same card | |

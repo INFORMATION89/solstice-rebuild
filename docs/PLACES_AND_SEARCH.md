@@ -33,7 +33,7 @@ The current build lists places in a sheet, as text. The page below replaces it.
 
 - The text sets the height, about 108 dp at normal size. Nothing has a fixed height.
 - The temperature is feels-like, the same number Forecast leads with, so it doesn't change when the card opens (proposed).
-- Home comes first and can't be moved or removed here (proposed). Away from Home, the current location sits above it.
+- Home comes first, also while you travel (Marco, 2026-12-28). It can't be moved or removed here (proposed). See [Travel](PLACES.md#travel-2026-11-22-confirmed-2026-12-28).
 - Long names shrink to fit once, then end in "…".
 
 **Sky cards (2026-12-27).** Each card is that place's own sky right now, from the [17 skies](BACKGROUND.md). You see day, night and rain before you read, and the card can grow straight into Forecast. Text uses the sky's color at full strength, and every sky passes 4.5:1 inside a card. The skies stand still here, because moving ones cost battery and compete.

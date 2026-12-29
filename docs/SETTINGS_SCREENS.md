@@ -31,7 +31,7 @@ Picture: [the first screens and Settings](references/settings-and-first-screens.
 | Line under it | `bodyMedium`, `onSurfaceVariant` | Material |
 
 - **Three groups (proposed):** what the app shows and tells you, how it looks and reads, and what's behind it. The order is the one in [Settings and onboarding](SETTINGS_AND_ONBOARDING.md#settings).
-- **The line under a name says what's set now**, like "Home follows this phone", so you can check a setting without opening it.
+- **The line under a name says what's set now**, like "Home follows this phone", so you can check a setting without opening it. That example is out of date: since Dec 28 [Home is a remembered place](PLACES.md#home-2026-11-22-changed-2026-12-28), and its new words are open.
 - No lines between rows. The space does it.
 
 | Section | Icon |
