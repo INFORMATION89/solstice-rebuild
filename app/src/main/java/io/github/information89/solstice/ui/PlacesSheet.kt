@@ -1,5 +1,6 @@
 package io.github.information89.solstice.ui
 
+import android.view.WindowManager.LayoutParams
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -14,6 +15,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.painterResource
@@ -21,6 +23,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.window.DialogWindowProvider
 import io.github.information89.solstice.R
 import io.github.information89.solstice.places.*
 
@@ -29,7 +32,9 @@ import io.github.information89.solstice.places.*
 @Composable
 fun PlacesSheet(state: PlacesState, model: PlacesViewModel) {
     val saved = state.saved ?: return
-    val search = state.overlay == Overlay.Search
+    // Already on Preview, only waiting for the app window to take focus. See Solstice.
+    val leaving = state.overlay == Overlay.Preview
+    val search = state.overlay == Overlay.Search || leaving
     val catalog = model.source.places
     val results = remember(state.query, search, saved, catalog) {
         if (search) catalog.matching(state.query) else catalog.filter { it.id in saved.ids }
@@ -38,6 +43,11 @@ fun PlacesSheet(state: PlacesState, model: PlacesViewModel) {
         initialValue = SheetValue.Hidden,
         enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
     )
+    // A Back press that reached the leaving sheet hides it before returning to search.
+    var left by remember { mutableStateOf(false) }
+    LaunchedEffect(leaving) {
+        if (leaving) left = true else if (left) sheet.show()
+    }
     val window = LocalWindowInfo.current.containerSize
     val density = LocalDensity.current
     val compact = with(density) { window.height.toDp() < Layout.compactHeight }
@@ -49,6 +59,19 @@ fun PlacesSheet(state: PlacesState, model: PlacesViewModel) {
         modifier = Modifier.imePadding(),
         dragHandle = if (compact) null else ({ BottomSheetDefaults.DragHandle() }),
     ) {
+        val view = LocalView.current
+        val keyboard = LocalSoftwareKeyboardController.current
+        SideEffect {
+            if (leaving) keyboard?.hide()
+            val dialog = (view.parent as? DialogWindowProvider)?.window ?: return@SideEffect
+            val flags = LayoutParams.FLAG_NOT_FOCUSABLE or LayoutParams.FLAG_NOT_TOUCHABLE
+            if (leaving) dialog.addFlags(flags) else dialog.clearFlags(flags)
+            dialog.decorView.alpha = if (leaving) 0f else 1f
+        }
+        val focused = LocalWindowInfo.current.isWindowFocused
+        LaunchedEffect(leaving, focused) {
+            if (left && !leaving && focused) keyboard?.show()
+        }
         val resultsList: @Composable (Modifier) -> Unit = { modifier ->
             LazyColumn(modifier) {
                 if (results.isEmpty()) {

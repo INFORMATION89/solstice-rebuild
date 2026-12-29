@@ -3,6 +3,8 @@ package io.github.information89.solstice
 import android.view.KeyEvent
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.datastore.preferences.core.edit
 import kotlinx.coroutines.flow.first
 import androidx.test.core.app.ActivityScenario
@@ -27,6 +29,22 @@ class JourneyTest {
     private fun click(id: Int) = find(text(id) and hasClickAction()).performClick()
     private fun result(name: String) = find(hasText(name) and hasClickAction() and !field)
 
+    private fun ActivityScenario<MainActivity>.keyboardVisible(): Boolean {
+        var visible = true
+        onActivity {
+            visible = ViewCompat.getRootWindowInsets(it.window.decorView)
+                ?.isVisible(WindowInsetsCompat.Type.ime()) == true
+        }
+        return visible
+    }
+
+    // While the keyboard moves, it takes Back and the buttons move with it. Wait until it settles.
+    private fun ActivityScenario<MainActivity>.preview(name: String) {
+        ui.waitUntil(10_000) { keyboardVisible() }
+        result(name).performClick()
+        ui.waitUntil(10_000) { !keyboardVisible() }
+    }
+
     @Test fun missingApparentTemperaturePromotesActualReading() {
         ActivityScenario.launch(MainActivity::class.java).use {
             click(R.string.search)
@@ -48,7 +66,7 @@ class JourneyTest {
                 click(R.string.search)
                 find(field).assertIsFocused().performTextInput("Paris")
                 find(hasText("Texas, United States")).assertExists()
-                result("Texas, United States").performClick()
+                activity.preview("Texas, United States")
                 find(text(R.string.visiting)).assertIsDisplayed()
                 device.sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
                 find(field).assertTextContains("Paris")
@@ -57,12 +75,12 @@ class JourneyTest {
                 find(field).performTextInput("Atlantis")
                 find(text(R.string.no_results)).assertExists()
                 find(field).performTextReplacement("Seoul")
-                result("Seoul").performClick()
+                activity.preview("Seoul")
                 click(R.string.cancel)
                 find(field).assertTextContains("Seoul")
                 activity.recreate()
                 find(field).assertTextContains("Seoul")
-                result("Seoul").performClick()
+                activity.preview("Seoul")
                 click(R.string.add)
                 find(text(R.string.places)).assertIsDisplayed()
                 find(hasText("Seoul")).assertIsDisplayed()
