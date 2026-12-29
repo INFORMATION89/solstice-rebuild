@@ -76,10 +76,10 @@ The clock icon before a place's time shows the real time there: at 2:33 PM its h
 | Between rows | 2 dp, small corners between rows and 28 dp at the ends of the group | Material segmented list |
 | Name, region and country | `titleMedium`, `bodyMedium` | Material |
 | Clock, difference | `labelLarge`, `bodyMedium`, on the right | Same rule as the cards |
-| Best match | `secondaryContainer`, nearest the field | Decided Nov 18 |
+| Best match | `secondaryContainer`, nearest the field, with "· Select" after its name in `bodyMedium` | Decided Nov 18, Select on Dec 28 |
 
 - Rows fade out under the handle and above the field. No hard cut.
-- The keyboard's action key opens the best match.
+- The keyboard's action key shows a check mark and opens the best match (Marco, 2026-12-28). The phone's keyboard draws the key, so its look varies.
 - **Already saved places** say "Saved" in place of the clock's difference, and open instead of previewing.
 
 ### Cities show at once
@@ -94,13 +94,20 @@ The clock icon before a place's time shows the real time there: at 2:33 PM its h
 
 ### Before typing
 
-Recent searches, newest nearest the field, with Clear. They stay on the phone. **Open in PLACES.md, recommended:** Marco's reference screenshots show them, and without them the sheet opens empty. Suggested cities wait. The original had them, but they need a city list and its license.
+**Popular cities make room for recent searches (Marco, 2026-12-28).**
+
+- The first time, the list is all popular cities, from the person's own country and from the rest of the world. Each recent search then takes one of their spots, so the list stays short.
+- **How many (proposed):** four rows in all, which fit above the keyboard on a Pixel 7. With four or more recents, popular is gone and the list scrolls.
+- Recent sits nearest the field, newest at the bottom, with Clear. Popular sits above it.
+- Recents stay on the phone. A city never shows in both groups, and one that's already saved doesn't show under Popular.
+- The world cities come from a short list we choose, and the ones from the person's country from the [built-in list](#cities-show-at-once), the biggest first.
+- **Compared with other apps:** Google's [Material search pattern](https://m1.material.io/patterns/search.html) shows past searches when the field opens. OPPO's weather app offers popular cities from home and abroad, according to a search summary of its help page.
 
 ### States
 
 | State | What shows |
 | --- | --- |
-| No recents yet | Only the field, and one line saying what you can type |
+| No recents yet | Popular cities |
 | Searching | Cities from the [built-in list](#cities-show-at-once) show at once. No progress sign |
 | No results | "No places called …", then try a nearby city or coordinates. Only once the search has answered |
 | Offline | One line. Built-in cities and recents still show |

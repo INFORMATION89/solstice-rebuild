@@ -4,7 +4,7 @@ Status: second pass, 2026-12-28. **Marco called this the final design.** This pa
 
 Forecast is one centered column over the [background](BACKGROUND.md), with [glass cards](GLASS_AND_CARDS.md) below the hero. One place at a time.
 
-Pictures: [clear day, clear night and rain](references/forecast-screen.jpg). The sentences in them are samples. The rain picture's "Updated" line is still open, see [Open](#open).
+Pictures: [clear day, clear night and rain](references/forecast-screen.jpg). The sentences in them are samples. The first two don't show the "Updated" line, because it sits lower on the page.
 
 ## Don't regress
 
@@ -34,6 +34,7 @@ Line heights are Material's. "Gap" is the space above the row.
 | 9 | Times at both ends, UV or moon pill in the middle | See below | 0, and 4 dp above the pill |
 | 10 | [Advice card](#advice-card), only when there's advice | See below | 24 dp |
 | 11 | The other cards | [Glass and cards](GLASS_AND_CARDS.md) | 8 dp, or 24 dp when there's no advice |
+| 12 | "Updated 12 min ago · {source}", always, under the last card (Marco, 2026-12-28) | 12 over 16 sp | 16 dp (proposed) |
 
 - "Visiting" stays for a place you haven't saved, as the [header table](PLACES.md#places-list) says. The second pass has no picture of it.
 - **Where the sizes come from:** Material's type scale and the app's 4, 8 and 16 dp spacing. The big number is twice Material's largest style (57 sp).
@@ -104,7 +105,6 @@ Advice never repeats a card. If a card already says it, the advice goes away.
 ## Open
 
 - The setting that makes the actual temperature the big number. Marco wants it as an option, with feels-like as the default (2026-12-28). Its name and place in Settings aren't designed.
-- "Updated 12 min ago · {source}" at the bottom, 12 over 16 sp. Marco wants this wording for an old forecast, "like in the old app and standard weather apps" (2026-12-28). Whether it also shows when the forecast is fresh is still open.
 - How to open the moon by day and the sun at night. The original gave each its own button.
 - How much slower the sky scrolls than the page.
 

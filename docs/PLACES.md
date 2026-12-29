@@ -34,7 +34,7 @@
 
 - Search opens from the toolbar's contextual button, with the field at the bottom and a smooth keyboard handoff.
 - Results disambiguate places (city, region, country). Clear and no-results states are designed. No results suggests a nearby city or typing coordinates.
-- The reference capture shows recents with Clear, local clocks and offsets above the field. Keeping recents and offering suggestions each need their own decision (open).
+- The reference capture shows recents with Clear, local clocks and offsets above the field. Solstice keeps recents and offers popular cities ([decided 2026-12-28](PLACES_AND_SEARCH.md#before-typing)).
 - Choosing a result opens a **preview** with Cancel and Add, like Apple Weather. "Visiting" marks only a preview of a place that isn't saved. Cancel returns to the search with the query intact. Add saves once, never replaces Home and never duplicates.
 - Back and pull-to-dismiss restore where the person came from.
 - Open: the old place window had a Pin accessory in the toolbar. Reconcile it with Cancel and Add before designing the place window.

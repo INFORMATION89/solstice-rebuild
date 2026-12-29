@@ -80,6 +80,8 @@ Rewritten and **approved by Marco, 2026-12-28**. "In the app" means the test bui
 | First screen, buttons | Use my location. Choose a place | Usar mi ubicación. Elegir un lugar | |
 | First screen, small line | Your approximate location is enough. | Basta con tu ubicación aproximada. | |
 
+**New on Dec 28, waiting for Marco:** Popular (Populares), Recent (Recientes), Clear (Borrar) and Select (Elegir), in search.
+
 ## Conditional texts (reference)
 
 The original app picked these texts by checking conditions top to bottom. The conditions are useful; the old wording was never approved and needs Marco's review before reuse.

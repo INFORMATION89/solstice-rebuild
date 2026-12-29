@@ -33,8 +33,8 @@ Turned down since: the star, postcards, stamps, tape, paper and the red current 
 | Original work | In the rebuild | Marco's answer |
 | --- | --- | --- |
 | Search never looks like it's loading. Known cities show at once, then online results settle into the same rows (built Nov 18) | Here | Keep, with the rows fading in and out (Dec 28) |
-| The keyboard's key is a check mark, and the best match says "Select" (built) | Partly. The key opens the best match | |
-| Popular places before you type: five in your country, five in the world (built) | Partly. Waits for a city list and its license | |
+| The keyboard's key is a check mark, and the best match says "Select" (built) | Here | Keep (Dec 28) |
+| Popular places before you type: five in your country, five in the world (built) | Here | Keep, and recent searches take their spots (Dec 28) |
 | Rows rise in one after another, from the field up (built) | Partly. New rows rise in | |
 | The card grows as you scroll up, and pulls down to close (built) | Here | |
 | The search card itself becomes the place you picked (built) | Here | |
