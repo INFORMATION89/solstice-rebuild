@@ -38,6 +38,13 @@ class JourneyTest {
         return visible
     }
 
+    // While the keyboard moves, it takes Back and the buttons move with it. Wait until it settles.
+    private fun ActivityScenario<MainActivity>.preview(name: String) {
+        ui.waitUntil(10_000) { keyboardVisible() }
+        result(name).performClick()
+        ui.waitUntil(10_000) { !keyboardVisible() }
+    }
+
     @Test fun missingApparentTemperaturePromotesActualReading() {
         ActivityScenario.launch(MainActivity::class.java).use {
             click(R.string.search)
@@ -59,10 +66,8 @@ class JourneyTest {
                 click(R.string.search)
                 find(field).assertIsFocused().performTextInput("Paris")
                 find(hasText("Texas, United States")).assertExists()
-                result("Texas, United States").performClick()
+                activity.preview("Texas, United States")
                 find(text(R.string.visiting)).assertIsDisplayed()
-                // Android gives Back to the keyboard while it is still closing.
-                ui.waitUntil(10_000) { !activity.keyboardVisible() }
                 device.sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
                 find(field).assertTextContains("Paris")
                 ui.onNodeWithContentDescription(context.getString(R.string.clear_query)).performClick()
@@ -70,12 +75,12 @@ class JourneyTest {
                 find(field).performTextInput("Atlantis")
                 find(text(R.string.no_results)).assertExists()
                 find(field).performTextReplacement("Seoul")
-                result("Seoul").performClick()
+                activity.preview("Seoul")
                 click(R.string.cancel)
                 find(field).assertTextContains("Seoul")
                 activity.recreate()
                 find(field).assertTextContains("Seoul")
-                result("Seoul").performClick()
+                activity.preview("Seoul")
                 click(R.string.add)
                 find(text(R.string.places)).assertIsDisplayed()
                 find(hasText("Seoul")).assertIsDisplayed()
