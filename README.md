@@ -2,49 +2,62 @@
 
 An Android weather app that helps people prepare for the next hours and days, with feels-like temperature up front. This repository is the independent rebuild of [the original Solstice](https://github.com/INFORMATION89/Solstice).
 
-**Status:** in development. Slice 01 (offline forecast, search, preview and saved places) runs on fixed sample data and is in review as [PR #8](https://github.com/INFORMATION89/solstice-rebuild/pull/8) and [PR #9](https://github.com/INFORMATION89/solstice-rebuild/pull/9). No release exists, and `main` carries documentation only.
+**Status:** in development, with no release. The test build shows sample weather, not a real forecast. `main` holds the plans and designs, and the code is in review as [PR #16](https://github.com/INFORMATION89/solstice-rebuild/pull/16).
 
 ## What it does
 
-- **Forecast:** place, current and feels-like temperature, condition, sun and moon path, local time, daily high and low, the next six hours and a short summary. A sample-data label stays visible.
-- **Search:** find a place from the toolbar, with clear and no-results states.
-- **Preview:** read a place's forecast before saving it, marked as Visiting.
-- **Places:** a saved list that reopens a place and survives an app restart.
-- **Offline:** no account, and no network or location permission. The catalog holds nine fixed places, and saved data lives on the device.
+The test build has:
+
+- **Forecast:** feels-like as the big number, then the actual temperature, condition, high and low, the next six hours and a short summary.
+- **Skies:** a background that changes with the time of day at that place.
+- **Search:** find a city, read its forecast, then add it or go back.
+- **Places:** a saved list that survives closing the app.
+- **No connection needed:** no account, internet access or location permission. Nine sample places are built in, and your list stays on the phone.
+
+Designed but not built: live weather, the rain card, Outlook, alerts, settings and the new look for Forecast. The [design pages](docs/DESIGN.md) have a picture of each, and [Releases and 1.0](docs/RELEASE.md) says what the first release needs.
 
 ## Try it
 
-Build the Slice 01 branches with JDK 21, Android SDK 37.1, Build Tools 36.0.0 and `ANDROID_HOME` or `local.properties`. With an emulator or phone connected:
+You need JDK 21, Android SDK 37.1, Build Tools 36.0.0 and a phone or emulator. Set `ANDROID_HOME` or add a `local.properties` file.
 
 ```sh
-./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleRelease
-./gradlew :app:connectedDebugAndroidTest
+git clone https://github.com/INFORMATION89/solstice-rebuild.git
+cd solstice-rebuild
+git switch codex/forecast-hierarchy
+./gradlew :app:assembleDebug
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Search **Paris** for two matches, preview one, go Back and clear the kept query. Search **Seoul** for sunset, then Add. Places keeps Tijuana as Home. Reopen a city, close the app and launch again. **Tokyo** shows night, **Ciudad de México** twilight, **São Paulo** a missing reading and **San Cristóbal** unavailable weather. English and Spanish follow the device's regional units and clock.
+Search for **Paris** to see two cities share a name, **Tokyo** for night or **São Paulo** for a place with no feels-like value.
 
-Debug builds use a debug signing key. Installing a build signed with a different key requires uninstalling the old one, which deletes its saved places.
+If Android refuses the install because the signature differs, uninstall the old build first. That deletes its saved places.
 
 ## Platforms
 
-Android 10 (API 29) and later, phone first.
+Android 10 (API 29) and later, designed for phones first. The app is in English and Spanish.
 
 ## Documentation
 
 | If you want to… | Read |
 | --- | --- |
-| Understand the product | [Product plan](docs/PLAN.md), which links each area: [Forecast](docs/FORECAST.md), [Outlook](docs/OUTLOOK.md), [Places](docs/PLACES.md), [Alerts](docs/ALERTS.md), [Look and motion](docs/LOOK_AND_FEEL.md) and more |
-| See what is being built | [Slice 01](docs/SLICE_01.md) · [Roadmap](docs/ROADMAP.md) · [Handoff](docs/CONTINUE.md) |
-| See releases and 1.0 | [Releases and 1.0](docs/RELEASE.md) |
-| See the history | [Decision history](docs/PLAN.md#decision-history) · [Product development audit](docs/PRODUCT_DEVELOPMENT_AUDIT.md) |
+| Use the app | [Help](wiki/Home.md) |
+| Understand the product | [Product plan](docs/PLAN.md), which links each area |
+| See how each screen should look | [Design](docs/DESIGN.md) |
+| See what comes next | [Handoff](docs/CONTINUE.md) · [Roadmap](docs/ROADMAP.md) · [Releases and 1.0](docs/RELEASE.md) |
 | Change the code | [AGENTS.md](AGENTS.md) |
 
 ## Development
 
-The [build](app/build.gradle.kts) pins AGP with built-in Kotlin, the Compose compiler and BOM (UI 1.13.0), Material 3, Activity, Core for regional preferences, Lifecycle 2.11.1 and Preferences DataStore 1.3.0. Preferences adds Okio and bundled protobuf, with notices inside the APK. Compose tooling stays debug-only, and JUnit 4 is test-only. The Gradle 9.7.0 wrapper JAR and distribution checksum are pinned against [upstream](https://gradle.org/release-checksums/). Run `./gradlew :app:dependencies --configuration releaseRuntimeClasspath` for resolved transitive versions.
+Kotlin, Jetpack Compose and Material 3, in one app module. Run the checks on the code branch:
 
-Meridian is the planned weather engine. Until it is qualified for production, the app uses fixed sample data, so app work does not depend on it. Sync through PSC is optional and not planned for the first slices.
+```sh
+./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleRelease
+./gradlew :app:connectedDebugAndroidTest
+```
+
+The second line needs a phone or emulator. Read [AGENTS.md](AGENTS.md) before you change anything.
+
+Meridian, a separate weather engine, will supply the live weather once its Android package is ready. Until then the app uses its sample data.
 
 ## License
 

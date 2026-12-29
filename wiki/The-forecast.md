@@ -1,26 +1,26 @@
 # The forecast
 
-Solstice opens on your home place, with the current weather at the top and the next hours below it.
+Solstice opens on the last place you used, or your home place the first time. The current weather is at the top and the next hours are below it.
 
 ## The top of the screen
 
-- **Place and local time.** The city, its region and the time there, so you can tell when a saved place is in another time zone.
-- **Temperature.** The large number is the temperature now.
-- **Feels like.** Right under it: how warm it feels once wind and humidity are counted. This is often the number that decides what you wear.
-- **Conditions.** Sunny, cloudy, rain and so on.
-- **Sky path.** The arc behind the temperature shows where the sun or moon is between rising and setting. The background follows the time of day at that place: day, sunset, twilight or night.
-- **High and low.** Today's highest and lowest temperatures.
+From top to bottom:
 
-When there is no feels-like value, Solstice says so instead of repeating the temperature. Any other value it doesn't have reads **Unavailable**.
+- **Sample data.** The forecast is built into the app for testing. It doesn't change with the real weather.
+- **Place and local time.** The city, its region and the time there. When the place is in another time zone, the difference from your phone follows the time, such as **+2 h**. A place you haven't saved also says **Visiting**.
+- **Feels like.** The large number: how warm it feels once wind and humidity are counted. It's often the number that decides what you wear.
+- **Current and conditions.** The actual temperature, then sunny, cloudy, rain and so on.
+- **High and low.** Today's highest temperature (↑) and lowest (↓).
+- **Sky path.** A low curve with a sun by day or a moon by night. In this build it's a drawing and doesn't follow the real sunrise and sunset.
+
+The background follows the time of day in the sample: sunrise, day, sunset, twilight or night.
+
+If there's no feels-like value, the large number is the actual temperature and says **Current** above it. If both are missing, it says **Unavailable**.
 
 ## Next six hours
 
-One row per hour with the conditions and temperature, so you can see whether it gets colder before you head home.
+One column per hour with the temperature, the conditions and the time, so you can see whether it gets colder before you head home. With large text, swipe the row sideways to see the later hours.
 
 ## The summary
 
-One or two sentences about what changes next, for example "Showers in the next few hours. Bring an umbrella." The summary only says what the forecast supports.
-
-## Sample data
-
-The label **Sample data** at the top means the forecast is built into the app for testing. It doesn't change with the real weather. Live forecasts come later, from Meridian, the weather engine Solstice is built on.
+A sentence or two under the hours about what changes next, for example "Showers in the next few hours. Bring an umbrella."
