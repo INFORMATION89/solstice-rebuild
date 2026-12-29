@@ -19,6 +19,21 @@ Every part of the app has its page.
 
 [Recommendations](RECOMMENDATIONS.md) is a draft of how Solstice picks its advice.
 
+## Which source to follow
+
+Marco, 2026-12-28: agents follow the written design and real design guidelines first, and never copy a canvas exactly. When two sources disagree, the higher one wins.
+
+1. **The written design.** Marco's dated decisions, these pages and the shared rules in [Look and feel](LOOK_AND_FEEL.md). The newer decision wins.
+2. **Official guidelines,** for anything the pages leave open: [Material 3](https://m3.material.io/), [Android's design and accessibility guides](https://developer.android.com/design/ui/mobile) and, for feel, [Apple's Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/). Read the real page and link it. Don't quote a guideline from memory.
+3. **The pictures in `references/`.** They show the idea with sample data. They aren't screenshots of the app.
+4. **A canvas or mockup.** It may be out of date. Use it only to understand the idea, and never as the design to build.
+
+- **Take values from the pages.** Sizes, gaps, colors and words come from the written page and the app's tokens. Don't measure them from a picture or copy a mockup's code.
+- **Build it to adapt.** A mockup is one phone, one language and one text size. The app has to work at every size, at 200% text, in both languages, in light and dark mode and right to left.
+- **If a picture or the canvas shows something the page doesn't say,** don't build it. Ask Marco whether it's new or left over.
+- **If a picture is out of date,** follow the page and say so in the pull request, so the picture gets fixed.
+- **If Marco's decision goes against a guideline,** his decision wins, and it's listed under [Decided exceptions](LOOK_AND_FEEL.md#platform-and-accessibility). If it breaks an accessibility rule there, stop and tell him before building.
+
 ## How to use them
 
 - Before you change how something looks, read its page, starting with **Don't regress**. Then compare your screen with its picture.
@@ -27,8 +42,7 @@ Every part of the app has its page.
 - Don't fill a gap with your own design. Ask Marco how he wants it first.
 - These pages don't start any work. A visible change still ships through an approved slice.
 - Change a value here first, then in code. Say where the new value comes from.
-- The pictures are mockups with sample data, not screenshots of the app. Where a picture and its page differ, the page wins.
-- Marco edits the mockups on a private canvas. Agents can't rely on it, and it also holds drafts he turned down, so build from the page and picture here. When he changes a mockup, update its page and picture in the same pull request before anyone builds it.
+- Marco edits the mockups on a private canvas, which also holds drafts he turned down. When he changes a mockup, update its page and picture in the same pull request before anyone builds it.
 - `references/options/` holds comparisons shown to Marco, including the ones he turned down. Never build from them. The page says which one was chosen.
 
 Design and behavior work from the original app that may come back is listed in [Work from the original](ORIGINAL_WORK.md). Marco goes through it piece by piece.

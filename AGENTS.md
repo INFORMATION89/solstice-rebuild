@@ -24,6 +24,7 @@ Owner decision, 2026-12-07: technical decisions are delegated to engineering; au
 
 ## Product rules every change follows
 
+- **Design from the written rules, never by copying a canvas** (Marco, 2026-12-28). Follow the design docs first, then Material's, Android's and Apple's guidelines for what the docs leave open. A canvas, mockup or picture only shows the idea and may be out of date. The full order is in [Which source to follow](docs/DESIGN.md#which-source-to-follow).
 - Pass the [design checks](docs/PRODUCT.md#the-design-checks): one job per screen, someone needs it, every state designed (loading, empty, error, offline), any size and orientation.
 - Follow the [motion rules](docs/LOOK_AND_FEEL.md#motion-rules) and [platform and accessibility rules](docs/LOOK_AND_FEEL.md#platform-and-accessibility): springs from tokens, morph instead of pop, input never blocked, a Reduce Motion form, predictive back, 48 dp targets, text up to 200%, 4.5:1 contrast on every sky, never color alone, a button or TalkBack action for every gesture, RTL.
 - Solstice owns presentation, state, refresh, permissions, saved places, privacy and every piece of advice. Meridian owns weather computation. PSC is optional sync. No mandatory server or account. See [who owns what](docs/PRODUCT.md#who-owns-what).

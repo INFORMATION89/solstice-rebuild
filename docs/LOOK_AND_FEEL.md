@@ -76,7 +76,7 @@ Android first in structure, iOS quality in feel. Check both before proposing any
 - **Material 3:** system back and predictive back everywhere, edge to edge, Material Symbols, the type scale, dynamic color roles, Material components where they exist, `MotionScheme` fed by Solstice tokens.
 - **Apple HIG for feel:** respond at once, interrupt and redirect, hand over velocity, project flings, rubber-band. A sheet keeps its source and closes with a swipe. Glass is for controls and navigation. Frequent actions get brief motion.
 - **Accessibility is not negotiable:** 48 dp targets with room between them, text up to 200%, contrast 4.5:1 for body text and 3:1 for large text on every sky, never color alone, every gesture also has a button or TalkBack action, nothing disappears on a timer alone, RTL mirrored.
-- **Decided exceptions:** ✕ at the end of headers, and the toolbar keeps its animation. Exceptions are listed here and nowhere else.
+- **Decided exceptions:** ✕ at the end of headers, the toolbar keeps its animation, and only the selected page shows its name in the toolbar (Marco, 2026-12-28, knowing that Apple and Google advise showing all the names). Exceptions are listed here and nowhere else.
 
 ## Implementation notes
 
