@@ -3,6 +3,8 @@ package io.github.information89.solstice
 import android.view.KeyEvent
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.datastore.preferences.core.edit
 import kotlinx.coroutines.flow.first
 import androidx.test.core.app.ActivityScenario
@@ -27,6 +29,15 @@ class JourneyTest {
     private fun click(id: Int) = find(text(id) and hasClickAction()).performClick()
     private fun result(name: String) = find(hasText(name) and hasClickAction() and !field)
 
+    private fun ActivityScenario<MainActivity>.keyboardVisible(): Boolean {
+        var visible = true
+        onActivity {
+            visible = ViewCompat.getRootWindowInsets(it.window.decorView)
+                ?.isVisible(WindowInsetsCompat.Type.ime()) == true
+        }
+        return visible
+    }
+
     @Test fun missingApparentTemperaturePromotesActualReading() {
         ActivityScenario.launch(MainActivity::class.java).use {
             click(R.string.search)
@@ -50,6 +61,8 @@ class JourneyTest {
                 find(hasText("Texas, United States")).assertExists()
                 result("Texas, United States").performClick()
                 find(text(R.string.visiting)).assertIsDisplayed()
+                // Android gives Back to the keyboard while it is still closing.
+                ui.waitUntil(10_000) { !activity.keyboardVisible() }
                 device.sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
                 find(field).assertTextContains("Paris")
                 ui.onNodeWithContentDescription(context.getString(R.string.clear_query)).performClick()

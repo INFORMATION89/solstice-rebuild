@@ -7,10 +7,10 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -56,7 +56,12 @@ private fun Solstice(model: PlacesViewModel) {
     ForecastScreen(place, source.forecast(place), visiting = place.id !in saved.ids) {
         Toolbar(state, model)
     }
-    if (state.overlay == Overlay.Search || state.overlay == Overlay.Places) {
+    // The sheet has its own window. If it closes before this window has focus again, a Back press
+    // in that gap is lost, so keep the sheet (hidden) until focus is back.
+    var fromSearch by remember { mutableStateOf(false) }
+    val leaving = state.overlay == Overlay.Preview && fromSearch && !LocalWindowInfo.current.isWindowFocused
+    SideEffect { fromSearch = state.overlay == Overlay.Search || leaving }
+    if (state.overlay == Overlay.Search || state.overlay == Overlay.Places || leaving) {
         PlacesSheet(state, model)
     }
 }
