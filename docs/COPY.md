@@ -80,7 +80,7 @@ Rewritten and **approved by Marco, 2026-12-28**. "In the app" means the test bui
 | First screen, buttons | Use my location. Choose a place | Usar mi ubicación. Elegir un lugar | |
 | First screen, small line | Your approximate location is enough. | Basta con tu ubicación aproximada. | |
 
-**New on Dec 29, waiting for Marco:** Edit cards (Editar tarjetas), Moving sky (Cielo en movimiento), and Sun and Moon (Sol, Luna) on the sheet's switch.
+**New on Dec 29, waiting for Marco:** Edit cards (Editar tarjetas), More cards (Más tarjetas), Shows when it matters (Aparece cuando importa), Always first (Siempre primero), Done (Listo), {card} removed (Se quitó {card}), Moving sky (Cielo en movimiento), and Sun and Moon (Sol, Luna) on the sheet's switch.
 
 **New on Dec 28, waiting for Marco:** Popular (Populares), Recent (Recientes), Clear (Borrar) and Select (Elegir), in search.
 

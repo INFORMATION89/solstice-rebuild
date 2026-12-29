@@ -6,7 +6,7 @@ One page for each part of the app: how it looks and moves, with every value and 
 | --- | --- | --- |
 | [Background](BACKGROUND.md) | The 17 skies, light, grain, movement | [Skies](references/background-skies.jpg) |
 | [Glass and cards](GLASS_AND_CARDS.md) | Glass, cards, text on it | [Cards](references/glass-cards.jpg) |
-| [Forecast screen](FORECAST_SCREEN.md) | Order, sizes, gaps, the sun and moon path | [Forecast](references/forecast-screen.jpg) |
+| [Forecast screen](FORECAST_SCREEN.md) | Order, sizes, gaps, the sun and moon path | [Forecast](references/forecast-screen.jpg), [editing cards](references/forecast-editing.jpg) |
 | [Rain card](RAIN_CARD.md) | Its three sizes and its graph | [Sizes](references/rain-card.jpg), [graph](references/rain-card-data.jpg) |
 | [Toolbar](TOOLBAR.md) | The pill, Search, moving between pages | [Toolbar](references/toolbar.jpg) |
 | [Places and search](PLACES_AND_SEARCH.md) | Place cards, the search sheet, previews | [Places](references/places-and-search.jpg) |
@@ -53,7 +53,7 @@ Design and behavior work from the original app that may come back is listed in [
 
 | Design | State on 2026-12-29 |
 | --- | --- |
-| [Forecast screen](FORECAST_SCREEN.md), second pass | Passed. He called it the final design, then changed parts of it on Dec 29. The new picture waits for his check, and building waits for his word |
+| [Forecast screen](FORECAST_SCREEN.md), second pass | Passed. He called it the final design, then changed parts of it on Dec 29. The new pictures, editing cards included, wait for his check, and building waits for his word |
 | White and black pages, tint only on glass | [Decided](#shared-by-every-page) |
 | [Outlook screen](OUTLOOK_SCREEN.md) | Pending. Fixed on Dec 28 and waiting for his check |
 | UV: the button, the card and the [sun sheet](SHEETS_AND_MOON.md#sun-sheet) | Pending |

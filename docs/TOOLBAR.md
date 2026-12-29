@@ -25,6 +25,7 @@ The current build has two separate buttons in theme colors instead: Places, and 
 | Outlook, Forecast | Outlook, Forecast, Places | None |
 | Places | Outlook, Forecast, Places | Search |
 | Previewing a place | Cancel | Add, or Open if it's already saved |
+| Editing Forecast's cards (Marco, 2026-12-29) | None | [Done](FORECAST_SCREEN.md#editing-cards), in the center |
 | A saved place, opened from Places | Outlook, Forecast (proposed) | None. ✕ is at the end of the header |
 
 - Each row is data: tabs plus one button. The toolbar has no special cases in code.
