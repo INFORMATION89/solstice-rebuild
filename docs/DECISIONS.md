@@ -1,0 +1,11 @@
+# Decisions
+
+Only what Marco decided, newest first, each in Marco's own words. The commit check refuses an entry without them, or with words Marco didn't write in the same session. If it was said somewhere else, name the place and date. An agent's own choice goes in the pull request, not here.
+
+Decisions up to 2026-12-29 are in the [plan](PLAN.md), one area per page, with their dates. A new product decision goes here and in its area's page, in the same pull request.
+
+<!--
+## D-001 (2027-01-10): Short title
+Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
+What it means for the app, and what was turned down.
+-->
