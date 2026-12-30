@@ -24,7 +24,7 @@ Pictures: [Outlook in light and dark mode](references/outlook.jpg), [a quiet wee
 
 ## What it says
 
-The wording on the mockups, checked on 2026-12-29 against the canvas pages Outlook light, dark, quiet week and calendar. Light and dark were updated that day, and the quiet week and calendar on 2026-12-30. The canvas and the pictures say the same. Marco (2026-12-29): "right now I like what outlook would say, at least according to the mockups". He passed the light and dark design later that day. The weather in these sentences is sample data, and only the rain advice, the evening with no event, the line above the week and the quiet week line have approved Spanish in [Copy](COPY.md).
+The wording on the mockups, checked on 2026-12-29 against the canvas pages Outlook light, dark, quiet week and calendar. Light and dark were updated that day, and the quiet week and calendar on 2026-12-30. The canvas and the pictures say the same. Marco (2026-12-29): "right now I like what outlook would say, at least according to the mockups". He passed the light and dark design later that day. The weather in these sentences is sample data. The Spanish is in [Copy](COPY.md), approved on 2026-12-30.
 
 | Where | What it says |
 | --- | --- |
@@ -35,6 +35,7 @@ The wording on the mockups, checked on 2026-12-29 against the canvas pages Outlo
 | Monday | Take an umbrella. Wear boots. Heavy rain from 2 to 7 PM, so go out before 2. 80% chance |
 | Above the week (Marco, 2026-12-29) | Dry again from Tuesday. Friday may be stormy, but that could still change. |
 | Quiet week (Marco, 2026-12-30) | It will stay dry all week. |
+| Quiet week with a little rain (Marco, 2026-12-30) | There will be a little rain on Thursday |
 | Calendar, Monday | Leave for class before 8. Rain from 8 to 9 AM. Class starts at 9. 80% chance |
 | Calendar, beside the line | Dry again after 9 AM |
 | Calendar, Friday | Pack a coat for London. It feels like 4° there in the afternoon. |
@@ -42,9 +43,7 @@ The wording on the mockups, checked on 2026-12-29 against the canvas pages Outlo
 
 Where the mockups and the written pages differ (not settled):
 
-- [Recommendations](RECOMMENDATIONS.md) has "Leave before 8 AM to stay dry" and "Pack a warm coat for London". The mockups have the shorter titles above.
 - [Outlook](OUTLOOK.md) lists the next hours that Forecast doesn't cover first, and runs 10 days. The mockups have no next hours and show 7 days.
-- The quiet week line only fits a dry week. What it says when light rain needs no advice isn't decided.
 
 ## Each part's job
 
@@ -207,7 +206,7 @@ Sheets follow [Sheets](SHEETS_AND_MOON.md), with theme glass, because this page 
 
 | State | What shows |
 | --- | --- |
-| Quiet week | "It will stay dry all week" beside a short line, then the week card |
+| Quiet week | "It will stay dry all week", or "There will be a little rain on Thursday", beside a short line, then the week card |
 | Loading | The week card's outline, no made-up values |
 | Offline or old data | The days still ahead, and the time of the data under the title |
 | Fewer than 7 days | Only the days there are |

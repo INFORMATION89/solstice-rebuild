@@ -127,8 +127,8 @@ It answers two things: when you'll be out, and where. An event at 6 PM across to
 | Your calendar has | Solstice can say |
 | --- | --- |
 | Dinner at 8 PM, with an address | "Take a jacket to dinner. It feels like 14° there by 10 PM" |
-| Class at 9 AM, rain from 8 to 9 AM | "Leave before 8 AM to stay dry" |
-| A hotel in London from Friday, with its address | "Pack a warm coat for London. It feels like 4° there on Friday" |
+| Class at 9 AM, rain from 8 to 9 AM | "Leave for class before 8. Rain from 8 to 9 AM" (Marco, 2026-12-30) |
+| A hotel in London from Friday, with its address | "Pack a coat for London. It feels like 4° there in the afternoon" (Marco, 2026-12-30) |
 | A video call, or an event with no place | Nothing. It never guesses a place from the title |
 
 - **Off until the person turns it on.** Only then does Android ask for calendar access. Without it, advice works from the routine as before.
@@ -137,7 +137,7 @@ It answers two things: when you'll be out, and where. An event at 6 PM across to
 - Only the place leaves the phone, to find it on the map and get its weather. Titles stay on the phone. [Finding the address](#finding-the-address) says how.
 - A title can show on an Outlook card. A notification on a locked screen says "your 8 PM event" instead (proposed).
 - The rest of the privacy rules are in [OUTLOOK](OUTLOOK.md), under Calendar weather.
-- "Leave before 8 AM" uses the event's start time. Travel time needs a route service, so it isn't promised here.
+- "Leave for class before 8" uses the event's start time. Travel time needs a route service, so it isn't promised here.
 
 ### Finding the address
 

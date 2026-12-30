@@ -10,6 +10,14 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-010 (2026-12-30): The waiting texts and how the Spanish sounds
+Owner: "Save both lists"
+Owner, on the first draft: "Could be: Lloverá cercas de las 6PM?", "remove allá" and "Dejará de llover el martes"
+Owner, on "Ponte botas": "not sure about this one"
+He was shown the whole set twice, the second time rewritten in the style of his edits. The first list is the texts that were still waiting. The second is Spanish he had approved before, changed to match. Both are in [Text in the app](COPY.md).
+The Spanish now says "lloverá", not "va a llover". This replaces the rule from 2026-11-23 and the Spanish in D-002, D-003 and D-007.
+The calendar titles stay short: "Leave for class before 8" and "Pack a coat for London". The calendar picture still waits for his pass.
+
 ## D-009 (2026-12-30): The calendar line above Outlook's week
 Owner: "Change it"
 He was asked whether to change "Here it stays dry from Tuesday, and warmest on Wednesday at 22°" to "It will stay dry here from Tuesday."
