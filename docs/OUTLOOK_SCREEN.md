@@ -43,7 +43,7 @@ The wording on the mockups, checked on 2026-12-29 against the canvas pages Outlo
 
 Where the mockups and the written pages differ (not settled):
 
-- [Outlook](OUTLOOK.md) lists the next hours that Forecast doesn't cover first. The mockups have no next hours. Marco is reviewing how the hours show (2026-12-30).
+- [Outlook](OUTLOOK.md) lists the next hours that Forecast doesn't cover first. The mockups have no next hours. The later hours are now a tap away on Forecast (Marco, 2026-12-30). He suggested that Outlook only names certain hours when something is happening, and that isn't confirmed yet.
 
 ## Each part's job
 

@@ -49,7 +49,7 @@ During a sky change the tint, text and outline change with the sky, in the same 
 2. **Reading or detail.** `titleMedium` for numbers, `bodyMedium` for a detail line, `labelMedium` for times.
 3. **Icon.** 24 dp, at the start, only when it helps tell cards apart.
 
-Hourly is the one card with a strip: temperature, icon, time, in that order, for the next 6 hours. It scrolls sideways when the text is large.
+Hourly is the one card with a strip: temperature, icon, time, in that order, for the next 6 hours. It scrolls sideways only when the text is large. The later hours are [in its sheet](FORECAST.md#sheets-2026-11-22-refined-2026-11-23), a tap away (Marco, 2026-12-30).
 
 Which cards exist, their order and when they show is in [Forecast](FORECAST.md#cards). Every sentence follows [Text in the app](COPY.md).
 

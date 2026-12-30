@@ -100,7 +100,7 @@ Proposed contents per card, still to confirm card by card:
 | --- | --- | --- |
 | Alerts | Title, severity, until when, first lines of the official text | Full text, instructions, issuing office, area; several alerts as a list |
 | Rain and snow | Start or stop, next 2 hours in 5 or 15 minute steps, chance, amount | Next 48 hours, totals, type, the rain rule explained |
-| Hourly | Next 12 hours: temperature, icon, rain chance | 48 hours with wind, feels-like, humidity |
+| Hourly (12 and 48 hours decided, Marco, 2026-12-30) | Next 12 hours: temperature, icon, rain chance | 48 hours with wind, feels-like, humidity |
 | UV (sun sheet) | Index, next hours, what to do | Sunrise, sunset, daylight, golden hour, sun path |
 | Air quality | Index, level, main pollutant, what to do | Each pollutant, next days, station or model |
 | Wind | Speed, gusts, direction, next hours | 48 hours, Beaufort-style description |

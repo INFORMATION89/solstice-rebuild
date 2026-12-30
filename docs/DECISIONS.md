@@ -10,6 +10,11 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-013 (2026-12-30): Where the later hours are
+Owner: "A but also, forecast shows you numbers right now, outlook could only surface certain hours when something is happening, is that how it is decided in the docs?"
+"A" was "Tap the hours card". Forecast keeps its 6 hours. Tapping the card opens the next 12, and pulling it up shows 48. He turned down swiping the hours sideways and a row of hours at the top of Outlook.
+His idea for Outlook came as a question, so it isn't recorded as decided yet.
+
 ## D-012 (2026-12-30): Four small choices in Outlook
 Owner: "We could review how the next few hours are gonna be displayed, first approve the rest of the choices."
 He was shown five choices and approved four. Swipe the week card sideways for days 8 to 10. Tap a day for its details, and swipe there for the next day. Two cards with no text between them get a small gap and no line. With very large text the week becomes a list, a day on each row.
