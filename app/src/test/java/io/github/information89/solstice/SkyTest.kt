@@ -8,6 +8,7 @@ import io.github.information89.solstice.ui.SkyName
 import io.github.information89.solstice.ui.SkyName.*
 import io.github.information89.solstice.ui.chooseSky
 import io.github.information89.solstice.ui.composeSky
+import io.github.information89.solstice.ui.glass
 import io.github.information89.solstice.ui.resolveSky
 import io.github.information89.solstice.weather.Condition
 import io.github.information89.solstice.weather.Samples
@@ -117,17 +118,12 @@ class SkyTest {
         }
     }
 
-    // How much of the sky's Base lies over it in Haze 2.2.0's HazeMaterials.thin.
-    private val thinOnLight = .6f
-    private val thinOnDark = .65f
-
     @Test fun cardTextStaysReadableOnEverySky() {
         val lowest = listOf(1f, Layout.secondaryTextAlpha).map { alpha ->
             SkyName.entries.map { name ->
                 val elevation = if (name.night) -30.0 else 30.0
                 val sky = composeSky(SkyChoice(name), elevation, false, null, Instant.EPOCH)
-                val base = luminance(sky.base.red, sky.base.green, sky.base.blue)
-                name to worstContrast(sky, if (base >= .5) thinOnLight else thinOnDark, alpha)
+                name to worstContrast(sky, Layout.glassTint, alpha)
             }.minBy { it.second }
         }
         lowest.forEach { (name, worst) ->
@@ -155,7 +151,7 @@ class SkyTest {
      * grain or stars. The first light (the only one, or the moon when there are two)
      * visits every position it can take. A set or unrisen sun stays on either edge.
      *
-     * [tint] is how much of the sky's Base lies over it, as on a card, and
+     * [tint] is how much of the glass's color lies over it, as on a card, and
      * [textAlpha] how solid the text is.
      */
     private fun worstContrast(sky: Sky, tint: Float = 0f, textAlpha: Float = 1f): Double {
@@ -164,7 +160,7 @@ class SkyTest {
         val moving = sky.lights.last()
         val resting = sky.lights.dropLast(1).singleOrNull()
         val text = floatArrayOf(sky.foreground.red, sky.foreground.green, sky.foreground.blue)
-        val base = floatArrayOf(sky.base.red, sky.base.green, sky.base.blue)
+        val glass = floatArrayOf(sky.glass.red, sky.glass.green, sky.glass.blue)
         var worst = 21.0
         fun over(under: FloatArray, color: Color, strength: Float, dx: Float, dy: Float) {
             val d2 = dx * dx + dy * dy
@@ -193,7 +189,7 @@ class SkyTest {
                     val r = width * moving.size
                     over(pixel, moving.color, moving.strength,
                         (x - column / 20f * width) / r, (y - row / 20f * height) / r)
-                    for (i in 0..2) pixel[i] += (base[i] - pixel[i]) * tint
+                    for (i in 0..2) pixel[i] += (glass[i] - pixel[i]) * tint
                     val sample = luminance(pixel[0], pixel[1], pixel[2])
                     fun drawn(i: Int) = pixel[i] + (text[i] - pixel[i]) * textAlpha
                     val ink = luminance(drawn(0), drawn(1), drawn(2))

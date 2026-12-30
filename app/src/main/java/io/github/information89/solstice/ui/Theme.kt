@@ -24,6 +24,8 @@ object Layout {
     val space = 8.dp
     val tight = 4.dp
     val symbol = 24.dp
+    // Material's list avatar.
+    val iconCircle = 40.dp
     // Sun and moon path (docs/FORECAST_SCREEN.md).
     val pathMinHeight = 56.dp
     val pathMaxHeight = 88.dp
@@ -33,7 +35,8 @@ object Layout {
     val pathAheadStroke = 2.dp
     val pathGoneStroke = 3.dp
     const val horizonAlpha = .25f
-    const val pathAheadAlpha = .50f
+    // 3:1 against every sky, as Android asks of lines and icons.
+    const val pathAheadAlpha = .70f
     const val pathFillAlpha = .25f
     val pathMarker = 16.dp
     // The line's distance from the marker's center, where it's gone and where it's back to full.
@@ -68,15 +71,33 @@ object Layout {
     val cardInset = 16.dp
     val cardOutline = 1.dp
     // Glass cards (docs/GLASS_AND_CARDS.md).
+    // White on skies with a light base, the sky's own base on the others. Marco's pick, 2026-12-30.
+    const val glassTint = .30f
     const val glassWithoutBlurAlpha = .75f
     const val outlineOnDarkText = .50f
     const val outlineOnLightText = .25f
-    const val secondaryTextAlpha = .75f
-    const val glassAlpha = .40f
+    const val secondaryTextAlpha = .85f
+    // The toolbar (docs/TOOLBAR.md).
+    val barHeight = 64.dp
+    val barInset = space
+    val barTab = 48.dp
+    val barTabGap = tight
+    val barTabPadding = 16.dp
+    val barNameGap = space
+    val barButtonGap = space
+    // The bar, its space to the system bar, and the space above it that keeps the last row clear.
+    val barClearance = gutter + barHeight + gutter
+    val barBlur = 24.dp
+    // More than over a sky, because cards of any color can pass under.
+    const val barTintPlain = .75f
+    // The title on a plain page.
+    val titleRow = 72.dp
 }
 
 private const val darkInk = 0xff111314
 private const val lightInk = 0xffffffff
+// Text on the plain white page. On black it's white.
+val plainInk = Color(darkInk)
 // The part of the sun or moon path already gone, on clear and partly cloudy skies.
 private const val dayPath = 0xfff68c50
 private const val nightPath = 0xffa7d4e4
@@ -155,10 +176,8 @@ val hero = (Typography().displayLarge.fontSize * 2).let { size ->
 val heroMinSize = Typography().displaySmall.fontSize
 // The sizes below are from docs/DESIGN.md.
 val placeName = Typography().headlineSmall.solstice(FontWeight.Medium)
-// Between Material's title sizes.
-val adviceTitle = Typography().titleLarge.copy(fontSize = 20.sp, lineHeight = 28.sp).solstice(FontWeight.Medium)
-// The condition, high and low are one line of equal weight.
-val conditionLine = adviceTitle.copy(fontWeight = FontWeight.Normal)
+// The condition, high and low are one line of equal weight. Between Material's title sizes.
+val conditionLine = Typography().titleLarge.copy(fontSize = 20.sp, lineHeight = 28.sp).solstice(FontWeight.Medium)
 private val type = Typography().run {
     copy(
         headlineLarge = headlineLarge.solstice(FontWeight.Medium),

@@ -2,7 +2,7 @@
 
 ## Search for a city
 
-1. Tap **Search** at the bottom of the screen.
+1. Go to **Places** and tap the magnifying glass beside the toolbar.
 2. Type a city or country. Results update as you type, and accents don't matter: "Sao Paulo" finds São Paulo.
 3. When two places share a name, the region and country tell them apart, for example Paris, Île-de-France and Paris, Texas.
 4. Tap a result to preview it.
@@ -18,6 +18,6 @@ A preview shows the full forecast for that place. It says **Visiting** at the to
 
 ## Open a saved place
 
-Tap **Places** at the bottom of the screen. Your home place is always first, followed by the places you added. Tap one to show its forecast. Solstice remembers your list and the last place you had open, even after you close the app or restart the phone.
+Tap the map in the toolbar, or swipe from the forecast. Your home place is always first, followed by the places you added. Tap one to show its forecast. Back returns to the forecast too. Solstice remembers your list and the last place you had open, even after you close the app or restart the phone.
 
 Removing a place from the list isn't in this build yet.

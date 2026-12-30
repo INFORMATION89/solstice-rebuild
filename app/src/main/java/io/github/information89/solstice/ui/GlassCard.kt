@@ -19,6 +19,9 @@ import dev.chrisbanes.haze.blur.HazeColorEffect
 import dev.chrisbanes.haze.blur.hazeBlur
 import dev.chrisbanes.haze.blur.materials.HazeMaterials
 
+/** What tints the glass over a sky: white by day, the sky's own color on dark skies. */
+internal val Sky.glass get() = if (base.luminance() >= .5f) Color.White else base
+
 /** The sky behind the screen, for the cards on it. */
 internal data class SkyBackdrop(val sky: Sky, val haze: HazeState)
 
@@ -44,7 +47,7 @@ internal fun GlassCard(modifier: Modifier = Modifier, content: @Composable Colum
 }
 
 /**
- * The card's glass, cut to [shape]: Haze's thin material in the sky's base color, and a white outline.
+ * The card's glass, cut to [shape]: Haze's blur of the sky with a light tint, and a white outline.
  * Plain off the sky.
  */
 @Composable
@@ -56,10 +59,11 @@ internal fun Modifier.glass(backdrop: SkyBackdrop?, shape: Shape): Modifier {
         else -> Color.White.copy(alpha = Layout.outlineOnDarkText)
     }
     val fill = if (backdrop != null) {
-        val base = backdrop.sky.base
+        val tint = backdrop.sky.glass
         // Android 10 and 11 don't blur, so they get a stronger tint.
-        val material = HazeMaterials.thin(containerColor = base).then {
-            fallbackColorEffect(HazeColorEffect.tint(base.copy(alpha = Layout.glassWithoutBlurAlpha)))
+        val material = HazeMaterials.ultraThin(containerColor = backdrop.sky.base).then {
+            colorEffects(listOf(HazeColorEffect.tint(tint.copy(alpha = Layout.glassTint))))
+            fallbackColorEffect(HazeColorEffect.tint(tint.copy(alpha = Layout.glassWithoutBlurAlpha)))
         }
         Modifier.hazeBlur(HazeInput.Sources(backdrop.haze), material)
     } else Modifier.background(colors.surfaceContainer)

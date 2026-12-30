@@ -30,15 +30,12 @@ import io.github.information89.solstice.places.*
 // ModalBottomSheet and its state remain experimental in stable Material 3 1.5.
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PlacesSheet(state: PlacesState, model: PlacesViewModel) {
+fun SearchSheet(state: PlacesState, model: PlacesViewModel) {
     val saved = state.saved ?: return
     // Already on Preview, only waiting for the app window to take focus. See Solstice.
     val leaving = state.overlay == Overlay.Preview
-    val search = state.overlay == Overlay.Search || leaving
     val catalog = model.source.places
-    val results = remember(state.query, search, saved, catalog) {
-        if (search) catalog.matching(state.query) else catalog.filter { it.id in saved.ids }
-    }
+    val results = remember(state.query, catalog) { catalog.matching(state.query) }
     val sheet = rememberBottomSheetState(
         initialValue = SheetValue.Hidden,
         enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
@@ -52,7 +49,7 @@ fun PlacesSheet(state: PlacesState, model: PlacesViewModel) {
     val density = LocalDensity.current
     val compact = with(density) { window.height.toDp() < Layout.compactHeight }
     // Share the space above the IME horizontally when a short window is wide enough.
-    val sideBySide = search && compact && with(density) { window.width.toDp() >= Layout.searchSheetSideBySideMinWidth }
+    val sideBySide = compact && with(density) { window.width.toDp() >= Layout.searchSheetSideBySideMinWidth }
     ModalBottomSheet(
         onDismissRequest = model::back,
         sheetState = sheet,
@@ -88,15 +85,13 @@ fun PlacesSheet(state: PlacesState, model: PlacesViewModel) {
                         trailingContent = {
                             when {
                                 place == model.source.home -> Text(stringResource(R.string.home))
-                                search && place.id in saved.ids -> Text(stringResource(R.string.saved))
+                                place.id in saved.ids -> Text(stringResource(R.string.saved))
                             }
                         },
                         colors = ListItemDefaults.colors(containerColor = androidx.compose.ui.graphics.Color.Transparent),
                         modifier = Modifier.fillMaxWidth(),
                         selected = current, enabled = !state.busy,
-                        onClick = {
-                            if (search) model.preview(place) else model.select(place)
-                        },
+                        onClick = { model.preview(place) },
                     )
                 }
             }
@@ -116,17 +111,9 @@ fun PlacesSheet(state: PlacesState, model: PlacesViewModel) {
                 content.padding(bottom = if (compact) 0.dp else Layout.space),
                 verticalArrangement = Arrangement.spacedBy(if (compact) Layout.tight else Layout.space),
             ) {
-                if (!search) {
-                    Row(Modifier.fillMaxWidth().padding(horizontal = Layout.gutter),
-                        verticalAlignment = Alignment.CenterVertically) {
-                        Text(stringResource(R.string.places), Modifier.weight(1f).semantics { heading() },
-                            style = MaterialTheme.typography.headlineSmall)
-                        CloseButton(model::back)
-                    }
-                }
                 if (state.failed) SaveError()
                 resultsList(Modifier.weight(1f, fill = false))
-                if (search) SearchField(state.query, model::changeQuery, model::back)
+                SearchField(state.query, model::changeQuery, model::back)
             }
         }
     }

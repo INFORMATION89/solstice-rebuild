@@ -3,13 +3,16 @@ package io.github.information89.solstice
 import io.github.information89.solstice.ui.MoonName
 import io.github.information89.solstice.ui.PathNote
 import io.github.information89.solstice.ui.UvLevel
-import io.github.information89.solstice.ui.pathHeight
+import io.github.information89.solstice.ui.heightAt
+import io.github.information89.solstice.ui.pathHeights
 import io.github.information89.solstice.ui.pathNote
+import io.github.information89.solstice.weather.Samples
 import io.github.information89.solstice.weather.SunPath
 import java.time.Duration
 import java.time.Instant
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class SkyPathTest {
@@ -19,10 +22,24 @@ class SkyPathTest {
     private fun note(path: SunPath, minutesLeft: Long, uv: Double? = null, moon: Double? = null) =
         pathNote(path, path.end - Duration.ofMinutes(minutesLeft), uv, moon)
 
-    @Test fun flatAtTheEndsAndHighestInTheMiddle() {
-        for (x in listOf(0f, .12f, .88f, 1f)) assertEquals(0f, pathHeight(x), 0f)
-        assertEquals(1f, pathHeight(.5f), .001f)
-        assertEquals(.5f, pathHeight(.31f), .001f)
+    // The samples' sun times are checked against the real sun in SkyTest.
+    @Test fun theCurveIsTheRealSun() {
+        Samples.places.mapNotNull(Samples::forecast).forEach {
+            val path = it.sun!!
+            val heights = pathHeights(path, it.place.latitude, it.place.longitude)
+            assertEquals(it.place.name, 0f, heights.first(), .02f)
+            assertEquals(it.place.name, 0f, heights.last(), .02f)
+            assertEquals(it.place.name, .5f, heights.indexOf(heights.max()) / 100f, .03f)
+            // It leaves the horizon at once.
+            assertTrue(it.place.name, heightAt(heights, .1f) > .2f * heights.max())
+        }
+    }
+
+    @Test fun anUnknownPlaceStillGetsACurve() {
+        val heights = pathHeights(day, null, null)
+        assertEquals(0f, heightAt(heights, 0f), .001f)
+        assertEquals(1f, heightAt(heights, .5f), .001f)
+        assertEquals(0f, heightAt(heights, 1f), .001f)
     }
 
     @Test fun markerProgressAtStartMiddleAndEnd() {

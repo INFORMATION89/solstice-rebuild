@@ -3,6 +3,7 @@ package io.github.information89.solstice.ui
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -12,6 +13,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
@@ -29,6 +31,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.style.TextAlign
+import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
 import java.time.LocalTime
@@ -36,40 +39,48 @@ import java.time.ZoneId
 import io.github.information89.solstice.R
 import io.github.information89.solstice.weather.*
 
+/** Dark or light status and navigation bar icons, to match the page's text. */
 @Composable
-fun ForecastScreen(
+internal fun SystemBarIcons(ink: Color) {
+    val view = LocalView.current
+    val activity = LocalActivity.current ?: return
+    SideEffect {
+        val dark = ink.luminance() < .5f
+        WindowCompat.getInsetsController(activity.window, view).apply {
+            isAppearanceLightStatusBars = dark
+            isAppearanceLightNavigationBars = dark
+        }
+    }
+}
+
+@Composable
+internal fun ForecastScreen(
     place: Place,
     forecast: Forecast?,
     visiting: Boolean = false,
     deviceZone: ZoneId = ZoneId.systemDefault(),
-    toolbar: @Composable () -> Unit = {},
+    sky: Sky? = remember(forecast) { forecast?.let(::resolveSky) },
+    /** What passes under the toolbar. */
+    underToolbar: HazeState = rememberHazeState(),
+    /** Covers the bottom of the screen. The last row scrolls clear of it. */
+    toolbar: @Composable BoxScope.() -> Unit = {},
 ) {
-    val sky = remember(forecast) { forecast?.let(::resolveSky) }
     val skyImage = remember { SkyImage() }
     val colors = MaterialTheme.colorScheme
     val haze = rememberHazeState()
     val background = if (sky != null) {
         Modifier.hazeSource(haze).forecastSky(sky, skyImage)
     } else Modifier.background(colors.surface)
-    val view = LocalView.current
-    val activity = LocalActivity.current
-    if (activity != null) SideEffect {
-        val darkIcons = (sky?.foreground ?: colors.onSurface).luminance() < .5f
-        WindowCompat.getInsetsController(activity.window, view).apply {
-            isAppearanceLightStatusBars = darkIcons
-            isAppearanceLightNavigationBars = darkIcons
-        }
-    }
     Surface(contentColor = sky?.foreground ?: colors.onSurface) {
-        // The sky is its own layer, so the cards can blur it without blurring themselves.
-        Spacer(background.fillMaxSize())
-        Column(
-            Modifier.fillMaxSize().safeDrawingPadding(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            key(place.id) {
-                CompositionLocalProvider(LocalSkyBackdrop provides sky?.let { SkyBackdrop(it, haze) }) {
-                    ForecastBody(place, forecast, visiting, deviceZone, Modifier.weight(1f))
+        Box(Modifier.fillMaxSize()) {
+            Box(Modifier.fillMaxSize().hazeSource(underToolbar), Alignment.TopCenter) {
+                // The sky is its own layer, so the cards can blur it without blurring themselves.
+                Spacer(background.fillMaxSize())
+                key(place.id) {
+                    CompositionLocalProvider(LocalSkyBackdrop provides sky?.let { SkyBackdrop(it, haze) }) {
+                        ForecastBody(place, forecast, visiting, deviceZone, Modifier.windowInsetsPadding(
+                            WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)))
+                    }
                 }
             }
             toolbar()
@@ -89,7 +100,9 @@ private fun ForecastBody(
     val type = MaterialTheme.typography
     Column(
         modifier.widthIn(max = Layout.readingMaxWidth).fillMaxWidth().verticalScroll(rememberScrollState())
-            .padding(start = Layout.gutter, end = Layout.gutter, bottom = Layout.space),
+            
+            .padding(start = Layout.gutter, end = Layout.gutter, bottom = Layout.barClearance +
+                WindowInsets.systemBars.asPaddingValues().calculateBottomPadding()),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         val time = forecast?.valid
@@ -116,7 +129,7 @@ private fun ForecastBody(
         val region = place.region.takeUnless { it.isBlank() || it.equals(place.name, ignoreCase = true) }
         region?.let {
             Spacer(Modifier.height(Layout.regionGap))
-            Text(it, textAlign = TextAlign.Center, style = type.bodyLarge)
+            Text(it, textAlign = TextAlign.Center, style = type.bodyMedium)
         }
         if (forecast == null || time == null) {
             Text(stringResource(R.string.unavailable), Modifier.padding(Layout.section), textAlign = TextAlign.Center)
@@ -165,7 +178,7 @@ private fun TemperatureHero(forecast: Forecast, readings: Readings, format: Form
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Text(stringResource(if (readings.apparent) R.string.feels_label else R.string.actual_label),
-                    style = type.bodyLarge, textAlign = TextAlign.Center)
+                    style = type.bodyMedium, textAlign = TextAlign.Center)
                 BasicText(stringResource(R.string.temperature, degrees),
                     style = hero.copy(color = LocalContentColor.current),
                     maxLines = 1, autoSize = TextAutoSize.StepBased(heroMinSize, hero.fontSize))
@@ -176,7 +189,7 @@ private fun TemperatureHero(forecast: Forecast, readings: Readings, format: Form
     if (readings.apparent && forecast.currentC != null) {
         Spacer(Modifier.height(Layout.actualGap))
         Text(stringResource(R.string.current, format.degrees(forecast.currentC), format.unit),
-            style = type.bodyLarge, textAlign = TextAlign.Center)
+            style = type.bodyMedium, textAlign = TextAlign.Center)
     }
 }
 
@@ -250,9 +263,15 @@ private fun AdviceCard(advice: Advice, zone: ZoneId, format: Formatting) {
     }
     GlassCard {
         Row(horizontalArrangement = Arrangement.spacedBy(Layout.group), verticalAlignment = Alignment.CenterVertically) {
-            Icon(painterResource(icon), contentDescription = null, Modifier.size(Layout.symbol))
+            // The sky's accent, as on the toolbar's selected tab.
+            val sky = LocalSkyBackdrop.current?.sky
+            Box(Modifier.size(Layout.iconCircle).background(sky?.side ?: MaterialTheme.colorScheme.secondaryContainer, CircleShape),
+                Alignment.Center) {
+                Icon(painterResource(icon), contentDescription = null, Modifier.size(Layout.symbol),
+                    tint = sky?.foreground ?: MaterialTheme.colorScheme.onSecondaryContainer)
+            }
             Column(Modifier.weight(1f)) {
-                Text(title, Modifier.semantics { heading() }, style = adviceTitle)
+                Text(title, Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
                 reason?.let { Text(it, color = secondaryContentColor, style = MaterialTheme.typography.bodyMedium) }
             }
         }
@@ -337,7 +356,15 @@ private val Condition.label get() = when (this) {
     Condition.Fog -> R.string.fog
 }
 
-private val Condition.icon get() = when (this) {
+internal val Condition.selectedIcon get() = when (this) {
+    Condition.Sunny -> R.drawable.ic_sunny_filled
+    Condition.ClearNight -> R.drawable.ic_dark_mode_filled
+    Condition.PartlyCloudy -> R.drawable.ic_partly_cloudy_day_filled
+    Condition.Rain -> R.drawable.ic_rainy_filled
+    Condition.Cloudy, Condition.Storm, Condition.Snow, Condition.Fog -> R.drawable.ic_cloudy_filled
+}
+
+internal val Condition.icon get() = when (this) {
     Condition.Sunny -> R.drawable.ic_sunny
     Condition.ClearNight -> R.drawable.ic_dark_mode
     Condition.Cloudy -> R.drawable.ic_cloudy

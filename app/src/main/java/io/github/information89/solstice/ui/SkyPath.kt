@@ -6,6 +6,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
@@ -14,6 +15,7 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipRect
@@ -26,26 +28,47 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.util.lerp
 import io.github.information89.solstice.R
 import io.github.information89.solstice.weather.Forecast
 import io.github.information89.solstice.weather.SunPath
+import io.github.information89.solstice.weather.sunPosition
 import java.time.Duration
 import java.time.Instant
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.roundToInt
+import kotlin.math.sin
 
-// The share of the width that lies flat on the horizon at each end.
-private const val flatEnd = .12f
-// Straight lines in the curve. A hundred puts a point where each flat end stops.
+// Straight lines in the curve.
 private const val curveSteps = 100
+// The sun's center at sunrise and sunset, in degrees. Air bends its light, and it shows by its upper edge.
+private const val horizon = -.833
 
-/** The curve's height at [x], both from 0 to 1. */
-internal fun pathHeight(x: Float): Float {
-    if (x <= flatEnd || x >= 1 - flatEnd) return 0f
-    val along = (x - flatEnd) / (1 - 2 * flatEnd)
-    return ((1 - cos(2 * PI * along)) / 2).toFloat()
+/**
+ * How high the sun is above the horizon along [path], or how low it is below at night, at evenly spaced
+ * times. It's the sine of the angle, as for the sky's light, so 1 is straight overhead and winter days
+ * are lower. An equinox day at the equator when the place is unknown.
+ */
+internal fun pathHeights(path: SunPath, latitude: Double?, longitude: Double?): List<Float> {
+    val length = Duration.between(path.start, path.end).toMillis()
+    return List(curveSteps + 1) { step ->
+        val share = step.toDouble() / curveSteps
+        val height = if (latitude == null || longitude == null) sin(PI * share) else {
+            val at = path.start.plusMillis((length * share).toLong())
+            val above = sin(Math.toRadians(sunPosition(at, latitude, longitude).elevation)) - sin(Math.toRadians(horizon))
+            if (path.day) above else -above
+        }
+        height.toFloat().coerceIn(0f, 1f)
+    }
+}
+
+/** The height at [x], from 0 to 1, between the two nearest of [heights]. */
+internal fun heightAt(heights: List<Float>, x: Float): Float {
+    val at = x.coerceIn(0f, 1f) * heights.lastIndex
+    val before = at.toInt().coerceAtMost(heights.lastIndex - 1)
+    return lerp(heights[before], heights[before + 1], at - before)
 }
 
 internal enum class UvLevel(val label: Int) {
@@ -126,7 +149,10 @@ internal fun SkyPath(forecast: Forecast, path: SunPath, at: Instant, format: For
             Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = description },
             verticalArrangement = Arrangement.spacedBy(Layout.pathTimesGap),
         ) {
-            Curve(progress, moonPhase = forecast.moonPhase.takeUnless { path.day },
+            val heights = remember(path, forecast.place) {
+                pathHeights(path, forecast.place.latitude, forecast.place.longitude)
+            }
+            Curve(heights, progress, moonPhase = forecast.moonPhase.takeUnless { path.day },
                 southern = (forecast.place.latitude ?: 0.0) < 0)
             val sunrise = R.string.sunrise
             val sunset = R.string.sunset
@@ -141,7 +167,7 @@ internal fun SkyPath(forecast: Forecast, path: SunPath, at: Instant, format: For
 
 /** [moonPhase] is null for a plain dot. */
 @Composable
-private fun Curve(progress: Float, moonPhase: Double?, southern: Boolean) {
+private fun Curve(heights: List<Float>, progress: Float, moonPhase: Double?, southern: Boolean) {
     val ink = LocalContentColor.current
     val backdrop = LocalSkyBackdrop.current
     val gone = backdrop?.sky?.gone ?: ink
@@ -152,7 +178,7 @@ private fun Curve(progress: Float, moonPhase: Double?, southern: Boolean) {
             val radius = Layout.pathMarker.toPx() / 2
             // The marker's radius is left free above the top and below the horizon.
             val base = size.height - radius
-            fun y(x: Float) = base - pathHeight(x) * (base - radius)
+            fun y(x: Float) = base - heightAt(heights, x) * (base - radius)
             val curve = Path().apply {
                 moveTo(0f, base)
                 for (step in 1..curveSteps) {
@@ -180,10 +206,10 @@ private fun Curve(progress: Float, moonPhase: Double?, southern: Boolean) {
                     strokeWidth = Layout.horizonStroke.toPx())
                 clipRect(left = marker.x) {
                     drawPath(curve, aheadLine,
-                        style = Stroke(Layout.pathAheadStroke.toPx()))
+                        style = Stroke(Layout.pathAheadStroke.toPx(), cap = StrokeCap.Round))
                 }
                 clipRect(right = marker.x) {
-                    drawPath(curve, goneLine, style = Stroke(Layout.pathGoneStroke.toPx()))
+                    drawPath(curve, goneLine, style = Stroke(Layout.pathGoneStroke.toPx(), cap = StrokeCap.Round))
                 }
                 if (moonPhase == null) drawCircle(gone, radius, marker)
                 else drawMoon(marker, radius, moonPhase, southern, ink, behind)
