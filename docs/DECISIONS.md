@@ -10,6 +10,10 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-017 (2026-12-30): More kinds of advice come later
+Owner: "For the advice card, we should contemplate more variables, those will be added later"
+Forecast's advice card starts with the jacket and the umbrella in the proposed [Slice 02](SLICE_02.md). The card has to be ready for more kinds. Which ones come next, and in what order, isn't decided. This doesn't approve the slice.
+
 ## D-016 (2026-12-30): One jacket sentence
 Owner: "Use it everywhere"
 He was asked whether Forecast should say "Take a jacket if you go out" too. It replaces "Take a light layer for tonight" in the Forecast picture and "Take a light jacket if you'll be out this evening" in the test build. The Spanish is the one he already approved for Outlook.

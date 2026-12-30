@@ -15,6 +15,7 @@ It goes on top of [PR #25](https://github.com/INFORMATION89/solstice-rebuild/pul
 3. **Advice card:** the plain sentence becomes a [card](FORECAST_SCREEN.md#advice-card) with a hanger or an umbrella.
    - Cool evening: "Take a jacket if you go out", then "It feels like 11° by 10 PM".
    - Rain in a few hours: "Take an umbrella", then "Rain will start around 6 PM".
+   - These two are only the start. Marco (2026-12-30): "we should contemplate more variables, those will be added later". Choosing the advice stays apart from drawing the card, so a new kind doesn't change the card.
 4. **The hours' title** talks about temperature only. Rain shows as icons.
 5. **The line on the sun and moon path** fades at the marker.
 6. **Spanish** moves to the approved list in [Text in the app](COPY.md).
@@ -24,6 +25,7 @@ It goes on top of [PR #25](https://github.com/INFORMATION89/solstice-rebuild/pul
 - Opening the hours card for 12 and 48 hours. That's the next slice, with the first sheet.
 - The rain graph and the one-line rain card, Outlook, editing cards, the new toolbar, movement and live weather.
 - The setting for actual temperature.
+- More kinds of advice: coat, sleeves, boots, sunscreen, wind, the best time to go, the calendar and the person's routine. Their [starting rules](RECOMMENDATIONS.md#starting-rules) exist, and each one needs its words approved first.
 
 ## Before building
 
