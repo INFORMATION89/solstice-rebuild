@@ -70,7 +70,7 @@ Rewritten and **approved by Marco, 2026-12-28**. "In the app" means the test bui
 | Places didn't load | Couldn't load your places. Button: Try again | No se pudieron cargar tus lugares. Botón: Intentar de nuevo | In the app |
 | Outlook, rain advice | Take an umbrella. Heavy rain from 2 to 7 PM, so go out before 2. 80% chance. | Lleva paraguas. Va a llover fuerte de 2 a 7 PM, así que sal antes de las 2. 80% de probabilidad. | |
 | Outlook, cool evening with no event (Marco, 2026-12-29) | Take a jacket if you go out. It feels like 11° by 10 PM. | Lleva chamarra si vas a salir. Se va a sentir como 11° a las 10 PM. | |
-| Outlook, above the week (Marco, 2026-12-29) | Dry again from Tuesday. Friday may be stormy, but that could still change. | Waiting for Marco | |
+| Outlook, above the week (Marco, 2026-12-29) | Dry again from Tuesday. Friday may be stormy, but that could still change. | Deja de llover el martes. Puede haber tormenta el viernes, pero el pronóstico todavía puede cambiar. | |
 | Outlook, quiet week | Nothing to prepare for | No hay nada que preparar | |
 | Offline | You're offline. This forecast is from {time}. | No tienes conexión. Este pronóstico es de las {time}. | |
 | Place removed | {place} removed. Button: Undo | Quitaste {place}. Botón: Deshacer | Spanish changed Dec 29. Marco found "Se quitó" weird |

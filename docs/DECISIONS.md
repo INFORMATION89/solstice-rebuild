@@ -14,6 +14,7 @@ What it means for the app, and what was turned down.
 Owner: "Write it down"
 He was asked whether to record "Dry again from Tuesday. Friday may be stormy, but that could still change" as the new line.
 The line no longer names the warmest day, because the week right below already shows it. The quiet week and calendar lines weren't part of the question.
+For the Spanish he turned down "Desde el martes ya no va a llover" ("Change the wording") and picked "Deja de llover el martes. Puede haber tormenta el viernes, pero el pronóstico todavía puede cambiar." from three options.
 
 ## D-002 (2026-12-29): Outlook on a cool evening with no event
 Owner: "when you have calendar access enabled with solstice it should be able to tell you"

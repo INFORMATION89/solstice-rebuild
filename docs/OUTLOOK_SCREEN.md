@@ -24,7 +24,7 @@ Pictures: [Outlook in light and dark mode](references/outlook.jpg), [a quiet wee
 
 ## What it says
 
-The wording on the Dec 28 mockups, checked on 2026-12-29 against the canvas pages Outlook light, dark, quiet week and calendar. The canvas and the pictures say the same. Marco (2026-12-29): "right now I like what outlook would say, at least according to the mockups". The design as a whole is still pending. The weather in these sentences is sample data, and only the rain advice, the evening with no event and "Nothing to prepare for" have approved Spanish in [Copy](COPY.md).
+The wording on the Dec 28 mockups, checked on 2026-12-29 against the canvas pages Outlook light, dark, quiet week and calendar. The canvas and the pictures say the same. Marco (2026-12-29): "right now I like what outlook would say, at least according to the mockups". The design as a whole is still pending. The weather in these sentences is sample data, and only the rain advice, the evening with no event, the line above the week and "Nothing to prepare for" have approved Spanish in [Copy](COPY.md).
 
 | Where | What it says |
 | --- | --- |
