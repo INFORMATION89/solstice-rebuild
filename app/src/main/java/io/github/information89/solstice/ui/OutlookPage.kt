@@ -10,11 +10,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
-import dev.chrisbanes.haze.hazeSource
-import dev.chrisbanes.haze.rememberHazeState
 import io.github.information89.solstice.R
 import io.github.information89.solstice.weather.*
 import java.time.LocalDate
@@ -22,7 +19,7 @@ import java.time.format.TextStyle as DayStyle
 
 /** The days ahead (docs/OUTLOOK_SCREEN.md). The advice cards come later, above the week. */
 @Composable
-internal fun OutlookPage(forecast: Forecast?, sky: Sky?, list: LazyListState) {
+internal fun OutlookPage(forecast: Forecast?, list: LazyListState) {
     val ink = pageInk
     val days = remember(forecast) { forecast?.week().orEmpty() }
     PlainPage(stringResource(R.string.outlook), list) {
@@ -39,23 +36,11 @@ internal fun OutlookPage(forecast: Forecast?, sky: Sky?, list: LazyListState) {
                             Text(summary, style = style.bodyLarge)
                             Spacer(Modifier.height(Layout.group))
                         }
-                        OnSky(sky) { WeekCard(days, today) }
+                        WeekCard(days, today)
                     }
                 }
             }
         }
-    }
-}
-
-/** A piece of the place's sky, so a card on a plain page has something to show through its glass. */
-@Composable
-private fun OnSky(sky: Sky?, card: @Composable () -> Unit) {
-    if (sky == null) return card()
-    val haze = rememberHazeState()
-    val image = remember { SkyImage() }
-    Box {
-        Spacer(Modifier.matchParentSize().clip(MaterialTheme.shapes.extraLarge).hazeSource(haze).forecastSky(sky, image))
-        CompositionLocalProvider(LocalSkyBackdrop provides SkyBackdrop(sky, haze), content = card)
     }
 }
 

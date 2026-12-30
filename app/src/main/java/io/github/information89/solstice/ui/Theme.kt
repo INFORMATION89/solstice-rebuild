@@ -76,6 +76,8 @@ object Layout {
     const val glassWithoutBlurAlpha = .75f
     const val outlineOnDarkText = .50f
     const val outlineOnLightText = .25f
+    // On a white page, where a white outline wouldn't show.
+    const val outlineOnPage = .12f
     const val secondaryTextAlpha = .85f
     // The toolbar (docs/TOOLBAR.md).
     val barHeight = 64.dp
