@@ -10,10 +10,15 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-014 (2026-12-30): When Outlook names hours
+Owner: "outlook could only surface certain hours when something is happening"
+Owner, asked whether to make that the rule and remove the older line: "Make it the rule"
+Outlook names hours only when something is happening, like "Heavy rain from 2 to 7 PM". This replaces the older line that put the next hours first on Outlook.
+
 ## D-013 (2026-12-30): Where the later hours are
 Owner: "A but also, forecast shows you numbers right now, outlook could only surface certain hours when something is happening, is that how it is decided in the docs?"
 "A" was "Tap the hours card". Forecast keeps its 6 hours. Tapping the card opens the next 12, and pulling it up shows 48. He turned down swiping the hours sideways and a row of hours at the top of Outlook.
-His idea for Outlook came as a question, so it isn't recorded as decided yet.
+His idea for Outlook came as a question, so it was confirmed separately, in D-014.
 
 ## D-012 (2026-12-30): Four small choices in Outlook
 Owner: "We could review how the next few hours are gonna be displayed, first approve the rest of the choices."

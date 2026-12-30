@@ -1,6 +1,6 @@
 # Outlook screen
 
-Status: fourth version, 2026-12-28. **Marco passed the light and dark design on 2026-12-29 and the quiet week and calendar on 2026-12-30.** Every Outlook picture is passed. He picked the layout ("A: line, then the week") and the card colors ("A, soft areas") on Dec 27, and asked for fixes on Dec 28. On Dec 29 he settled some wording and the storm icon, and the light and dark mockups were updated. On Dec 30 he changed the quiet week line and the calendar line above the week, and those mockups were updated. The same day he approved the four choices still marked proposed: days 8 to 10, the day sheets, the gap between two cards and the week as rows. How the next hours show is still open. Nothing here is built. [Outlook](OUTLOOK.md) owns what the page is for and [Recommendations](RECOMMENDATIONS.md) owns which advice shows. This page owns how it looks and moves.
+Status: fourth version, 2026-12-28. **Marco passed the light and dark design on 2026-12-29 and the quiet week and calendar on 2026-12-30.** Every Outlook picture is passed. He picked the layout ("A: line, then the week") and the card colors ("A, soft areas") on Dec 27, and asked for fixes on Dec 28. On Dec 29 he settled some wording and the storm icon, and the light and dark mockups were updated. On Dec 30 he changed the quiet week line and the calendar line above the week, and those mockups were updated. The same day he approved the four choices still marked proposed: days 8 to 10, the day sheets, the gap between two cards and the week as rows. He also decided that Outlook only names hours when something is happening. Nothing here is built. [Outlook](OUTLOOK.md) owns what the page is for and [Recommendations](RECOMMENDATIONS.md) owns which advice shows. This page owns how it looks and moves.
 
 Outlook tells you what to do about the days ahead, then shows the week. A line beside the text leads from one card to the next. The week's temperatures close it.
 
@@ -41,9 +41,7 @@ The wording on the mockups, checked on 2026-12-29 against the canvas pages Outlo
 | Calendar, Friday | Pack a coat for London. It feels like 4° there in the afternoon. |
 | Calendar, above the week (Marco, 2026-12-30) | It will stay dry here from Tuesday. |
 
-Where the mockups and the written pages differ (not settled):
-
-- [Outlook](OUTLOOK.md) lists the next hours that Forecast doesn't cover first. The mockups have no next hours. The later hours are now a tap away on Forecast (Marco, 2026-12-30). He suggested that Outlook only names certain hours when something is happening, and that isn't confirmed yet.
+Outlook only names hours when something is happening, inside a card or the text beside the line. It never has a row of hours (Marco, 2026-12-30).
 
 ## Each part's job
 
