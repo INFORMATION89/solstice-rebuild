@@ -10,6 +10,11 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-009 (2026-12-30): The calendar line above Outlook's week
+Owner: "Change it"
+He was asked whether to change "Here it stays dry from Tuesday, and warmest on Wednesday at 22°" to "It will stay dry here from Tuesday."
+It no longer names the warmest day, like the other two screens. "Here" stays because the card above it is about London. The calendar picture still waits for his pass, and the line has no approved Spanish yet.
+
 ## D-008 (2026-12-30): The quiet week design in Outlook
 Owner: "I pass it"
 He passed the quiet week picture on the [Outlook screen](OUTLOOK_SCREEN.md) with the line "It will stay dry all week." The calendar picture and lines marked proposed still wait. This doesn't start any building.
