@@ -92,12 +92,29 @@ object Layout {
     const val barTintPlain = .75f
     // The title on a plain page.
     val titleRow = 72.dp
+    // Outlook (docs/OUTLOOK_SCREEN.md).
+    val outlookTitleGap = space
+    val timeline = 2.dp
+    const val timelineAlpha = .25f
+    // From the line to a card.
+    val timelineGap = tight
+    // The text column inside the page's margin: card inset, icon and the space after it.
+    val timelineText = cardInset + symbol + group
+    val dayPill = 22.dp
+    val dayPillArea = 112.dp
+    // A day with one steady temperature still shows.
+    val dayPillMin = dayPill / 2
+    // From larger text than this, each day is a row.
+    const val dayRowsFontScale = 1.5f
 }
 
 private const val darkInk = 0xff111314
 private const val lightInk = 0xffffffff
 // Text on the plain white page. On black it's white.
 val plainInk = Color(darkInk)
+// The week's warmest and coldest temperature. Wada 272.
+val dayWarm = Color(0xfff37420)
+val dayCold = Color(0xff97acc8)
 // The part of the sun or moon path already gone, on clear and partly cloudy skies.
 private const val dayPath = 0xfff68c50
 private const val nightPath = 0xffa7d4e4

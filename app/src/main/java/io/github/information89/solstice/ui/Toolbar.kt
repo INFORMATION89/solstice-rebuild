@@ -36,8 +36,8 @@ import io.github.information89.solstice.R
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
-/** The app's pages, in the toolbar's order. Outlook joins when it exists. */
-internal enum class Page { Forecast, Places }
+/** The app's pages, in the toolbar's order. */
+internal enum class Page { Outlook, Forecast, Places }
 
 internal class ToolbarTab(val name: String, val icon: Int, val selectedIcon: Int)
 

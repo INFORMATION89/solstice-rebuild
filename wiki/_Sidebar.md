@@ -2,6 +2,7 @@
 
 - [Home](Home)
 - [The forecast](The-forecast)
+- [Outlook](Outlook)
 - [Search and places](Search-and-places)
 - [Your data](Your-data)
 - [Fixing problems](Fixing-problems)

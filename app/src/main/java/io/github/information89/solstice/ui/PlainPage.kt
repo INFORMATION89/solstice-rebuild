@@ -1,0 +1,50 @@
+package io.github.information89.solstice.ui
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+
+/** Text on a page without a sky. */
+internal val pageInk: Color
+    @Composable get() = if (isSystemInDarkTheme()) Color.White else plainInk
+
+/** A page without a sky, white or black, under its big title (docs/DESIGN.md). */
+@Composable
+internal fun PlainPage(title: String, list: LazyListState, content: LazyListScope.() -> Unit) {
+    val page = if (isSystemInDarkTheme()) Color.Black else Color.White
+    val ink = pageInk
+    val sides = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)
+    val bottom = WindowInsets.systemBars.asPaddingValues().calculateBottomPadding()
+    Box(Modifier.fillMaxSize().background(page), Alignment.TopCenter) {
+        LazyColumn(
+            Modifier.widthIn(max = Layout.readingMaxWidth).fillMaxSize().windowInsetsPadding(sides),
+            state = list,
+            contentPadding = PaddingValues(bottom = bottom + Layout.barClearance),
+        ) {
+            item {
+                Box(Modifier.heightIn(min = Layout.titleRow).padding(horizontal = Layout.gutter), Alignment.CenterStart) {
+                    Text(title, Modifier.semantics { heading() }, color = ink, style = MaterialTheme.typography.headlineLarge)
+                }
+            }
+            content()
+        }
+    }
+}
+
+/** How far the page's title has scrolled away, 0 to 1. */
+internal fun LazyListState.titleGone(): Float {
+    if (firstVisibleItemIndex > 0) return 1f
+    val title = layoutInfo.visibleItemsInfo.firstOrNull { it.index == 0 } ?: return 0f
+    return (firstVisibleItemScrollOffset / title.size.toFloat()).coerceIn(0f, 1f)
+}

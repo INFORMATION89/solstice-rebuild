@@ -26,6 +26,9 @@
     <string name="visiting">Visiting</string>
     <string name="search">Search</string>
     <string name="hint">City or country</string>
+    <string name="outlook">Outlook</string>
+    <string name="today">Today</string>
+    <string name="dry_week">It will stay dry all week.</string>
     <string name="forecast">Forecast</string>
     <string name="places">Places</string>
     <string name="clear_query">Clear search</string>

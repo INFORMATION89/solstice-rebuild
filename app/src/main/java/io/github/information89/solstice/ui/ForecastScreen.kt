@@ -345,7 +345,7 @@ internal val Change.title get() = when (this) {
     Change.Steady -> R.plurals.hourly_steady
 }
 
-private val Condition.label get() = when (this) {
+internal val Condition.label get() = when (this) {
     Condition.Sunny -> R.string.sunny
     Condition.ClearNight -> R.string.clear
     Condition.Cloudy -> R.string.cloudy
@@ -361,7 +361,10 @@ internal val Condition.selectedIcon get() = when (this) {
     Condition.ClearNight -> R.drawable.ic_dark_mode_filled
     Condition.PartlyCloudy -> R.drawable.ic_partly_cloudy_day_filled
     Condition.Rain -> R.drawable.ic_rainy_filled
-    Condition.Cloudy, Condition.Storm, Condition.Snow, Condition.Fog -> R.drawable.ic_cloudy_filled
+    Condition.Cloudy -> R.drawable.ic_cloudy_filled
+    Condition.Storm -> R.drawable.ic_storm_filled
+    Condition.Snow -> R.drawable.ic_snowy_filled
+    Condition.Fog -> R.drawable.ic_foggy_filled
 }
 
 internal val Condition.icon get() = when (this) {
@@ -370,5 +373,7 @@ internal val Condition.icon get() = when (this) {
     Condition.Cloudy -> R.drawable.ic_cloudy
     Condition.PartlyCloudy -> R.drawable.ic_partly_cloudy_day
     Condition.Rain -> R.drawable.ic_rainy
-    Condition.Storm, Condition.Snow, Condition.Fog -> R.drawable.ic_cloudy
+    Condition.Storm -> R.drawable.ic_storm
+    Condition.Snow -> R.drawable.ic_snowy
+    Condition.Fog -> R.drawable.ic_foggy
 }

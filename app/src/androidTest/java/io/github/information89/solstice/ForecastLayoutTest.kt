@@ -386,6 +386,7 @@ class ForecastLayoutTest {
                                     onCancel = {}, onOpen = {}, bottom)
                                 else Toolbar(
                                     listOf(
+                                        ToolbarTab(stringResource(R.string.outlook), R.drawable.ic_calendar, R.drawable.ic_calendar_filled),
                                         ToolbarTab(stringResource(R.string.forecast), R.drawable.ic_sunny, R.drawable.ic_sunny_filled),
                                         ToolbarTab(stringResource(R.string.places), R.drawable.ic_map, R.drawable.ic_map_filled),
                                     ),
