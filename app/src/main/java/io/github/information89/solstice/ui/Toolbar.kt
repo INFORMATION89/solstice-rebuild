@@ -46,6 +46,8 @@ fun Toolbar(state: PlacesState, model: PlacesViewModel) {
         val buttonsWidth = maxOf(primaryWithIcon, ButtonDefaults.MinWidth) +
             maxOf(secondaryWithIcon, ButtonDefaults.MinWidth)
         val showIcons = buttonsWidth + Layout.space + Layout.gutter * 2 <= maxWidth
+        // Large text on a small screen: less space inside keeps both buttons on one row.
+        val padding = if (showIcons) buttonPadding else PaddingValues(horizontal = Layout.group, vertical = Layout.space)
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             if (state.failed && preview != null) Surface { SaveError() }
             FlowRow(
@@ -58,6 +60,7 @@ fun Toolbar(state: PlacesState, model: PlacesViewModel) {
                     FilledTonalButton(
                         onClick = if (preview == null) model::places else model::back,
                         enabled = !state.busy,
+                        contentPadding = padding,
                         colors = ButtonDefaults.filledTonalButtonColors(
                             containerColor = colors.surfaceContainerHigh.copy(alpha = Layout.glassAlpha),
                             contentColor = colors.onSurface,
@@ -70,12 +73,12 @@ fun Toolbar(state: PlacesState, model: PlacesViewModel) {
                     }
                 }
                 if (preview == null) {
-                    Button(onClick = model::search) {
+                    Button(onClick = model::search, contentPadding = padding) {
                         if (showIcons) ToolbarButtonIcon(R.drawable.ic_search)
                         Text(secondaryLabel)
                     }
                 } else {
-                    Button(onClick = { model.select(preview) }, enabled = !state.busy) {
+                    Button(onClick = { model.select(preview) }, enabled = !state.busy, contentPadding = padding) {
                         if (!saved && showIcons) ToolbarButtonIcon(R.drawable.ic_add)
                         Text(secondaryLabel)
                     }
