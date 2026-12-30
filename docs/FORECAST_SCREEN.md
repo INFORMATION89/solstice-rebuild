@@ -10,7 +10,7 @@ Pictures: [clear day, clear night and rain](references/forecast-screen.jpg). The
 
 - Feels-like is the big number, with its label above it. The high and low sit beside the condition, and the actual temperature has the row below to itself.
 - Never mix feels-like and actual without a label. See [One kind of temperature](#one-kind-of-temperature).
-- Advice is a card right under the sun path, bigger than the other cards' titles.
+- Advice is a card right under the sun path. Its title is the same size as the other cards' (Marco, 2026-12-30).
 - The marker on the path has the same color as the part already gone. Never black on orange.
 - No AM or PM on the path.
 - "Sample data" is not part of the design, and the test build doesn't show it either (Marco, 2026-12-30). Forecast can't go to anyone outside testing until live weather replaces the samples.
@@ -85,7 +85,7 @@ The helpful text, on a [glass card](GLASS_AND_CARDS.md). Marco chose a card over
 | Part | Value |
 | --- | --- |
 | Icon | 24 dp, 16 dp before the text. A hanger for clothes, an umbrella for rain |
-| Advice | 20 over 28 sp, weight 500 |
+| Advice | `titleMedium`, 16 over 24 sp, weight 500 (Marco, 2026-12-30, 20 sp was "a bit too big") |
 | Reason | 14 over 20 sp, at 75% |
 
 It comes after an official warning and a full rain card, and before Hourly (proposed). [Recommendations](RECOMMENDATIONS.md) owns which advice shows. The sentences in the pictures are placeholders. A cool evening says "Take a jacket if you go out", the same as Outlook (Marco, 2026-12-30), not "Take a light layer".

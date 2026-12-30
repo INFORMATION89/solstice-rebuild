@@ -46,7 +46,7 @@ During a sky change the tint, text and outline change with the sky, in the same 
 
 ## What's in a card
 
-1. **Title.** A sentence that says what will happen: "It will drop to 18° in the next 6 hours". Never a label like "Hourly". `titleMedium`. It wraps, it never cuts off. An [advice card](FORECAST_SCREEN.md#advice-card)'s title is bigger, 20 over 28 sp at weight 500.
+1. **Title.** A sentence that says what will happen: "It will drop to 18° in the next 6 hours". Never a label like "Hourly". `titleMedium`. It wraps, it never cuts off.
 2. **Reading or detail.** `titleMedium` for numbers, `bodyMedium` for a detail line, `labelMedium` for times.
 3. **Icon.** 24 dp, at the start, only when it helps tell cards apart.
 

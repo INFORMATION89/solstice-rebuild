@@ -10,6 +10,10 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-025 (2026-12-30): A smaller advice title
+Owner: "Take a jacket if you go out text feels a bit too big, right now, at least to me the text feels a bit too flat, I don't see a lot of hierchy."
+The advice title goes from 20 sp to 16 sp, the size of the other card titles. The rest of the hierarchy waits for his answer to the critique. He also said "I think the haze material is too thick, could you give me options?", and that choice is open.
+
 ## D-024 (2026-12-30): Thinner glass, and icons that fade as they fill
 Owner: "before I think the haze material might be set too thick because I don't see the transparency. Also, could the filling in transition have a fade in because right now it pops in"
 The cards, and the toolbar over a sky, go from Haze's `thin` to `ultraThin`, its thinnest. The agent read "filling in" as the toolbar icons going from outlined to filled. He still has to check both on the phone.
