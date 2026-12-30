@@ -14,6 +14,7 @@ What it means for the app, and what was turned down.
 Owner: "when you have calendar access enabled with solstice it should be able to tell you"
 Owner, asked whether to record "Take a jacket if you go out" for a cool evening with no event: "Write it down"
 Outlook names a plan, like dinner, only when it's in the calendar. Otherwise the card says "Take a jacket if you go out", with the temperature under it.
+Owner, asked about the Spanish "Lleva chamarra si vas a salir. Se va a sentir como 11° a las 10 PM": "Sounds right"
 
 ## D-001 (2026-12-29): Outlook's wording
 Owner: "right now I like what outlook would say, at least according to the mockups"
