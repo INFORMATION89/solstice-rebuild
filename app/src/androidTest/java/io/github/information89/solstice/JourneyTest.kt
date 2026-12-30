@@ -27,6 +27,13 @@ class JourneyTest {
     }
 
     private fun click(id: Int) = find(text(id) and hasClickAction()).performClick()
+    private fun tab(id: Int) = find(hasContentDescription(context.getString(id)) and hasClickAction()).performClick()
+    // Search sits beside the tabs on Places.
+    private fun search() {
+        tab(R.string.places)
+        find(hasContentDescription(context.getString(R.string.search)) and hasClickAction() and isEnabled() and !field)
+            .performClick()
+    }
     private fun result(name: String) = find(hasText(name) and hasClickAction() and !field)
 
     private fun ActivityScenario<MainActivity>.keyboardVisible(): Boolean {
@@ -47,7 +54,7 @@ class JourneyTest {
 
     @Test fun missingApparentTemperaturePromotesActualReading() {
         ActivityScenario.launch(MainActivity::class.java).use {
-            click(R.string.search)
+            search()
             find(field).performTextInput("Sao Paulo")
             result("São Paulo").performClick()
             find(text(R.string.visiting)).assertIsDisplayed()
@@ -63,7 +70,7 @@ class JourneyTest {
         try {
             ActivityScenario.launch(MainActivity::class.java).use { activity ->
                 find(hasText("Tijuana")).assertIsDisplayed()
-                click(R.string.search)
+                search()
                 find(field).assertIsFocused().performTextInput("Paris")
                 find(hasText("Texas, United States")).assertExists()
                 activity.preview("Texas, United States")
@@ -82,20 +89,20 @@ class JourneyTest {
                 find(field).assertTextContains("Seoul")
                 activity.preview("Seoul")
                 click(R.string.add)
-                find(text(R.string.places)).assertIsDisplayed()
                 find(hasText("Seoul")).assertIsDisplayed()
-                click(R.string.places)
+                tab(R.string.places)
                 result("Tijuana").performClick()
                 find(hasText("Tijuana") and !hasClickAction()).assertIsDisplayed()
-                click(R.string.places)
+                tab(R.string.places)
                 result("Seoul").performClick()
                 find(hasText("Seoul") and !hasClickAction()).assertIsDisplayed()
             }
             ActivityScenario.launch(MainActivity::class.java).use {
                 find(hasText("Seoul")).assertIsDisplayed()
-                click(R.string.search)
+                search()
                 find(field).performTextInput("Seoul")
-                result("Seoul").performClick()
+                // Places lists Seoul too, under the sheet.
+                find(text(R.string.saved) and hasText("Seoul") and hasClickAction()).performClick()
                 find(text(R.string.open)).assertIsDisplayed()
                 ui.onNode(text(R.string.visiting)).assertDoesNotExist()
                 ui.onNode(text(R.string.add)).assertDoesNotExist()

@@ -26,6 +26,7 @@
     <string name="visiting">Visiting</string>
     <string name="search">Search</string>
     <string name="hint">City or country</string>
+    <string name="forecast">Forecast</string>
     <string name="places">Places</string>
     <string name="clear_query">Clear search</string>
     <string name="empty">Search for a sample city, such as Seoul or Paris.</string>

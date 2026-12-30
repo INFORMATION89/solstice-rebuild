@@ -72,11 +72,29 @@ object Layout {
     const val outlineOnDarkText = .50f
     const val outlineOnLightText = .25f
     const val secondaryTextAlpha = .75f
-    const val glassAlpha = .40f
+    // The toolbar (docs/TOOLBAR.md).
+    val barHeight = 64.dp
+    val barInset = space
+    val barTab = 48.dp
+    val barTabGap = tight
+    val barTabPadding = 16.dp
+    val barNameGap = space
+    val barButtonGap = space
+    // The bar, its space to the system bar, and the space above it that keeps the last row clear.
+    val barClearance = gutter + barHeight + gutter
+    val barBlur = 24.dp
+    // Haze's thin material over a sky, and more over a plain page, where cards of any color can pass under.
+    const val barTintLightSky = .60f
+    const val barTintDarkSky = .65f
+    const val barTintPlain = .75f
+    // The title on a plain page.
+    val titleRow = 72.dp
 }
 
 private const val darkInk = 0xff111314
 private const val lightInk = 0xffffffff
+// Text on the plain white page. On black it's white.
+val plainInk = Color(darkInk)
 // The part of the sun or moon path already gone, on clear and partly cloudy skies.
 private const val dayPath = 0xfff68c50
 private const val nightPath = 0xffa7d4e4

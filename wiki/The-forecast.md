@@ -4,6 +4,10 @@ The test build uses made-up sample weather. It doesn't change with the real weat
 
 Solstice opens on the last place you used, or your home place the first time. The current weather is at the top and the next hours are below it.
 
+## The toolbar
+
+The bar at the bottom has two pages, **Forecast** and **Places**. Tap one, or swipe between them. The Forecast icon shows the weather. On Places, Search appears beside the bar.
+
 ## The top of the screen
 
 From top to bottom:

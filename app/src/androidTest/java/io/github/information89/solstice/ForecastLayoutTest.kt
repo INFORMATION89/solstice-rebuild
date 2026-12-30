@@ -14,6 +14,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.toArgb
@@ -22,6 +24,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
@@ -36,7 +39,6 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.test.platform.app.InstrumentationRegistry
 import io.github.information89.solstice.places.Overlay
 import io.github.information89.solstice.places.PlaceStore
-import io.github.information89.solstice.places.PlacesState
 import io.github.information89.solstice.places.PlacesViewModel
 import io.github.information89.solstice.ui.ForecastScreen
 import io.github.information89.solstice.ui.SkyName
@@ -45,7 +47,11 @@ import io.github.information89.solstice.ui.hourlyTrend
 import io.github.information89.solstice.ui.title
 import io.github.information89.solstice.ui.Formatting
 import io.github.information89.solstice.ui.SolsticeTheme
+import io.github.information89.solstice.ui.Page
+import io.github.information89.solstice.ui.PreviewToolbar
 import io.github.information89.solstice.ui.Toolbar
+import io.github.information89.solstice.ui.ToolbarTab
+import io.github.information89.solstice.ui.rememberToolbarColors
 import io.github.information89.solstice.ui.resolveSky
 import io.github.information89.solstice.weather.Advice
 import io.github.information89.solstice.weather.Condition
@@ -57,6 +63,7 @@ import io.github.information89.solstice.weather.advice
 import io.github.information89.solstice.weather.readings
 import io.github.information89.solstice.weather.sunPosition
 import io.github.information89.solstice.weather.visitOffsetMinutes
+import dev.chrisbanes.haze.rememberHazeState
 import java.io.File
 import java.time.Instant
 import java.time.OffsetDateTime
@@ -99,7 +106,7 @@ class ForecastLayoutTest {
         }
         val range = row.fetchSemanticsNode().config[SemanticsProperties.HorizontalScrollAxisRange]
         assertEquals(0f, range.maxValue(), 0f)
-        assertHomeActions("Places", "Search", rtl = false)
+        assertHomeActions("Forecast", "Places", rtl = false)
     }
 
     @Test fun compactSpanishAtDoubleScaleKeepsReadingAndSummaryReachable() {
@@ -108,19 +115,19 @@ class ForecastLayoutTest {
         ui.onNodeWithText(captureContext.getString(R.string.advice_jacket),
             useUnmergedTree = true).performScrollTo().assertIsDisplayed()
         reachLastHour(spanish)
-        assertHomeActions("Lugares", "Buscar", rtl = false)
+        assertHomeActions("Pronóstico", "Lugares", rtl = false)
     }
 
     @Test fun shortRtlLandscapeKeepsActionsAndLastHourReachable() {
         show(width = 640, height = 320, fontScale = 2f, locale = spanish, rtl = true)
-        assertHomeActions("Lugares", "Buscar", rtl = true)
+        assertHomeActions("Pronóstico", "Lugares", rtl = true)
         hero(Samples.home, spanish).performScrollTo().assertIsDisplayed()
         reachLastHour(spanish)
     }
 
     @Test fun wideToolbarFitsBothActionsAtDoubleScale() {
-        show(width = 720, height = 480, fontScale = 2f, locale = spanish)
-        assertHomeActions("Lugares", "Buscar", rtl = false)
+        show(width = 720, height = 480, fontScale = 2f, locale = spanish, page = Page.Places)
+        assertHomeActions("Pronóstico", "Lugares", rtl = false)
         action("Buscar").performClick()
         ui.runOnIdle { assertEquals(Overlay.Search, model.state.value.overlay) }
     }
@@ -228,7 +235,7 @@ class ForecastLayoutTest {
     @Test fun captureCompactAndRtlForecastAtDoubleScale() {
         show(width = 320, height = 640, fontScale = 2f, locale = spanish, rtl = true,
             deviceZone = Samples.home.zone)
-        assertHomeActions("Lugares", "Buscar", rtl = true)
+        assertHomeActions("Pronóstico", "Lugares", rtl = true)
         capture("forecast-compact-rtl.png")
         ui.onNodeWithText(captureContext.getString(R.string.advice_jacket))
             .performScrollTo().assertIsDisplayed()
@@ -333,6 +340,7 @@ class ForecastLayoutTest {
         fontScale: Float = 1f,
         locale: Locale = english,
         rtl: Boolean = false,
+        page: Page = Page.Forecast,
         deviceZone: ZoneId = ZoneId.systemDefault(),
         snapshot: (Forecast) -> Forecast = { it },
     ) {
@@ -367,10 +375,23 @@ class ForecastLayoutTest {
                     Box(size.testTag("forecast")) {
                         SolsticeTheme {
                             val place = selectedPlace.value
-                            ForecastScreen(place, Samples.forecast(place)?.let(snapshot), visiting = visiting.value,
-                                deviceZone = deviceZone) {
-                                val preview = place.takeIf { visiting.value }
-                                Toolbar(PlacesState(if (preview == null) Overlay.None else Overlay.Preview, "", preview), model)
+                            val forecast = Samples.forecast(place)?.let(snapshot)
+                            val sky = remember(forecast) { forecast?.let(::resolveSky) }
+                            val haze = rememberHazeState()
+                            ForecastScreen(place, forecast, visiting = visiting.value,
+                                deviceZone = deviceZone, sky = sky, underToolbar = haze) {
+                                val colors = rememberToolbarColors(sky)
+                                val bottom = Modifier.align(Alignment.BottomCenter)
+                                if (visiting.value) PreviewToolbar(saved = false, busy = false, failed = false, haze, colors,
+                                    onCancel = {}, onOpen = {}, bottom)
+                                else Toolbar(
+                                    listOf(
+                                        ToolbarTab(stringResource(R.string.forecast), R.drawable.ic_sunny, R.drawable.ic_sunny_filled),
+                                        ToolbarTab(stringResource(R.string.places), R.drawable.ic_map, R.drawable.ic_map_filled),
+                                    ),
+                                    page, position = { page.ordinal.toFloat() }, nameShown = { 1f }, haze, colors,
+                                    onPage = {}, onSearch = model::search, bottom,
+                                )
                             }
                         }
                     }
@@ -434,7 +455,7 @@ class ForecastLayoutTest {
             ui.onAllNodes(matcher, useUnmergedTree = true).fetchSemanticsNodes()
                 .firstOrNull { !it.boundsInRoot.isEmpty }?.let { name to it }
         }.toMap().toMutableMap()
-        val actionLabels = if (isVisiting) listOf(R.string.cancel, R.string.add) else listOf(R.string.places, R.string.search)
+        val actionLabels = if (isVisiting) listOf(R.string.cancel, R.string.add) else listOf(R.string.forecast, R.string.places)
         val actions = actionLabels.map { label(it) }.associateBy { "action:$it" }
         actions.forEach { (name, text) -> elements[name] = action(text).fetchSemanticsNode() }
 
@@ -465,7 +486,8 @@ class ForecastLayoutTest {
         )
     }
 
-    private fun action(label: String) = ui.onNode(hasText(label) and hasClickAction())
+    private fun action(label: String) =
+        ui.onNode((hasText(label) or hasContentDescription(label)) and hasClickAction())
 
     private fun assertHomeActions(first: String, second: String, rtl: Boolean) {
         val nodes = listOf(first, second).map { label ->

@@ -12,6 +12,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
@@ -29,6 +30,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.style.TextAlign
+import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
 import java.time.LocalTime
@@ -36,40 +38,48 @@ import java.time.ZoneId
 import io.github.information89.solstice.R
 import io.github.information89.solstice.weather.*
 
+/** Dark or light status and navigation bar icons, to match the page's text. */
 @Composable
-fun ForecastScreen(
+internal fun SystemBarIcons(ink: Color) {
+    val view = LocalView.current
+    val activity = LocalActivity.current ?: return
+    SideEffect {
+        val dark = ink.luminance() < .5f
+        WindowCompat.getInsetsController(activity.window, view).apply {
+            isAppearanceLightStatusBars = dark
+            isAppearanceLightNavigationBars = dark
+        }
+    }
+}
+
+@Composable
+internal fun ForecastScreen(
     place: Place,
     forecast: Forecast?,
     visiting: Boolean = false,
     deviceZone: ZoneId = ZoneId.systemDefault(),
-    toolbar: @Composable () -> Unit = {},
+    sky: Sky? = remember(forecast) { forecast?.let(::resolveSky) },
+    /** What passes under the toolbar. */
+    underToolbar: HazeState = rememberHazeState(),
+    /** Covers the bottom of the screen. The last row scrolls clear of it. */
+    toolbar: @Composable BoxScope.() -> Unit = {},
 ) {
-    val sky = remember(forecast) { forecast?.let(::resolveSky) }
     val skyImage = remember { SkyImage() }
     val colors = MaterialTheme.colorScheme
     val haze = rememberHazeState()
     val background = if (sky != null) {
         Modifier.hazeSource(haze).forecastSky(sky, skyImage)
     } else Modifier.background(colors.surface)
-    val view = LocalView.current
-    val activity = LocalActivity.current
-    if (activity != null) SideEffect {
-        val darkIcons = (sky?.foreground ?: colors.onSurface).luminance() < .5f
-        WindowCompat.getInsetsController(activity.window, view).apply {
-            isAppearanceLightStatusBars = darkIcons
-            isAppearanceLightNavigationBars = darkIcons
-        }
-    }
     Surface(contentColor = sky?.foreground ?: colors.onSurface) {
-        // The sky is its own layer, so the cards can blur it without blurring themselves.
-        Spacer(background.fillMaxSize())
-        Column(
-            Modifier.fillMaxSize().safeDrawingPadding(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            key(place.id) {
-                CompositionLocalProvider(LocalSkyBackdrop provides sky?.let { SkyBackdrop(it, haze) }) {
-                    ForecastBody(place, forecast, visiting, deviceZone, Modifier.weight(1f))
+        Box(Modifier.fillMaxSize()) {
+            Box(Modifier.fillMaxSize().hazeSource(underToolbar), Alignment.TopCenter) {
+                // The sky is its own layer, so the cards can blur it without blurring themselves.
+                Spacer(background.fillMaxSize())
+                key(place.id) {
+                    CompositionLocalProvider(LocalSkyBackdrop provides sky?.let { SkyBackdrop(it, haze) }) {
+                        ForecastBody(place, forecast, visiting, deviceZone, Modifier.windowInsetsPadding(
+                            WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)))
+                    }
                 }
             }
             toolbar()
@@ -89,7 +99,9 @@ private fun ForecastBody(
     val type = MaterialTheme.typography
     Column(
         modifier.widthIn(max = Layout.readingMaxWidth).fillMaxWidth().verticalScroll(rememberScrollState())
-            .padding(start = Layout.gutter, end = Layout.gutter, bottom = Layout.space),
+            
+            .padding(start = Layout.gutter, end = Layout.gutter, bottom = Layout.barClearance +
+                WindowInsets.systemBars.asPaddingValues().calculateBottomPadding()),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         val time = forecast?.valid
@@ -337,7 +349,15 @@ private val Condition.label get() = when (this) {
     Condition.Fog -> R.string.fog
 }
 
-private val Condition.icon get() = when (this) {
+internal val Condition.selectedIcon get() = when (this) {
+    Condition.Sunny -> R.drawable.ic_sunny_filled
+    Condition.ClearNight -> R.drawable.ic_dark_mode_filled
+    Condition.PartlyCloudy -> R.drawable.ic_partly_cloudy_day_filled
+    Condition.Rain -> R.drawable.ic_rainy_filled
+    Condition.Cloudy, Condition.Storm, Condition.Snow, Condition.Fog -> R.drawable.ic_cloudy_filled
+}
+
+internal val Condition.icon get() = when (this) {
     Condition.Sunny -> R.drawable.ic_sunny
     Condition.ClearNight -> R.drawable.ic_dark_mode
     Condition.Cloudy -> R.drawable.ic_cloudy

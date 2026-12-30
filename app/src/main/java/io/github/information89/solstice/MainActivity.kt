@@ -6,8 +6,12 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalWindowInfo
@@ -18,7 +22,11 @@ import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.information89.solstice.places.*
 import io.github.information89.solstice.ui.*
+import io.github.information89.solstice.weather.Condition
 import io.github.information89.solstice.weather.Samples
+import dev.chrisbanes.haze.hazeSource
+import dev.chrisbanes.haze.rememberHazeState
+import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -50,18 +58,71 @@ private fun Solstice(model: PlacesViewModel) {
         return
     }
     val source = model.source
-    val place = state.preview ?: source.places.first { it.id == saved.selected }
-    BackHandler(enabled = state.overlay == Overlay.Preview, onBack = model::back)
-    ForecastScreen(place, source.forecast(place), visiting = place.id !in saved.ids) {
-        Toolbar(state, model)
+    val place = source.places.first { it.id == saved.selected }
+    val forecast = remember(place) { source.forecast(place) }
+    val sky = remember(forecast) { forecast?.let(::resolveSky) }
+    val pages = rememberPagerState { Page.entries.size }
+    val page = Page.entries[pages.currentPage]
+    val placesList = rememberLazyListState()
+    val scope = rememberCoroutineScope()
+    val preview = state.preview
+
+    // Opening a place shows it on Forecast.
+    var opened by rememberSaveable { mutableIntStateOf(state.opened) }
+    LaunchedEffect(state.opened) {
+        if (state.opened > opened) pages.scrollToPage(Page.Forecast.ordinal)
+        opened = state.opened
     }
+    BackHandler(enabled = preview == null && page != Page.Forecast) {
+        scope.launch { pages.animateScrollToPage(Page.Forecast.ordinal) }
+    }
+    BackHandler(enabled = state.overlay == Overlay.Preview, onBack = model::back)
+
+    if (preview == null) {
+        SystemBarIcons(if (page == Page.Forecast && sky != null) sky.foreground else MaterialTheme.colorScheme.onSurface)
+        val underToolbar = rememberHazeState()
+        val position = { pages.currentPage + pages.currentPageOffsetFraction }
+        val condition = forecast?.condition ?: Condition.Sunny
+        val tabs = listOf(
+            ToolbarTab(stringResource(R.string.forecast), condition.icon, condition.selectedIcon),
+            ToolbarTab(stringResource(R.string.places), R.drawable.ic_map, R.drawable.ic_map_filled),
+        )
+        Box(Modifier.fillMaxSize()) {
+            HorizontalPager(pages, Modifier.fillMaxSize()) { index ->
+                when (Page.entries[index]) {
+                    Page.Forecast -> ForecastScreen(place, forecast, sky = sky, underToolbar = underToolbar)
+                    Page.Places -> Box(Modifier.hazeSource(underToolbar)) { PlacesPage(state, model, placesList) }
+                }
+            }
+            Toolbar(
+                tabs, page, position,
+                // The big title already names Places until it scrolls away.
+                nameShown = { if (it == Page.Forecast) 1f else placesList.titleGone() },
+                underToolbar, rememberToolbarColors(sky, plain = { position().coerceIn(0f, 1f) }),
+                onPage = { scope.launch { pages.animateScrollToPage(it.ordinal) } },
+                onSearch = model::search,
+                Modifier.align(Alignment.BottomCenter),
+            )
+        }
+    } else {
+        val previewed = remember(preview) { source.forecast(preview) }
+        val previewSky = remember(previewed) { previewed?.let(::resolveSky) }
+        val underToolbar = rememberHazeState()
+        val known = preview.id in saved.ids
+        SystemBarIcons(previewSky?.foreground ?: MaterialTheme.colorScheme.onSurface)
+        ForecastScreen(preview, previewed, visiting = !known, sky = previewSky, underToolbar = underToolbar) {
+            PreviewToolbar(known, state.busy, state.failed, underToolbar, rememberToolbarColors(previewSky),
+                onCancel = model::back, onOpen = { model.select(preview) }, Modifier.align(Alignment.BottomCenter))
+        }
+    }
+
     // The sheet has its own window. If it closes before this window has focus again, a Back press
     // in that gap is lost, so keep the sheet (hidden) until focus is back.
     var fromSearch by remember { mutableStateOf(false) }
     val leaving = state.overlay == Overlay.Preview && fromSearch && !LocalWindowInfo.current.isWindowFocused
     SideEffect { fromSearch = state.overlay == Overlay.Search || leaving }
-    if (state.overlay == Overlay.Search || state.overlay == Overlay.Places || leaving) {
-        PlacesSheet(state, model)
+    if (state.overlay == Overlay.Search || leaving) {
+        SearchSheet(state, model)
     }
 }
 
