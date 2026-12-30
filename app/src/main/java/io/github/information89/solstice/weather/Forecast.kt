@@ -2,6 +2,7 @@ package io.github.information89.solstice.weather
 
 import java.time.Duration
 import java.time.Instant
+import java.time.LocalDate
 import java.time.ZoneId
 
 data class Place(
@@ -21,6 +22,14 @@ data class Hour(
     /** 0 to 1. */
     val rainChance: Double? = null,
     val rainMm: Double? = null,
+)
+
+data class Day(
+    val date: LocalDate, val highC: Double?, val lowC: Double?, val condition: Condition?,
+    val apparentHighC: Double? = null,
+    val apparentLowC: Double? = null,
+    /** 0 to 1. */
+    val rainChance: Double? = null,
 )
 
 /** Sunrise to sunset when [day], otherwise sunset to the next sunrise. */
@@ -51,6 +60,8 @@ data class Forecast(
     val moonPhase: Double? = null,
     val apparentHighC: Double? = null,
     val apparentLowC: Double? = null,
+    /** Today first. */
+    val days: List<Day> = emptyList(),
 ) {
     fun upcoming(): List<Hour> {
         val start = valid ?: return emptyList()

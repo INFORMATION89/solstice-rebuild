@@ -2,6 +2,7 @@ package io.github.information89.solstice.weather
 
 import io.github.information89.solstice.weather.Condition.*
 import java.time.Instant
+import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.ZoneId
 import java.time.temporal.ChronoUnit
@@ -31,21 +32,36 @@ object Samples : ForecastSource {
 
     private val snapshots = listOf(
         sample(home, "14:20", daylight("2026-09-15T13:32:00Z", "2026-09-16T01:54:00Z"), Sunny, 24, 26, 25, 16, 27, 15,
-            hour(25, Sunny, 26), hour(24, Sunny, 25), hour(23, PartlyCloudy, 24), hour(22, PartlyCloudy, 22), hour(20, Sunny, 19), hour(18, ClearNight, 16)).copy(uv = 6.0),
+            hour(25, Sunny, 26), hour(24, Sunny, 25), hour(23, PartlyCloudy, 24), hour(22, PartlyCloudy, 22), hour(20, Sunny, 19), hour(18, ClearNight, 16)).copy(uv = 6.0,
+            days = week(day(25, 16, Sunny, 27, 15), day(24, 16, Sunny, 26, 15), day(24, 15, Sunny, 25, 14), day(23, 15, PartlyCloudy, 24, 14), day(22, 15, PartlyCloudy, 23, 14),
+                day(21, 14, Cloudy, 21, 13), day(20, 14, Cloudy, 20, 13), day(22, 14, Sunny, 23, 13), day(24, 15, Sunny, 25, 14), day(26, 16, Sunny, 27, 15))),
         sample(seoul, "18:35", daylight("2026-09-14T21:14:00Z", "2026-09-15T09:41:00Z"), PartlyCloudy, 22, 23, 27, 15, 28, 14,
-            hour(21, PartlyCloudy, 22), hour(20, ClearNight, 20), hour(19, ClearNight, 19), hour(18, ClearNight, 17), hour(17, Cloudy, 16), hour(16, Cloudy, 15)).copy(uv = 0.0),
+            hour(21, PartlyCloudy, 22), hour(20, ClearNight, 20), hour(19, ClearNight, 19), hour(18, ClearNight, 17), hour(17, Cloudy, 16), hour(16, Cloudy, 15)).copy(uv = 0.0,
+            days = week(day(27, 15, PartlyCloudy, 28, 14), day(26, 15, Sunny, 27, 14), day(25, 14, Sunny, 26, 13), day(24, 14, Sunny, 24, 13), day(22, 15, Rain, 22, 14),
+                day(20, 12, Cloudy, 19, 11), day(21, 11, Sunny, 21, 10), day(22, 11, Sunny, 22, 10), day(23, 12, Sunny, 23, 11), day(23, 13, PartlyCloudy, 23, 12))),
         sample(mexico, "18:55", night("2026-09-16T00:39:00Z", "2026-09-16T12:24:00Z"), PartlyCloudy, 17, 16, 23, 12, 23, 11,
-            hour(16, Rain, 15), hour(15, Rain, 14), hour(14, Cloudy, 13), hour(14, Cloudy, 13), hour(13, ClearNight, 12), hour(13, ClearNight, 12)).copy(moonPhase = .158),
+            hour(16, Rain, 15), hour(15, Rain, 14), hour(14, Cloudy, 13), hour(14, Cloudy, 13), hour(13, ClearNight, 12), hour(13, ClearNight, 12)).copy(moonPhase = .158,
+            days = week(day(23, 12, PartlyCloudy, 23, 11), day(21, 12, Rain, 21, 11), day(20, 12, Rain, 20, 11), day(20, 11, Storm, 19, 10), day(22, 11, PartlyCloudy, 22, 10),
+                day(23, 11, PartlyCloudy, 23, 10), day(24, 12, PartlyCloudy, 24, 11), day(22, 12, Rain, 22, 11), day(21, 12, Rain, 21, 11), day(23, 11, Cloudy, 23, 10))),
         sample(tokyo, "23:50", night("2026-09-15T08:49:00Z", "2026-09-15T20:24:00Z"), ClearNight, 18, 18, 24, 16, 25, 15,
-            hour(18, ClearNight, 18), hour(17, ClearNight, 17), hour(17, ClearNight, 17), hour(17, Cloudy, 16), hour(17, Cloudy, 16), hour(18, PartlyCloudy, 17)).copy(moonPhase = .145),
+            hour(18, ClearNight, 18), hour(17, ClearNight, 17), hour(17, ClearNight, 17), hour(17, Cloudy, 16), hour(17, Cloudy, 16), hour(18, PartlyCloudy, 17)).copy(moonPhase = .145,
+            days = week(day(24, 16, Cloudy, 25, 15), day(22, 17, Rain, 23, 17), day(21, 16, Fog, 21, 15), day(24, 15, PartlyCloudy, 24, 14), day(26, 16, Sunny, 27, 15),
+                day(27, 17, Sunny, 28, 17), day(25, 18, Storm, 26, 18), day(23, 16, Cloudy, 23, 15), day(24, 15, PartlyCloudy, 24, 14), day(25, 15, Sunny, 25, 14))),
         sample(paris, "07:10", night("2026-09-14T18:06:00Z", "2026-09-15T05:27:00Z"), Sunny, 12, 10, 21, 9, 21, 8,
-            hour(13, Sunny, 12), hour(14, Sunny, 13), hour(16, PartlyCloudy, 15), hour(17, PartlyCloudy, 17), hour(18, Sunny, 18), hour(19, Sunny, 19)).copy(moonPhase = .132),
+            hour(13, Sunny, 12), hour(14, Sunny, 13), hour(16, PartlyCloudy, 15), hour(17, PartlyCloudy, 17), hour(18, Sunny, 18), hour(19, Sunny, 19)).copy(moonPhase = .132,
+            days = week(day(21, 9, Sunny, 21, 8), day(22, 10, Sunny, 22, 9), day(19, 11, Cloudy, 18, 10), day(16, 10, Rain, 14, 8), day(15, 8, Rain, 13, 6),
+                day(17, 7, PartlyCloudy, 16, 5), day(18, 7, PartlyCloudy, 17, 6), day(19, 8, Sunny, 18, 7), day(18, 9, Cloudy, 17, 8), day(16, 9, Rain, 14, 7))),
         sample(texas, "12:15", daylight("2026-09-15T12:06:00Z", "2026-09-16T00:28:00Z"), Sunny, 31, 35, 34, 23, 38, 24,
-            hour(32, Sunny, 36), hour(33, Sunny, 37), hour(34, Sunny, 38), hour(34, Sunny, 38), hour(33, Sunny, 37), hour(32, Sunny, 35)).copy(uv = 7.0),
+            hour(32, Sunny, 36), hour(33, Sunny, 37), hour(34, Sunny, 38), hour(34, Sunny, 38), hour(33, Sunny, 37), hour(32, Sunny, 35)).copy(uv = 7.0,
+            days = week(day(34, 23, Sunny, 38, 24), day(35, 24, Sunny, 39, 25), day(35, 24, Sunny, 40, 26), day(33, 23, PartlyCloudy, 37, 24), day(29, 20, Storm, 31, 20),
+                day(26, 16, Sunny, 26, 15), day(28, 17, Sunny, 28, 16), day(30, 19, Sunny, 32, 19), day(32, 21, Sunny, 35, 21), day(33, 22, PartlyCloudy, 36, 23))),
         sample(sao, "09:45", daylight("2026-09-15T09:03:00Z", "2026-09-15T21:00:00Z"), Cloudy, 19, null, 24, 15, null, null,
-            hour(20, Cloudy), hour(21, Rain), hour(21, Rain), hour(22, Cloudy), hour(23, PartlyCloudy), hour(24, PartlyCloudy)).copy(uv = 3.0),
+            hour(20, Cloudy), hour(21, Rain), hour(21, Rain), hour(22, Cloudy), hour(23, PartlyCloudy), hour(24, PartlyCloudy)).copy(uv = 3.0,
+            days = week(day(24, 15, Rain), day(25, 16, PartlyCloudy), day(27, 17, Sunny), day(28, 17, Sunny), day(24, 16, Rain),
+                day(21, 14, Cloudy), day(20, 13, Cloudy), day(22, 13, PartlyCloudy), day(24, 14, Sunny), day(26, 15, Sunny))),
         sample(kathmandu, "05:50", daylight("2026-09-15T00:04:00Z", "2026-09-15T12:24:00Z"), Sunny, 14, 13, 24, 12, 24, 11,
-            hour(15, Sunny, 14), hour(16, Sunny, 15), hour(18, Sunny, 18), hour(19, PartlyCloudy, 19), hour(21, PartlyCloudy, 21), hour(22, Sunny, 22)).copy(uv = 0.0),
+            hour(15, Sunny, 14), hour(16, Sunny, 15), hour(18, Sunny, 18), hour(19, PartlyCloudy, 19), hour(21, PartlyCloudy, 21), hour(22, Sunny, 22)).copy(uv = 0.0,
+            days = week(day(24, 12, PartlyCloudy, 24, 11), day(23, 12, PartlyCloudy, 23, 11), day(22, 13, Rain, 22, 13), day(21, 13, Rain, 21, 12), day(23, 12, Sunny, 23, 11))),
     ).associateBy { it.place.id }
 
     override fun forecast(place: Place) = snapshots[place.id]
@@ -53,6 +69,14 @@ object Samples : ForecastSource {
     // Sunrise and sunset at -0.833° for each place, rounded to the minute.
     private fun daylight(start: String, end: String) = SunPath(Instant.parse(start), Instant.parse(end), day = true)
     private fun night(start: String, end: String) = SunPath(Instant.parse(start), Instant.parse(end), day = false)
+
+    private fun day(high: Int, low: Int, sky: Condition, feelsHigh: Int? = null, feelsLow: Int? = null) =
+        Day(LocalDate.ofEpochDay(0), high.toDouble(), low.toDouble(), sky, feelsHigh?.toDouble(), feelsLow?.toDouble(),
+            rainChance = if (sky == Rain || sky == Storm) .8 else .1)
+
+    /** Dates the days, from the samples' own day. */
+    private fun week(vararg days: Day) =
+        days.mapIndexed { index, day -> day.copy(date = LocalDate.parse("2026-09-15").plusDays(index.toLong())) }
 
     private data class SampleHour(val actual: Int, val sky: Condition, val feels: Int?)
 

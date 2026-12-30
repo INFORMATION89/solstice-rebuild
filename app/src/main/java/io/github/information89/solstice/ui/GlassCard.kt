@@ -2,6 +2,7 @@ package io.github.information89.solstice.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
@@ -36,7 +37,7 @@ internal val secondaryContentColor: Color
 @Composable
 internal fun GlassCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     val backdrop = LocalSkyBackdrop.current
-    val ink = backdrop?.sky?.foreground ?: MaterialTheme.colorScheme.onSurface
+    val ink = backdrop?.sky?.foreground ?: pageInk
     CompositionLocalProvider(LocalContentColor provides ink) {
         Column(
             modifier.fillMaxWidth().glass(backdrop, MaterialTheme.shapes.extraLarge).padding(Layout.cardInset),
@@ -48,13 +49,14 @@ internal fun GlassCard(modifier: Modifier = Modifier, content: @Composable Colum
 
 /**
  * The card's glass, cut to [shape]: Haze's blur of the sky with a light tint, and a white outline.
- * Plain off the sky.
+ * Off the sky it's the same white by day and dark at night, but a plain page has nothing to blur, so the outline
+ * shows the card.
  */
 @Composable
 internal fun Modifier.glass(backdrop: SkyBackdrop?, shape: Shape): Modifier {
-    val colors = MaterialTheme.colorScheme
     val outline = when {
-        backdrop == null -> colors.outlineVariant
+        backdrop == null && isSystemInDarkTheme() -> Color.White.copy(alpha = Layout.outlineOnLightText)
+        backdrop == null -> pageInk.copy(alpha = Layout.outlineOnPage)
         backdrop.sky.foreground.luminance() > .5f -> Color.White.copy(alpha = Layout.outlineOnLightText)
         else -> Color.White.copy(alpha = Layout.outlineOnDarkText)
     }
@@ -66,6 +68,6 @@ internal fun Modifier.glass(backdrop: SkyBackdrop?, shape: Shape): Modifier {
             fallbackColorEffect(HazeColorEffect.tint(tint.copy(alpha = Layout.glassWithoutBlurAlpha)))
         }
         Modifier.hazeBlur(HazeInput.Sources(backdrop.haze), material)
-    } else Modifier.background(colors.surfaceContainer)
+    } else Modifier.background(pageColor)
     return clip(shape).then(fill).border(Layout.cardOutline, outline, shape)
 }

@@ -11,7 +11,7 @@ sealed interface Advice {
 }
 
 // The rain rule for hourly data (docs/FORECAST.md).
-private const val rainChanceMin = .4
+internal const val rainChanceMin = .4
 private const val rainMmMin = .2
 // Feels-like limits (docs/RECOMMENDATIONS.md). A coat's advice has no approved words yet.
 private const val jacketBelowC = 18.0

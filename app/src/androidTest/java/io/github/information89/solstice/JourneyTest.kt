@@ -1,6 +1,7 @@
 package io.github.information89.solstice
 
 import android.view.KeyEvent
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.core.view.ViewCompat
@@ -50,6 +51,18 @@ class JourneyTest {
         ui.waitUntil(10_000) { keyboardVisible() }
         result(name).performClick()
         ui.waitUntil(10_000) { !keyboardVisible() }
+    }
+
+    @Test fun outlookShowsTheWeekAndBackReturnsToForecast() {
+        ActivityScenario.launch(MainActivity::class.java).use {
+            tab(R.string.outlook)
+            find(hasText(context.getString(R.string.outlook)) and SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading))
+                .assertIsDisplayed()
+            find(hasContentDescription(context.getString(R.string.today), substring = true)).assertIsDisplayed()
+            device.sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
+            // Places, on the other side, lists Tijuana as a button.
+            find(hasText("Tijuana") and !hasClickAction()).assertIsDisplayed()
+        }
     }
 
     @Test fun missingApparentTemperaturePromotesActualReading() {

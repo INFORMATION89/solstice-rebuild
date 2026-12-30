@@ -7,6 +7,7 @@ Solstice is a weather app for Android phones. It shows how warm it will feel, wh
 ## Start here
 
 - [The forecast](The-forecast): what each part of the main screen means.
+- [Outlook](Outlook): see the week ahead, up to ten days.
 - [Search and places](Search-and-places): look up a city, preview it and save it.
 - [Your data](Your-data): what Solstice keeps on your phone and what it never asks for.
 - [Fixing problems](Fixing-problems): messages you might see and what to do.

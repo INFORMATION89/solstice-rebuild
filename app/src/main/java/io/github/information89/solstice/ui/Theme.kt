@@ -76,6 +76,8 @@ object Layout {
     const val glassWithoutBlurAlpha = .75f
     const val outlineOnDarkText = .50f
     const val outlineOnLightText = .25f
+    // On a white page, where a white outline wouldn't show.
+    const val outlineOnPage = .12f
     const val secondaryTextAlpha = .85f
     // The toolbar (docs/TOOLBAR.md).
     val barHeight = 64.dp
@@ -92,12 +94,25 @@ object Layout {
     const val barTintPlain = .75f
     // The title on a plain page.
     val titleRow = 72.dp
+    // Outlook (docs/OUTLOOK_SCREEN.md).
+    val outlookTitleGap = space
+    val timeline = 2.dp
+    const val timelineAlpha = .25f
+    val dayPill = 22.dp
+    val dayPillArea = 56.dp
+    // A day with one steady temperature still shows.
+    val dayPillMin = dayPill / 2
+    // From larger text than this, each day is a row.
+    const val dayRowsFontScale = 1.5f
 }
 
 private const val darkInk = 0xff111314
 private const val lightInk = 0xffffffff
 // Text on the plain white page. On black it's white.
 val plainInk = Color(darkInk)
+// The week's warmest and coldest temperature. Wada 272.
+val dayWarm = Color(0xfff37420)
+val dayCold = Color(0xff97acc8)
 // The part of the sun or moon path already gone, on clear and partly cloudy skies.
 private const val dayPath = 0xfff68c50
 private const val nightPath = 0xffa7d4e4
@@ -160,7 +175,8 @@ data class SkyColors(
 private fun sans(size: TextUnit): FontFamily {
     fun font(weight: FontWeight) = Font(R.font.google_sans_flex, weight, variationSettings =
         FontVariation.Settings(FontVariation.weight(weight.weight), FontVariation.opticalSizing(size)))
-    return FontFamily(font(FontWeight.Light), font(FontWeight.Normal), font(FontWeight.Medium))
+    return FontFamily(font(FontWeight.Light), font(FontWeight.Normal), font(FontWeight.Medium),
+        font(FontWeight.Bold))
 }
 // The design uses the font's own spacing, not the extra spacing Material adds for Roboto.
 private fun TextStyle.solstice(weight: FontWeight? = fontWeight) =
@@ -180,7 +196,7 @@ val placeName = Typography().headlineSmall.solstice(FontWeight.Medium)
 val conditionLine = Typography().titleLarge.copy(fontSize = 20.sp, lineHeight = 28.sp).solstice(FontWeight.Medium)
 private val type = Typography().run {
     copy(
-        headlineLarge = headlineLarge.solstice(FontWeight.Medium),
+        headlineLarge = headlineLarge.solstice(FontWeight.Bold),
         headlineSmall = headlineSmall.solstice(),
         titleLarge = titleLarge.solstice(),
         titleMedium = titleMedium.solstice(),

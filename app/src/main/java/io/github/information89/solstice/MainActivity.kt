@@ -61,8 +61,9 @@ private fun Solstice(model: PlacesViewModel) {
     val place = source.places.first { it.id == saved.selected }
     val forecast = remember(place) { source.forecast(place) }
     val sky = remember(forecast) { forecast?.let(::resolveSky) }
-    val pages = rememberPagerState { Page.entries.size }
+    val pages = rememberPagerState(initialPage = Page.Forecast.ordinal) { Page.entries.size }
     val page = Page.entries[pages.currentPage]
+    val outlookList = rememberLazyListState()
     val placesList = rememberLazyListState()
     val scope = rememberCoroutineScope()
     val preview = state.preview
@@ -73,7 +74,8 @@ private fun Solstice(model: PlacesViewModel) {
         if (state.opened > opened) pages.scrollToPage(Page.Forecast.ordinal)
         opened = state.opened
     }
-    BackHandler(enabled = preview == null && page != Page.Forecast) {
+    // The page being moved to counts, so Back just after a tap doesn't leave the app.
+    BackHandler(enabled = preview == null && pages.targetPage != Page.Forecast.ordinal) {
         scope.launch { pages.animateScrollToPage(Page.Forecast.ordinal) }
     }
     BackHandler(enabled = state.overlay == Overlay.Preview, onBack = model::back)
@@ -84,22 +86,35 @@ private fun Solstice(model: PlacesViewModel) {
         val position = { pages.currentPage + pages.currentPageOffsetFraction }
         val condition = forecast?.condition ?: Condition.Sunny
         val tabs = listOf(
+            ToolbarTab(stringResource(R.string.outlook), R.drawable.ic_calendar, R.drawable.ic_calendar_filled),
             ToolbarTab(stringResource(R.string.forecast), condition.icon, condition.selectedIcon),
             ToolbarTab(stringResource(R.string.places), R.drawable.ic_map, R.drawable.ic_map_filled),
         )
         Box(Modifier.fillMaxSize()) {
             HorizontalPager(pages, Modifier.fillMaxSize()) { index ->
                 when (Page.entries[index]) {
+                    Page.Outlook -> Box(Modifier.hazeSource(underToolbar)) { OutlookPage(forecast, outlookList) }
                     Page.Forecast -> ForecastScreen(place, forecast, sky = sky, underToolbar = underToolbar)
                     Page.Places -> Box(Modifier.hazeSource(underToolbar)) { PlacesPage(state, model, placesList) }
                 }
             }
             Toolbar(
                 tabs, page, position,
-                // The big title already names Places until it scrolls away.
-                nameShown = { if (it == Page.Forecast) 1f else placesList.titleGone() },
-                underToolbar, rememberToolbarColors(sky, plain = { position().coerceIn(0f, 1f) }),
-                onPage = { scope.launch { pages.animateScrollToPage(it.ordinal) } },
+                // The big title already names the other pages until it scrolls away.
+                nameShown = {
+                    when (it) {
+                        Page.Outlook -> outlookList.titleGone()
+                        Page.Forecast -> 1f
+                        Page.Places -> placesList.titleGone()
+                    }
+                },
+                underToolbar, rememberToolbarColors(sky, plain = { 1 - selection(position(), Page.Forecast.ordinal) }),
+                onPage = {
+                    scope.launch {
+                        if (it == page && it == Page.Outlook) outlookList.animateScrollToItem(0)
+                        else pages.animateScrollToPage(it.ordinal)
+                    }
+                },
                 onSearch = model::search,
                 Modifier.align(Alignment.BottomCenter),
             )
