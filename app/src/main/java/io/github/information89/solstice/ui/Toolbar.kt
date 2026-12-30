@@ -58,12 +58,8 @@ internal class ToolbarColors(sky: Sky?, scheme: ColorScheme, private val plain: 
     private val skyInk = sky?.foreground ?: scheme.onSurface
     private val skySelected = sky?.side ?: scheme.secondaryContainer
     private val skySelectedInk = sky?.foreground ?: scheme.onSecondaryContainer
-    private val skyGlass = sky?.base ?: scheme.surfaceContainerHigh
-    private val skyTint = when {
-        sky == null -> Layout.barTintPlain
-        sky.base.luminance() >= .5f -> Layout.barTintLightSky
-        else -> Layout.barTintDarkSky
-    }
+    private val skyGlass = sky?.glass ?: scheme.surfaceContainerHigh
+    private val skyTint = if (sky == null) Layout.barTintPlain else Layout.glassTint
     private val skyOutline = when {
         sky == null -> scheme.outlineVariant
         sky.foreground.luminance() > .5f -> Color.White.copy(alpha = Layout.outlineOnLightText)

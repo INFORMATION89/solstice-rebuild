@@ -68,10 +68,12 @@ object Layout {
     val cardInset = 16.dp
     val cardOutline = 1.dp
     // Glass cards (docs/GLASS_AND_CARDS.md).
+    // White on skies with a light base, the sky's own base on the others. Marco's pick, 2026-12-30.
+    const val glassTint = .30f
     const val glassWithoutBlurAlpha = .75f
     const val outlineOnDarkText = .50f
     const val outlineOnLightText = .25f
-    const val secondaryTextAlpha = .75f
+    const val secondaryTextAlpha = .85f
     // The toolbar (docs/TOOLBAR.md).
     val barHeight = 64.dp
     val barInset = space
@@ -83,9 +85,7 @@ object Layout {
     // The bar, its space to the system bar, and the space above it that keeps the last row clear.
     val barClearance = gutter + barHeight + gutter
     val barBlur = 24.dp
-    // Haze's ultra thin material over a sky, and more over a plain page, where cards of any color can pass under.
-    const val barTintLightSky = .35f
-    const val barTintDarkSky = .55f
+    // More than over a sky, because cards of any color can pass under.
     const val barTintPlain = .75f
     // The title on a plain page.
     val titleRow = 72.dp
