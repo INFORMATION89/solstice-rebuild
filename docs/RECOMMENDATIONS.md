@@ -106,7 +106,7 @@ Marco asked to check more places and climates, then adjust. The biggest new sour
 
 ## Outlook's first cards
 
-**Proposed, 2026-12-30.** Marco asked for these rules. He turned down the first limits because heat only started at 39° ([D-035](DECISIONS.md)). The new limits and the words wait for him. Every temperature is feels-like, or actual when that's the big number on Forecast.
+**Limits approved by Marco, 2026-12-30** ([D-036](DECISIONS.md)), with a middle step for when it's getting warmer. The exact values of that step are our pick. The [words](#words-to-approve) wait for him, and building waits for an approved slice. Every temperature is feels-like, or actual when that's the big number on Forecast.
 
 | Card | When it shows | Bold | Where the limit comes from |
 | --- | --- | --- | --- |
@@ -117,6 +117,7 @@ Marco asked to check more places and climates, then adjust. The biggest new sour
 | Rain or snow | The rain rule | No | Decided, [FORECAST](FORECAST.md) |
 | Hot | The high is 28° or more, or 25° or more in a cooler place, on the first day after three that weren't hot | No | Marco picked 28° and sent a scale that calls 25 to 29° warm, "can feel hot in direct sun or cooler climates" ([D-035](DECISIONS.md)). What counts as cooler is our pick |
 | Big change | The high moves 6° or more from the day before, and what to wear changes with it | No | Our pick, from the count below |
+| Getting warmer | The high is 25° to 27°, on the first day after three under 25°. In a cooler place that's already hot | No | Marco asked for the step. The values come from the scale he sent and the hot card's three days |
 | Jacket or coat | The first day that needs it, when none of the three days before did | No | The clothing limits above. Three days is our pick |
 
 - **Which one wins:** the order of the table. One card for each day, and a second piece of advice opens the sentence.
@@ -132,17 +133,17 @@ Marco asked to check more places and climates, then adjust. The biggest new sour
 
 Counted from [Open-Meteo's past weather](https://open-meteo.com/en/docs/historical-weather-api), 2023 to 2025, as an average for one year. These are model values for the city, not a station's, and they are what happened, not what was forecast.
 
-| Place | Days at 28° or more | Hot cards | Days at 39° or more | Cold snaps | Big changes | First jacket | First coat |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Tijuana | 33 | 9 | 0 | 0 | 4 | 5 | 9 |
-| Ciudad de México | 45 | 8 | 0 | 0 | 5 | 0 | 11 |
-| Monterrey | 241 | 15 | 33 | 5 | 39 | 8 | 10 |
-| Mérida | 346 | 2 | 143 | 0 | 1 | 5 | 0 |
-| Mexicali | 203 | 7 | 99 | 1 | 10 | 5 | 9 |
-| Phoenix | 189 | 6 | 86 | 1 | 10 | 4 | 4 |
-| New York | 78 | 12 | 3 | 10 | 47 | 7 | 5 |
-| Chicago | 50 | 13 | 1 | 13 | 50 | 6 | 5 |
-| Paris | 33 | 8 | 0 | 1 | 17 | 3 | 8 |
+| Place | Days at 28° or more | Hot cards | Days at 39° or more | Cold snaps | Big changes | First jacket | First coat | Getting warmer |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Tijuana | 33 | 9 | 0 | 0 | 4 | 5 | 9 | 6 |
+| Ciudad de México | 45 | 8 | 0 | 0 | 5 | 0 | 11 | 13 |
+| Monterrey | 241 | 15 | 33 | 5 | 39 | 8 | 10 | 4 |
+| Mérida | 346 | 2 | 143 | 0 | 1 | 5 | 0 | 0 |
+| Mexicali | 203 | 7 | 99 | 1 | 10 | 5 | 9 | 4 |
+| Phoenix | 189 | 6 | 86 | 1 | 10 | 4 | 4 | 4 |
+| New York | 78 | 12 | 3 | 10 | 47 | 7 | 5 | 3 |
+| Chicago | 50 | 13 | 1 | 13 | 50 | 6 | 5 | 3 |
+| Paris | 33 | 8 | 0 | 1 | 17 | 3 | 8 | 3 |
 
 - **Hot needs the three days before.** Without them, Mérida would get a card 346 days a year. Hot cards include the 25° limit for cooler places.
 - **Big change at 8°** would come once a year in Tijuana and in Ciudad de México. At 6° it's 4 and 5.
@@ -161,6 +162,7 @@ Texts already approved in [Text in the app](COPY.md) stay as they are. Numbers, 
 | Dangerous heat | Avoid the sun from 1 to 5 PM. It will feel like 41°, so drink plenty of water. | Evita el sol de 1 a 5 PM. Se sentirá como 41°, así que toma mucha agua. |
 | Dangerous heat, several days | Avoid the afternoon sun. It will feel like 39° or more until Friday. | Evita el sol de la tarde. Se sentirá como 39° o más hasta el viernes. |
 | Hot | Wear something light. It will feel like 30°. | Usa ropa ligera. Se sentirá como 30°. |
+| Getting warmer | Wear short sleeves. It's getting warmer, up to 26°. | Usa manga corta. Subirá la temperatura y se sentirá como 26°. |
 | Cold snap | Take a coat. It will feel 12° colder than Tuesday. | Lleva abrigo. Se sentirá 12° más frío que el martes. |
 | Big change, colder | Take a jacket. It will feel 9° colder than Tuesday. | Lleva chamarra. Se sentirá 9° más frío que el martes. |
 | Big change, warmer | Wear something light. It will feel 9° warmer than Tuesday. | Usa ropa ligera. Se sentirá 9° más cálido que el martes. |

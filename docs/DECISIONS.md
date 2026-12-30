@@ -10,11 +10,15 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-036 (2026-12-30): The limits for Outlook's cards, with a warm step
+Owner: "Approve but with a middle step when weather is getting warmer"
+He approved the limits for [Outlook's cards](RECOMMENDATIONS.md#outlooks-first-cards). The step goes between no advice and hot: a high of 25° to 27° after three days under 25°. He asked for the step, and the agent picked those values from the scale in D-035. The words still wait, and this doesn't start building.
+
 ## D-035 (2026-12-30): Heat starts at 28°, or lower in cooler places
 Owner: "I would say more than 28/29 is already hot no? I would count something in that range as already heat, reevaluate your values"
 Owner: "for your first question take this into account with your numbers"
 With that he sent a picture: "25–29°C: Warm (can feel hot in direct sun or cooler climates)". On the question card he had marked 28° over 29°.
-He turned down the first limits for [Outlook's cards](RECOMMENDATIONS.md#outlooks-first-cards), where heat only started at 39°. The new limits still wait for him. He also wants some of the words changed, and hasn't said which.
+He turned down the first limits for [Outlook's cards](RECOMMENDATIONS.md#outlooks-first-cards), where heat only started at 39°. He approved the new ones in D-036. He also wants some of the words changed, and hasn't said which.
 
 ## D-034 (2026-12-30): White cards for now, tinting stays open
 Owner: "For now fine, leave open for future tinting of the cards, like in weather timeline"
