@@ -88,6 +88,15 @@ Rewritten and **approved by Marco, 2026-12-28**. On 2026-12-30 he approved the r
 | Outlook, dinner in the calendar | Take a jacket to dinner | Lleva chamarra a la cena | |
 | Outlook, class in the calendar | Leave for class before 8. Rain from 8 to 9 AM. Class starts at 9. | Sal a clase antes de las 8. Lloverá de 8 a 9 AM. Tu clase empieza a las 9. | |
 | Outlook, trip in the calendar | Pack a coat for London. It feels like 4° there in the afternoon. | Lleva un abrigo a Londres. Se sentirá como 4° en la tarde. | |
+| Outlook card, storm (Marco, 2026-12-30) | Stay indoors from 4 to 7 PM. A storm is likely. 60% chance | Quédate bajo techo de 4 a 7 PM. Es probable que haya tormenta. 60% de probabilidad | |
+| Outlook card, dangerous heat (Marco, 2026-12-30) | Avoid the sun from 1 to 5 PM. It will feel like 41°, so drink plenty of water. | Evita el sol de 1 a 5 PM. Se sentirá como 41°, así que toma mucha agua. | |
+| Outlook card, dangerous heat, several days (Marco, 2026-12-30) | Avoid the afternoon sun. It will feel like 39° or more until Friday. | Evita el sol de la tarde. Se sentirá como 39° o más hasta el viernes. | |
+| Outlook card, hot (Marco, 2026-12-30) | Wear something light. It will feel like 30°. | Usa ropa ligera. Se sentirá como 30°. | |
+| Outlook card, getting warmer (Marco, 2026-12-30) | Wear short sleeves. It's getting warmer, up to 26°. | Usa manga corta. Subirá la temperatura y se sentirá como 26°. | |
+| Outlook card, cold snap (Marco, 2026-12-30) | Take a coat. It will feel 12° colder than Tuesday. | Lleva abrigo. Se sentirá 12° más frío que el martes. | |
+| Outlook card, big change, colder (Marco, 2026-12-30) | Take a jacket. It will feel 9° colder than Tuesday. | Lleva chamarra. Se sentirá 9° más frío que el martes. | |
+| Outlook card, big change, warmer (Marco, 2026-12-30) | Wear something light. It will feel 9° warmer than Tuesday. | Usa ropa ligera. Se sentirá 9° más cálido que el martes. | |
+| Outlook card, snow (Marco, 2026-12-30) | Wear boots. Snow from 8 to 11 AM. 70% chance | Usa botas. Nevará de 8 a 11 AM. 70% de probabilidad | |
 | Rain card, one line | Rain will start around 6 PM | Lloverá cerca de las 6 PM | |
 | Rain card, raining but the forecast is dry | It's raining now | Está lloviendo | |
 | Rain alert switch | Tell me before it rains | Avísame antes de que llueva | |

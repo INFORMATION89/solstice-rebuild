@@ -6,7 +6,7 @@ One page about now. Replace old lines, don't add a log. Branches, next steps and
 
 One line each, most important first. Ask the top one, and delete it once it's answered.
 
-1. The words for [Outlook's first cards](RECOMMENDATIONS.md#words-to-approve). He wants some changed and hasn't said which. The limits are approved.
+1. Start building Outlook's advice cards, as in [Slice 04](SLICE_04.md)? It has two icons and one coat sentence he hasn't seen in the app.
 2. Should the jacket advice show at any time of day, not only in the evening? A 10° morning in Paris shows none.
 3. The search menu's own batch: its design, and Haze on it.
 4. Merge the app so far, from #16 up to #34, once both reviews in [CONTINUE](CONTINUE.md#tasks) are done.

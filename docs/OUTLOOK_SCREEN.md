@@ -238,7 +238,7 @@ Sheets follow [Sheets](SHEETS_AND_MOON.md), with theme glass, because this page 
 4. Calendar advice.
 5. Day sheets.
 
-Still to agree before step 3, in OUTLOOK.md: what counts as a big temperature change, heat or a cold snap in each place.
+The limits and words for step 3 are [agreed](RECOMMENDATIONS.md#outlooks-first-cards). Steps 2 and 3 are in [Slice 04](SLICE_04.md), which waits for Marco.
 
 ## Done when
 

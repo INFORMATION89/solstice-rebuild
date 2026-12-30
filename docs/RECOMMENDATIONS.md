@@ -106,7 +106,7 @@ Marco asked to check more places and climates, then adjust. The biggest new sour
 
 ## Outlook's first cards
 
-**Limits approved by Marco, 2026-12-30** ([D-036](DECISIONS.md)), with a middle step for when it's getting warmer. The exact values of that step are our pick. The [words](#words-to-approve) wait for him, and building waits for an approved slice. Every temperature is feels-like, or actual when that's the big number on Forecast.
+**Limits approved by Marco, 2026-12-30** ([D-036](DECISIONS.md)), with a middle step for when it's getting warmer. The exact values of that step are our pick. The words are approved too. Building waits for his yes to [Slice 04](SLICE_04.md). Every temperature is feels-like, or actual when that's the big number on Forecast.
 
 | Card | When it shows | Bold | Where the limit comes from |
 | --- | --- | --- | --- |
@@ -152,21 +152,9 @@ Counted from [Open-Meteo's past weather](https://open-meteo.com/en/docs/historic
 - Storms and heavy rain weren't counted. The first and last days of the three years can miss a run.
 - **Limit:** the US limit is for its own heat index in the shade. Feels-like can use another formula, so check Meridian's before release.
 
-### Words to approve
+### Words
 
-Texts already approved in [Text in the app](COPY.md) stay as they are. Numbers, days and hours are samples.
-
-| Card | English | Español (México) |
-| --- | --- | --- |
-| Storm | Stay indoors from 4 to 7 PM. A storm is likely. 60% chance | Quédate bajo techo de 4 a 7 PM. Es probable que haya tormenta. 60% de probabilidad |
-| Dangerous heat | Avoid the sun from 1 to 5 PM. It will feel like 41°, so drink plenty of water. | Evita el sol de 1 a 5 PM. Se sentirá como 41°, así que toma mucha agua. |
-| Dangerous heat, several days | Avoid the afternoon sun. It will feel like 39° or more until Friday. | Evita el sol de la tarde. Se sentirá como 39° o más hasta el viernes. |
-| Hot | Wear something light. It will feel like 30°. | Usa ropa ligera. Se sentirá como 30°. |
-| Getting warmer | Wear short sleeves. It's getting warmer, up to 26°. | Usa manga corta. Subirá la temperatura y se sentirá como 26°. |
-| Cold snap | Take a coat. It will feel 12° colder than Tuesday. | Lleva abrigo. Se sentirá 12° más frío que el martes. |
-| Big change, colder | Take a jacket. It will feel 9° colder than Tuesday. | Lleva chamarra. Se sentirá 9° más frío que el martes. |
-| Big change, warmer | Wear something light. It will feel 9° warmer than Tuesday. | Usa ropa ligera. Se sentirá 9° más cálido que el martes. |
-| Snow | Wear boots. Snow from 8 to 11 AM. 70% chance | Usa botas. Nevará de 8 a 11 AM. 70% de probabilidad |
+Approved by Marco, 2026-12-30 ([D-037](DECISIONS.md)). They're in [Text in the app](COPY.md), with the rain, jacket and boots sentences from before.
 
 ## In advance and right before
 
