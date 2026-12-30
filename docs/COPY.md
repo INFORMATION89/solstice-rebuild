@@ -108,7 +108,7 @@ The original app picked these texts by checking conditions top to bottom. The co
 | Where | Conditions, in order |
 | --- | --- |
 | Sun path center | Within 1 hour of sunset or sunrise: time until it. By day: UV in four bands (under 3, 3 to 5, 6 to 7, 8 and above). At night: moon phase. Idea: daylight length. |
-| Hourly card title | Rain, snow or storms within 6 hours: what and from when. Drop or rise of 2° or more within 6 hours: going down or up to a temperature. Otherwise: steady. |
+| Hourly card title | About temperature only (Marco, 2026-12-30). Rain shows as icons under the hours, and the umbrella advice or the rain card says when. Drop or rise of 2° or more within 6 hours: going down or up to a temperature. Otherwise: steady. |
 | Rain card header | Raining and stops within the hour; raining all hour; starts within the hour; starts within 6 hours; no rain in the next 6 hours. |
 | Messages | Opening a place from search; a place removed (with Undo). |
 | Place window label | Visiting · local time, offset from the phone. |

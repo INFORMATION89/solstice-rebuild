@@ -10,6 +10,10 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-015 (2026-12-30): Rain that's a few hours away on Forecast
+Owner: "The umbrella card (Recommended)"
+He was asked which card should say when the rain starts, because two said "around 6 PM". The umbrella advice says it, and a tap on it opens the rain details. The one-line rain card only shows when there's no umbrella advice. The hours keep a title about temperature, with rain icons. He turned down moving the rain into that title, and keeping both.
+
 ## D-014 (2026-12-30): When Outlook names hours
 Owner: "outlook could only surface certain hours when something is happening"
 Owner, asked whether to make that the rule and remove the older line: "Make it the rule"

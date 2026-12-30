@@ -94,7 +94,7 @@ It comes after an official warning and a full rain card, and before Hourly (prop
 
 [Forecast](FORECAST.md#cards) sets which cards exist, their order and when one moves up. The [rain card](RAIN_CARD.md) has three sizes: hidden, one line below Hourly, and full with a graph at the top. Its graph uses thin lines for every kind of data.
 
-Advice never repeats a card. If a card already says it, the advice goes away.
+Advice never repeats a card. If a card already says it, the advice goes away. Rain that's a few hours away is the exception: the umbrella advice stays and the one-line rain card goes (Marco, 2026-12-30).
 
 ## Editing cards
 
