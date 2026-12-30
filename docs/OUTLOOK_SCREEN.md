@@ -163,13 +163,14 @@ A short text under the title says what the week is like (Marco, 2026-12-30: "Hav
 2. **The rest:** dry, only when every other day is known to be.
 3. **Highs:** the warmest and the coldest, in the order they come, when they're 4° or more apart. Otherwise, about how warm it stays.
 
-It covers seven days and leaves out anything unknown. The sentences are in [Text in the app](COPY.md) and wait for him.
+It covers seven days and leaves out anything unknown. The sentences are in [Text in the app](COPY.md), approved on 2026-12-30.
 
 ## The week card
 
 | Part | Value | Where it comes from |
 | --- | --- | --- |
-| Fill | The [same glass](GLASS_AND_CARDS.md#the-glass) as Forecast's cards, over a piece of the place's sky inside the card's shape | Marco, 2026-12-30: "All cards in the app use the same look". The piece of sky waits for his check |
+| Fill | The white material: white on the white page, black on the black one. A plain page has nothing to blur | Marco, 2026-12-30: "I want the white material we decided on". Never a piece of the sky |
+| Outline | 1 dp, ink at 12% on white, white at 25% on black | The same as the advice cards |
 | Days | Seven, today first, in equal columns | Marco's old page |
 | High | 16 over 24 sp, weight 500 | |
 | Pill | 22 dp wide, fully round | Measured on the old page |
@@ -248,6 +249,7 @@ Still to agree before step 3, in OUTLOOK.md: what counts as a big temperature ch
 
 ## Turned down
 
+- A piece of the place's sky inside the week card (Dec 30: "They have the background from the forecast page").
 - The line running through the cards, from icon to icon (Dec 28: "don't like lines bleeding into the cards").
 - A thick line in full ink, bold numbers in every sentence, and a title bigger than on the other pages (Dec 28).
 - Cards with a colored circle, or filled with a sky.

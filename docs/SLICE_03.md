@@ -24,7 +24,7 @@ Someone opens Outlook from the toolbar and sees how warm the next days are and w
 
 - One small test covers the kind of temperature, the stretches, the dry sentence and the pills' shared scale.
 - The app builds in English and Spanish.
-- Marco has seen it on his phone and approved "Próximos días" and "Hoy".
+- Marco has seen it on his phone. He approved the words on 2026-12-30.
 - The Outlook help page matches.
 
 Stop there. Merging waits for his word.
