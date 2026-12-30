@@ -10,6 +10,10 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-011 (2026-12-30): The calendar design in Outlook
+Owner: "I pass it"
+He passed the calendar picture on the [Outlook screen](OUTLOOK_SCREEN.md), the last one waiting. Lines marked proposed still wait. This doesn't start any building.
+
 ## D-010 (2026-12-30): The waiting texts and how the Spanish sounds
 Owner: "Save both lists"
 Owner, on the first draft: "Could be: Lloverá cercas de las 6PM?", "remove allá" and "Dejará de llover el martes"
