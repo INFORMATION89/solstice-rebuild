@@ -11,7 +11,6 @@ import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -39,6 +38,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.Velocity
 import io.github.information89.solstice.R
 import io.github.information89.solstice.weather.*
+import java.time.LocalDate
 import java.time.format.TextStyle as DayStyle
 import java.util.Locale
 import kotlin.math.roundToInt
@@ -63,11 +63,9 @@ private class DayColumn(
 
 /** The week's temperatures and weather. Days 8 to 10 are a swipe to the side. */
 @Composable
-internal fun WeekCard(days: List<DayReading>, forecast: Forecast) {
-    val ink = LocalContentColor.current
+internal fun WeekCard(days: List<DayReading>, today: LocalDate) {
     val locale = LocalConfiguration.current.locales[0]
     val format = formatting()
-    val today = forecast.valid?.atZone(forecast.place.zone)?.toLocalDate()
     val warmest = days.mapNotNull { it.highC }.maxOrNull()
     val coldest = days.mapNotNull { it.lowC }.minOrNull()
     val columns = days.map { (day, high, low) ->
@@ -88,19 +86,17 @@ internal fun WeekCard(days: List<DayReading>, forecast: Forecast) {
             else { least -> pillSpan(high, low, coldest, warmest, least) },
         )
     }
-    val stretches = remember(days) { stretches(days.map { it.day }) }
+    val stretches = remember(days) { stretches(days.map { it.day.condition }) }
     GlassCard {
-        CompositionLocalProvider(LocalContentColor provides ink) {
-            BoxWithConstraints(Modifier.fillMaxWidth()) {
-                val density = LocalDensity.current
-                val measurer = rememberTextMeasurer()
-                val column = maxWidth / columns.size.coerceIn(1, daysInWeek)
-                val widest = with(density) {
-                    columns.maxOf { measurer.measure(it.name, MaterialTheme.typography.bodyMedium, maxLines = 1).size.width }.toDp()
-                }
-                if (density.fontScale >= Layout.dayRowsFontScale || widest > column) DayRows(columns, stretches)
-                else DayColumns(columns, stretches, column)
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val density = LocalDensity.current
+            val measurer = rememberTextMeasurer()
+            val column = maxWidth / columns.size.coerceIn(1, daysInWeek)
+            val widest = with(density) {
+                columns.maxOf { measurer.measure(it.name, MaterialTheme.typography.bodyMedium, maxLines = 1).size.width }.toDp()
             }
+            if (density.fontScale >= Layout.dayRowsFontScale || widest > column) DayRows(columns, stretches)
+            else DayColumns(columns, stretches, column)
         }
     }
 }
@@ -138,15 +134,15 @@ private fun DayColumns(days: List<DayColumn>, stretches: List<Stretch>, column: 
             Row {
                 days.forEach { day ->
                     Column(Modifier.width(column), horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(Layout.space)) {
+                        verticalArrangement = Arrangement.spacedBy(Layout.tight)) {
                         Text(day.high.orEmpty(), maxLines = 1, softWrap = false, style = type.titleMedium)
                         Spacer(Modifier.size(Layout.dayPill, Layout.dayPillArea).pill(day, upright = true))
                         Text(day.low.orEmpty(), color = secondaryContentColor, maxLines = 1, softWrap = false, style = type.bodyMedium)
                     }
                 }
             }
-            Spacer(Modifier.height(Layout.space))
-            Weather(stretches, column, days.size, scroll)
+            Spacer(Modifier.height(Layout.tight))
+            Weather(stretches, column, days.size, seen = column * minOf(days.size, daysInWeek), scroll)
             Spacer(Modifier.height(Layout.tight))
             Row {
                 days.forEach { Box(Modifier.width(column), Alignment.Center) {
@@ -163,10 +159,13 @@ private fun DayColumns(days: List<DayColumn>, stretches: List<Stretch>, column: 
     }
 }
 
-/** One icon for each stretch, centered on the part you can see, with a line to both sides. */
+/**
+ * The weather of days or hours in columns: one icon for each stretch, centered on the part you can see,
+ * with a line to both sides.
+ */
 @Composable
-private fun Weather(stretches: List<Stretch>, column: Dp, count: Int, scroll: ScrollState) {
-    val line = MaterialTheme.colorScheme.outlineVariant
+internal fun Weather(stretches: List<Stretch>, column: Dp, count: Int, seen: Dp, scroll: ScrollState) {
+    val line = LocalContentColor.current.copy(alpha = Layout.timelineAlpha)
     fun center(stretch: Stretch, column: Float, seen: Float): Float {
         val start = stretch.first * column
         val end = (stretch.last + 1) * column
@@ -181,7 +180,6 @@ private fun Weather(stretches: List<Stretch>, column: Dp, count: Int, scroll: Sc
         },
         modifier = Modifier.drawBehind {
             val width = column.toPx()
-            val seen = width * minOf(count, daysInWeek)
             // As far out as an icon under the first and last day would reach.
             val reach = (Layout.symbol / 2).toPx()
             val gap = reach + Layout.space.toPx()
@@ -192,7 +190,7 @@ private fun Weather(stretches: List<Stretch>, column: Dp, count: Int, scroll: Sc
                     Layout.timeline.toPx(), StrokeCap.Round)
             }
             stretches.filter { it.last > it.first }.forEach {
-                val middle = center(it, width, seen)
+                val middle = center(it, width, seen.toPx())
                 piece((it.first + .5f) * width - reach, middle - gap)
                 piece(middle + gap, (it.last + .5f) * width + reach)
             }
@@ -203,7 +201,7 @@ private fun Weather(stretches: List<Stretch>, column: Dp, count: Int, scroll: Sc
         val placed = icons.map { it.measure(Constraints.fixed(size, size)) }
         layout((width * count).roundToInt(), size) {
             placed.forEachIndexed { index, icon ->
-                icon.placeRelative((center(stretches[index], width, width * minOf(count, daysInWeek)) - size / 2f).roundToInt(), 0)
+                icon.placeRelative((center(stretches[index], width, seen.toPx()) - size / 2f).roundToInt(), 0)
             }
         }
     }

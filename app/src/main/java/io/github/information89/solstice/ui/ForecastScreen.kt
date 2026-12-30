@@ -31,6 +31,10 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.Dp
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
@@ -289,33 +293,49 @@ private fun Hourly(readings: Readings, zone: ZoneId, format: Formatting) {
             Text(pluralStringResource(trend.change.title, hours.size, format.degrees(trend.celsius), hours.size),
                 Modifier.semantics { heading() }, style = type.titleMedium)
         }
+        val temperatures = hours.map { (_, celsius) ->
+            celsius?.let { stringResource(R.string.temperature, format.degrees(it)) } ?: stringResource(R.string.missing)
+        }
+        val times = hours.map { format.time(it.hour.time, zone, compact = true) }
+        val stretches = remember(hours) { stretches(hours.map { it.hour.condition }) }
         BoxWithConstraints(Modifier.fillMaxWidth()) {
-            // Round each share down to a whole pixel so the last reading fits.
-            val share = with(LocalDensity.current) {
-                val gaps = Layout.tight.roundToPx() * (hours.size - 1)
-                ((constraints.maxWidth - gaps).coerceAtLeast(0) / hours.size).toDp()
+            val measurer = rememberTextMeasurer()
+            // Equal columns that fill the card, or scroll when the text needs more room.
+            val column = with(LocalDensity.current) {
+                val widest = maxOf(
+                    temperatures.maxOf { measurer.measure(it, type.titleMedium, maxLines = 1).size.width },
+                    times.maxOf { measurer.measure(it, type.labelMedium, maxLines = 1).size.width },
+                ) + Layout.space.roundToPx()
+                maxOf(constraints.maxWidth / hours.size, widest).toDp()
             }
             val width = maxWidth
-            Row(Modifier.horizontalScroll(rememberScrollState()).widthIn(min = width),
-                horizontalArrangement = Arrangement.spacedBy(Layout.tight, Alignment.CenterHorizontally)) {
-                hours.forEach { (hour, celsius) ->
-                    Column(Modifier.widthIn(min = share)
-                        .semantics(mergeDescendants = true) {},
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(Layout.tight)) {
-                        Text(celsius?.let { stringResource(R.string.temperature, format.degrees(it)) }
-                            ?: stringResource(R.string.missing), style = type.titleMedium)
-                        val condition = hour.condition
-                        if (condition != null) {
-                            Icon(painterResource(condition.icon), stringResource(condition.label), Modifier.size(Layout.symbol))
-                        } else Spacer(Modifier.size(Layout.symbol))
-                        Text(format.time(hour.time, zone, compact = true), color = secondary, style = type.labelMedium)
+            val scroll = rememberScrollState()
+            Box(Modifier.horizontalScroll(scroll)) {
+                Column(Modifier.clearAndSetSemantics {}, verticalArrangement = Arrangement.spacedBy(Layout.tight)) {
+                    Row { temperatures.forEach { InColumn(column) { Text(it, maxLines = 1, softWrap = false, style = type.titleMedium) } } }
+                    Weather(stretches, column, hours.size, seen = width, scroll)
+                    Row { times.forEach {
+                        InColumn(column) { Text(it, color = secondary, maxLines = 1, softWrap = false, style = type.labelMedium) }
+                    } }
+                }
+                // What TalkBack reads: an hour at a time, even where the icon is shared.
+                Row(Modifier.matchParentSize()) {
+                    hours.forEachIndexed { index, (hour, _) ->
+                        val sky = hour.condition?.let { stringResource(it.label) }
+                        Box(Modifier.width(column).fillMaxHeight().semantics {
+                            this[SemanticsProperties.Text] =
+                                listOfNotNull(temperatures[index], sky, times[index]).map(::AnnotatedString)
+                        })
                     }
                 }
             }
         }
     }
 }
+
+@Composable
+private fun InColumn(width: Dp, content: @Composable () -> Unit) =
+    Box(Modifier.width(width), Alignment.Center) { content() }
 
 internal enum class Change { Drop, Rise, Steady }
 

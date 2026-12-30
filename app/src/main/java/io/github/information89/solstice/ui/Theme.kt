@@ -96,12 +96,8 @@ object Layout {
     val outlookTitleGap = space
     val timeline = 2.dp
     const val timelineAlpha = .25f
-    // From the line to a card.
-    val timelineGap = tight
-    // The text column inside the page's margin: card inset, icon and the space after it.
-    val timelineText = cardInset + symbol + group
     val dayPill = 22.dp
-    val dayPillArea = 112.dp
+    val dayPillArea = 56.dp
     // A day with one steady temperature still shows.
     val dayPillMin = dayPill / 2
     // From larger text than this, each day is a row.
@@ -177,7 +173,8 @@ data class SkyColors(
 private fun sans(size: TextUnit): FontFamily {
     fun font(weight: FontWeight) = Font(R.font.google_sans_flex, weight, variationSettings =
         FontVariation.Settings(FontVariation.weight(weight.weight), FontVariation.opticalSizing(size)))
-    return FontFamily(font(FontWeight.Light), font(FontWeight.Normal), font(FontWeight.Medium))
+    return FontFamily(font(FontWeight.Light), font(FontWeight.Normal), font(FontWeight.Medium),
+        font(FontWeight.Bold))
 }
 // The design uses the font's own spacing, not the extra spacing Material adds for Roboto.
 private fun TextStyle.solstice(weight: FontWeight? = fontWeight) =
@@ -197,7 +194,7 @@ val placeName = Typography().headlineSmall.solstice(FontWeight.Medium)
 val conditionLine = Typography().titleLarge.copy(fontSize = 20.sp, lineHeight = 28.sp).solstice(FontWeight.Medium)
 private val type = Typography().run {
     copy(
-        headlineLarge = headlineLarge.solstice(FontWeight.Medium),
+        headlineLarge = headlineLarge.solstice(FontWeight.Bold),
         headlineSmall = headlineSmall.solstice(),
         titleLarge = titleLarge.solstice(),
         titleMedium = titleMedium.solstice(),

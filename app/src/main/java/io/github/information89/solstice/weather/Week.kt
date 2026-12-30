@@ -2,7 +2,7 @@ package io.github.information89.solstice.weather
 
 data class DayReading(val day: Day, val highC: Double?, val lowC: Double?)
 
-/** Neighboring days with the same weather, as places in the list. */
+/** Neighboring days or hours with the same weather, as places in the list. */
 data class Stretch(val first: Int, val last: Int, val condition: Condition)
 
 const val daysInWeek = 7
@@ -19,9 +19,9 @@ fun Forecast.week(): List<DayReading> {
     return if (complete) ahead.map { DayReading(it, it.apparentHighC, it.apparentLowC) } else emptyList()
 }
 
-fun stretches(days: List<Day>): List<Stretch> = buildList {
-    days.forEachIndexed { index, day ->
-        val condition = day.condition ?: return@forEachIndexed
+fun stretches(weather: List<Condition?>): List<Stretch> = buildList {
+    weather.forEachIndexed { index, condition ->
+        if (condition == null) return@forEachIndexed
         val before = lastOrNull()
         if (before?.last == index - 1 && before.condition == condition) {
             this[lastIndex] = before.copy(last = index)
@@ -31,7 +31,47 @@ fun stretches(days: List<Day>): List<Stretch> = buildList {
 
 private val wet = setOf(Condition.Rain, Condition.Storm, Condition.Snow)
 
-/** True only when all seven days are known and none is likely to be wet. */
-fun staysDry(days: List<Day>): Boolean = days.size >= daysInWeek && days.take(daysInWeek).all {
-    it.condition != null && it.condition !in wet && it.rainChance != null && it.rainChance < rainChanceMin
+private val Day.isDry get() =
+    condition != null && condition !in wet && rainChance != null && rainChance < rainChanceMin
+private val Day.isWet get() = condition in wet && rainChance != null && rainChance >= rainChanceMin
+
+/** The warmest and the coldest high, in the order they come. */
+data class HighChange(val from: DayReading, val to: DayReading)
+
+/** What the paragraph above the week says. Anything unknown is left out. */
+data class WeekSummary(
+    /** All seven days are known and none is likely to be wet. */
+    val dry: Boolean,
+    /** Days that are likely to be wet, by kind. */
+    val wet: Map<Condition, List<Day>>,
+    /** Some days are wet and every other one is known to be dry. */
+    val restDry: Boolean,
+    /** Null when the highs hardly change or too few are known. */
+    val change: HighChange?,
+    /** The usual high when it hardly changes. */
+    val steadyC: Double?,
+)
+
+// A smaller change in the highs than this reads as steady.
+private const val highChangeC = 4.0
+private const val highsNeeded = 3
+
+fun weekSummary(ahead: List<DayReading>): WeekSummary {
+    val week = ahead.take(daysInWeek)
+    val days = week.map { it.day }
+    val wetDays = days.filter { it.isWet }
+    val whole = week.size == daysInWeek
+    val highs = week.filter { it.highC != null }
+    val warmest = highs.maxByOrNull { it.highC!! }
+    val coldest = highs.minByOrNull { it.highC!! }
+    val enough = highs.size >= highsNeeded && highs.size == week.size
+    val changes = enough && warmest!!.highC!! - coldest!!.highC!! >= highChangeC
+    return WeekSummary(
+        dry = whole && days.all { it.isDry },
+        wet = wetDays.groupBy { it.condition!! },
+        restDry = whole && wetDays.isNotEmpty() && days.all { it.isDry || it.isWet } && wetDays.size < days.size,
+        change = if (!changes) null
+            else if (warmest.day.date < coldest.day.date) HighChange(warmest, coldest) else HighChange(coldest, warmest),
+        steadyC = if (enough && !changes) highs.map { it.highC!! }.average() else null,
+    )
 }
