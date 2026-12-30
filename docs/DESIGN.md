@@ -80,13 +80,15 @@ The samples come from one wallpaper, so the phone's own colors differ. Text on t
 | A page's title: Outlook, Places, Settings | 32 / 40 | 500 |
 | A place's temperature on its card | 32 / 40 | 400 |
 | The place on Forecast, a sheet's title | 24 / 32 | 500 |
-| The condition on Forecast | 24 / 32 | 400 |
+| The condition, high and low on Forecast | 20 / 28 | 400 |
 | Advice, a place's name on its card | 20 / 28 | 500 |
 | A card's title, hourly temperatures | 16 / 24 | 500 |
 | Sentences and other text outside cards | 16 / 24 | 400 |
 | The reason under advice, a detail line | 14 / 20 | 400 |
 | Buttons, the toolbar's name | 14 / 20 | 500 |
 | Labels and times | 12 / 16 | 400 or 500 |
+
+**How the letters are drawn:** Google Sans Flex at the optical size of the text, with the font's own letter spacing. Without that, large text looks bolder and wider than in the pictures.
 
 The app's name on the first screen, 57 sp, is the one exception.
 

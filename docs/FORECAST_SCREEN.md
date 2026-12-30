@@ -13,7 +13,7 @@ Pictures: [clear day, clear night and rain](references/forecast-screen.jpg). The
 - Advice is a card right under the sun path, bigger than the other cards' titles.
 - The marker on the path has the same color as the part already gone. Never black on orange.
 - No AM or PM on the path.
-- "Sample data" is not part of the design. Only a test build shows it.
+- "Sample data" is not part of the design, and the test build doesn't show it either (Marco, 2026-12-30). Forecast can't go to anyone outside testing until live weather replaces the samples.
 - No clock when the place's time matches the phone's.
 - A row with nothing to say leaves no gap.
 - Every size and gap below is a token. Change it here first, then in code.
@@ -24,12 +24,12 @@ Line heights are Material's. "Gap" is the space above the row.
 
 | # | Row | Style | Gap |
 | --- | --- | --- | --- |
-| 1 | [Clock with real hands](PLACES_AND_SEARCH.md#the-small-clock), time and difference: "11:00 PM, +8 h". Only for a place in another time zone. Its 20 dp stay empty otherwise, so the place never jumps | 14 over 20 sp, weight 500 | 0 |
+| 1 | [Clock with real hands](PLACES_AND_SEARCH.md#the-small-clock), time and difference: "11:00 PM, +8 h". Only for a place in another time zone. "Visiting" goes before it on the same line (Marco, 2026-12-30). Its 20 dp stay empty otherwise, so the place never jumps | 14 over 20 sp, weight 500 | 0 |
 | 2 | Place, with a 20 dp location arrow before it when it's where you are, 8 dp apart | 24 over 32 sp, weight 500 | 24 dp |
 | 3 | Region, or city under a neighborhood | 16 over 24 sp | 4 dp |
 | 4 | "Feels like" | 16 over 24 sp | 16 dp |
 | 5 | The big number | 114 over 114 sp, weight 300 | 0 |
-| 6 | Condition, then high ↑ and low ↓ (Marco, 2026-12-29) | Condition 24 over 32 sp. High and low 16 over 24 sp on the same baseline, 16 dp before the high and 8 dp before the low | -4 dp, so the space looks the same above and below the number |
+| 6 | Condition, then high ↑ and low ↓ (Marco, 2026-12-29) | All three 20 over 28 sp, weight 400 (picked by the agent on 2026-12-30, after Marco said the bold condition beside a small high and low looked weird. He still has to check it). 16 dp before the high and 8 dp before the low. The arrows are drawn, 16 dp, because the font has none | -4 dp, so the space looks the same above and below the number |
 | 7 | "Actual 20°C" | 16 over 24 sp | 4 dp |
 | 8 | Sun or moon path | See below | 24 dp |
 | 9 | Times at both ends, UV or moon pill in the middle | See below | 0, and 4 dp above the pill |

@@ -10,6 +10,11 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-019 (2026-12-30): The top of Forecast and its text
+Owner: "first off AM and PM weren't part of the design, remove that sample data thing because it's messing up our layout and we are treating it as part of the design which is not, for example the time and visiting text would go where sample data is right now."
+Owner: "I also see some issues with text, including sunny being very bold and the high and low being smaller, looks kinda weird right now"
+The sun and moon path shows times without AM or PM. "Sample data" is gone, and the time and Visiting take the first line. He didn't pick a size for the condition, high and low. The new one waits for his check.
+
 ## D-018 (2026-12-30): Start building Slice 02
 Owner: "Also start building, my phone should be connected by wireless adb'"
 He was asked whether to start building [Slice 02](SLICE_02.md) with just the jacket and umbrella for now. Merging still waits for his word.
