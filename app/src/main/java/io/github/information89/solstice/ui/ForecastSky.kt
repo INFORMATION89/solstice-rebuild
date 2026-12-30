@@ -5,13 +5,7 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RadialGradient
 import android.graphics.Shader
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.LayoutCoordinates
-import androidx.compose.ui.layout.onPlaced
-import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
@@ -145,13 +139,9 @@ private val falloffPositions = FloatArray(falloffStops) { it / (falloffStops - 1
 
 /**
  * The fields and lights at half size, without grain or stars. The bitmap is kept
- * until the sky or the size changes, so other layers can draw the same pixels.
+ * until the sky or the size changes.
  */
 internal class SkyImage {
-    /** Where the sky is drawn. Cards line their copy up with it. */
-    var area: LayoutCoordinates? = null
-    var areaSize by mutableStateOf(IntSize.Zero)
-
     private var bitmap: Bitmap? = null
     private var image: ImageBitmap? = null
     private var drawn: Sky? = null
@@ -253,9 +243,7 @@ private val stars = Random(31).let { random ->
     }
 }
 
-internal fun Modifier.forecastSky(sky: Sky, image: SkyImage) = onSizeChanged { image.areaSize = it }
-    .onPlaced { image.area = it }
-    .drawWithCache {
+internal fun Modifier.forecastSky(sky: Sky, image: SkyImage) = drawWithCache {
     val width = size.width.toInt()
     val height = size.height.toInt()
     val fields = image.render(sky, width, height, Layout.readingMaxWidth.toPx())
@@ -275,7 +263,7 @@ internal fun Modifier.forecastSky(sky: Sky, image: SkyImage) = onSizeChanged { i
     }
 }
 
-internal fun DrawScope.drawSkyImage(image: ImageBitmap, size: IntSize) =
+private fun DrawScope.drawSkyImage(image: ImageBitmap, size: IntSize) =
     drawImage(image, dstSize = size, filterQuality = FilterQuality.Low)
 
 private fun DrawScope.drawStars(sky: Sky) {
