@@ -1,6 +1,6 @@
 # Slice 02: Forecast says each thing once
 
-Status: proposed, 2026-12-30. **Not approved. Don't build it until Marco says so.**
+Status: approved by Marco, 2026-12-30: "Also start building". The code is on `claude/forecast-advice`. Marco hasn't checked it on his phone yet.
 
 ## Outcome
 

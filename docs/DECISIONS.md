@@ -10,6 +10,10 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-018 (2026-12-30): Start building Slice 02
+Owner: "Also start building, my phone should be connected by wireless adb'"
+He was asked whether to start building [Slice 02](SLICE_02.md) with just the jacket and umbrella for now. Merging still waits for his word.
+
 ## D-017 (2026-12-30): More kinds of advice come later
 Owner: "For the advice card, we should contemplate more variables, those will be added later"
 Forecast's advice card starts with the jacket and the umbrella in the proposed [Slice 02](SLICE_02.md). The card has to be ready for more kinds. Which ones come next, and in what order, isn't decided. This doesn't approve the slice.
