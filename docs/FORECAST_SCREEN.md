@@ -88,7 +88,7 @@ The helpful text, on a [glass card](GLASS_AND_CARDS.md). Marco chose a card over
 | Advice | 20 over 28 sp, weight 500 |
 | Reason | 14 over 20 sp, at 75% |
 
-It comes after an official warning and a full rain card, and before Hourly (proposed). [Recommendations](RECOMMENDATIONS.md) owns which advice shows. The sentences in the pictures are placeholders.
+It comes after an official warning and a full rain card, and before Hourly (proposed). [Recommendations](RECOMMENDATIONS.md) owns which advice shows. The sentences in the pictures are placeholders. A cool evening says "Take a jacket if you go out", the same as Outlook (Marco, 2026-12-30), not "Take a light layer".
 
 ## Cards
 

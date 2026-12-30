@@ -60,7 +60,6 @@ Rewritten and **approved by Marco, 2026-12-28**. On 2026-12-30 he approved the r
 
 | Where | English | Español (México) | |
 | --- | --- | --- | --- |
-| Forecast, cooler evening | Take a light jacket if you'll be out this evening. It will get cooler. | Lleva una chamarra ligera si vas a estar fuera en la noche. Hará más frío. | In the app |
 | Forecast, showers | Take an umbrella. It will rain on and off in the next few hours. | Lleva paraguas. Lloverá a ratos en las próximas horas. | In the app |
 | Forecast, warmer | It will get warmer through the morning. | Subirá la temperatura durante la mañana. | In the app |
 | Hourly title | It will drop to {temp} in the next {hours} hours | Bajará a {temp} en las próximas {hours} horas | In the app |
@@ -69,7 +68,7 @@ Rewritten and **approved by Marco, 2026-12-28**. On 2026-12-30 he approved the r
 | One value missing | No data | Sin datos | In the app |
 | Places didn't load | Couldn't load your places. Button: Try again | No se pudieron cargar tus lugares. Botón: Intentar de nuevo | In the app |
 | Outlook, rain advice | Take an umbrella. Heavy rain from 2 to 7 PM, so go out before 2. 80% chance. | Lleva paraguas. Lloverá fuerte de 2 a 7 PM, así que sal antes de las 2. 80% de probabilidad. | |
-| Outlook, cool evening with no event (Marco, 2026-12-29) | Take a jacket if you go out. It feels like 11° by 10 PM. | Lleva chamarra si vas a salir. Se sentirá como 11° a las 10 PM. | |
+| Forecast and Outlook, cool evening with no event (Marco, 2026-12-30). The test build still says "light jacket" | Take a jacket if you go out. It feels like 11° by 10 PM. | Lleva chamarra si vas a salir. Se sentirá como 11° a las 10 PM. | |
 | Outlook, above the week (Marco, 2026-12-29) | Dry again from Tuesday. Friday may be stormy, but that could still change. | Dejará de llover el martes. Puede haber tormenta el viernes, pero el pronóstico todavía puede cambiar. | |
 | Outlook, quiet week (Marco, 2026-12-30) | It will stay dry all week. | No lloverá en toda la semana. | |
 | Outlook, week with a little rain and no advice | There will be a little rain on Thursday | Lloverá un poco el jueves | |

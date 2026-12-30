@@ -10,6 +10,10 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-016 (2026-12-30): One jacket sentence
+Owner: "Use it everywhere"
+He was asked whether Forecast should say "Take a jacket if you go out" too. It replaces "Take a light layer for tonight" in the Forecast picture and "Take a light jacket if you'll be out this evening" in the test build. The Spanish is the one he already approved for Outlook.
+
 ## D-015 (2026-12-30): Rain that's a few hours away on Forecast
 Owner: "The umbrella card (Recommended)"
 He was asked which card should say when the rain starts, because two said "around 6 PM". The umbrella advice says it, and a tap on it opens the rain details. The one-line rain card only shows when there's no umbrella advice. The hours keep a title about temperature, with rain icons. He turned down moving the rain into that title, and keeping both.
