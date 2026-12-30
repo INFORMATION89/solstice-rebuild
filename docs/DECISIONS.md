@@ -10,6 +10,11 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-007 (2026-12-30): New words for the quiet week line
+Owner: "not loving the nothing to prepare for line in english either"
+Owner, picking from three options: "It will stay dry all week."
+This replaces the line in D-006. The option he picked showed the Spanish "No va a llover en toda la semana." He turned down "You won't need an umbrella this week" and "No rain this week. Leave the umbrella at home".
+
 ## D-006 (2026-12-30): The quiet week line in Outlook
 Owner: "Shorten it"
 He was asked whether to shorten the line to "Nothing to prepare for. Dry all week", to match the line above the week on the main screen.

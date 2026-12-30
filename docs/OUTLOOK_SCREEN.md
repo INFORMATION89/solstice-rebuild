@@ -1,6 +1,6 @@
 # Outlook screen
 
-Status: fourth version, 2026-12-28. **Marco passed the light and dark design on 2026-12-29.** The quiet week and calendar pictures still wait for his check. He picked the layout ("A: line, then the week") and the card colors ("A, soft areas") on Dec 27, and asked for fixes on Dec 28. On Dec 29 he settled some wording and the storm icon, and the light and dark mockups were updated. On Dec 30 he shortened the quiet week line, and that mockup was updated. Lines marked proposed wait for him. Nothing here is built. [Outlook](OUTLOOK.md) owns what the page is for and [Recommendations](RECOMMENDATIONS.md) owns which advice shows. This page owns how it looks and moves.
+Status: fourth version, 2026-12-28. **Marco passed the light and dark design on 2026-12-29.** The quiet week and calendar pictures still wait for his check. He picked the layout ("A: line, then the week") and the card colors ("A, soft areas") on Dec 27, and asked for fixes on Dec 28. On Dec 29 he settled some wording and the storm icon, and the light and dark mockups were updated. On Dec 30 he changed the quiet week line, and that mockup was updated. Lines marked proposed wait for him. Nothing here is built. [Outlook](OUTLOOK.md) owns what the page is for and [Recommendations](RECOMMENDATIONS.md) owns which advice shows. This page owns how it looks and moves.
 
 Outlook tells you what to do about the days ahead, then shows the week. A line beside the text leads from one card to the next. The week's temperatures close it.
 
@@ -24,7 +24,7 @@ Pictures: [Outlook in light and dark mode](references/outlook.jpg), [a quiet wee
 
 ## What it says
 
-The wording on the mockups, checked on 2026-12-29 against the canvas pages Outlook light, dark, quiet week and calendar. Light and dark were updated that day, and the quiet week on 2026-12-30. The canvas and the pictures say the same. Marco (2026-12-29): "right now I like what outlook would say, at least according to the mockups". He passed the light and dark design later that day. The weather in these sentences is sample data, and only the rain advice, the evening with no event, the line above the week and "Nothing to prepare for" have approved Spanish in [Copy](COPY.md).
+The wording on the mockups, checked on 2026-12-29 against the canvas pages Outlook light, dark, quiet week and calendar. Light and dark were updated that day, and the quiet week on 2026-12-30. The canvas and the pictures say the same. Marco (2026-12-29): "right now I like what outlook would say, at least according to the mockups". He passed the light and dark design later that day. The weather in these sentences is sample data, and only the rain advice, the evening with no event, the line above the week and the quiet week line have approved Spanish in [Copy](COPY.md).
 
 | Where | What it says |
 | --- | --- |
@@ -34,7 +34,7 @@ The wording on the mockups, checked on 2026-12-29 against the canvas pages Outlo
 | Beside the line | Dry until Monday afternoon |
 | Monday | Take an umbrella. Wear boots. Heavy rain from 2 to 7 PM, so go out before 2. 80% chance |
 | Above the week (Marco, 2026-12-29) | Dry again from Tuesday. Friday may be stormy, but that could still change. |
-| Quiet week (Marco, 2026-12-30) | Nothing to prepare for. Dry all week. |
+| Quiet week (Marco, 2026-12-30) | It will stay dry all week. |
 | Calendar, Monday | Leave for class before 8. Rain from 8 to 9 AM. Class starts at 9. 80% chance |
 | Calendar, beside the line | Dry again after 9 AM |
 | Calendar, Friday | Pack a coat for London. It feels like 4° there in the afternoon. |
@@ -45,6 +45,7 @@ Where the mockups and the written pages differ (not settled):
 - [Recommendations](RECOMMENDATIONS.md) has "Leave before 8 AM to stay dry" and "Pack a warm coat for London". The mockups have the shorter titles above.
 - [Outlook](OUTLOOK.md) lists the next hours that Forecast doesn't cover first, and runs 10 days. The mockups have no next hours and show 7 days.
 - The calendar line above the week still names the warmest day, and he hasn't decided that one.
+- The quiet week line only fits a dry week. What it says when light rain needs no advice isn't decided.
 
 ## Each part's job
 
@@ -207,7 +208,7 @@ Sheets follow [Sheets](SHEETS_AND_MOON.md), with theme glass, because this page 
 
 | State | What shows |
 | --- | --- |
-| Quiet week | "Nothing to prepare for" beside a short line, then the week card |
+| Quiet week | "It will stay dry all week" beside a short line, then the week card |
 | Loading | The week card's outline, no made-up values |
 | Offline or old data | The days still ahead, and the time of the data under the title |
 | Fewer than 7 days | Only the days there are |
