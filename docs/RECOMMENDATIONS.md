@@ -44,7 +44,7 @@ The rest of the data sits in the week card at the end of the page. A day with no
 
 | When | On the page | Why and when |
 | --- | --- | --- |
-| Tonight | Card: Take a jacket to dinner | It feels like 11° by 10 PM |
+| Tonight | Card: Take a jacket to dinner, or "Take a jacket if you go out" with no event | It feels like 11° by 10 PM |
 | Until Monday | Beside the line: Dry until Monday afternoon | |
 | Monday | Card: Take an umbrella | Wear boots. Heavy rain from 2 to 7 PM, so go out before 2 |
 | The rest | Beside the line: Dry again from Tuesday, and warmest on Wednesday at 22°. Friday may be stormy, but that could still change | |
@@ -132,6 +132,7 @@ It answers two things: when you'll be out, and where. An event at 6 PM across to
 | A video call, or an event with no place | Nothing. It never guesses a place from the title |
 
 - **Off until the person turns it on.** Only then does Android ask for calendar access. Without it, advice works from the routine as before.
+- **No event, or the calendar is off:** a cool evening says "Take a jacket if you go out" (Marco, 2026-12-29). It never names a plan that isn't in the calendar.
 - It reads only times, all-day status, time zone, place, and the title when a card shows it. Never guests, notes or attachments.
 - Only the place leaves the phone, to find it on the map and get its weather. Titles stay on the phone. [Finding the address](#finding-the-address) says how.
 - A title can show on an Outlook card. A notification on a locked screen says "your 8 PM event" instead (proposed).

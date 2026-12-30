@@ -29,7 +29,8 @@ The wording on the Dec 28 mockups, checked on 2026-12-29 against the canvas page
 | Where | What it says |
 | --- | --- |
 | Title | Outlook |
-| Tonight | Take a jacket to dinner. It feels like 11° by 10 PM. |
+| Tonight, with a dinner in the calendar | Take a jacket to dinner. It feels like 11° by 10 PM. |
+| Tonight, with no event (Marco, 2026-12-29, not on the mockups yet) | Take a jacket if you go out. It feels like 11° by 10 PM. |
 | Beside the line | Dry until Monday afternoon |
 | Monday | Take an umbrella. Wear boots. Heavy rain from 2 to 7 PM, so go out before 2. 80% chance |
 | Above the week | Dry again from Tuesday, and warmest on Wednesday at 22°. Friday may be stormy, but that could still change. |
@@ -41,6 +42,7 @@ The wording on the Dec 28 mockups, checked on 2026-12-29 against the canvas page
 
 Where the mockups and the written pages differ (not settled):
 
+- The light and dark mockups say "to dinner" without showing that it comes from the calendar.
 - [Recommendations](RECOMMENDATIONS.md) has "Leave before 8 AM to stay dry" and "Pack a warm coat for London". The mockups have the shorter titles above.
 - [Outlook](OUTLOOK.md) lists the next hours that Forecast doesn't cover first, and runs 10 days. The mockups have no next hours and show 7 days.
 - "Warmest on Wednesday at 22°" means the days still to come. Today shows 24° right below it.

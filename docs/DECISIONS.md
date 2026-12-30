@@ -10,6 +10,11 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-002 (2026-12-29): Outlook on a cool evening with no event
+Owner: "when you have calendar access enabled with solstice it should be able to tell you"
+Owner, asked whether to record "Take a jacket if you go out" for a cool evening with no event: "Write it down"
+Outlook names a plan, like dinner, only when it's in the calendar. Otherwise the card says "Take a jacket if you go out", with the temperature under it.
+
 ## D-001 (2026-12-29): Outlook's wording
 Owner: "right now I like what outlook would say, at least according to the mockups"
 He likes the wording on the Outlook mockups, listed in [Outlook screen](OUTLOOK_SCREEN.md#what-it-says). It is not a pass for the Outlook design, which stays pending.
