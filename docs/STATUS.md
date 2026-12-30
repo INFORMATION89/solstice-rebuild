@@ -8,7 +8,7 @@ One line each, most important first. Ask the top one, and delete it once it's an
 
 1. Start building [Outlook's](OUTLOOK_SCREEN.md#build) week card and its tab?
 2. Is "Pronóstico" right for the Forecast tab in Spanish?
-3. Does the Haze `thin` material on Forecast's cards look right on the phone?
+3. Does the thinner Haze glass (`ultraThin`) on Forecast's cards and the toolbar look right on the phone?
 4. Should the jacket advice show at any time of day, not only in the evening? A 10° morning in Paris shows none.
 5. The search menu's own batch: its design, and Haze on it.
 6. Try the pull to refresh build on a real phone, once steps 1 and 2 in [CONTINUE](CONTINUE.md#next) are done.

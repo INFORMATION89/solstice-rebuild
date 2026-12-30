@@ -10,6 +10,10 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-024 (2026-12-30): Thinner glass, and icons that fade as they fill
+Owner: "before I think the haze material might be set too thick because I don't see the transparency. Also, could the filling in transition have a fade in because right now it pops in"
+The cards, and the toolbar over a sky, go from Haze's `thin` to `ultraThin`, its thinnest. The agent read "filling in" as the toolbar icons going from outlined to filled. He still has to check both on the phone.
+
 ## D-023 (2026-12-30): How the first toolbar feels
 Owner: "yes!"
 He was asked to swipe slowly between Forecast and Places on his phone and say whether the bar feels right. This doesn't approve merging. The Spanish name of the Forecast tab wasn't part of the question.

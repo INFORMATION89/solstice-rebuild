@@ -17,15 +17,15 @@ Picture: [cards on five skies](references/glass-cards.jpg). Card text in it is s
 
 | Value | Set to | Where it comes from |
 | --- | --- | --- |
-| Material | Haze's `HazeMaterials.thin`: a 24 dp blur of the sky and a fine grain of its own | Marco, 2026-12-30: "I do want that material in the forecast cards". `thin` waits for his check |
-| Tint | The sky's own Base color, 60% on light skies and 65% on dark ones | Haze's values for `thin`. All card text passes 4.5:1 on all 17 skies |
+| Material | Haze's `HazeMaterials.ultraThin`: a 24 dp blur of the sky and a fine grain of its own | Marco, 2026-12-30: `thin` "might be set too thick because I don't see the transparency". `ultraThin` waits for his check |
+| Tint | The sky's own Base color, 35% on light skies and 55% on dark ones | Haze's values for `ultraThin`. All card text passes 4.5:1 on all 17 skies |
 | Without blur (Android 10 and 11) | Base at 75% | The same as the [toolbar](TOOLBAR.md#what-passes-underneath) |
 | Outline | 1 dp, inside the edge, white | Width is Material's outlined card |
 | Outline strength | 50% on skies with dark text, 25% on skies with light text | By eye, in quarter steps. Tune on the phone |
 | Corners | 28 dp | Material's extra large shape |
 | Shadow | None | The outline does the job |
 | Text and icons | The sky's text color | [Background](BACKGROUND.md#skies) |
-| Secondary text | The same color at 75% | The lowest contrast is 5.4:1, on rain |
+| Secondary text | The same color at 75% | The lowest contrast is 5.0:1, on rain |
 
 This replaces options A to D in [Look and feel](LOOK_AND_FEEL.md#card-material-options-open-2026-11-24) and the 40% glass for cards.
 

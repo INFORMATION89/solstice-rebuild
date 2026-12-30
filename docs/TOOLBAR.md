@@ -28,7 +28,7 @@ Picture: [the toolbar on each page](references/toolbar.jpg). Its weather is samp
 
 - Each row is data: tabs plus one button. The toolbar has no special cases in code.
 - The original had Pin in a place's window. A preview has Cancel and Add since Dec 17, so Pin goes away (proposed).
-- **Icons:** calendar for Outlook, the current condition for Forecast, map for Places. Forecast's icon changes with the weather and with day and night. Outlined normally, filled when selected.
+- **Icons:** calendar for Outlook, the current condition for Forecast, map for Places. Forecast's icon changes with the weather and with day and night. Outlined normally, filled when selected. The filled icon fades in with the swipe, it never pops in (Marco, 2026-12-30).
 - **Names:** Forecast always shows its name while selected. On Outlook and Places the page's big title is the name, so the tab is icon only until that title scrolls away. Then the name unfolds with the scroll.
 
 **Search is only on Places (Dec 27).** It grows out of the pill as you swipe there and goes back in as you leave. From Forecast, that's a swipe or a tap on Places first.
@@ -57,7 +57,7 @@ Picture: [the toolbar on each page](references/toolbar.jpg). Its weather is samp
 
 | | Forecast | Outlook and Places |
 | --- | --- | --- |
-| Glass tint | The sky's Base, 50% | Theme `surfaceContainerHigh`, 75% |
+| Glass tint | The sky's Base, 35% on light skies and 55% on dark ones, as on [cards](GLASS_AND_CARDS.md#the-glass) (2026-12-30) | Theme `surfaceContainerHigh`, 75% |
 | Outline, 1 dp | White, 50% on dark-text skies and 25% on light-text skies | Theme `outlineVariant` |
 | Selected tab | The sky's Side color | Theme `secondaryContainer` |
 | Icons and names | The sky's text color | Theme `onSurface`, `onSecondaryContainer` when selected |
@@ -67,7 +67,7 @@ Picture: [the toolbar on each page](references/toolbar.jpg). Its weather is samp
 - Between pages the colors follow the swipe.
 - Outlook and Places have a white or black page, and the toolbar keeps its tint because it's glass ([Marco, 2026-12-28](DESIGN.md#shared-by-every-page)).
 - **Why 75% on Outlook and Places.** LOOK_AND_FEEL.md says 40%. If a weather-colored card passes under it, icons drop to 1.8:1 in dark mode and 2.8:1 in light. At 75% the worst case is 4.8:1. Proposed.
-- Checked on all 17 skies: a selected name on Side is at least 5.6:1. Icons on the blurred glass are at least 6.4:1.
+- Checked on all 17 skies: a selected name on Side is at least 5.6:1. Icons on the blurred glass were at least 6.4:1 at the earlier 50% tint. Measure again at 35%.
 - Side is close to Base on some skies, such as Clear day and Cloudy night. The filled icon and the name also mark the selected tab, so color is never the only sign.
 
 ## What passes underneath
