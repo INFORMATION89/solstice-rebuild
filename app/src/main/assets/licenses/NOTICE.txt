@@ -9,6 +9,8 @@ tint removed for Compose. Source at google/material-design-icons
 10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7, symbols/android, wght500 24px.
 See Apache-2.0.txt.
 
+Haze, Chris Banes and contributors, Apache-2.0. See Apache-2.0.txt.
+
 Google Sans Flex from google/fonts ff5f6bca9517e1875f133deba6cc680c1212a936,
 ofl/googlesansflex, unmodified variable font. See OFL.txt.
 Atmosphere colors derived from mattdesl/dictionary-of-colour-combinations

@@ -67,8 +67,8 @@ object Layout {
     val ageGap = group
     val cardInset = 16.dp
     val cardOutline = 1.dp
-    // Glass cards (docs/GLASS_AND_CARDS.md): the sky's Base over the sky, and a white outline.
-    const val cardTintAlpha = .50f
+    // Glass cards (docs/GLASS_AND_CARDS.md).
+    const val glassWithoutBlurAlpha = .75f
     const val outlineOnDarkText = .50f
     const val outlineOnLightText = .25f
     const val secondaryTextAlpha = .75f

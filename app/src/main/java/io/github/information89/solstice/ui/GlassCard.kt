@@ -10,20 +10,17 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.graphics.drawscope.ContentDrawScope
-import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.luminance
-import androidx.compose.ui.layout.LayoutCoordinates
-import androidx.compose.ui.node.DrawModifierNode
-import androidx.compose.ui.node.GlobalPositionAwareModifierNode
-import androidx.compose.ui.node.ModifierNodeElement
-import androidx.compose.ui.node.invalidateDraw
+import dev.chrisbanes.haze.HazeInput
+import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.blur.HazeColorEffect
+import dev.chrisbanes.haze.blur.hazeBlur
+import dev.chrisbanes.haze.blur.materials.HazeMaterials
 
 /** The sky behind the screen, for the cards on it. */
-internal data class SkyBackdrop(val sky: Sky, val image: SkyImage)
+internal data class SkyBackdrop(val sky: Sky, val haze: HazeState)
 
 /** Null off the sky. */
 internal val LocalSkyBackdrop = staticCompositionLocalOf<SkyBackdrop?> { null }
@@ -46,7 +43,10 @@ internal fun GlassCard(modifier: Modifier = Modifier, content: @Composable Colum
     }
 }
 
-/** The card's glass: the sky behind, its tint and a white outline, cut to [shape]. Plain off the sky. */
+/**
+ * The card's glass, cut to [shape]: Haze's thin material in the sky's base color, and a white outline.
+ * Plain off the sky.
+ */
 @Composable
 internal fun Modifier.glass(backdrop: SkyBackdrop?, shape: Shape): Modifier {
     val colors = MaterialTheme.colorScheme
@@ -55,44 +55,13 @@ internal fun Modifier.glass(backdrop: SkyBackdrop?, shape: Shape): Modifier {
         backdrop.sky.foreground.luminance() > .5f -> Color.White.copy(alpha = Layout.outlineOnLightText)
         else -> Color.White.copy(alpha = Layout.outlineOnDarkText)
     }
-    val fill = if (backdrop != null) Modifier.then(SkyGlassElement(backdrop))
-        else Modifier.background(colors.surfaceContainer)
+    val fill = if (backdrop != null) {
+        val base = backdrop.sky.base
+        // Android 10 and 11 don't blur, so they get a stronger tint.
+        val material = HazeMaterials.thin(containerColor = base).then {
+            fallbackColorEffect(HazeColorEffect.tint(base.copy(alpha = Layout.glassWithoutBlurAlpha)))
+        }
+        Modifier.hazeBlur(HazeInput.Sources(backdrop.haze), material)
+    } else Modifier.background(colors.surfaceContainer)
     return clip(shape).then(fill).border(Layout.cardOutline, outline, shape)
-}
-
-private data class SkyGlassElement(val backdrop: SkyBackdrop) : ModifierNodeElement<SkyGlassNode>() {
-    override fun create() = SkyGlassNode(backdrop)
-    override fun update(node: SkyGlassNode) {
-        node.backdrop = backdrop
-        node.invalidateDraw()
-    }
-}
-
-/**
- * Draws the part of the sky that is behind the card, then the tint. A scroll moves
- * the card, which only redraws it. Positioning runs before drawing in a frame.
- */
-private class SkyGlassNode(var backdrop: SkyBackdrop) :
-    Modifier.Node(), DrawModifierNode, GlobalPositionAwareModifierNode {
-    private var offset = Offset.Zero
-
-    override fun onGloballyPositioned(coordinates: LayoutCoordinates) {
-        val area = backdrop.image.area?.takeIf { it.isAttached } ?: return
-        val next = area.localPositionOf(coordinates, Offset.Zero)
-        if (next != offset) {
-            offset = next
-            invalidateDraw()
-        }
-    }
-
-    override fun ContentDrawScope.draw() {
-        val (sky, image) = backdrop
-        val size = image.areaSize
-        // The same call as the background's, so the sky renders once.
-        image.render(sky, size.width, size.height, Layout.readingMaxWidth.toPx())?.let {
-            translate(-offset.x, -offset.y) { drawSkyImage(it, size) }
-        }
-        drawRect(sky.base, alpha = Layout.cardTintAlpha)
-        drawContent()
-    }
 }

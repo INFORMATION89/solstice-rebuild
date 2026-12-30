@@ -29,6 +29,8 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.style.TextAlign
+import dev.chrisbanes.haze.hazeSource
+import dev.chrisbanes.haze.rememberHazeState
 import java.time.LocalTime
 import java.time.ZoneId
 import io.github.information89.solstice.R
@@ -45,8 +47,9 @@ fun ForecastScreen(
     val sky = remember(forecast) { forecast?.let(::resolveSky) }
     val skyImage = remember { SkyImage() }
     val colors = MaterialTheme.colorScheme
+    val haze = rememberHazeState()
     val background = if (sky != null) {
-        Modifier.forecastSky(sky, skyImage)
+        Modifier.hazeSource(haze).forecastSky(sky, skyImage)
     } else Modifier.background(colors.surface)
     val view = LocalView.current
     val activity = LocalActivity.current
@@ -58,12 +61,14 @@ fun ForecastScreen(
         }
     }
     Surface(contentColor = sky?.foreground ?: colors.onSurface) {
+        // The sky is its own layer, so the cards can blur it without blurring themselves.
+        Spacer(background.fillMaxSize())
         Column(
-            background.fillMaxSize().safeDrawingPadding(),
+            Modifier.fillMaxSize().safeDrawingPadding(),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             key(place.id) {
-                CompositionLocalProvider(LocalSkyBackdrop provides sky?.let { SkyBackdrop(it, skyImage) }) {
+                CompositionLocalProvider(LocalSkyBackdrop provides sky?.let { SkyBackdrop(it, haze) }) {
                     ForecastBody(place, forecast, visiting, deviceZone, Modifier.weight(1f))
                 }
             }
