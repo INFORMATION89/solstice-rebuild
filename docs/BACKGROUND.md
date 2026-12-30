@@ -146,7 +146,9 @@ If the app opens on either side of a step, it starts on the right sky with no bl
 | Light pulses on new data | Once | Decided, see Pull to refresh |
 | Sky scrolls slower than content | Open until tested on the phone | Decided, amount open |
 
-Reduce Motion and battery saver show the same sky, still. The light then updates its position once a minute at most, and weather changes use a short fade.
+**A switch in Settings turns the movement off (Marco, 2026-12-29).** One switch, on by default, in place of the original's four levels. The [web's accessibility rules](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide) ask for a way to stop anything that starts by itself and moves for more than five seconds. They're written for the web, and the need is the same here.
+
+The switch, Reduce Motion and battery saver show the same sky, still. The light then updates its position once a minute at most, and weather changes use a short fade.
 
 ## Text, cards and system bars
 
@@ -175,7 +177,7 @@ Each step is its own PR with a phone screenshot next to the approved picture.
 - Contrast passes on screenshots of each sky and at both ends of each blend.
 - The same sky shows with the phone in light and in dark theme.
 - Scrolling with the sky and a glass card stays within the frame budget on the Pixel 7 release build. Record the numbers.
-- Reduce Motion, battery saver, API 29 and a tablet width are checked.
+- The Settings switch, Reduce Motion, battery saver, API 29 and a tablet width are checked.
 
 ## Sources
 

@@ -20,7 +20,7 @@ Picture: [the first screens and Settings](references/settings-and-first-screens.
 | Part | Value | Where it comes from |
 | --- | --- | --- |
 | Way in | A `settings` button at the end of the Places title | The original app, Nov 22. Proposed for the rebuild |
-| Page | Theme `surface`, light or dark with the phone | [Glass and cards](GLASS_AND_CARDS.md), plain pages |
+| Page | White, or black in dark mode | [Marco, 2026-12-28](DESIGN.md#shared-by-every-page) |
 | Title | "Settings", `headlineLarge`, 72 dp row. It shrinks into the bar on scroll | Same as [Places](PLACES_AND_SEARCH.md). Shrinking decided Nov 22 |
 | Close | ✕ at the end, 48 dp | [Look and feel](LOOK_AND_FEEL.md), Nov 22 |
 | Search | 56 dp tall, fully round, under the title | Material search bar. Place decided Nov 24 |
@@ -31,7 +31,7 @@ Picture: [the first screens and Settings](references/settings-and-first-screens.
 | Line under it | `bodyMedium`, `onSurfaceVariant` | Material |
 
 - **Three groups (proposed):** what the app shows and tells you, how it looks and reads, and what's behind it. The order is the one in [Settings and onboarding](SETTINGS_AND_ONBOARDING.md#settings).
-- **The line under a name says what's set now**, like "Home follows this phone", so you can check a setting without opening it.
+- **The line under a name says what's set now**, like "Home follows this phone", so you can check a setting without opening it. That example is out of date: since Dec 28 [Home is a remembered place](PLACES.md#home-2026-11-22-changed-2026-12-28), and its new words are open.
 - No lines between rows. The space does it.
 
 | Section | Icon |
@@ -82,7 +82,7 @@ Decided Dec 27: each group has its own color, all from the phone's theme. Marco 
 - Tapping the field opens the keyboard and the groups give way to results as you type.
 - A result is the same row, with its section under the name.
 - Opening one scrolls to the row and fills it with `secondaryContainer`, which then fades (decided Nov 24).
-- Nothing found: "No settings match", and the word stays in the field.
+- Nothing found: 'No settings match "{text}"', and the word stays in the field.
 
 ## First screen
 
@@ -94,7 +94,7 @@ Decided Dec 27: each group has its own color, all from the phone's theme. Marco 
 | Buttons | Full width, 56 dp tall, fully round, 8 dp apart, at the bottom | Material medium button, near the thumb |
 | Main button | "Use my location", in the sky's Side color | Same as the selected tab in the [toolbar](TOOLBAR.md) |
 | Second button | "Choose a place", glass at 50% with the outline | [Glass and cards](GLASS_AND_CARDS.md) |
-| Small line | "Approximate location is enough.", `bodyMedium` | Proposed |
+| Small line | "Your approximate location is enough.", `bodyMedium` | Proposed |
 
 - **Use my location** opens Android's own prompt. On yes, the name shrinks into the place's name, the buttons sink, and Forecast is there, already loading.
 - **Choose a place** opens the [search sheet](PLACES_AND_SEARCH.md). The preview's button says "Use this place" (proposed), and that place becomes Home.
@@ -106,8 +106,8 @@ Decided Dec 27: each group has its own color, all from the phone's theme. Marco 
 
 Decided: it's the second step, after the forecast has loaded. It's a [glass sheet](SHEETS_AND_MOON.md) as tall as its text.
 
-- Title in `headlineSmall`, one `bodyLarge` line, then two buttons of the same size side by side.
-- **Turn on** asks for Android's permission, and the message "We'll tell you 15 minutes before it rains." confirms it.
+- Title in `headlineSmall` at weight 500, one `bodyLarge` line, then two buttons of the same size side by side.
+- **Turn on** asks for Android's permission, and the message "You'll get a notification 15 minutes before it rains." confirms it.
 - **Not now**, ✕ and swiping down all do the same. It never comes back by itself. The switch stays in the rain sheet and in Settings.
 - At large text the buttons stack, "Turn on" first.
 - It waits until the person has stopped scrolling, and it doesn't show while a warning is active (proposed).

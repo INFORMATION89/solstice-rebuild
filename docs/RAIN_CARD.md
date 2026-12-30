@@ -11,11 +11,12 @@ Pictures: [the three sizes](references/rain-card.jpg), drawn with minute data, [
 | Size | When | What shows | Where |
 | --- | --- | --- | --- |
 | Hidden | No rain in the next 6 hours | Nothing, and no gap | |
-| One line | Rain starts in 1 to 6 hours | Icon and one sentence: "Rain will start around 6 PM" | Below Hourly (proposed) |
+| One line | Rain starts in 1 to 6 hours, and no umbrella advice is showing (Marco, 2026-12-30) | Icon and one sentence: "Rain will start around 6 PM" | Below Hourly (proposed) |
 | Full | It's raining, steady rain included, or rain starts within the hour | Sentence, chance and amount, graph | First card, under the sun path. Only an official warning goes above it |
 
 - "Rain" means the [rain rule](FORECAST.md#the-rain-rule-2026-11-22) says it's likely. Snow counts. The words follow [Text in the app](COPY.md): rain, snow or precipitation.
 - When rain stops, the card goes back to one line if more is coming in 1 to 6 hours, and otherwise hides.
+- **The umbrella advice takes the line's place** (Marco, 2026-12-30). It says when the rain starts, and a tap on it opens the rain sheet. The [second picture](references/rain-card.jpg) still shows both.
 - A tap on either size opens the rain sheet. From one line, that's how to see the graph.
 - **Missing rain data is not a dry day.** A hidden card means no rain, so with no data show one line that says so (proposed).
 
@@ -78,7 +79,7 @@ Both sizes are [glass cards](GLASS_AND_CARDS.md), with the same tint, corners an
 | Color on skies with light text | `#A7D4E4` (Pale King's Blue) | Wada 49, passes 3:1 on all dark skies |
 
 - The scale never changes, so light rain always looks light.
-- **Level names (proposed):** Light, Medium and Heavy on the left in `labelSmall` at 75%, with a line at the top of each at 16%. They come from Marco's Google reference and sit on the same three thirds. The graph shrinks to make room. No numbers on the lines.
+- **Level names (proposed):** Light, Medium and Heavy on the left in `labelMedium` at 75%, with a line at the top of each at 16%. They come from Marco's Google reference and sit on the same three thirds. The graph shrinks to make room. No numbers on the lines.
 - The original had an amount or chance switch on the card. The whole card is a button now, so the switch goes in the sheet (proposed).
 
 ## Changes on screen

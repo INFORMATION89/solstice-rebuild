@@ -45,7 +45,6 @@ Official warnings come through Meridian. For 1.0: all of Mexico from SMN (rain a
 
 - Android Live Update eligibility on the exact target SDK, the fallback on older versions and notification channels.
 - Battery cost of armed rain checks, measured on a device.
-- Final wording. The draft table is in [Copy](COPY.md#alert-wording-draft).
 - Calendar-based reminders are not alerts. See [Outlook](OUTLOOK.md#calendar-weather).
 
 Solstice must never present itself as a dependable emergency alert service without verified coverage. If warning delivery is limited for a place, say so.

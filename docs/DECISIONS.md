@@ -9,3 +9,159 @@ Decisions up to 2026-12-29 are in the [plan](PLAN.md), one area per page, with t
 Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
+
+## D-034 (2026-12-30): White cards for now, tinting stays open
+Owner: "For now fine, leave open for future tinting of the cards, like in weather timeline"
+Outlook's week card stays white. Tinting the cards can come back later. The [card colors](OUTLOOK_SCREEN.md#card-colors) for advice cards, passed on 2026-12-29, are a start.
+
+## D-033 (2026-12-30): Outlook's words, and white cards without the sky
+Owner: "Words sound right, but you see what's going on with the cards on outlook? They have the background from the forecast page, I want the white material we decided on"
+This approves the summary's sentences in both languages, and "Próximos días", "Pronóstico" and "Hoy". The week card loses its piece of sky. It's white on the white page and black on the black one, with a thin outline.
+
+## D-032 (2026-12-30): Outlook says the week in words, and its card looks like the others
+Owner: "Week card doesn't repeat icons and shows a line, next six hours forecast does repeat icons"
+Owner: "All cards in the app use the same look, so it's missing haze material like the other ones"
+Owner: "I think the outlook heading needs to be bolder as well like in the original solstice"
+Owner: "a paragraph in pain text summary of what is going on in the week. Having data is useful but paraprahg telling you so is more to me."
+Owner: "I think the week card could be way shorter, too tall right now"
+Forecast's hours get one icon for each stretch, like the week. The agent put a piece of the place's sky behind the week card, because on a plain page the glass had nothing to show. He turned the piece of sky down and approved the words in D-033.
+
+## D-031 (2026-12-30): Build Outlook's week card
+Owner: "Start building"
+He was asked about Outlook's week card and its tab: seven days, a swipe for days 8 to 10, with made-up weather. The scope is in [Slice 03](SLICE_03.md).
+
+## D-030 (2026-12-30): The sun path's height changes with the season
+Owner: "Change with the season"
+The top of the space is the sun straight overhead, so winter days are lower. The other choice was a curve that always fills the space.
+
+## D-029 (2026-12-30): The sun path uses real values
+Owner: "I think maybe refine the curve using real values and design guidelines, not copied directly from the reference"
+The curve now follows the sun's real height at the place. This replaces the bell that flattens into the horizon. He picked the height in D-030.
+
+## D-028 (2026-12-30): Forecast's clearer levels stay
+Owner: "Yes"
+He was asked if he wants to keep all three changes from D-027: smaller labels, a stronger condition line, and the advice icon in a colored circle.
+
+## D-027 (2026-12-30): Trying clearer levels on Forecast
+Owner: "Try all three"
+The three are smaller labels (region, "Feels like", "Actual"), a stronger condition line, and the advice icon in a circle in the sky's accent color. It was a trial. They stay, see D-028.
+
+## D-026 (2026-12-30): Bright white glass
+Owner: "Bright white glass"
+He chose it from four options pictured on his phone. On light skies the cards and the toolbar get 30% white over the blurred sky, in place of the sky's gray-blue Base. Dark skies get 30% Base. Small text on cards goes from 75% to 85% so it stays readable.
+
+## D-025 (2026-12-30): A smaller advice title
+Owner: "Take a jacket if you go out text feels a bit too big, right now, at least to me the text feels a bit too flat, I don't see a lot of hierchy."
+The advice title goes from 20 sp to 16 sp, the size of the other card titles. The rest of the hierarchy waits for his answer to the critique. He also said "I think the haze material is too thick, could you give me options?", and that choice is open.
+
+## D-024 (2026-12-30): Thinner glass, and icons that fade as they fill
+Owner: "before I think the haze material might be set too thick because I don't see the transparency. Also, could the filling in transition have a fade in because right now it pops in"
+The cards, and the toolbar over a sky, go from Haze's `thin` to `ultraThin`, its thinnest. The agent read "filling in" as the toolbar icons going from outlined to filled. He still has to check both on the phone.
+
+## D-023 (2026-12-30): How the first toolbar feels
+Owner: "yes!"
+He was asked to swipe slowly between Forecast and Places on his phone and say whether the bar feels right. This doesn't approve merging. The Spanish name of the Forecast tab wasn't part of the question.
+
+## D-022 (2026-12-30): The toolbar now, the search menu later
+Owner: "Before, the search menu is missing the haze material as well, not sure if you rather do that later with a focused search menu batch. We can work on the toolbar"
+The first toolbar has Forecast and Places, with taps and swipes. The search menu gets Haze in its own batch, because its design is still pending.
+
+## D-021 (2026-12-30): The toolbar design, and Haze on Forecast's cards
+Owner: "Pass toolbar and I do want that material in the forecast cards"
+He passed the [toolbar](TOOLBAR.md) after seeing its picture. Lines marked proposed or open still wait. This doesn't start building it.
+Forecast's cards use a [Haze](https://github.com/chrisbanes/haze) material instead of the app's own glass. He was told the cards didn't need it, and he wants it. He didn't pick which of Haze's materials. `thin` was the agent's choice and waits for his check.
+
+## D-020 (2026-12-30): Forecast's new text sizes
+Owner: "Looks right"
+He was asked whether the condition and the high and low look right at one size, 20 over 28 sp. This doesn't approve merging.
+
+## D-019 (2026-12-30): The top of Forecast and its text
+Owner: "first off AM and PM weren't part of the design, remove that sample data thing because it's messing up our layout and we are treating it as part of the design which is not, for example the time and visiting text would go where sample data is right now."
+Owner: "I also see some issues with text, including sunny being very bold and the high and low being smaller, looks kinda weird right now"
+The sun and moon path shows times without AM or PM. "Sample data" is gone, and the time and Visiting take the first line. He didn't pick a size for the condition, high and low. He passed the new one in D-020.
+
+## D-018 (2026-12-30): Start building Slice 02
+Owner: "Also start building, my phone should be connected by wireless adb'"
+He was asked whether to start building [Slice 02](SLICE_02.md) with just the jacket and umbrella for now. Merging still waits for his word.
+
+## D-017 (2026-12-30): More kinds of advice come later
+Owner: "For the advice card, we should contemplate more variables, those will be added later"
+Forecast's advice card starts with the jacket and the umbrella in the proposed [Slice 02](SLICE_02.md). The card has to be ready for more kinds. Which ones come next, and in what order, isn't decided. This doesn't approve the slice.
+
+## D-016 (2026-12-30): One jacket sentence
+Owner: "Use it everywhere"
+He was asked whether Forecast should say "Take a jacket if you go out" too. It replaces "Take a light layer for tonight" in the Forecast picture and "Take a light jacket if you'll be out this evening" in the test build. The Spanish is the one he already approved for Outlook.
+
+## D-015 (2026-12-30): Rain that's a few hours away on Forecast
+Owner: "The umbrella card (Recommended)"
+He was asked which card should say when the rain starts, because two said "around 6 PM". The umbrella advice says it, and a tap on it opens the rain details. The one-line rain card only shows when there's no umbrella advice. The hours keep a title about temperature, with rain icons. He turned down moving the rain into that title, and keeping both.
+
+## D-014 (2026-12-30): When Outlook names hours
+Owner: "outlook could only surface certain hours when something is happening"
+Owner, asked whether to make that the rule and remove the older line: "Make it the rule"
+Outlook names hours only when something is happening, like "Heavy rain from 2 to 7 PM". This replaces the older line that put the next hours first on Outlook.
+
+## D-013 (2026-12-30): Where the later hours are
+Owner: "A but also, forecast shows you numbers right now, outlook could only surface certain hours when something is happening, is that how it is decided in the docs?"
+"A" was "Tap the hours card". Forecast keeps its 6 hours. Tapping the card opens the next 12, and pulling it up shows 48. He turned down swiping the hours sideways and a row of hours at the top of Outlook.
+His idea for Outlook came as a question, so it was confirmed separately, in D-014.
+
+## D-012 (2026-12-30): Four small choices in Outlook
+Owner: "We could review how the next few hours are gonna be displayed, first approve the rest of the choices."
+He was shown five choices and approved four. Swipe the week card sideways for days 8 to 10. Tap a day for its details, and swipe there for the next day. Two cards with no text between them get a small gap and no line. With very large text the week becomes a list, a day on each row.
+The fifth, leaving the next hours out of Outlook, is not approved. He wants to review it together with Forecast before any coding.
+
+## D-011 (2026-12-30): The calendar design in Outlook
+Owner: "I pass it"
+He passed the calendar picture on the [Outlook screen](OUTLOOK_SCREEN.md), the last one waiting. Lines marked proposed still wait. This doesn't start any building.
+
+## D-010 (2026-12-30): The waiting texts and how the Spanish sounds
+Owner: "Save both lists"
+Owner, on the first draft: "Could be: Lloverá cercas de las 6PM?", "remove allá" and "Dejará de llover el martes"
+Owner, on "Ponte botas": "not sure about this one"
+He was shown the whole set twice, the second time rewritten in the style of his edits. The first list is the texts that were still waiting. The second is Spanish he had approved before, changed to match. Both are in [Text in the app](COPY.md).
+The Spanish now says "lloverá", not "va a llover". This replaces the rule from 2026-11-23 and the Spanish in D-002, D-003 and D-007.
+The calendar titles stay short: "Leave for class before 8" and "Pack a coat for London". The calendar picture still waits for his pass.
+
+## D-009 (2026-12-30): The calendar line above Outlook's week
+Owner: "Change it"
+He was asked whether to change "Here it stays dry from Tuesday, and warmest on Wednesday at 22°" to "It will stay dry here from Tuesday."
+It no longer names the warmest day, like the other two screens. "Here" stays because the card above it is about London. The calendar picture still waits for his pass, and the line has no approved Spanish yet.
+
+## D-008 (2026-12-30): The quiet week design in Outlook
+Owner: "I pass it"
+He passed the quiet week picture on the [Outlook screen](OUTLOOK_SCREEN.md) with the line "It will stay dry all week." The calendar picture and lines marked proposed still wait. This doesn't start any building.
+
+## D-007 (2026-12-30): New words for the quiet week line
+Owner: "not loving the nothing to prepare for line in english either"
+Owner, picking from three options: "It will stay dry all week."
+This replaces the line in D-006. The option he picked showed the Spanish "No va a llover en toda la semana." He turned down "You won't need an umbrella this week" and "No rain this week. Leave the umbrella at home".
+
+## D-006 (2026-12-30): The quiet week line in Outlook
+Owner: "Shorten it"
+He was asked whether to shorten the line to "Nothing to prepare for. Dry all week", to match the line above the week on the main screen.
+It no longer names the warmest day, because the week below shows it. The quiet week picture itself and the calendar line still wait for him.
+
+## D-005 (2026-12-29): The light and dark Outlook design
+Owner: "I pass it"
+He passed the light and dark [Outlook screen](OUTLOOK_SCREEN.md) after seeing the updated picture. The quiet week and calendar pictures weren't part of the question, and lines marked proposed still wait. This doesn't start any building.
+
+## D-004 (2026-12-29): A possible storm in Outlook's week
+Owner: "Show the storm icon"
+When the text says Friday may be stormy, Friday shows the storm icon in the week instead of rain. Its name and high stay in normal weight, because it isn't certain yet.
+
+## D-003 (2026-12-29): The line above Outlook's week
+Owner: "Write it down"
+He was asked whether to record "Dry again from Tuesday. Friday may be stormy, but that could still change" as the new line.
+The line no longer names the warmest day, because the week right below already shows it. The quiet week and calendar lines weren't part of the question.
+For the Spanish he turned down "Desde el martes ya no va a llover" ("Change the wording") and picked "Deja de llover el martes. Puede haber tormenta el viernes, pero el pronóstico todavía puede cambiar." from three options.
+
+## D-002 (2026-12-29): Outlook on a cool evening with no event
+Owner: "when you have calendar access enabled with solstice it should be able to tell you"
+Owner, asked whether to record "Take a jacket if you go out" for a cool evening with no event: "Write it down"
+Outlook names a plan, like dinner, only when it's in the calendar. Otherwise the card says "Take a jacket if you go out", with the temperature under it.
+Owner, asked about the Spanish "Lleva chamarra si vas a salir. Se va a sentir como 11° a las 10 PM": "Sounds right"
+
+## D-001 (2026-12-29): Outlook's wording
+Owner: "right now I like what outlook would say, at least according to the mockups"
+He likes the wording on the Outlook mockups, listed in [Outlook screen](OUTLOOK_SCREEN.md#what-it-says). It is not a pass for the Outlook design, which stays pending.

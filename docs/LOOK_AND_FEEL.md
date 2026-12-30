@@ -6,7 +6,7 @@ How Solstice looks and moves. Skeuomorphism lives in interaction, not in looks (
 
 | Topic | Decision |
 | --- | --- |
-| Color | Material You (wallpaper) color. Sky-blue seed when it's off. Sky colors only drive the atmosphere and what sits directly on it. |
+| Color | Material You (wallpaper) color. Sky-blue seed when it's off. Sky colors only drive the atmosphere and what sits directly on it. Plain pages are white or black and only glass gets a tint (Marco, 2026-12-28), see [Design docs](DESIGN.md#shared-by-every-page). |
 | Type | Google Sans Flex, the Material type scale, named hero styles. Font files need rights evidence before they ship. |
 | Interface icons | Material Symbols, one catalog, weight 500, fill only for on or selected. Rounded by default, with a setting for Rounded, Outlined or Sharp (2026-11-22). |
 | Weather icons | Material Symbols for now, static, no animated icons (2026-11-23). Moon phases are the one exception. Later option: a Solstice set built from Material Symbols' weather shapes with a two or three tone color layer. Check contrast on every sky. |
@@ -76,13 +76,13 @@ Android first in structure, iOS quality in feel. Check both before proposing any
 - **Material 3:** system back and predictive back everywhere, edge to edge, Material Symbols, the type scale, dynamic color roles, Material components where they exist, `MotionScheme` fed by Solstice tokens.
 - **Apple HIG for feel:** respond at once, interrupt and redirect, hand over velocity, project flings, rubber-band. A sheet keeps its source and closes with a swipe. Glass is for controls and navigation. Frequent actions get brief motion.
 - **Accessibility is not negotiable:** 48 dp targets with room between them, text up to 200%, contrast 4.5:1 for body text and 3:1 for large text on every sky, never color alone, every gesture also has a button or TalkBack action, nothing disappears on a timer alone, RTL mirrored.
-- **Decided exceptions:** ✕ at the end of headers, and the toolbar keeps its animation. Exceptions are listed here and nowhere else.
+- **Decided exceptions:** ✕ at the end of headers, the toolbar keeps its animation, and only the selected page shows its name in the toolbar (Marco, 2026-12-28, knowing that Apple and Google advise showing all the names). Exceptions are listed here and nowhere else.
 
 ## Implementation notes
 
 Research from 2026-12-04, to verify against current releases before use:
 
 - Compose UI 1.13 documents progressive blur, with uniform layer blur on API 31+ and spatially varying blur on API 33+. Start with dim, uniform or progressive treatment per device and test on API 29, 31, 33 and current.
-- Haze (`dev.chrisbanes.haze`) is an option only if native APIs fail an agreed visual or performance check.
+- Haze (`dev.chrisbanes.haze`) draws the glass (Marco, 2026-12-30), starting with [Forecast's cards](GLASS_AND_CARDS.md#the-glass).
 - Navigation 3 is the candidate for the shell and settings. Check return, cancel, overlays, focus and restoration.
 - No reorder or astronomy library has been chosen.

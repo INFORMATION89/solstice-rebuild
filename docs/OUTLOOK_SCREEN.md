@@ -1,25 +1,47 @@
 # Outlook screen
 
-Status: 2026-12-27, third version. **Marco picked this layout** ("A: line, then the week") **and these card colors** ("A, soft areas"). Lines marked proposed wait for him. Nothing here is built. [Outlook](OUTLOOK.md) owns what the page is for and [Recommendations](RECOMMENDATIONS.md) owns which advice shows. This page owns how it looks and moves.
+Status: fourth version, 2026-12-28. **Marco passed the light and dark design on 2026-12-29 and the quiet week and calendar on 2026-12-30.** Every Outlook picture is passed. He picked the layout ("A: line, then the week") and the card colors ("A, soft areas") on Dec 27, and asked for fixes on Dec 28. On Dec 29 he settled some wording and the storm icon, and the light and dark mockups were updated. On Dec 30 he changed the quiet week line and the calendar line above the week, and those mockups were updated. The same day he approved the four choices still marked proposed: days 8 to 10, the day sheets, the gap between two cards and the week as rows. He also decided that Outlook only names hours when something is happening. The week card and the tab are on `claude/outlook` ([Slice 03](SLICE_03.md)). [Outlook](OUTLOOK.md) owns what the page is for and [Recommendations](RECOMMENDATIONS.md) owns which advice shows. This page owns how it looks and moves.
 
-Outlook tells you what to do about the days ahead, then shows the week. Advice sits on a line that runs down the page. The week's temperatures close it.
+Outlook tells you what to do about the days ahead, then shows the week. A line beside the text leads from one card to the next. The week's temperatures close it.
 
 Pictures: [Outlook in light and dark mode](references/outlook.jpg), [a quiet week and advice from the calendar](references/outlook-states.jpg), and [the card colors for every weather](references/outlook-card-colors.jpg). The weather and sentences in them are samples.
 
 ## Don't regress
 
 - Action first, data second. A card's title says what to do.
-- The line stays. It joins every card down to the week.
+- The line stays, but only between the cards. It never enters a card or touches one (Marco, 2026-12-28).
 - A card only for a day that needs something. The pills cover the rest.
-- Plain white page in light mode, plain black in dark mode. No sky, no grain.
+- Plain white page in light mode, plain black in dark mode, [like every page without a sky](DESIGN.md#shared-by-every-page). No sky, no grain.
+- The line is quieter than the advice. It was 4 dp in full ink, and it was the first thing you saw.
 - The condition tints the card with three colors from one Wada combination, mixed as soft areas, see [Card colors](#card-colors). No stronger, no colored circles.
 - Never a straight fade, corner to corner or top to bottom, and never violet into blue. Marco turned both down for looking like AI design.
 - A card's icon is what to take, wear or do, never the weather.
 - Weather icons only show under the pills, once for each stretch of the same weather.
 - The pills stand upright and go from orange to blue.
-- Bold is for the advice that matters most and for the numbers in a sentence. Nothing else.
+- Bold is only for a day with serious weather: its title, and its high and name in the week. Numbers in a sentence are never bold.
 - A quiet week stays quiet. No advice is made up to fill the page.
 - No activity picks or evening sky cards in 1.0.
+
+## What it says
+
+The wording on the mockups, checked on 2026-12-29 against the canvas pages Outlook light, dark, quiet week and calendar. Light and dark were updated that day, and the quiet week and calendar on 2026-12-30. The canvas and the pictures say the same. Marco (2026-12-29): "right now I like what outlook would say, at least according to the mockups". He passed the light and dark design later that day. The weather in these sentences is sample data. The Spanish is in [Copy](COPY.md), approved on 2026-12-30.
+
+| Where | What it says |
+| --- | --- |
+| Title | Outlook |
+| Tonight, with a dinner in the calendar (no longer on a mockup) | Take a jacket to dinner. It feels like 11° by 10 PM. |
+| Tonight, with no event (Marco, 2026-12-29) | Take a jacket if you go out. It feels like 11° by 10 PM. |
+| Beside the line | Dry until Monday afternoon |
+| Monday | Take an umbrella. Wear boots. Heavy rain from 2 to 7 PM, so go out before 2. 80% chance |
+| Above the week (Marco, 2026-12-29) | Dry again from Tuesday. Friday may be stormy, but that could still change. |
+| Quiet week (Marco, 2026-12-30) | It will stay dry all week. |
+| Quiet week with a little rain (Marco, 2026-12-30) | There will be a little rain on Thursday |
+| Calendar, Monday | Leave for class before 8. Rain from 8 to 9 AM. Class starts at 9. 80% chance |
+| Calendar, beside the line | Dry again after 9 AM |
+| Calendar, Friday | Pack a coat for London. It feels like 4° there in the afternoon. |
+| Calendar, above the week (Marco, 2026-12-30) | It will stay dry here from Tuesday. |
+
+Outlook only names hours when something is happening, inside a card or the text beside the line. It never has a row of hours (Marco, 2026-12-30).
 
 ## Each part's job
 
@@ -37,7 +59,7 @@ Pictures: [Outlook in light and dark mode](references/outlook.jpg), [a quiet wee
 | --- | --- | --- |
 | [Weather Timeline](https://www.ghacks.net/2014/09/23/weather-timeline-forecast-is-a-great-weather-app-for-android/) | A line in the icon column, cards for the key moments, and plain text beside the line | Its solid colors, the dots at the ends of its lines, its icons and wording |
 | [Dark Sky](https://nightingaledvs.com/dark-sky-weather-data-viz/) | The weather is named only when it changes. All pills share one scale | Its colored bar |
-| Marco's old "This week" page | Upright pills, days with rain standing out, bold numbers in a sentence | |
+| Marco's old "This week" page | Upright pills | Its bold and underlined numbers |
 
 Use them as ideas only. Don't copy their colors, icons or text.
 
@@ -47,11 +69,11 @@ Use them as ideas only. Don't copy their colors, icons or text.
 | --- | --- | --- |
 | Page | White `#FFFFFF`, black `#000000` | Marco, Dec 27 |
 | Text | `#111314` on white, `#FFFFFF` on black | The two ink colors of the [skies](BACKGROUND.md) |
-| Quieter text | The same ink at 75% | The 25, 50 and 75% steps the skies use |
-| Title | "Outlook", 36 over 44 sp, weight 700 | Material's `displaySmall` size |
+| Quieter text | The same ink at 85% | The same as [every card](GLASS_AND_CARDS.md#the-glass) since 2026-12-30 |
+| Title | "Outlook", 32 over 40 sp, weight 700, 16 dp above the summary | The same as Places and Settings |
 | Edges | 16 dp | Same as the other pages |
 | Text column | 72 dp from the screen edge, in cards and beside the line | Edge 16, inset 16, icon 24, space 16 |
-| Line | 4 dp, ink color, under the center of the icons | The thickness of Material's progress line |
+| Line | 2 dp, ink at 25%, under the center of the icons | The 25% step the skies use |
 
 Letters are Google Sans Flex, like the rest of the app.
 
@@ -63,13 +85,14 @@ Letters are Google Sans Flex, like the rest of the app.
 | Fill | Three quiet colors for that weather, see [Card colors](#card-colors) |
 | Icon | 24 dp, ink color, at the top left |
 | When | 14 over 20 sp, weight 500, quieter text: "Tonight", "Monday" |
-| What to do | 24 over 32 sp, weight 500, two lines at most |
-| Why and when | 16 over 24 sp, quieter text, with times and temperatures at weight 700 |
+| What to do | 20 over 28 sp, weight 500, two lines at most |
+| Why and when | 14 over 20 sp, quieter text |
+| Chance, on rain advice | The same style, on its own line: "80% chance" (Marco, 2026-12-28) |
 
 - **Glass:** on a plain page there's nothing behind the card to blur, so the glass reads as a soft tint with a thin outline. The toolbar still blurs what scrolls under it.
 - **Weight 700 for the title** only on a day with heavy rain, a storm, dangerous heat or a cold snap. Everything else is 500.
 - **One card for each day.** Two pieces of advice for the same day become one: the bigger one is the title and the other opens the sentence, "Wear boots. Heavy rain from 2 to 7 PM".
-- **No data row.** The numbers that matter are already in the sentence. The rest is under the pills or a tap away.
+- **No data row,** apart from the chance of rain. The other numbers that matter are already in the sentence. The rest is under the pills or a tap away.
 - **Too far to be sure:** no card. It goes beside the line as "may", like Friday's storm in the picture.
 - **An official warning** keeps its [own look](ALERTS_AND_MESSAGES.md) and comes first on the line.
 
@@ -110,7 +133,7 @@ Every card mixes three swatches of one combination from Sanzo Wada's *A Dictiona
 
 | Advice | Material Symbol |
 | --- | --- |
-| Wear something | `apparel` |
+| Wear something | `checkroom`, the hanger on Forecast's advice card |
 | Umbrella | `beach_access` |
 | Go before or after | `schedule` |
 | Pack for a trip | `luggage` |
@@ -119,44 +142,58 @@ Sunscreen, wind and the others get theirs when their rules are settled.
 
 ## The line
 
-- It starts under the first card's icon and stops at the next one, so each icon is a stop on it. It leaves 4 dp free above and below an icon.
-- It passes over the card's edge without a dot or a break.
-- It ends at the top of the week card.
+- It runs in the gaps, beside the text, and lines up with the center of the icons.
+- It stops 4 dp before a card and starts again 4 dp after it, with round ends. Nothing is drawn inside a card.
+- The last piece ends 4 dp above the week card.
+- Two cards with no text between them have no line, only the 8 dp gap (Marco, 2026-12-30).
 - It's decoration. It never carries a meaning the text doesn't.
 
 ## Text beside the line
 
 - 16 over 24 sp, ink color, 16 dp above and below. No icon, title or color.
 - One sentence between two cards: "Dry until Monday afternoon".
-- The text above the week card sums up what's left, in three lines at most: what's next, the warmest or coldest day, and what may still change.
+- The text above the week card sums up what's left, in three lines at most: what's next and what may still change. It leaves out the warmest day, because the week shows it (Marco, 2026-12-29).
 - It never repeats a card.
+
+## The summary
+
+A short text under the title says what the week is like (Marco, 2026-12-30: "Having data is useful but paraprahg telling you so is more to me"). It's 16 over 24 sp in ink, with no card or line, and 16 dp above what follows. It replaces the lone sentence for a quiet week.
+
+1. **Rain, snow and storms:** the days with at least a 40% chance, by name. Three or more in a row become "from Wednesday to Friday".
+2. **The rest:** dry, only when every other day is known to be.
+3. **Highs:** the warmest and the coldest, in the order they come, when they're 4° or more apart. Otherwise, about how warm it stays.
+
+It covers seven days and leaves out anything unknown. The sentences are in [Text in the app](COPY.md), approved on 2026-12-30.
 
 ## The week card
 
 | Part | Value | Where it comes from |
 | --- | --- | --- |
-| Fill | The page color with 25% of the theme's `surfaceContainer` | Same quarter as the cards. It stays plain so the pills stand out |
+| Fill | The white material: white on the white page, black on the black one. A plain page has nothing to blur | Marco, 2026-12-30: "I want the white material we decided on". Never a piece of the sky. A tint like Weather Timeline's is open for later (Marco, 2026-12-30) |
+| Outline | 1 dp, ink at 12% on white, white at 25% on black | The same as the advice cards |
 | Days | Seven, today first, in equal columns | Marco's old page |
 | High | 16 over 24 sp, weight 500 | |
 | Pill | 22 dp wide, fully round | Measured on the old page |
-| Pill area | 112 dp tall, from the week's lowest low to its highest high | 8 dp grid |
+| Temperatures | Feels-like, or actual if that's the big number on Forecast (Marco, 2026-12-29) | [Forecast screen](FORECAST_SCREEN.md#one-kind-of-temperature) |
+| Pill area | 56 dp tall (Marco, 2026-12-30: "way shorter"), from the week's lowest low to its highest high | 8 dp grid |
 | Pill color | Orange `#F37420` to Salvia Blue `#97ACC8`, by temperature on the same scale | Both from Wada 272, picked by eye as the pair closest to the old page |
 | Low | 14 over 20 sp, quieter text | |
-| Weather icon | 24 dp, once for each stretch, centered under it | |
-| Stretch line | 4 dp, outline color, on both sides of the icon when a stretch has two days or more | Same as the main line |
+| Weather icon | 24 dp, once for each stretch, centered under the part of it you can see | |
+| Stretch line | 2 dp, text color at 25%, on both sides of the icon when a stretch has two days or more | Same as the main line |
 | Day | 14 over 20 sp | |
 
 - A pill is never shorter than half its width, so a day with one steady temperature still shows.
-- A day with advice, or that may turn serious, has its high and its name in bold.
+- A day with serious weather has its high and its name in bold. Everyday advice, or a storm that may still change, doesn't.
+- When the text says a day may be stormy, that day shows the storm icon in the week (Marco, 2026-12-29).
 - The numbers carry the meaning. The colors only help.
-- **Days 8 to 10** are a swipe to the side in the same card (proposed). Ten columns don't fit at a readable size.
+- **Days 8 to 10** are a swipe to the side in the same card (Marco, 2026-12-30). Ten columns don't fit at a readable size. A swipe that starts on the week card moves the days, and anywhere else it [changes the page](TOOLBAR.md).
 
 ## What you can do
 
 | Action | Result |
 | --- | --- |
 | Tap a card | The sheet for that weather, at that day |
-| Tap a day in the week card | Its sheet: hours, rain, wind and sun times. The next day opens with a swipe inside it (proposed) |
+| Tap a day in the week card | Its sheet: hours, rain, wind and sun times. The next day opens with a swipe inside it (Marco, 2026-12-30) |
 | Tap "Outlook" in the toolbar | Back to the top |
 | Pull down | Refreshes, as on Forecast |
 
@@ -169,7 +206,7 @@ Sheets follow [Sheets](SHEETS_AND_MOON.md), with theme glass, because this page 
 
 ## Movement
 
-- The first time the page opens, the line draws itself down and each card comes in as it arrives.
+- The first time the page opens, each piece of the line draws itself down and the next card comes in as it arrives.
 - When a new forecast changes the order, cards slide to their new place and the line stretches with them. Nothing moves while a finger is on the screen.
 - A card grows into its sheet when it opens.
 - Springs come from the shared [motion tokens](LOOK_AND_FEEL.md). **Reduce Motion:** no entrance, and cards fade to their new place.
@@ -178,7 +215,7 @@ Sheets follow [Sheets](SHEETS_AND_MOON.md), with theme glass, because this page 
 
 | State | What shows |
 | --- | --- |
-| Quiet week | "Nothing to prepare for" beside a short line, then the week card |
+| Quiet week | "It will stay dry all week", or "There will be a little rain on Thursday", beside a short line, then the week card |
 | Loading | The week card's outline, no made-up values |
 | Offline or old data | The days still ahead, and the time of the data under the title |
 | Fewer than 7 days | Only the days there are |
@@ -190,7 +227,7 @@ Sheets follow [Sheets](SHEETS_AND_MOON.md), with theme glass, because this page 
 - TalkBack reads each card as one item, in the order of the page: "Monday. Take an umbrella. Wear boots. Heavy rain from 2 to 7 PM, so go out before 2".
 - It reads each day of the week card as one item: "Tuesday, partly cloudy, high 20, low 12", even where the icon is shared.
 - Cards are headings, so you can jump between them.
-- From 150% text, the week card turns into rows, a day on each, with the pill lying flat (proposed).
+- From 150% text, the week card turns into rows, a day on each, with the pill lying flat (Marco, 2026-12-30).
 - Right to left, the line moves to the right edge and the days run from the right.
 
 ## Build
@@ -212,6 +249,9 @@ Still to agree before step 3, in OUTLOOK.md: what counts as a big temperature ch
 
 ## Turned down
 
+- A piece of the place's sky inside the week card (Dec 30: "They have the background from the forecast page").
+- The line running through the cards, from icon to icon (Dec 28: "don't like lines bleeding into the cards").
+- A thick line in full ink, bold numbers in every sentence, and a title bigger than on the other pages (Dec 28).
 - Cards with a colored circle, or filled with a sky.
 - A plain first version with a card for every day and one blue tint.
 - A page with the pills but no line.
@@ -223,4 +263,4 @@ Still to agree before step 3, in OUTLOOK.md: what counts as a big temperature ch
 
 ## Sources
 
-Decisions of Nov 23 and 25 and Dec 21 and 27 in OUTLOOK.md, RECOMMENDATIONS.md and RELEASE.md. Marco's old week screenshot and the Weather Timeline screenshot he sent. The two pages linked above, both with pictures. Sizes from Material 3.
+Decisions of Nov 23 and 25 and Dec 21, 27 and 28 in OUTLOOK.md, RECOMMENDATIONS.md and RELEASE.md. Marco's old week screenshot and the Weather Timeline screenshot he sent. The two pages linked above, both with pictures. Sizes from Material 3.

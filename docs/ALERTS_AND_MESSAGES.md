@@ -61,6 +61,8 @@ Same [glass sheet](SHEETS_AND_MOON.md) as the others, so a long text stays easy 
 
 ## Very high UV
 
+**Pending (Marco, 2026-12-28).** He hasn't passed the UV design: the pill, the card or the red.
+
 - From 8 up, the UV card and the UV button in the sun path get the red tint, both with the words. Below 8 they're plain glass.
 - It goes back when the index drops under 8, in the same blend as a sky change.
 
@@ -85,7 +87,7 @@ Android draws them, so they use its standard layout: no custom views, colors or 
 | Part | Value |
 | --- | --- |
 | Icon | The Solstice symbol, one color. Warnings use the warning icon |
-| Title and text | From the table in [Text in the app](COPY.md#alert-wording-draft) |
+| Title and text | From the table in [Text in the app](COPY.md#alert-wording) |
 | Rain countdown | A Live Update with the minutes, a progress line and Stop. An ongoing notification on older Android |
 | Channels | One for each alert, so each can be silenced in the phone's settings |
 | Tap | Opens that card's sheet |
@@ -106,16 +108,17 @@ A glass pill that rises from behind the toolbar and sinks back.
 
 | Kind | Icon | Example | Action |
 | --- | --- | --- | --- |
-| Place removed | `delete` | "Removed Tokyo" | Undo |
-| Offline | `cloud_off` | "You're offline. This is from 11:20 PM." | Retry |
+| Place removed | `delete` | "Tokyo removed" | Undo |
+| Card removed | `delete` | "Wind removed", or "2 cards removed" | Undo, for all of them |
+| Offline | `cloud_off` | "You're offline. This forecast is from 11:20 PM." | Try again |
 | Location is off | `location_off` | "Location is off." | Turn on |
-| Alert switched on | `notifications` | "We'll tell you 15 minutes before it rains." | None |
+| Alert switched on | `notifications` | "You'll get a notification 15 minutes before it rains." | None |
 
 - **Order when several wait:** something broke, then something you can undo, then a confirmation. One shows at a time, repeats merge, and each morphs into the next.
 - It leaves by itself, with Android's accessibility timeout, or with a swipe to either side. With TalkBack on, a message with an action waits.
 - Never use a message for weather, for something the page already shows, or to say that a tap worked.
 - An old forecast also has its own line on the page, so the information isn't lost when the message leaves.
-- Examples are drafts. Marco approves the words.
+- Marco approved these words on 2026-12-28. [Text in the app](COPY.md) has them in Spanish too.
 
 ## Movement
 

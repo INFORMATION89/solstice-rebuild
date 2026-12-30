@@ -8,9 +8,10 @@ A vertical sequence of cards joined by a line. The line shows continuity and tha
 
 ## Order of information
 
-1. **The next hours Forecast doesn't cover**, compact and with less detail.
-2. **The days ahead:** a card for each day that needs something, plain text for the weather in between, and the week's temperatures at the end (Marco, 2026-12-27).
-3. **Relevant developments**, significant and everyday, ranked by importance: storms, heavy precipitation, extreme heat, snow, temperature changes, clearing skies, wind changes.
+1. **The days ahead:** a card for each day that needs something, plain text for the weather in between, and the week's temperatures at the end (Marco, 2026-12-27).
+2. **Relevant developments**, significant and everyday, ranked by importance: storms, heavy precipitation, extreme heat, snow, temperature changes, clearing skies, wind changes.
+
+**Outlook only names hours when something is happening** (Marco, 2026-12-30), like "Heavy rain from 2 to 7 PM". It has no row of hours. Forecast shows the numbers for now, and [its hours card](FORECAST.md#sheets-2026-11-22-refined-2026-11-23) opens the later hours.
 
 Cards and the text between them each add something different. Never repeat a fact across them to fill the timeline. On a quiet week, show the week and don't invent events.
 
@@ -51,7 +52,7 @@ The preparation system adapts to the person's real routine instead of assuming a
 
 ## First version for 1.0 (2026-12-21)
 
-- **Span:** Forecast covers the next 6 hours. Outlook starts right after them and runs 10 days.
+- **Span:** Forecast covers the next 6 hours, with 48 a tap away. Outlook covers what needs preparing from tonight on, and runs 10 days (Marco, 2026-12-30).
 - **Event cards:** storms, heavy rain, heat, cold snaps, big temperature changes and clearing skies. Wind changes wait.
 - **Advice:** what to take, what to wear and when to go (2026-12-27), placed at the person's preparation time.
 - **Routine learning:** onboarding may ask when the day starts. Solstice then learns a start time for each weekday from morning weather checks. Settings › Outlook shows what it learned and lets the person correct, pause or reset it.
@@ -71,7 +72,6 @@ Decided direction (2026-11-26, placed in Outlook on 2026-12-17): optional, read-
 
 ## Open
 
-- The exact line between what Forecast shows and what Outlook shows.
 - Single time or time range for the onboarding question, chosen through user research.
 - Learning signals, confidence thresholds, minimum samples, adaptation speed and guards against accidental or unusual opens.
 - Routines that cross midnight.

@@ -1,6 +1,6 @@
 # Sheets and the moon
 
-Status: draft for Marco, 2026-12-27. What sheets do comes from [Forecast](FORECAST.md#sheets-2026-11-22-refined-2026-11-23). The moon follows his Nov 21 and 22 decisions for the original app. This page owns how both look and move. Lines marked proposed or open wait for him. Nothing here is built.
+Status: pending, 2026-12-28. What sheets do comes from [Forecast](FORECAST.md#sheets-2026-11-22-refined-2026-11-23). **UV isn't designed yet, and neither is the moon.** Of the moon, only two things are worth keeping: [the way it's drawn and the dial](#what-stays-from-the-original-moon-card). This page owns how both look and move. Lines marked proposed or open wait for him. Nothing here is built.
 
 A sheet is what a card says next. It grows out of the card, answers first and explains if you pull it up. The moon has its own sheet, a night sky with a dial for the date.
 
@@ -24,7 +24,7 @@ Picture: [the sun sheet at both heights, and the moon](references/sheets-and-moo
 | Top corners | 28 dp | Material |
 | Behind it | Darkened 32%, and the page steps back | Material scrim, decided Nov 22 |
 | Grabber | 32 by 4 dp, 16 dp from the top | Material |
-| Header | `headlineSmall` and a 48 dp ✕ | Material, Android touch size |
+| Header | `headlineSmall` at weight 500, and a 48 dp ✕ | Material, Android touch size |
 | Cards inside | The same glass card, 16 dp at the sides, 8 dp apart | Glass and cards |
 | Medium | As tall as its content, up to half the screen | Material's half height |
 | Large | Up to the status bar, then it scrolls | Decided |
@@ -41,22 +41,43 @@ On Places and Outlook, sheets use the theme glass from [Toolbar](TOOLBAR.md).
 
 ## Sun sheet
 
+**Pending (Marco, 2026-12-28).** Everything below is a proposal, UV included.
+
 - Opens from the sun path and from the UV card. UV comes first.
-- **Medium:** the index and its level, what to do, UV through the day, and Moon tonight.
+- **Medium:** the index and its level, what to do, and UV through the day.
 - **Large adds:** sunrise, sunset, daylight, golden hour, the explanation and the source.
 - Levels are the WHO's: low under 3, moderate 3 to 5, high 6 to 7, very high from 8.
 - From 8 up the level turns red, always with its word. The alerts doc sets that red on every sky.
 
-**Opening the moon by day (2026-12-27).** The sun sheet has a row, Moon tonight, with the phase and when the moon rises. Tapping it turns this sheet into the moon's, so there's still only one. The hero gets no extra button. At night the path's center shows the moon and opens it.
+### Sun and moon in one sheet
+
+**A switch at the top goes between Sun and Moon (Marco, 2026-12-29).** The sheet opens on whichever is up: Sun by day, Moon at night. It replaces the Moon tonight row of Dec 27, which the picture still shows. The hero gets no extra button.
+
+- The switch is Material's connected buttons, two halves of the same width, under the ✕ (proposed).
+- From the UV card it always opens on Sun.
+- **Open:** Sun has two heights and Moon has one, full screen. What happens to the height when you switch needs an answer before this is drawn.
 
 ## Moon sheet
+
+**Pending (Marco, 2026-12-28).** He didn't design the original moon card's text or colors. An agent chose them without asking him.
+
+### What stays from the original moon card
+
+| Part | State |
+| --- | --- |
+| The real moon: NASA's map on a sphere, lit from the sun's real angle and tilted as in the sky | Keep the idea. Needs work |
+| The dial that turns the date | Keep the idea. Needs work |
+| Three sentences: how lit, when it rises and sets, when it's full | Turned down |
+| The colors | Turned down |
+
+Both parts are rewritten here, since no code comes from the original. What needs work on each, what the sheet says and its colors are open. Ask Marco before drawing them. The rest of this section, its picture included, is an earlier proposal he hasn't passed. Don't build from it.
 
 One height, full screen under the status bar, ✕ and no grabber.
 
 | Part | Value | Where it comes from |
 | --- | --- | --- |
 | Sky | [Clear night](BACKGROUND.md) with stars, by day too | Nov 21. By day is proposed |
-| Header | The phase, `headlineSmall` | Nov 21 |
+| Header | The phase, `headlineSmall` at weight 500 | Nov 21 |
 | Date | `bodyLarge`, under it | Same |
 | Tonight | One line, `bodyMedium`: can you see the moon tonight? | Nov 22 |
 | Moon | Half the sheet's width, lit side and tilt as in the real sky | Tilt decided Nov 21. The size is proposed |
@@ -72,7 +93,7 @@ One height, full screen under the status bar, ✕ and no grabber.
 
 - Seven days fit the width, so a day is a seventh of it. A small tick every 6 hours, a tall one each day.
 - Day names above the tall ticks, "Today" for today, and the phase's icon on days when a main phase begins.
-- The center mark stays put, in Golden Yellow, and the days move under it. Today keeps its own mark, with an arrow at the edge once it's out of view. Tapping the arrow comes back (proposed as the Today control).
+- The center mark stays put (its color is open), and the days move under it. Today keeps its own mark, with an arrow at the edge once it's out of view. Tapping the arrow comes back (proposed as the Today control).
 - Names fade toward the edges, like Apple's timer dial, which Marco used as the reference. Never copy its look exactly.
 - It goes one month each way (proposed), which covers a full round of phases. The ends stretch and spring back.
 - Phase, light, tilt and all three cards follow the dial live.
@@ -89,7 +110,7 @@ Nothing from the original can be reused. Use NASA's CGI Moon Kit, a map of the m
 | Opening | The card or pill becomes the sheet: one piece of glass that grows, no fade between two |
 | Dragging | Follows the finger. Past the top it stretches, and letting go settles on the nearest height in the direction of the throw |
 | Catching it | Touch it while it moves and it stops there |
-| Sun to moon | The glass clears into the night sky, and the small moon grows into the big one |
+| Sun to moon, with the switch | The glass clears into the night sky, and the small moon grows into the big one |
 | Phase changes | The words cross over without moving anything else |
 
 - Springs come from the shared [motion tokens](LOOK_AND_FEEL.md). **Reduce Motion:** the sheet fades in place, the page doesn't step back, and the moon steps a day at a time.
@@ -123,7 +144,7 @@ Start from Material's bottom sheet and check that its two heights, its drag and 
 ## Other docs to change with this
 
 - **LOOK_AND_FEEL.md:** the glass row for sheets, and the handles row.
-- **FORECAST.md:** the moon entry by day, and next phases in the moon sheet with one height.
+- **FORECAST.md:** next phases in the moon sheet with one height.
 
 ## Done when
 

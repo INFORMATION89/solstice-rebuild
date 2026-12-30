@@ -7,11 +7,11 @@ Rules: a setting exists only for a real choice people disagree on ([design check
 **Structure (proposal, 2026-11-23; the Outlook section is decided):**
 
 1. **Places:** Home (current location or a fixed place), the saved list.
-2. **Forecast:** card order, each card on, off or "when it matters", whether important cards move to the top, the evening switch time.
+2. **Forecast:** a way into [editing the cards](FORECAST_SCREEN.md#editing-cards) on the page (2026-12-29), each card on, off or "when it matters", whether important cards move to the top, the evening switch time, feels-like or actual as the big number.
 3. **Outlook** (its own section, decided 2026-11-23): preparation times, learned routines (inspect, correct, pause, reset), the calendar switch and which calendars count (in 1.0, 2026-12-27).
 4. **Notifications:** rain, official warnings, the evening brief, UV, frost, Live Updates. Each opens its own options.
 5. **Units and language:** follow the system by default.
-6. **Appearance:** theme, icon style (Rounded, Outlined, Sharp), close button side.
+6. **Appearance:** theme, the moving sky on or off (decided 2026-12-29, its place here is proposed), icon style (Rounded, Outlined, Sharp), close button side.
 7. **Data and sources:** which sources Meridian uses and their credits (Automatic only, no picker), background refresh.
 8. **Privacy:** contribution choice (same screen as onboarding, only once it exists), what's stored on the phone, clearing it.
 9. **About:** version, credits and licenses, required source credits, source code link.
@@ -34,7 +34,7 @@ Status: steps 1 and 2 decided (2026-11-23 and 2026-11-24, confirmed 2026-12-21).
 
 **Possible later steps,** each a small sheet after the forecast has loaded so nothing stands between the person and the weather:
 
-- **Step 2, the rain heads-up (decided).** A sheet: "Get a heads-up before it rains?" with Turn on and Not now. Turn on switches on the 15-minute countdown for this place and only then asks for notification permission. Wording is in [Copy](COPY.md#alert-wording-draft) (first-time hint, permission reason).
+- **Step 2, the rain heads-up (decided).** A sheet: "Get a heads-up before it rains?" with Turn on and Not now. Turn on switches on the 15-minute countdown for this place and only then asks for notification permission. Wording is in [Copy](COPY.md#alert-wording) (first-time hint, permission reason).
 - Optional routine questions for Outlook: when the day starts and when the person usually leaves home ([Outlook](OUTLOOK.md#adaptive-daily-preparation)).
 - Contribution opt-in, only once a contribution service exists ([Data and privacy](DATA_AND_PRIVACY.md#data-contribution-and-transparency-2026-11-25)). It shows a real example of what would be sent and the path it takes, with equal "Share" and "Not now" buttons.
 

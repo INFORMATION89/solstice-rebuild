@@ -36,6 +36,7 @@ Each card says what to do about the days ahead. The weather that explains it com
 
 1. **What to do**, as the title: "Take an umbrella".
 2. **Why and when**, one or two lines: "Heavy rain from 2 to 7 PM, so go out before 2".
+3. **The chance**, on rain advice: "80% chance" (Marco, 2026-12-28). It comes from the forecast. With no chance in the data, leave it out.
 
 The rest of the data sits in the week card at the end of the page. A day with nothing to do gets no card. The plain text beside the line covers it: "Dry until Monday afternoon". How it looks is in [Outlook screen](OUTLOOK_SCREEN.md).
 
@@ -43,10 +44,10 @@ The rest of the data sits in the week card at the end of the page. A day with no
 
 | When | On the page | Why and when |
 | --- | --- | --- |
-| Tonight | Card: Take a jacket to dinner | It feels like 11° by 10 PM |
+| Tonight | Card: Take a jacket to dinner, or "Take a jacket if you go out" with no event | It feels like 11° by 10 PM |
 | Until Monday | Beside the line: Dry until Monday afternoon | |
 | Monday | Card: Take an umbrella | Wear boots. Heavy rain from 2 to 7 PM, so go out before 2 |
-| The rest | Beside the line: Dry again from Tuesday, and warmest on Wednesday at 22°. Friday may be stormy, but that could still change | |
+| The rest | Beside the line: Dry again from Tuesday. Friday may be stormy, but that could still change | |
 | The week | Temperatures and weather for each day | |
 
 ## How the advice is chosen
@@ -81,7 +82,27 @@ The same rules feed What to wear on Forecast and the evening note, so the three 
 - **Limits:** the survey used the average daytime air temperature in autumn, and Solstice uses feels-like. No garment numbers for Mexico or the United States turned up. Check them with testers there.
 - Name only the warmest thing needed. Under 8° it's the coat, not the coat and the jacket.
 
-One set of temperatures won't suit everyone, so an "I feel the cold more" choice in Settings is an idea for later.
+### What a wider study changed (2026-12-28)
+
+Marco asked to check more places and climates, then adjust. The biggest new source is [RUROS](https://zenodo.org/records/14275070), an open survey (CC BY 4.0) of people outdoors in seven European cities in 2001 and 2002. We worked out ourselves when people there wore more, from 9,145 answers. "Jacket" below means clothes about as warm as a shirt and a jacket together, which is 1.0 on the survey's scale.
+
+| Place | Half wear a jacket or more below | Source |
+| --- | --- | --- |
+| Japan | 18° (75% below it, 48% above it) | Weathernews |
+| Greece | 16° | RUROS |
+| Italy, Milan | 19° | RUROS |
+| United Kingdom | 17 to 18° | RUROS |
+| Germany, Kassel | 18° | RUROS |
+| Switzerland, Fribourg | 3° | RUROS. Far from the rest, and we don't know why |
+
+- **Jacket under 18° stays.** Five of the six places land within 2° of it.
+- **Winter coat under 8° stays, with less certainty.** Half of the people wore clothes clearly warmer than a jacket (1.3 or more) below 5° in the United Kingdom, 8° in Greece, 10° in Germany and 15° in Italy.
+- **No different advice for men and women.** At the same temperature they wore almost the same amount. This corrects the reason given in the [first review](DESIGN_REVIEW.md).
+- **Hot places get 2° more (proposed).** In Mérida, people were comfortable outdoors from 21.8°. In Ensenada, it was from 19.4° ([Mexican study, 2022](https://www.redalyc.org/journal/404/40475446006/)). So where Home has averaged 25° or more for the last 30 days, the jacket starts under 20° and long sleeves under 26°. The 25° is a starting value.
+- **It goes by Home, not by where you are (proposed).** What someone is used to travels with them.
+- **Season matters too.** Between 15° and 21°, people wore more in autumn than in summer in the three countries with both. No rule for it yet, because the size of the change isn't clear.
+- **A "feel the cold more" setting stays out of 1.0 (proposed).** Testers will show if it's needed.
+- **Limits:** the clothing numbers use air temperature, and Solstice uses feels-like. They're from Europe and Japan, and the European ones are 25 years old. No count of what people wear turned up for Mexico or the United States.
 
 ## In advance and right before
 
@@ -106,16 +127,17 @@ It answers two things: when you'll be out, and where. An event at 6 PM across to
 | Your calendar has | Solstice can say |
 | --- | --- |
 | Dinner at 8 PM, with an address | "Take a jacket to dinner. It feels like 14° there by 10 PM" |
-| Class at 9 AM, rain from 8 to 9 AM | "Leave before 8 AM to stay dry" |
-| A hotel in London from Friday, with its address | "Pack a warm coat for London. It feels like 4° there on Friday" |
+| Class at 9 AM, rain from 8 to 9 AM | "Leave for class before 8. Rain from 8 to 9 AM" (Marco, 2026-12-30) |
+| A hotel in London from Friday, with its address | "Pack a coat for London. It feels like 4° there in the afternoon" (Marco, 2026-12-30) |
 | A video call, or an event with no place | Nothing. It never guesses a place from the title |
 
 - **Off until the person turns it on.** Only then does Android ask for calendar access. Without it, advice works from the routine as before.
+- **No event, or the calendar is off:** a cool evening says "Take a jacket if you go out" (Marco, 2026-12-29). It never names a plan that isn't in the calendar.
 - It reads only times, all-day status, time zone, place, and the title when a card shows it. Never guests, notes or attachments.
 - Only the place leaves the phone, to find it on the map and get its weather. Titles stay on the phone. [Finding the address](#finding-the-address) says how.
 - A title can show on an Outlook card. A notification on a locked screen says "your 8 PM event" instead (proposed).
 - The rest of the privacy rules are in [OUTLOOK](OUTLOOK.md), under Calendar weather.
-- "Leave before 8 AM" uses the event's start time. Travel time needs a route service, so it isn't promised here.
+- "Leave for class before 8" uses the event's start time. Travel time needs a route service, so it isn't promised here.
 
 ### Finding the address
 

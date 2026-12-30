@@ -12,6 +12,7 @@ Rules for every sentence Solstice shows. [WRITING.md](WRITING.md) covers prose i
 - **Rain, snow or precipitation.** Rain only says "rain", snow only says "snow", either says "precipitation". Same on every screen.
 - **Same voice everywhere:** calm, a little warm, never alarmist, except real alerts.
 - **The moon is "the moon"**, never "it".
+- **The temperature that isn't feels-like is "Actual"**, and "Real" in Spanish, because "actual" means "current" there.
 - **Advice leads with the action**, then the reason and the time (2026-11-25): "Lleva paraguas: se espera lluvia entre las 16:00 y las 18:00".
 - **Facts, uncertainty and advice stay distinguishable.** Advice never claims personal certainty.
 - **Units, times and language come from the system and settings.** 12 or 24 hour follows the phone. Placeholders: `{temp}`, `{time}`, `{minutes}`, `{hours}`, `{day}`, `{place}`.
@@ -21,35 +22,92 @@ Rules for every sentence Solstice shows. [WRITING.md](WRITING.md) covers prose i
 
 - Use **tú** (to review later).
 - "Paraguas", not "sombrilla" (which is also a sun umbrella in Mexico City).
+- "Chamarra" for a jacket, and "medio nublado" for partly cloudy.
+- "Lloverá", not "va a llover": the short future for the weather (Marco, 2026-12-30). It replaces the opposite rule from 2026-11-23. Leave out words the sentence doesn't need, like "aquí" and "allá".
 - "Bloqueador" for sunscreen, the everyday word in Mexico.
 - Official warnings use the agency's own title.
 - Weblate opens for community translations after the first public release (2026-11-24).
 
-## Alert wording (draft)
+## Alert wording
 
-Proposal from 2026-11-23, not yet approved.
+Proposal from 2026-11-23, rewritten on 2026-12-28 with [WRITING.md](WRITING.md). **Approved by Marco, 2026-12-28.** This covers the words only. A design that is [still pending](DESIGN.md#what-marco-has-passed), such as UV, stays pending.
 
 | Alert | English | Español (México) |
 | --- | --- | --- |
-| Countdown, title | Rain in {minutes} min | Lluvia en {minutes} min |
+| Countdown, title | Rain in {minutes} min, or Rain around {time} when the data isn't that exact | Lluvia en {minutes} min, o Lluvia cerca de las {time} |
 | Countdown, text | It should start around {time} and last about {duration}. | Debería empezar cerca de las {time} y durar unos {duration}. |
 | Countdown, snow or mixed | Precipitation in {minutes} min | Precipitación en {minutes} min |
 | Countdown, starting | Rain is starting now | Ya está empezando a llover |
-| Countdown, passed | The rain went around you | La lluvia ya no pasará por aquí |
+| Countdown, passed | It won't rain here after all | Al final no lloverá aquí |
 | Countdown, stop button | Stop | Detener |
 | Official warning, title | {agency title} | {título de la agencia} |
 | Official warning, text | From {agency}, until {time}. {first instruction} | De {agency}, hasta las {time}. {primera instrucción} |
 | Warning updated | {agency title}, updated | {título de la agencia}, actualizado |
 | Tomorrow, title | Tomorrow: {high}°, {condition} | Mañana: {high}°, {condition} |
-| Tomorrow, rain | You'll need an umbrella in the {part of day}. | Vas a necesitar paraguas en la {parte del día}. |
-| Tomorrow, colder | It will be {difference}° colder than today. | Va a hacer {difference}° menos que hoy. |
-| Tomorrow, warmer | It will be {difference}° warmer than today. | Va a hacer {difference}° más que hoy. |
+| Tomorrow, rain | Take an umbrella in the {part of day}. | Lleva paraguas en la {parte del día}. |
+| Tomorrow, colder | It will be {difference}° colder than today. | Hará {difference}° menos que hoy. |
+| Tomorrow, warmer | It will be {difference}° warmer than today. | Hará {difference}° más que hoy. |
 | Very high UV, title | Very high UV from {time} | UV muy alto desde las {time} |
 | Very high UV, text | Wear sunscreen and look for shade around midday. | Usa bloqueador y busca sombra cerca del mediodía. |
-| Frost, title | Frost possible tonight | Posible helada esta noche |
-| Frost, text | It will go down to {temp} around {time}. Cover your plants. | Bajará a {temp} cerca de las {time}. Cubre tus plantas. |
+| Frost, title | There may be frost tonight | Puede helar esta noche |
+| Frost, text | Cover your plants. It will go down to {temp} around {time}. | Cubre tus plantas. Bajará a {temp} cerca de las {time}. |
 | First-time hint | Get a heads-up before it rains. | Recibe un aviso antes de que llueva. |
 | Permission reason | To tell you before it rains, Solstice needs to send notifications. | Para avisarte antes de que llueva, Solstice necesita enviar notificaciones. |
+
+## Everything else the app says
+
+Rewritten and **approved by Marco, 2026-12-28**. On 2026-12-30 he approved the rest of this table, and the Spanish moved to the short future ("lloverá"). "In the app" means the test build in the open Forecast pull request, which still has the older Spanish.
+
+| Where | English | Español (México) | |
+| --- | --- | --- | --- |
+| Forecast, showers | Take an umbrella. It will rain on and off in the next few hours. | Lleva paraguas. Lloverá a ratos en las próximas horas. | In the app |
+| Forecast, warmer | It will get warmer through the morning. | Subirá la temperatura durante la mañana. | In the app |
+| Hourly title | It will drop to {temp} in the next {hours} hours | Bajará a {temp} en las próximas {hours} horas | In the app |
+| Age of the forecast | Updated {minutes} min ago | Actualizado hace {minutes} min | Marco, Dec 28. It replaces "This forecast is out of date", which the test build still has but never shows |
+| No forecast | There's no forecast for this place | No hay pronóstico para este lugar | In the app |
+| One value missing | No data | Sin datos | In the app |
+| Places didn't load | Couldn't load your places. Button: Try again | No se pudieron cargar tus lugares. Botón: Intentar de nuevo | In the app |
+| Outlook, rain advice | Take an umbrella. Heavy rain from 2 to 7 PM, so go out before 2. 80% chance. | Lleva paraguas. Lloverá fuerte de 2 a 7 PM, así que sal antes de las 2. 80% de probabilidad. | |
+| Forecast and Outlook, cool evening with no event (Marco, 2026-12-30). The test build still says "light jacket" | Take a jacket if you go out. It feels like 11° by 10 PM. | Lleva chamarra si vas a salir. Se sentirá como 11° a las 10 PM. | |
+| Outlook, above the week (Marco, 2026-12-29) | Dry again from Tuesday. Friday may be stormy, but that could still change. | Dejará de llover el martes. Puede haber tormenta el viernes, pero el pronóstico todavía puede cambiar. | |
+| Outlook, quiet week (Marco, 2026-12-30) | It will stay dry all week. | No lloverá en toda la semana. | |
+| Outlook, week with a little rain and no advice | There will be a little rain on Thursday | Lloverá un poco el jueves | |
+| Toolbar and page names (Marco, 2026-12-30) | Outlook, Forecast | Próximos días, Pronóstico | |
+| Outlook, first day of the week (Marco, 2026-12-30) | Today | Hoy | |
+| Outlook, summary (Marco, 2026-12-30) | Rain is likely on Saturday. | Es probable que llueva el sábado. | |
+| Outlook, summary (Marco, 2026-12-30) | Snow is likely from Wednesday to Friday. | Es probable que nieve del miércoles al viernes. | |
+| Outlook, summary (Marco, 2026-12-30) | Storms are possible on Monday. | Puede haber tormenta el lunes. | |
+| Outlook, summary (Marco, 2026-12-30) | The rest of the week will be dry. | No lloverá el resto de la semana. | |
+| Outlook, summary (Marco, 2026-12-30) | Highs will drop from 27° today to 20° on Monday. | La máxima bajará de 27° hoy a 20° el lunes. | |
+| Outlook, summary (Marco, 2026-12-30) | Highs will climb from 21° on Thursday to 28° on Sunday. | La máxima subirá de 21° el jueves a 28° el domingo. | |
+| Outlook, summary (Marco, 2026-12-30) | Highs will stay around 24°. | La máxima se mantendrá cerca de 24°. | |
+| Outlook, above the week, after a trip card | It will stay dry here from Tuesday. | Dejará de llover el martes. | |
+| Outlook, beside the line | Dry until Monday afternoon | No lloverá hasta el lunes en la tarde | |
+| Outlook, beside the line | Dry again after 9 AM | Dejará de llover a las 9 AM | |
+| Outlook, heavy rain | Wear boots. | Usa botas. | |
+| Outlook, dinner in the calendar | Take a jacket to dinner | Lleva chamarra a la cena | |
+| Outlook, class in the calendar | Leave for class before 8. Rain from 8 to 9 AM. Class starts at 9. | Sal a clase antes de las 8. Lloverá de 8 a 9 AM. Tu clase empieza a las 9. | |
+| Outlook, trip in the calendar | Pack a coat for London. It feels like 4° there in the afternoon. | Lleva un abrigo a Londres. Se sentirá como 4° en la tarde. | |
+| Rain card, one line | Rain will start around 6 PM | Lloverá cerca de las 6 PM | |
+| Rain card, raining but the forecast is dry | It's raining now | Está lloviendo | |
+| Rain alert switch | Tell me before it rains | Avísame antes de que llueva | |
+| Several warnings | 2 more warnings | 2 avisos más | |
+| Offline | You're offline. This forecast is from {time}. | No tienes conexión. Este pronóstico es de las {time}. | |
+| Place removed | {place} removed. Button: Undo | Quitaste {place}. Botón: Deshacer | Spanish changed Dec 29. Marco found "Se quitó" weird |
+| Location is off | Location is off. Button: Turn on | La ubicación está apagada. Botón: Activar | |
+| Rain alert on | You'll get a notification 15 minutes before it rains. | Te llegará un aviso 15 minutos antes de que llueva. | |
+| Search, nothing found | No places called "{text}". Try a nearby city. | No hay lugares con el nombre "{text}". Prueba con una ciudad cercana. | |
+| Settings search, nothing found | No settings match "{text}" | Ningún ajuste coincide con "{text}" | |
+| First screen | Where do you want to see the weather? | ¿De dónde quieres ver el clima? | |
+| First screen, buttons | Use my location. Choose a place | Usar mi ubicación. Elegir un lugar | |
+| First screen, small line | Your approximate location is enough. | Basta con tu ubicación aproximada. | |
+| First screen, place preview button | Use this place | Usar este lugar | |
+| First screen, location denied | Solstice can't see your location. Choose a place instead. | Solstice no puede ver tu ubicación. Elige un lugar. | |
+| Edit cards | Edit cards. More cards. Shows when it matters. Always first. Done | Editar tarjetas. Más tarjetas. Aparece cuando importa. Siempre primero. Listo | |
+| Cards removed | {card} removed. {count} cards removed | Quitaste {card}. Quitaste {count} tarjetas | |
+| Search labels | Popular. Recent. Clear. Select | Populares. Recientes. Borrar. Elegir | |
+| Settings, sky | Moving sky | Cielo en movimiento | |
+| Sheet switch | Sun. Moon | Sol. Luna | |
 
 ## Conditional texts (reference)
 
@@ -58,7 +116,7 @@ The original app picked these texts by checking conditions top to bottom. The co
 | Where | Conditions, in order |
 | --- | --- |
 | Sun path center | Within 1 hour of sunset or sunrise: time until it. By day: UV in four bands (under 3, 3 to 5, 6 to 7, 8 and above). At night: moon phase. Idea: daylight length. |
-| Hourly card title | Rain, snow or storms within 6 hours: what and from when. Drop or rise of 2° or more within 6 hours: going down or up to a temperature. Otherwise: steady. |
+| Hourly card title | About temperature only (Marco, 2026-12-30). Rain shows as icons under the hours, and the umbrella advice or the rain card says when. Drop or rise of 2° or more within 6 hours: going down or up to a temperature. Otherwise: steady. |
 | Rain card header | Raining and stops within the hour; raining all hour; starts within the hour; starts within 6 hours; no rain in the next 6 hours. |
 | Messages | Opening a place from search; a place removed (with Undo). |
 | Place window label | Visiting · local time, offset from the phone. |

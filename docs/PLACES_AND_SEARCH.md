@@ -20,30 +20,34 @@ The current build lists places in a sheet, as text. The page below replaces it.
 
 | Part | Value | Where it comes from |
 | --- | --- | --- |
-| Page | Theme `surface` | Plain page, decided for the original Nov 18 |
-| Title | "Places", `headlineLarge`, 72 dp row | Material large title sizes |
+| Page | White, or black in dark mode | [Marco, 2026-12-28](DESIGN.md#shared-by-every-page) |
+| Title | "Places", 32 over 40 sp, weight 700, 72 dp row | [The same on every page](DESIGN.md#shared-by-every-page) |
 | Settings | A `settings` button at the end of the title, 48 dp (proposed) | The original app. [Settings](SETTINGS_SCREENS.md) |
 | Card | Full width, 16 dp at the sides, 8 dp apart, 28 dp corners | Same as [glass cards](GLASS_AND_CARDS.md) |
 | Inside | 16 dp on every side | Same |
-| Name | `titleLarge` | Material |
+| Name | 20 over 28 sp, weight 500 | [Shared sizes](DESIGN.md#shared-by-every-page) |
 | Region or country, or "Home" | `bodyMedium`, under the name | Material |
-| Clock and difference | `bodyMedium`, bottom left: "5:00 PM, +2 h" | PLACES.md, Dec 17 |
-| Condition | 20 dp icon and `bodyMedium`, bottom right | Material |
-| Temperature | `displaySmall`, top right | Material |
+| Clock and difference | `bodyMedium`, bottom left: "5:00 PM, +2 h". The [small clock](#the-small-clock) before it isn't in the picture yet | PLACES.md, Dec 17 |
+| Condition | 20 dp icon, 8 dp, and `bodyMedium`, bottom right | Material |
+| Temperature | 32 over 40 sp, top right | [Shared sizes](DESIGN.md#shared-by-every-page) |
 
 - The text sets the height, about 108 dp at normal size. Nothing has a fixed height.
 - The temperature is feels-like, the same number Forecast leads with, so it doesn't change when the card opens (proposed).
-- Home comes first and can't be moved or removed here (proposed). Away from Home, the current location sits above it.
+- Home comes first, also while you travel (Marco, 2026-12-28). It can't be moved or removed here (proposed). See [Travel](PLACES.md#travel-2026-11-22-confirmed-2026-12-28).
 - Long names shrink to fit once, then end in "…".
 
 **Sky cards (2026-12-27).** Each card is that place's own sky right now, from the [17 skies](BACKGROUND.md). You see day, night and rain before you read, and the card can grow straight into Forecast. Text uses the sky's color at full strength, and every sky passes 4.5:1 inside a card. The skies stand still here, because moving ones cost battery and compete.
+
+### The small clock
+
+The clock icon before a place's time shows the real time there: at 2:33 PM its hands point to 2:33 (Marco, 2026-12-28). It's the same on Forecast, on a place's card and in search. TalkBack skips it, because the time is written beside it.
 
 ### What you can do
 
 | Action | Result | Status |
 | --- | --- | --- |
 | Tap | The card grows into that place's Forecast. Back or ✕ shrinks it into the same card | Decided for the original, adapted |
-| Hold, then drag | The card lifts and reorders. The others nudge away, then settle | Decided |
+| Hold, then drag | The card lifts a little larger and tilts with your speed. The others move out of its way before it arrives, then settle | Decided, tilt and size confirmed Dec 28 |
 | Swipe toward the start | Removes the place, with Undo in the message | Decided for the original, minus the star |
 | Move up, Move down, Remove | The same actions for TalkBack | Decided for reorder, added for remove |
 
@@ -56,9 +60,9 @@ The current build lists places in a sheet, as text. The page below replaces it.
 | --- | --- |
 | Loading a place | The card with its name and no weather, on theme `surfaceContainerLow` |
 | Old data | The last weather, with its time in place of the condition |
-| No data | "Forecast unavailable for this place" |
+| No data | "There's no forecast for this place" |
 | Only Home | Home's card alone. No empty message, because the Search button is right there |
-| Couldn't save | The message from the toolbar, with Retry |
+| Couldn't save | The message from the toolbar, with Try again |
 
 ## Search
 
@@ -68,28 +72,45 @@ The current build lists places in a sheet, as text. The page below replaces it.
 | Behind it | Darkened 32%, not blurred | Material scrim, Marco's note of Nov 18 |
 | Handle | 32 by 4 dp | Material |
 | Field | 56 dp tall, fully round, 16 dp at the sides and above the keyboard | Material search bar |
-| Row | 72 dp, 16 dp inside, theme `surface` | Material two-line and segmented list |
+| Row | 72 dp, 16 dp inside, white or black like the page | Material two-line and segmented list |
 | Between rows | 2 dp, small corners between rows and 28 dp at the ends of the group | Material segmented list |
 | Name, region and country | `titleMedium`, `bodyMedium` | Material |
 | Clock, difference | `labelLarge`, `bodyMedium`, on the right | Same rule as the cards |
-| Best match | `secondaryContainer`, nearest the field | Decided Nov 18 |
+| Best match | `secondaryContainer`, nearest the field, with "· Select" after its name in `bodyMedium` | Decided Nov 18, Select on Dec 28 |
 
 - Rows fade out under the handle and above the field. No hard cut.
-- The keyboard's action key opens the best match.
+- The keyboard's action key shows a check mark and opens the best match (Marco, 2026-12-28). The phone's keyboard draws the key, so its look varies.
 - **Already saved places** say "Saved" in place of the clock's difference, and open instead of previewing.
+
+### Cities show at once
+
+**Search never looks like it's loading (Marco, 2026-12-28).** The app ships a list of cities, so matches show with the first letters, even offline. Online results join them after a short pause in typing.
+
+- A row that's still a match keeps its place or slides to its new one. New rows fade in with a small rise. Rows that no longer match fade out. The sheet's height eases with them. The original did this and Marco wants it back.
+- When an online result is the same city as a built-in one, it takes over that row. The city never shows twice, and the row doesn't blink.
+- **The list:** [GeoNames](https://download.geonames.org/export/dump/readme.txt) cities over 15,000 people, about 25,000 of them, under CC BY 4.0. Credit GeoNames in About. The download is 3.4 MB compressed with columns we don't need. The original's trimmed copy was about 0.7 MB. Make a new one from GeoNames, don't reuse that file.
+- Accents don't matter, and names in Spanish have to work too. GeoNames keeps those in a separate, bigger file, so check the size before adding it.
+- **Reduce Motion:** rows fade in place, with no rise or slide.
 
 ### Before typing
 
-Recent searches, newest nearest the field, with Clear. They stay on the phone. **Open in PLACES.md, recommended:** Marco's reference screenshots show them, and without them the sheet opens empty. Suggested cities wait. The original had them, but they need a city list and its license.
+**Popular cities make room for recent searches (Marco, 2026-12-28).**
+
+- The first time, the list is all popular cities, from the person's own country and from the rest of the world. Each recent search then takes one of their spots, so the list stays short.
+- **How many (proposed):** four rows in all, which fit above the keyboard on a Pixel 7. With four or more recents, popular is gone and the list scrolls.
+- Recent sits nearest the field, newest at the bottom, with Clear. Popular sits above it.
+- Recents stay on the phone. A city never shows in both groups, and one that's already saved doesn't show under Popular.
+- The world cities come from a short list we choose, and the ones from the person's country from the [built-in list](#cities-show-at-once), the biggest first.
+- **Compared with other apps:** Google's [Material search pattern](https://m1.material.io/patterns/search.html) shows past searches when the field opens. OPPO's weather app offers popular cities from home and abroad, according to a search summary of its help page.
 
 ### States
 
 | State | What shows |
 | --- | --- |
-| No recents yet | Only the field, and one line saying what you can type |
-| Searching | Old rows stay. A small progress sign in the field if it takes over 300 ms |
+| No recents yet | Popular cities |
+| Searching | Cities from the [built-in list](#cities-show-at-once) show at once. No progress sign |
 | No results | "No places called …", then try a nearby city or coordinates. Only once the search has answered |
-| Offline | One line, and recents still open |
+| Offline | One line. Built-in cities and recents still show |
 
 ## Preview
 
@@ -102,7 +123,7 @@ Recent searches, newest nearest the field, with Clear. They stay on the phone. *
 | What | How |
 | --- | --- |
 | Search opens | It grows out of the Search button while the keyboard rises. One movement, and it can reverse at any point |
-| Results change | Rows that stay slide to their new spot, new ones rise in, old ones fade |
+| Results change | Rows that stay slide to their new spot, new ones fade in with a small rise, old ones fade out. [Decided Dec 28](#cities-show-at-once) |
 | Sheet drag | Pull up to grow it, pull down to close. The list scrolls once the sheet is full |
 | Place opens and closes | The card's sky becomes the page's sky, then the forecast fades in |
 

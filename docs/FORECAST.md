@@ -7,9 +7,9 @@ Each line below says when it was decided. "Open" means it still needs a proposal
 ## Hero (2026-12-17)
 
 - **Place.** For the current device location, the neighborhood first and the city below when available. The location indicator appears only in that case. A manually chosen city leads with the city. Drop redundant secondary names.
-- **Temperature.** Feels-like is the large primary reading, labeled as feels-like. Actual temperature and condition sit together on the row below. Under that, on its own centered line, the daily high (↑) then the daily low (↓). If feels-like is missing, promote actual temperature and label it.
-- **Sun and moon path.** A low bell curve that flattens into the horizon, a soft gradient below it, a highlight for the elapsed part and a marker at the current time. Sunrise to sunset by day, sunset to sunrise by night. The center text adapts: UV, the next sunrise or sunset, or moon phase and illumination. Tapping it opens the matching sheet.
-- **Sun and moon buttons.** Sun and moon are not cards (2026-11-23). Each has its own entry in the hero. The sun sheet holds sunrise, sunset, daylight and UV through the day. The moon keeps its interactive date dial (see [Look and feel](LOOK_AND_FEEL.md#signature-interactions)).
+- **Temperature.** Feels-like is the large primary reading, labeled as feels-like. The condition goes below it with the daily high (↑) then the daily low (↓), and the actual temperature has its own row under that (2026-12-29). The hours, the week, the high and the low are the [same kind as the big number](FORECAST_SCREEN.md#one-kind-of-temperature). If feels-like is missing, promote actual temperature and label it.
+- **Sun and moon path.** A curve of the sun's real height (2026-12-30, before that a low bell), a soft gradient below it, a highlight for the elapsed part and a marker at the current time. Sunrise to sunset by day, sunset to sunrise by night. The center text adapts: UV, the next sunrise or sunset, or moon phase and illumination. Tapping it opens the matching sheet.
+- **Sun and moon.** They are not cards (2026-11-23). The path opens [one sheet with a Sun and Moon switch](SHEETS_AND_MOON.md#sun-and-moon-in-one-sheet) (2026-12-29). The sun sheet holds sunrise, sunset, daylight and UV through the day. The moon keeps its interactive date dial (see [Look and feel](LOOK_AND_FEEL.md#signature-interactions)).
 - **Moon dial references (2026-12-17).** A fixed center marker, a Today control and illumination that changes as the date moves. Phase presentation, grouping, the moon sheet layout and the exact transition are open. No legacy texture or renderer is cleared for reuse.
 - **References.** [Original daylight background](references/forecast-daylight.jpg), owner-supplied for atmosphere only. Its old temperature hierarchy and cards don't apply. Marco's Dec 17 screenshots: Azcona (light numeral, secondary locality, condition above feels-like, the low curve with elapsed progress, endpoint times, a center note) and London (the night version from sunset to sunrise, a phase marker and illumination, a trailing close control).
 - **Open.** Type scale, path geometry, rendering, card designs, spacing and shape tokens. Validate against long names, large fonts and short windows.
@@ -24,8 +24,8 @@ Decided (2026-11-24 and 2026-12-17):
 - The light follows the selected place's real solar elevation, sunrise, solar noon and sunset for its height, intensity and warmth, moving left to right in step with the sun path.
 - When clear, the light is a bit tighter and brighter. Cloud cover diffuses it, rain cools and softens the sky, fog reduces depth, storms deepen the colors. Subtle stars twinkle on clear nights.
 - When the condition changes, the sky blends to the new palette over a few seconds instead of switching at once.
-- Drift follows the wind. Still air is still.
-- On a cold start the light rises into place once. It never delays content or taps.
+- Drift follows the wind. Still air is still. A [switch in Settings](BACKGROUND.md#movement) stops it (2026-12-29).
+- On a cold start the light rises into place once. It never delays content or taps. A place with no saved forecast [develops like a photo](FORECAST_SCREEN.md#first-load) (2026-12-29).
 - When swiping between pages the light shifts a little against the swipe, like a panorama.
 - When new data arrives the light pulses once. Numbers roll to new values, card text cross-fades, cards that appear or disappear grow or shrink in place. Nothing jumps.
 - Forecast scrolls with subtle parallax: the sky moves slower than the content. The toolbar floats above with progressive haze behind it.
@@ -51,7 +51,7 @@ Copy rules are in [Copy](COPY.md).
 
 ## Cards
 
-Cards are optional and reorderable. The default order is Alerts, Rain and snow, Hourly, then the person's own order. The most important card moves to the top while it matters and then returns to its place. Promotion is on by default and can be switched off (2026-11-22). When several matter at once, the order is warnings, precipitation, wind, UV, air quality. A card is skipped when the data has nothing for it, and missing data is never shown as a normal reading.
+Cards are optional and reorderable, [on Forecast itself](FORECAST_SCREEN.md#editing-cards) (2026-12-29). The default order is Alerts, Rain and snow, Hourly, then the person's own order. The most important card moves to the top while it matters and then returns to its place. Promotion is on by default and can be switched off (2026-11-22). When several matter at once, the order is warnings, precipitation, wind, UV, air quality. A card is skipped when the data has nothing for it, and missing data is never shown as a normal reading.
 
 | Card | Small view | Moves to the top when | Default |
 | --- | --- | --- | --- |
@@ -100,7 +100,7 @@ Proposed contents per card, still to confirm card by card:
 | --- | --- | --- |
 | Alerts | Title, severity, until when, first lines of the official text | Full text, instructions, issuing office, area; several alerts as a list |
 | Rain and snow | Start or stop, next 2 hours in 5 or 15 minute steps, chance, amount | Next 48 hours, totals, type, the rain rule explained |
-| Hourly | Next 12 hours: temperature, icon, rain chance | 48 hours with wind, feels-like, humidity |
+| Hourly (12 and 48 hours decided, Marco, 2026-12-30) | Next 12 hours: temperature, icon, rain chance | 48 hours with wind, feels-like, humidity |
 | UV (sun sheet) | Index, next hours, what to do | Sunrise, sunset, daylight, golden hour, sun path |
 | Air quality | Index, level, main pollutant, what to do | Each pollutant, next days, station or model |
 | Wind | Speed, gusts, direction, next hours | 48 hours, Beaufort-style description |
