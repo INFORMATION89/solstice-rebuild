@@ -55,7 +55,7 @@ Design and behavior work from the original app that may come back is listed in [
 | --- | --- |
 | [Forecast screen](FORECAST_SCREEN.md), second pass | Passed. He called it the final design, then changed parts of it on Dec 29. The new pictures, editing cards included, wait for his check, and building waits for his word |
 | White and black pages, tint only on glass | [Decided](#shared-by-every-page) |
-| [Outlook screen](OUTLOOK_SCREEN.md) | Pending. Fixed on Dec 28 and waiting for his check |
+| [Outlook screen](OUTLOOK_SCREEN.md) | Light and dark passed on Dec 29. The quiet week and calendar pictures, and lines marked proposed, still wait. Building waits for an approved slice |
 | UV: the button, the card and the [sun sheet](SHEETS_AND_MOON.md#sun-sheet) | Pending |
 | [Moon](SHEETS_AND_MOON.md#moon-sheet) | Pending. Only the idea of the real moon and the dial stay |
 | Background, glass and cards, rain card, toolbar, places and search, alerts and messages, settings and first screens | Pending |

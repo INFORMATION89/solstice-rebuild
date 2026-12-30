@@ -10,6 +10,10 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-005 (2026-12-29): The light and dark Outlook design
+Owner: "I pass it"
+He passed the light and dark [Outlook screen](OUTLOOK_SCREEN.md) after seeing the updated picture. The quiet week and calendar pictures weren't part of the question, and lines marked proposed still wait. This doesn't start any building.
+
 ## D-004 (2026-12-29): A possible storm in Outlook's week
 Owner: "Show the storm icon"
 When the text says Friday may be stormy, Friday shows the storm icon in the week instead of rain. Its name and high stay in normal weight, because it isn't certain yet.
