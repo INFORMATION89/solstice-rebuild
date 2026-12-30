@@ -10,9 +10,13 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-028 (2026-12-30): Forecast's clearer levels stay
+Owner: "Yes"
+He was asked if he wants to keep all three changes from D-027: smaller labels, a stronger condition line, and the advice icon in a colored circle.
+
 ## D-027 (2026-12-30): Trying clearer levels on Forecast
 Owner: "Try all three"
-The three are smaller labels (region, "Feels like", "Actual"), a stronger condition line, and the advice icon in a circle in the sky's accent color. This is a trial. He still has to say if they stay.
+The three are smaller labels (region, "Feels like", "Actual"), a stronger condition line, and the advice icon in a circle in the sky's accent color. It was a trial. They stay, see D-028.
 
 ## D-026 (2026-12-30): Bright white glass
 Owner: "Bright white glass"

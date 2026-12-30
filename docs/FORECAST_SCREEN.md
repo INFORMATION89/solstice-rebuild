@@ -26,11 +26,11 @@ Line heights are Material's. "Gap" is the space above the row.
 | --- | --- | --- | --- |
 | 1 | [Clock with real hands](PLACES_AND_SEARCH.md#the-small-clock), time and difference: "11:00 PM, +8 h". Only for a place in another time zone. "Visiting" goes before it on the same line (Marco, 2026-12-30). Its 20 dp stay empty otherwise, so the place never jumps | 14 over 20 sp, weight 500 | 0 |
 | 2 | Place, with a 20 dp location arrow before it when it's where you are, 8 dp apart | 24 over 32 sp, weight 500 | 24 dp |
-| 3 | Region, or city under a neighborhood | 14 over 20 sp (trial, 2026-12-30) | 4 dp |
-| 4 | "Feels like" | 14 over 20 sp (trial, 2026-12-30) | 16 dp |
+| 3 | Region, or city under a neighborhood | 14 over 20 sp (Marco, 2026-12-30) | 4 dp |
+| 4 | "Feels like" | 14 over 20 sp (Marco, 2026-12-30) | 16 dp |
 | 5 | The big number | 114 over 114 sp, weight 300 | 0 |
-| 6 | Condition, then high ↑ and low ↓ (Marco, 2026-12-29) | All three 20 over 28 sp, weight 500 (trial, 2026-12-30). They always match (Marco, 2026-12-30, after a bold condition beside a small high and low looked weird). 16 dp before the high and 8 dp before the low. The arrows are drawn, 16 dp, because the font has none | -4 dp, so the space looks the same above and below the number |
-| 7 | "Actual 20°C" | 14 over 20 sp (trial, 2026-12-30) | 4 dp |
+| 6 | Condition, then high ↑ and low ↓ (Marco, 2026-12-29) | All three 20 over 28 sp, weight 500 (Marco, 2026-12-30). They always match (Marco, 2026-12-30, after a bold condition beside a small high and low looked weird). 16 dp before the high and 8 dp before the low. The arrows are drawn, 16 dp, because the font has none | -4 dp, so the space looks the same above and below the number |
+| 7 | "Actual 20°C" | 14 over 20 sp (Marco, 2026-12-30) | 4 dp |
 | 8 | Sun or moon path | See below | 24 dp |
 | 9 | Times at both ends, UV or moon pill in the middle | See below | 0, and 4 dp above the pill |
 | 10 | [Advice card](#advice-card), only when there's advice | See below | 24 dp |
@@ -84,7 +84,7 @@ The helpful text, on a [glass card](GLASS_AND_CARDS.md). Marco chose a card over
 
 | Part | Value |
 | --- | --- |
-| Icon | 24 dp, in a 40 dp circle in the sky's Side color, like the toolbar's selected tab (trial, 2026-12-30). 16 dp before the text. A hanger for clothes, an umbrella for rain |
+| Icon | 24 dp, in a 40 dp circle in the sky's Side color, like the toolbar's selected tab (Marco, 2026-12-30). 16 dp before the text. A hanger for clothes, an umbrella for rain |
 | Advice | `titleMedium`, 16 over 24 sp, weight 500 (Marco, 2026-12-30, 20 sp was "a bit too big") |
 | Reason | 14 over 20 sp, at 85% |
 
