@@ -47,12 +47,14 @@ import io.github.information89.solstice.ui.Formatting
 import io.github.information89.solstice.ui.SolsticeTheme
 import io.github.information89.solstice.ui.Toolbar
 import io.github.information89.solstice.ui.resolveSky
+import io.github.information89.solstice.weather.Advice
 import io.github.information89.solstice.weather.Condition
 import io.github.information89.solstice.weather.Forecast
-import io.github.information89.solstice.weather.Outlook
 import io.github.information89.solstice.weather.Place
 import io.github.information89.solstice.weather.Samples
 import io.github.information89.solstice.weather.SunPath
+import io.github.information89.solstice.weather.advice
+import io.github.information89.solstice.weather.readings
 import io.github.information89.solstice.weather.sunPosition
 import io.github.information89.solstice.weather.visitOffsetMinutes
 import java.io.File
@@ -104,7 +106,7 @@ class ForecastLayoutTest {
         show(width = 320, height = 640, fontScale = 2f, locale = spanish)
         ui.onNodeWithText("Datos de ejemplo").assertIsDisplayed()
         hero(Samples.home, spanish).performScrollTo().assertIsDisplayed()
-        ui.onNodeWithText(captureContext.getString(R.string.cooling),
+        ui.onNodeWithText(captureContext.getString(R.string.advice_jacket),
             useUnmergedTree = true).performScrollTo().assertIsDisplayed()
         reachLastHour(spanish)
         assertHomeActions("Lugares", "Buscar", rtl = false)
@@ -189,7 +191,7 @@ class ForecastLayoutTest {
 
     @Test fun usefulSummaryPrecedesHourlyHeadingInLayoutAndSemantics() {
         show()
-        val summary = ui.activity.getString(R.string.cooling)
+        val summary = ui.activity.getString(R.string.advice_jacket)
         val heading = homeTitle()
         val summaryNode = ui.onNodeWithText(summary).performScrollTo().assertIsDisplayed()
         val headingNode = ui.onNodeWithText(heading).performScrollTo().assertIsDisplayed()
@@ -198,28 +200,28 @@ class ForecastLayoutTest {
         assertEquals(listOf(summary, heading), ordered.map { it.config[SemanticsProperties.Text].single().text })
     }
 
-    @Test fun summaryAndHoursCanBeOmittedIndependently() {
-        val outlook = mutableStateOf<Outlook?>(Outlook.Cooling)
-        val withHours = mutableStateOf(false)
-        show(snapshot = {
-            it.copy(outlook = outlook.value, hours = if (withHours.value) it.hours else emptyList())
+    @Test fun adviceAndHoursCanBeOmitted() {
+        val cool = mutableStateOf(true)
+        val withHours = mutableStateOf(true)
+        show(snapshot = { forecast ->
+            forecast.copy(hours = when {
+                !withHours.value -> emptyList()
+                cool.value -> forecast.hours
+                // Mild enough for no jacket, with the same title.
+                else -> forecast.hours.map { it.copy(time = it.time.minusSeconds(3 * 3600)) }
+            }, valid = if (cool.value) forecast.valid else forecast.valid!!.minusSeconds(3 * 3600))
         })
-        val summary = ui.onNodeWithText(ui.activity.getString(R.string.cooling))
+        val advice = ui.onNodeWithText(ui.activity.getString(R.string.advice_jacket))
         val heading = ui.onNodeWithText(homeTitle())
-        summary.assertIsDisplayed()
-        heading.assertDoesNotExist()
-        hourlyRow().assertDoesNotExist()
+        advice.assertExists()
+        heading.assertExists()
 
-        ui.runOnIdle {
-            outlook.value = null
-            withHours.value = true
-        }
-        summary.assertDoesNotExist()
-        val withoutSummary = heading.assertIsDisplayed().getUnclippedBoundsInRoot()
-        ui.runOnIdle { outlook.value = Outlook.Steady }
-        ui.onNodeWithText("Temperatures will stay close", substring = true).assertDoesNotExist()
-        assertEquals(withoutSummary, heading.getUnclippedBoundsInRoot())
+        ui.runOnIdle { cool.value = false }
+        advice.assertDoesNotExist()
+        heading.assertExists()
+
         ui.runOnIdle { withHours.value = false }
+        advice.assertDoesNotExist()
         heading.assertDoesNotExist()
         hourlyRow().assertDoesNotExist()
     }
@@ -230,7 +232,7 @@ class ForecastLayoutTest {
         ui.onNodeWithText("Datos de ejemplo").assertIsDisplayed()
         assertHomeActions("Lugares", "Buscar", rtl = true)
         capture("forecast-compact-rtl.png")
-        ui.onNodeWithText(captureContext.getString(R.string.cooling))
+        ui.onNodeWithText(captureContext.getString(R.string.advice_jacket))
             .performScrollTo().assertIsDisplayed()
         capture("forecast-compact-rtl-summary.png", scrolled = true)
     }
@@ -402,11 +404,11 @@ class ForecastLayoutTest {
         val hours = forecast.upcoming()
         val current = format.degrees(requireNotNull(forecast.currentC))
         val apparent = format.degrees(requireNotNull(forecast.apparentC))
-        val summaryId = when (forecast.outlook) {
-            Outlook.Cooling -> R.string.cooling
-            Outlook.Showers -> R.string.showers
-            Outlook.Warming -> R.string.warming
-            else -> null
+        val readings = forecast.readings()
+        val summaryId = when (forecast.advice()) {
+            is Advice.Jacket -> R.string.advice_jacket
+            is Advice.Umbrella -> R.string.advice_umbrella
+            null -> null
         }
         val matchers = mutableMapOf(
             "sample" to hasText(label(R.string.sample)),
@@ -418,9 +420,9 @@ class ForecastLayoutTest {
             "numeral" to hasText(label(R.string.temperature, apparent)),
             "hero" to hasContentDescription(label(R.string.feels, apparent, format.unit)),
             "actual" to hasText(label(R.string.current, current, format.unit)),
-            "range" to hasContentDescription(label(R.string.range, format.degrees(requireNotNull(forecast.highC)),
-                format.degrees(requireNotNull(forecast.lowC)))),
-            "hourlyHeading" to hasText(requireNotNull(hourlyTrend(forecast.currentC, hours)).let {
+            "range" to hasContentDescription(label(R.string.range, format.degrees(requireNotNull(readings.highC)),
+                format.degrees(requireNotNull(readings.lowC)))),
+            "hourlyHeading" to hasText(requireNotNull(hourlyTrend(readings.nowC, readings.hours.map { it.celsius })).let {
                 captureContext.resources.getQuantityString(
                     it.change.title, hours.size, format.degrees(it.celsius), hours.size)
             }),
@@ -484,7 +486,7 @@ class ForecastLayoutTest {
     }
 
     private fun homeTitle() = ui.activity.resources.getQuantityString(
-        R.plurals.hourly_drop, 6, format(english).degrees(18.0), 6)
+        R.plurals.hourly_drop, 6, format(english).degrees(16.0), 6)
 
     private fun hourlyRow() = ui.onNode(
         SemanticsMatcher.keyIsDefined(SemanticsProperties.HorizontalScrollAxisRange), useUnmergedTree = true

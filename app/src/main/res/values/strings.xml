@@ -16,9 +16,13 @@
     <string name="storm">Storm</string>
     <string name="snow">Snow</string>
     <string name="fog">Fog</string>
-    <string name="cooling">Take a light jacket if you’ll be out this evening. It will get cooler.</string>
-    <string name="showers">Take an umbrella. It will rain on and off in the next few hours.</string>
-    <string name="warming">It will get warmer through the morning.</string>
+    <string name="advice_jacket">Take a jacket if you go out</string>
+    <string name="advice_jacket_reason">It feels like %1$s° by %2$s</string>
+    <string name="advice_umbrella">Take an umbrella</string>
+    <plurals name="advice_umbrella_reason">
+        <item quantity="one">Rain will start around %1$s</item>
+        <item quantity="other">Rain will start around %1$s</item>
+    </plurals>
     <string name="visit_time">%1$s · %2$s h</string>
     <string name="visiting">Visiting</string>
     <string name="search">Search</string>

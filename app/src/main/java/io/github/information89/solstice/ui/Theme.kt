@@ -10,6 +10,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.*
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.sp
 import io.github.information89.solstice.R
 
 object Layout {
@@ -34,6 +35,9 @@ object Layout {
     const val pathAheadAlpha = .50f
     const val pathFillAlpha = .25f
     val pathMarker = 16.dp
+    // The line's distance from the marker's center, where it's gone and where it's back to full.
+    val pathFadeStart = 10.dp
+    val pathFadeEnd = 32.dp
     val moonRim = 1.dp
     const val moonRimAlpha = .50f
     const val moonDarkAlpha = .15f
@@ -46,12 +50,16 @@ object Layout {
     val placeGap = space
     val regionGap = tight
     val feelsGap = group
-    val actualConditionGap = group
-    val rangeGap = tight
+    // Closes the space the big number's own line leaves below it.
+    val conditionGap = (-4).dp
+    val conditionRangeGap = group
     val highLowGap = space
-    val pathGap = group
-    val summaryGap = group
-    val cardsGap = group
+    val actualGap = tight
+    val pathGap = section
+    val adviceGap = section
+    val cardsGap = section
+    // The space between cards.
+    val cardGap = space
     val cardInset = 16.dp
     val cardOutline = 1.dp
     // Glass cards (docs/GLASS_AND_CARDS.md): the sky's Base over the sky, and a white outline.
@@ -135,6 +143,9 @@ val hero = Typography().displayLarge.let { display ->
 }
 // The big number never shrinks below this.
 val heroMinSize = Typography().displaySmall.fontSize
+// The advice on its card, between Material's title sizes (docs/FORECAST_SCREEN.md).
+val adviceTitle = Typography().titleLarge.copy(fontFamily = sans, fontWeight = FontWeight.Medium,
+    fontSize = 20.sp, lineHeight = 28.sp)
 private val type = Typography().run {
     copy(
         headlineLarge = headlineLarge.copy(fontFamily = sans, fontWeight = FontWeight.Medium),

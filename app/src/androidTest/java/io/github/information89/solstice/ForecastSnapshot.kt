@@ -52,8 +52,8 @@ internal fun writeForecastSnapshot(
         firstHeader?.let { verticalGap("sampleToHeader", "sample", it) }
     }
     verticalGap("cityToRegion", "city", "region")
-    verticalGap("heroToActual", "hero", "actual")
-    verticalGap("actualToRange", "actual", "range")
+    verticalGap("heroToRange", "hero", "range")
+    verticalGap("rangeToActual", "range", "actual")
     verticalGap("summaryToHourlyHeading", "summary", "hourlyHeading")
     visible["hourlyStrip"]?.let {
         measure("hourlyStripLeftMargin", it.left)

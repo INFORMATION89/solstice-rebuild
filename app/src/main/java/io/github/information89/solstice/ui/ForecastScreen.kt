@@ -112,77 +112,120 @@ private fun ForecastBody(
             return@Column
         }
         Spacer(Modifier.height(Layout.feelsGap))
-        TemperatureHero(forecast, format)
-        if (forecast.highC != null && forecast.lowC != null) {
-            Spacer(Modifier.height(Layout.rangeGap))
-            val high = format.degrees(forecast.highC)
-            val low = format.degrees(forecast.lowC)
+        val readings = remember(forecast) { forecast.readings() }
+        TemperatureHero(forecast, readings, format)
+        forecast.sun?.let { sun ->
+            Spacer(Modifier.height(Layout.pathGap))
+            SkyPath(forecast, sun, time, format)
+        }
+        val advice = remember(forecast) { forecast.advice() }
+        advice?.let {
+            Spacer(Modifier.height(Layout.adviceGap))
+            AdviceCard(it, place.zone, format)
+        }
+        if (readings.hours.isNotEmpty()) {
+            Spacer(Modifier.height(if (advice == null) Layout.cardsGap else Layout.cardGap))
+            Hourly(readings, place.zone, format)
+        }
+    }
+}
+
+@Composable
+private fun TemperatureHero(forecast: Forecast, readings: Readings, format: Formatting) {
+    val type = MaterialTheme.typography
+    val value = readings.nowC
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(if (value == null) Layout.tight else Layout.conditionGap),
+    ) {
+        if (value == null) {
+            Text(stringResource(R.string.missing))
+        } else {
+            val degrees = format.degrees(value)
+            val description = stringResource(
+                if (readings.apparent) R.string.feels else R.string.current, degrees, format.unit,
+            )
+            Column(
+                Modifier.clearAndSetSemantics { contentDescription = description },
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Text(stringResource(if (readings.apparent) R.string.feels_label else R.string.actual_label),
+                    style = type.bodyLarge, textAlign = TextAlign.Center)
+                BasicText(stringResource(R.string.temperature, degrees),
+                    style = hero.copy(color = LocalContentColor.current),
+                    maxLines = 1, autoSize = TextAutoSize.StepBased(heroMinSize, hero.fontSize))
+            }
+        }
+        ConditionAndRange(forecast.condition, readings, format)
+    }
+    if (readings.apparent && forecast.currentC != null) {
+        Spacer(Modifier.height(Layout.actualGap))
+        Text(stringResource(R.string.current, format.degrees(forecast.currentC), format.unit),
+            style = type.bodyLarge, textAlign = TextAlign.Center)
+    }
+}
+
+/** The high and low move to their own row together when they don't fit beside the condition. */
+@Composable
+private fun ConditionAndRange(condition: Condition?, readings: Readings, format: Formatting) {
+    val hasRange = readings.highC != null && readings.lowC != null
+    if (condition == null && !hasRange) return
+    val type = MaterialTheme.typography
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(Layout.conditionRangeGap, Alignment.CenterHorizontally)) {
+        condition?.let {
+            Text(stringResource(it.label), Modifier.alignByBaseline(), style = type.headlineSmall, textAlign = TextAlign.Center)
+        }
+        if (readings.highC != null && readings.lowC != null) {
+            val high = format.degrees(readings.highC)
+            val low = format.degrees(readings.lowC)
             val range = stringResource(R.string.range, high, low)
-            Row(Modifier.clearAndSetSemantics { contentDescription = range },
+            Row(Modifier.alignByBaseline().clearAndSetSemantics { contentDescription = range },
                 horizontalArrangement = Arrangement.spacedBy(Layout.highLowGap)) {
                 Text(stringResource(R.string.daily_high, high), style = type.bodyLarge)
                 Text(stringResource(R.string.daily_low, low), style = type.bodyLarge)
             }
         }
-        forecast.sun?.let { sun ->
-            Spacer(Modifier.height(Layout.pathGap))
-            SkyPath(forecast, sun, time, format)
+    }
+}
+
+/** Each kind of advice supplies its icon, title and reason. The card stays the same. */
+@Composable
+private fun AdviceCard(advice: Advice, zone: ZoneId, format: Formatting) {
+    val icon: Int
+    val title: String
+    val reason: String?
+    when (advice) {
+        is Advice.Jacket -> {
+            icon = R.drawable.ic_checkroom
+            title = stringResource(R.string.advice_jacket)
+            reason = stringResource(R.string.advice_jacket_reason,
+                format.degrees(advice.celsius), format.time(advice.by, zone, compact = true))
         }
-        val hours = forecast.upcoming()
-        val trend = hourlyTrend(forecast.currentC, hours)
-        // A summary never repeats a card: a rise title already says it will warm up.
-        val outlook = forecast.outlook.takeUnless { it == Outlook.Warming && trend?.change == Change.Rise }
-        outlook?.summaryLabel?.let {
-            Spacer(Modifier.height(Layout.summaryGap))
-            Text(stringResource(it), style = type.bodyLarge, textAlign = TextAlign.Center)
+        is Advice.Umbrella -> {
+            icon = R.drawable.ic_beach_access
+            title = stringResource(R.string.advice_umbrella)
+            reason = advice.from?.let {
+                pluralStringResource(R.plurals.advice_umbrella_reason, format.spokenHour(it, zone),
+                    format.time(it, zone, compact = true))
+            }
         }
-        if (hours.isNotEmpty()) {
-            Spacer(Modifier.height(Layout.cardsGap))
-            Hourly(hours, trend, forecast.place.zone, format)
+    }
+    GlassCard {
+        Row(horizontalArrangement = Arrangement.spacedBy(Layout.group), verticalAlignment = Alignment.CenterVertically) {
+            Icon(painterResource(icon), contentDescription = null, Modifier.size(Layout.symbol))
+            Column(Modifier.weight(1f)) {
+                Text(title, Modifier.semantics { heading() }, style = adviceTitle)
+                reason?.let { Text(it, color = secondaryContentColor, style = MaterialTheme.typography.bodyMedium) }
+            }
         }
     }
 }
 
 @Composable
-private fun TemperatureHero(forecast: Forecast, format: Formatting) {
+private fun Hourly(readings: Readings, zone: ZoneId, format: Formatting) {
     val type = MaterialTheme.typography
-    val apparent = forecast.apparentC != null
-    val value = forecast.apparentC ?: forecast.currentC
-    if (value == null) {
-        Text(stringResource(R.string.missing))
-    } else {
-        val degrees = format.degrees(value)
-        val description = stringResource(
-            if (apparent) R.string.feels else R.string.current, degrees, format.unit,
-        )
-        Column(
-            Modifier.clearAndSetSemantics { contentDescription = description },
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Text(stringResource(if (apparent) R.string.feels_label else R.string.actual_label),
-                style = type.titleMedium, textAlign = TextAlign.Center)
-            BasicText(stringResource(R.string.temperature, degrees),
-                style = hero.copy(color = LocalContentColor.current),
-                maxLines = 1, autoSize = TextAutoSize.StepBased(heroMinSize, hero.fontSize))
-        }
-    }
-    FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(Layout.actualConditionGap, Alignment.CenterHorizontally),
-        itemVerticalAlignment = Alignment.CenterVertically,
-    ) {
-        if (apparent && forecast.currentC != null) {
-            Text(stringResource(R.string.current, format.degrees(forecast.currentC), format.unit),
-                style = type.titleMedium, textAlign = TextAlign.Center)
-        }
-        forecast.condition?.let {
-            Text(stringResource(it.label), style = type.titleMedium, textAlign = TextAlign.Center)
-        }
-    }
-}
-
-@Composable
-private fun Hourly(hours: List<Hour>, trend: Trend?, zone: ZoneId, format: Formatting) {
-    val type = MaterialTheme.typography
+    val hours = readings.hours
+    val trend = hourlyTrend(readings.nowC, hours.map { it.celsius })
     GlassCard {
         val secondary = secondaryContentColor
         if (trend != null) {
@@ -198,12 +241,12 @@ private fun Hourly(hours: List<Hour>, trend: Trend?, zone: ZoneId, format: Forma
             val width = maxWidth
             Row(Modifier.horizontalScroll(rememberScrollState()).widthIn(min = width),
                 horizontalArrangement = Arrangement.spacedBy(Layout.tight, Alignment.CenterHorizontally)) {
-                hours.forEach { hour ->
+                hours.forEach { (hour, celsius) ->
                     Column(Modifier.widthIn(min = share)
                         .semantics(mergeDescendants = true) {},
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(Layout.tight)) {
-                        Text(hour.temperatureC?.let { stringResource(R.string.temperature, format.degrees(it)) }
+                        Text(celsius?.let { stringResource(R.string.temperature, format.degrees(it)) }
                             ?: stringResource(R.string.missing), style = type.titleMedium)
                         val condition = hour.condition
                         if (condition != null) {
@@ -226,10 +269,10 @@ internal data class Trend(val change: Change, val celsius: Double)
 private const val trendStepC = 2.0
 
 /** The larger of the drop and the rise from now. Null when no hour has a temperature. */
-internal fun hourlyTrend(currentC: Double?, hours: List<Hour>): Trend? {
-    val ahead = hours.mapNotNull { it.temperatureC }
+internal fun hourlyTrend(nowC: Double?, hours: List<Double?>): Trend? {
+    val ahead = hours.filterNotNull()
     if (ahead.isEmpty()) return null
-    val now = currentC ?: ahead.first()
+    val now = nowC ?: ahead.first()
     val drop = now - ahead.min()
     val rise = ahead.max() - now
     return when {
@@ -263,11 +306,4 @@ private val Condition.icon get() = when (this) {
     Condition.PartlyCloudy -> R.drawable.ic_partly_cloudy_day
     Condition.Rain -> R.drawable.ic_rainy
     Condition.Storm, Condition.Snow, Condition.Fog -> R.drawable.ic_cloudy
-}
-
-private val Outlook.summaryLabel get() = when (this) {
-    Outlook.Cooling -> R.string.cooling
-    Outlook.Showers -> R.string.showers
-    Outlook.Steady -> null
-    Outlook.Warming -> R.string.warming
 }

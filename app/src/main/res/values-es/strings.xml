@@ -16,9 +16,14 @@
     <string name="storm">Tormenta</string>
     <string name="snow">Nieve</string>
     <string name="fog">Niebla</string>
-    <string name="cooling">Lleva una chamarra ligera si vas a estar fuera en la noche. Va a hacer más frío.</string>
-    <string name="showers">Lleva paraguas. Va a llover a ratos en las próximas horas.</string>
-    <string name="warming">Va a subir la temperatura durante la mañana.</string>
+    <string name="advice_jacket">Lleva chamarra si vas a salir</string>
+    <string name="advice_jacket_reason">Se sentirá como %1$s° a las %2$s</string>
+    <string name="advice_umbrella">Lleva paraguas</string>
+    <plurals name="advice_umbrella_reason">
+        <item quantity="one">Lloverá cerca de la %1$s</item>
+        <item quantity="many">Lloverá cerca de las %1$s</item>
+        <item quantity="other">Lloverá cerca de las %1$s</item>
+    </plurals>
     <string name="visit_time">%1$s · %2$s h</string>
     <string name="visiting">De visita</string>
     <string name="search">Buscar</string>
@@ -40,19 +45,19 @@
     <string name="feels_label">Se siente como</string>
     <string name="actual_label">Temperatura real</string>
     <plurals name="hourly_drop">
-        <item quantity="one">Va a bajar a %1$s° en la próxima hora</item>
-        <item quantity="many">Va a bajar a %1$s° en las próximas %2$d horas</item>
-        <item quantity="other">Va a bajar a %1$s° en las próximas %2$d horas</item>
+        <item quantity="one">Bajará a %1$s° en la próxima hora</item>
+        <item quantity="many">Bajará a %1$s° en las próximas %2$d horas</item>
+        <item quantity="other">Bajará a %1$s° en las próximas %2$d horas</item>
     </plurals>
     <plurals name="hourly_rise">
-        <item quantity="one">Va a subir a %1$s° en la próxima hora</item>
-        <item quantity="many">Va a subir a %1$s° en las próximas %2$d horas</item>
-        <item quantity="other">Va a subir a %1$s° en las próximas %2$d horas</item>
+        <item quantity="one">Subirá a %1$s° en la próxima hora</item>
+        <item quantity="many">Subirá a %1$s° en las próximas %2$d horas</item>
+        <item quantity="other">Subirá a %1$s° en las próximas %2$d horas</item>
     </plurals>
     <plurals name="hourly_steady">
-        <item quantity="one">Se va a mantener cerca de %1$s° durante la próxima hora</item>
-        <item quantity="many">Se va a mantener cerca de %1$s° durante las próximas %2$d horas</item>
-        <item quantity="other">Se va a mantener cerca de %1$s° durante las próximas %2$d horas</item>
+        <item quantity="one">Se mantendrá cerca de %1$s° durante la próxima hora</item>
+        <item quantity="many">Se mantendrá cerca de %1$s° durante las próximas %2$d horas</item>
+        <item quantity="other">Se mantendrá cerca de %1$s° durante las próximas %2$d horas</item>
     </plurals>
     <string name="sunrise">Amanecer</string>
     <string name="sunset">Atardecer</string>

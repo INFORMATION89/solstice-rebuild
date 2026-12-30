@@ -8,7 +8,7 @@ An Android weather app that helps people prepare for the next hours and days, wi
 
 The test build has:
 
-- **Forecast:** feels-like as the big number, then the actual temperature, condition, high and low, the sun or moon path with its times, a short summary and the next six hours on a glass card.
+- **Forecast:** feels-like as the big number, then the condition, high and low, the actual temperature, the sun or moon path with its times, advice on what to take and the next six hours on a glass card.
 - **Skies:** 17 still backgrounds that follow the time of day and the weather at that place.
 - **Search:** find a city, read its forecast, then add it or go back.
 - **Places:** a saved list that survives closing the app.

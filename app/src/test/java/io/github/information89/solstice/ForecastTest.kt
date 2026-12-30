@@ -57,12 +57,63 @@ class ForecastTest {
     }
 
     @Test fun hourlyTitleTakesTheLargerChangeFromNow() {
-        fun hours(vararg temps: Double?) = temps.map { Hour(Instant.EPOCH, it, null) }
+        fun hours(vararg temps: Double?) = temps.toList()
         assertEquals(Trend(Change.Drop, 18.0), hourlyTrend(24.0, hours(25.0, 18.0)))
         assertEquals(Trend(Change.Rise, 19.0), hourlyTrend(12.0, hours(11.0, 19.0)))
         assertEquals(Trend(Change.Steady, 17.0), hourlyTrend(17.0, hours(18.9, 15.1)))
         assertEquals(Trend(Change.Rise, 19.0), hourlyTrend(null, hours(null, 17.0, 19.0)))
         assertNull(hourlyTrend(17.0, hours(null, null)))
+    }
+
+    private fun at(name: String) = data.single { it.place.name == name }
+
+    @Test fun everyTemperatureIsTheSameKind() {
+        val home = at("Tijuana").readings()
+        assertTrue(home.apparent)
+        assertEquals(listOf(26.0, 27.0, 15.0), listOf(home.nowC, home.highC, home.lowC))
+        assertEquals(listOf(26.0, 25.0, 24.0, 22.0, 19.0, 16.0), home.hours.map { it.celsius })
+
+        val actual = at("São Paulo").readings()
+        assertFalse(actual.apparent)
+        assertEquals(listOf(19.0, 24.0, 15.0), listOf(actual.nowC, actual.highC, actual.lowC))
+        assertEquals(20.0, actual.hours.first().celsius)
+
+        // One hour without feels-like: never some hours of each.
+        val gap = at("Tijuana").let { it.copy(hours = it.hours.dropLast(1) + it.hours.last().copy(apparentC = null)) }
+        assertTrue(gap.readings().hours.isEmpty())
+    }
+
+    @Test fun adviceNamesWhatToTakeFirst() {
+        val home = at("Tijuana")
+        val last = home.hours.last()
+        assertEquals(Advice.Jacket(16.0, last.time), home.advice())
+        fun evening(feels: Double?) = home.copy(hours = listOf(last.copy(apparentC = feels))).advice()
+        assertNull(evening(18.0))
+        assertEquals(Advice.Jacket(8.0, last.time), evening(8.0))
+        assertNull(evening(7.9))
+        assertNull(evening(null))
+        // Cool, but in the morning.
+        assertNull(home.copy(hours = listOf(last.copy(time = home.valid!!.plusSeconds(20 * 3600)))).advice())
+
+        // Rain and a cool evening together.
+        val mexico = at("Ciudad de México")
+        assertEquals(Advice.Umbrella(mexico.hours.first().time), mexico.advice())
+        assertEquals(Advice.Umbrella(null), mexico.copy(condition = Condition.Rain).advice())
+        fun rain(chance: Double?, mm: Double?) = home.copy(hours = listOf(
+            home.hours.first().copy(condition = Condition.Rain, rainChance = chance, rainMm = mm))).advice()
+        assertEquals(Advice.Umbrella(home.hours.first().time), rain(.4, .2))
+        assertNull(rain(.39, .2))
+        assertNull(rain(.4, .19))
+        assertNull(rain(null, 1.0))
+        assertNull(Samples.forecast(Samples.places.single { it.id == "fr-par" })!!.advice())
+    }
+
+    @Test fun spokenHourFollowsTheClock() {
+        val one = Instant.parse("2026-01-01T13:00:00Z")
+        val utc = java.time.ZoneOffset.UTC
+        assertEquals(1, Formatting(Locale.US, false, false).spokenHour(one, utc))
+        assertEquals(13, format.spokenHour(one, utc))
+        assertEquals(12, Formatting(Locale.US, false, false).spokenHour(one.minusSeconds(3600), utc))
     }
 
     @Test fun unitsAreExplicit() {

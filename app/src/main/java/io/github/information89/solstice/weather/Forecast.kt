@@ -13,10 +13,15 @@ data class Place(
 )
 
 enum class Condition { Sunny, ClearNight, PartlyCloudy, Cloudy, Rain, Storm, Snow, Fog }
-enum class Outlook { Cooling, Showers, Warming, Steady }
 enum class Freshness { Sample, Stale }
 
-data class Hour(val time: Instant, val temperatureC: Double?, val condition: Condition?)
+data class Hour(
+    val time: Instant, val temperatureC: Double?, val condition: Condition?,
+    val apparentC: Double? = null,
+    /** 0 to 1. */
+    val rainChance: Double? = null,
+    val rainMm: Double? = null,
+)
 
 /** Sunrise to sunset when [day], otherwise sunset to the next sunrise. */
 data class SunPath(val start: Instant, val end: Instant, val day: Boolean) {
@@ -40,11 +45,12 @@ data class Forecast(
     val lowC: Double?,
     val condition: Condition?,
     val sun: SunPath?,
-    val outlook: Outlook?,
     val hours: List<Hour>,
     val uv: Double? = null,
     /** 0 new, .25 first quarter, .5 full, .75 last quarter. */
     val moonPhase: Double? = null,
+    val apparentHighC: Double? = null,
+    val apparentLowC: Double? = null,
 ) {
     fun upcoming(): List<Hour> {
         val start = valid ?: return emptyList()
