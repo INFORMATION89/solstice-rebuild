@@ -9,3 +9,7 @@ Decisions up to 2026-12-29 are in the [plan](PLAN.md), one area per page, with t
 Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
+
+## D-001 (2026-12-29): Outlook's wording
+Owner: "right now I like what outlook would say, at least according to the mockups"
+He likes the wording on the Outlook mockups, listed in [Outlook screen](OUTLOOK_SCREEN.md#what-it-says). It is not a pass for the Outlook design, which stays pending.

@@ -22,6 +22,30 @@ Pictures: [Outlook in light and dark mode](references/outlook.jpg), [a quiet wee
 - A quiet week stays quiet. No advice is made up to fill the page.
 - No activity picks or evening sky cards in 1.0.
 
+## What it says
+
+The wording on the Dec 28 mockups, checked on 2026-12-29 against the canvas pages Outlook light, dark, quiet week and calendar. The canvas and the pictures say the same. Marco (2026-12-29): "right now I like what outlook would say, at least according to the mockups". The design as a whole is still pending. The weather in these sentences is sample data, and only the rain advice and "Nothing to prepare for" have approved Spanish in [Copy](COPY.md).
+
+| Where | What it says |
+| --- | --- |
+| Title | Outlook |
+| Tonight | Take a jacket to dinner. It feels like 11° by 10 PM. |
+| Beside the line | Dry until Monday afternoon |
+| Monday | Take an umbrella. Wear boots. Heavy rain from 2 to 7 PM, so go out before 2. 80% chance |
+| Above the week | Dry again from Tuesday, and warmest on Wednesday at 22°. Friday may be stormy, but that could still change. |
+| Quiet week | Nothing to prepare for. Dry all week, and warmest on Wednesday at 25°. |
+| Calendar, Monday | Leave for class before 8. Rain from 8 to 9 AM. Class starts at 9. 80% chance |
+| Calendar, beside the line | Dry again after 9 AM |
+| Calendar, Friday | Pack a coat for London. It feels like 4° there in the afternoon. |
+| Calendar, above the week | Here it stays dry from Tuesday, and warmest on Wednesday at 22°. |
+
+Where the mockups and the written pages differ (not settled):
+
+- [Recommendations](RECOMMENDATIONS.md) has "Leave before 8 AM to stay dry" and "Pack a warm coat for London". The mockups have the shorter titles above.
+- [Outlook](OUTLOOK.md) lists the next hours that Forecast doesn't cover first, and runs 10 days. The mockups have no next hours and show 7 days.
+- "Warmest on Wednesday at 22°" means the days still to come. Today shows 24° right below it.
+- The summary says Friday may be stormy, and Friday's icon in the week shows rain.
+
 ## Each part's job
 
 | Part | Its job |
