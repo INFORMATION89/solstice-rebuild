@@ -1,6 +1,6 @@
 # Slice 02: Forecast says each thing once
 
-Status: approved by Marco, 2026-12-30: "Also start building". The code is on `claude/forecast-advice`. Marco hasn't checked it on his phone yet.
+Status: approved by Marco, 2026-12-30: "Also start building". The code is on `claude/forecast-advice`. Marco checked it on his phone the same day: "Looks right".
 
 ## Outcome
 

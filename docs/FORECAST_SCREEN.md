@@ -29,7 +29,7 @@ Line heights are Material's. "Gap" is the space above the row.
 | 3 | Region, or city under a neighborhood | 16 over 24 sp | 4 dp |
 | 4 | "Feels like" | 16 over 24 sp | 16 dp |
 | 5 | The big number | 114 over 114 sp, weight 300 | 0 |
-| 6 | Condition, then high ↑ and low ↓ (Marco, 2026-12-29) | All three 20 over 28 sp, weight 400 (picked by the agent on 2026-12-30, after Marco said the bold condition beside a small high and low looked weird. He still has to check it). 16 dp before the high and 8 dp before the low. The arrows are drawn, 16 dp, because the font has none | -4 dp, so the space looks the same above and below the number |
+| 6 | Condition, then high ↑ and low ↓ (Marco, 2026-12-29) | All three 20 over 28 sp, weight 400 (Marco, 2026-12-30, after a bold condition beside a small high and low looked weird). 16 dp before the high and 8 dp before the low. The arrows are drawn, 16 dp, because the font has none | -4 dp, so the space looks the same above and below the number |
 | 7 | "Actual 20°C" | 16 over 24 sp | 4 dp |
 | 8 | Sun or moon path | See below | 24 dp |
 | 9 | Times at both ends, UV or moon pill in the middle | See below | 0, and 4 dp above the pill |
