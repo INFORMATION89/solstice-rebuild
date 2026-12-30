@@ -74,7 +74,8 @@ private fun Solstice(model: PlacesViewModel) {
         if (state.opened > opened) pages.scrollToPage(Page.Forecast.ordinal)
         opened = state.opened
     }
-    BackHandler(enabled = preview == null && page != Page.Forecast) {
+    // The page being moved to counts, so Back just after a tap doesn't leave the app.
+    BackHandler(enabled = preview == null && pages.targetPage != Page.Forecast.ordinal) {
         scope.launch { pages.animateScrollToPage(Page.Forecast.ordinal) }
     }
     BackHandler(enabled = state.overlay == Overlay.Preview, onBack = model::back)

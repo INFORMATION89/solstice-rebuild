@@ -60,7 +60,8 @@ class JourneyTest {
                 .assertIsDisplayed()
             find(hasContentDescription(context.getString(R.string.today), substring = true)).assertIsDisplayed()
             device.sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
-            find(hasText("Tijuana")).assertIsDisplayed()
+            // Places, on the other side, lists Tijuana as a button.
+            find(hasText("Tijuana") and !hasClickAction()).assertIsDisplayed()
         }
     }
 
