@@ -14,7 +14,6 @@ class ForecastScreenTest {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
 
     @Test fun homeDisplaysSampleForecast() {
-        compose.onNodeWithText(compose.activity.getString(R.string.sample)).assertIsDisplayed()
         compose.onNodeWithText("Tijuana").assertIsDisplayed()
         val activity = compose.activity
         val locale = activity.resources.configuration.locales[0]

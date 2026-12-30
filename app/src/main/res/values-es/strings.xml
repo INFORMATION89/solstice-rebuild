@@ -1,6 +1,5 @@
 <resources>
     <string name="app_name">Solstice</string>
-    <string name="sample">Datos de ejemplo</string>
     <string name="stale">Este pronóstico no está al día</string>
     <string name="unavailable">No hay pronóstico para este lugar</string>
     <string name="missing">Sin datos</string>
@@ -24,7 +23,7 @@
         <item quantity="many">Lloverá cerca de las %1$s</item>
         <item quantity="other">Lloverá cerca de las %1$s</item>
     </plurals>
-    <string name="visit_time">%1$s · %2$s h</string>
+    <string name="visit_time">%1$s, %2$s h</string>
     <string name="visiting">De visita</string>
     <string name="search">Buscar</string>
     <string name="hint">Ciudad o país</string>

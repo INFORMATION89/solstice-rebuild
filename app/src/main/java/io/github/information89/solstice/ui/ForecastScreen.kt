@@ -1,5 +1,6 @@
 package io.github.information89.solstice.ui
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
@@ -11,6 +12,9 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.LocalDensity
@@ -25,6 +29,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.style.TextAlign
+import java.time.LocalTime
 import java.time.ZoneId
 import io.github.information89.solstice.R
 import io.github.information89.solstice.weather.*
@@ -57,8 +62,6 @@ fun ForecastScreen(
             background.fillMaxSize().safeDrawingPadding(),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            val label = if (forecast?.freshness == Freshness.Stale) R.string.stale else R.string.sample
-            Text(stringResource(label), Modifier.padding(top = Layout.sampleGap), style = MaterialTheme.typography.labelLarge)
             key(place.id) {
                 CompositionLocalProvider(LocalSkyBackdrop provides sky?.let { SkyBackdrop(it, skyImage) }) {
                     ForecastBody(place, forecast, visiting, deviceZone, Modifier.weight(1f))
@@ -90,18 +93,21 @@ private fun ForecastBody(
                 stringResource(R.string.visit_time, format.time(instant, place.zone), offset)
             }
         }
-        if (visiting || clock != null) {
-            Spacer(Modifier.height(Layout.visitingGap))
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(Layout.space, Alignment.CenterHorizontally),
-                itemVerticalAlignment = Alignment.CenterVertically,
+        FlowRow(
+            Modifier.heightIn(min = Layout.topRowMinHeight),
+            horizontalArrangement = Arrangement.spacedBy(Layout.space, Alignment.CenterHorizontally),
+            itemVerticalAlignment = Alignment.CenterVertically,
+        ) {
+            if (visiting) Text(stringResource(R.string.visiting), style = type.labelLarge)
+            if (clock != null) Row(
+                horizontalArrangement = Arrangement.spacedBy(Layout.tight), verticalAlignment = Alignment.CenterVertically,
             ) {
-                if (visiting) Text(stringResource(R.string.visiting), style = type.titleMedium)
-                clock?.let { Text(it, style = type.titleMedium, textAlign = TextAlign.Center) }
+                SmallClock(time.atZone(place.zone).toLocalTime())
+                Text(clock, style = type.labelLarge, textAlign = TextAlign.Center)
             }
         }
         Spacer(Modifier.height(Layout.placeGap))
-        Text(place.name, Modifier.semantics { heading() }, style = type.headlineLarge, textAlign = TextAlign.Center)
+        Text(place.name, Modifier.semantics { heading() }, style = placeName, textAlign = TextAlign.Center)
         val region = place.region.takeUnless { it.isBlank() || it.equals(place.name, ignoreCase = true) }
         region?.let {
             Spacer(Modifier.height(Layout.regionGap))
@@ -126,6 +132,10 @@ private fun ForecastBody(
         if (readings.hours.isNotEmpty()) {
             Spacer(Modifier.height(if (advice == null) Layout.cardsGap else Layout.cardGap))
             Hourly(readings, place.zone, format)
+        }
+        if (forecast.freshness == Freshness.Stale) {
+            Spacer(Modifier.height(Layout.ageGap))
+            Text(stringResource(R.string.stale), style = type.bodySmall, textAlign = TextAlign.Center)
         }
     }
 }
@@ -170,21 +180,44 @@ private fun TemperatureHero(forecast: Forecast, readings: Readings, format: Form
 private fun ConditionAndRange(condition: Condition?, readings: Readings, format: Formatting) {
     val hasRange = readings.highC != null && readings.lowC != null
     if (condition == null && !hasRange) return
-    val type = MaterialTheme.typography
     FlowRow(horizontalArrangement = Arrangement.spacedBy(Layout.conditionRangeGap, Alignment.CenterHorizontally)) {
         condition?.let {
-            Text(stringResource(it.label), Modifier.alignByBaseline(), style = type.headlineSmall, textAlign = TextAlign.Center)
+            Text(stringResource(it.label), style = conditionLine, textAlign = TextAlign.Center)
         }
         if (readings.highC != null && readings.lowC != null) {
             val high = format.degrees(readings.highC)
             val low = format.degrees(readings.lowC)
             val range = stringResource(R.string.range, high, low)
-            Row(Modifier.alignByBaseline().clearAndSetSemantics { contentDescription = range },
+            Row(Modifier.clearAndSetSemantics { contentDescription = range },
                 horizontalArrangement = Arrangement.spacedBy(Layout.highLowGap)) {
-                Text(stringResource(R.string.daily_high, high), style = type.bodyLarge)
-                Text(stringResource(R.string.daily_low, low), style = type.bodyLarge)
+                Extreme(R.drawable.ic_arrow_up, high)
+                Extreme(R.drawable.ic_arrow_down, low)
             }
         }
+    }
+}
+
+@Composable
+private fun Extreme(arrow: Int, degrees: String) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Icon(painterResource(arrow), contentDescription = null, Modifier.size(Layout.arrow))
+        Text(stringResource(R.string.temperature, degrees), style = conditionLine)
+    }
+}
+
+/** A clock whose hands show [time]. TalkBack reads the time beside it instead. */
+@Composable
+private fun SmallClock(time: LocalTime) {
+    val ink = LocalContentColor.current
+    Canvas(Modifier.size(Layout.clock)) {
+        val stroke = Layout.clockStroke.toPx()
+        val radius = (size.minDimension - stroke) / 2
+        drawCircle(ink, radius, style = Stroke(stroke))
+        fun hand(turn: Float, length: Float) = rotate(turn * 360) {
+            drawLine(ink, center, center.copy(y = center.y - radius * length), stroke, StrokeCap.Round)
+        }
+        hand((time.hour % 12 + time.minute / 60f) / 12, length = .45f)
+        hand(time.minute / 60f, length = .65f)
     }
 }
 

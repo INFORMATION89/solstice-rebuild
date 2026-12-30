@@ -1,13 +1,15 @@
 # The forecast
 
+The test build uses made-up sample weather. It doesn't change with the real weather.
+
 Solstice opens on the last place you used, or your home place the first time. The current weather is at the top and the next hours are below it.
 
 ## The top of the screen
 
 From top to bottom:
 
-- **Sample data.** The forecast is built into the app for testing. It doesn't change with the real weather.
-- **Place and local time.** The city and its region. When the time there differs from your phone's, the header also shows the place's clock and the difference, such as **+2 h**. A place you haven't saved says **Visiting**.
+- **Local time.** When the time there differs from your phone's, the first line shows the place's clock and the difference, such as **+2 h**. A place you haven't saved says **Visiting** there.
+- **Place.** The city and its region.
 - **Feels like.** The large number: how warm it feels once wind and humidity are counted. It's often the number that decides what you wear.
 - **Conditions, high and low.** Sunny, cloudy, rain and so on, with today's highest (↑) and lowest (↓) temperature beside it.
 - **Actual temperature.** What a thermometer would show.

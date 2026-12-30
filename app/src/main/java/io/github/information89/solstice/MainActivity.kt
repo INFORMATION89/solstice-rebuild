@@ -41,7 +41,6 @@ private fun Solstice(model: PlacesViewModel) {
         Surface(Modifier.fillMaxSize()) {
             Column(Modifier.safeDrawingPadding(), horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center) {
-                Text(stringResource(R.string.sample))
                 if (state.failed) {
                     Text(stringResource(R.string.load_error))
                     Button(onClick = model::load) { Text(stringResource(R.string.retry)) }

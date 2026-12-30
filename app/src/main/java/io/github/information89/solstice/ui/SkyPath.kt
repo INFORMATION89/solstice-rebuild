@@ -131,8 +131,8 @@ internal fun SkyPath(forecast: Forecast, path: SunPath, at: Instant, format: For
             val sunrise = R.string.sunrise
             val sunset = R.string.sunset
             Times(
-                start = { PathTime(start, stringResource(if (path.day) sunrise else sunset), Alignment.Start) },
-                end = { PathTime(end, stringResource(if (path.day) sunset else sunrise), Alignment.End) },
+                start = { PathTime(format.bareTime(path.start, zone), stringResource(if (path.day) sunrise else sunset), Alignment.Start) },
+                end = { PathTime(format.bareTime(path.end, zone), stringResource(if (path.day) sunset else sunrise), Alignment.End) },
                 pill = note?.let { { Pill(it) } },
             )
         }
@@ -218,8 +218,8 @@ private fun DrawScope.drawMoon(
 private fun PathTime(time: String, label: String, alignment: Alignment.Horizontal) {
     val type = MaterialTheme.typography
     Column(horizontalAlignment = alignment) {
-        Text(time, style = type.titleMedium)
-        Text(label, style = type.labelMedium)
+        Text(time, style = type.bodyLarge)
+        Text(label, style = type.bodySmall)
     }
 }
 

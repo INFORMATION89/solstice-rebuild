@@ -47,9 +47,8 @@ internal fun writeForecastSnapshot(
         measure(name, bottom.top - top.bottom)
     }
     if (!metadata.getBoolean("scrolled")) {
-        visible["sample"]?.let { measure("viewportTopToSample", it.top) }
         val firstHeader = listOf("visiting", "clock", "city").firstOrNull { it in visible }
-        firstHeader?.let { verticalGap("sampleToHeader", "sample", it) }
+        firstHeader?.let { name -> visible[name]?.let { measure("viewportTopToHeader", it.top) } }
     }
     verticalGap("cityToRegion", "city", "region")
     verticalGap("heroToRange", "hero", "range")
@@ -65,7 +64,7 @@ internal fun writeForecastSnapshot(
 
     val contrast = JSONObject()
     if (skyInk != null) {
-        val labels = listOf("sample", "city", "heroLabel", "numeral") +
+        val labels = listOf("city", "heroLabel", "numeral") +
             if ("summary" in visible) listOf("summary") else emptyList()
         for (name in labels) {
             val threshold = if (name == "numeral") 3.0 else 4.5

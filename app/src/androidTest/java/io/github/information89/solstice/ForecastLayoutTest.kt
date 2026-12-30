@@ -104,7 +104,6 @@ class ForecastLayoutTest {
 
     @Test fun compactSpanishAtDoubleScaleKeepsReadingAndSummaryReachable() {
         show(width = 320, height = 640, fontScale = 2f, locale = spanish)
-        ui.onNodeWithText("Datos de ejemplo").assertIsDisplayed()
         hero(Samples.home, spanish).performScrollTo().assertIsDisplayed()
         ui.onNodeWithText(captureContext.getString(R.string.advice_jacket),
             useUnmergedTree = true).performScrollTo().assertIsDisplayed()
@@ -140,7 +139,7 @@ class ForecastLayoutTest {
         ui.runOnIdle { visiting.value = true }
         ui.onNodeWithText("Visiting").assertIsDisplayed()
         ui.onNodeWithText(bareClock, substring = true).assertDoesNotExist()
-        assertTrue(place.getUnclippedBoundsInRoot().top > original.top)
+        assertEquals(original, place.getUnclippedBoundsInRoot())
 
         ui.runOnIdle { visiting.value = false }
         assertEquals(original, place.getUnclippedBoundsInRoot())
@@ -157,7 +156,7 @@ class ForecastLayoutTest {
         val instant = mutableStateOf(winter)
         show(deviceZone = ZoneId.of("America/Phoenix"), snapshot = { it.copy(valid = instant.value) })
         val winterClock = format(english).time(winter, home.zone)
-        ui.onNodeWithText("$winterClock · −1 h").assertIsDisplayed()
+        ui.onNodeWithText("$winterClock, −1 h").assertIsDisplayed()
         ui.onNodeWithText("Visiting").assertDoesNotExist()
         ui.runOnIdle { instant.value = summer }
         ui.onNodeWithText(format(english).time(summer, home.zone), substring = true).assertDoesNotExist()
@@ -171,11 +170,11 @@ class ForecastLayoutTest {
         show(deviceZone = ZoneId.of("UTC"),
             snapshot = { if (missing.value) it.copy(valid = null) else it })
         val clock = format(english).time(snapshot.valid!!, kathmandu.zone)
-        ui.onNodeWithText("$clock · +5:45 h").assertIsDisplayed()
+        ui.onNodeWithText("$clock, +5:45 h").assertIsDisplayed()
         ui.onNodeWithText("Visiting").assertDoesNotExist()
         ui.runOnIdle { visiting.value = true }
         ui.onNodeWithText("Visiting").assertIsDisplayed()
-        ui.onNodeWithText("$clock · +5:45 h").assertIsDisplayed()
+        ui.onNodeWithText("$clock, +5:45 h").assertIsDisplayed()
         ui.runOnIdle { missing.value = true }
         ui.onNodeWithText("Visiting").assertIsDisplayed()
         ui.onNodeWithText(clock, substring = true).assertDoesNotExist()
@@ -229,7 +228,6 @@ class ForecastLayoutTest {
     @Test fun captureCompactAndRtlForecastAtDoubleScale() {
         show(width = 320, height = 640, fontScale = 2f, locale = spanish, rtl = true,
             deviceZone = Samples.home.zone)
-        ui.onNodeWithText("Datos de ejemplo").assertIsDisplayed()
         assertHomeActions("Lugares", "Buscar", rtl = true)
         capture("forecast-compact-rtl.png")
         ui.onNodeWithText(captureContext.getString(R.string.advice_jacket))
@@ -411,7 +409,6 @@ class ForecastLayoutTest {
             null -> null
         }
         val matchers = mutableMapOf(
-            "sample" to hasText(label(R.string.sample)),
             "visiting" to hasText(label(R.string.visiting)),
             "clock" to hasText(label(R.string.visit_time, format.time(valid, place.zone), format.signedOffset(offset).orEmpty())),
             "city" to hasText(place.name),

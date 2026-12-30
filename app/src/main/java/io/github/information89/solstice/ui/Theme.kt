@@ -8,6 +8,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.*
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
@@ -45,9 +46,11 @@ object Layout {
     val pillMinHeight = 32.dp
     val pillInset = 16.dp
     // Forecast, top to bottom (docs/FORECAST_SCREEN.md). A gap is the space above its row.
-    val sampleGap = space
-    val visitingGap = space
-    val placeGap = space
+    // The clock and Visiting. Kept free when there's neither, so the place never jumps.
+    val topRowMinHeight = 20.dp
+    val clock = 16.dp
+    val clockStroke = 1.5.dp
+    val placeGap = section
     val regionGap = tight
     val feelsGap = group
     // Closes the space the big number's own line leaves below it.
@@ -58,8 +61,10 @@ object Layout {
     val pathGap = section
     val adviceGap = section
     val cardsGap = section
+    val arrow = 16.dp
     // The space between cards.
     val cardGap = space
+    val ageGap = group
     val cardInset = 16.dp
     val cardOutline = 1.dp
     // Glass cards (docs/GLASS_AND_CARDS.md): the sky's Base over the sky, and a white outline.
@@ -130,32 +135,41 @@ data class SkyColors(
     val gone: Color,
 )
 
-private val sans = FontFamily(
-    Font(R.font.google_sans_flex),
-    Font(R.font.google_sans_flex, FontWeight.Light, variationSettings = FontVariation.Settings(FontVariation.weight(300))),
-    Font(R.font.google_sans_flex, FontWeight.Medium, variationSettings = FontVariation.Settings(FontVariation.weight(500))),
-)
+// Google Sans Flex drawn for its size: large text gets finer strokes, small text sturdier ones.
+private fun sans(size: TextUnit): FontFamily {
+    fun font(weight: FontWeight) = Font(R.font.google_sans_flex, weight, variationSettings =
+        FontVariation.Settings(FontVariation.weight(weight.weight), FontVariation.opticalSizing(size)))
+    return FontFamily(font(FontWeight.Light), font(FontWeight.Normal), font(FontWeight.Medium))
+}
+// The design uses the font's own spacing, not the extra spacing Material adds for Roboto.
+private fun TextStyle.solstice(weight: FontWeight? = fontWeight) =
+    copy(fontFamily = sans(fontSize), fontWeight = weight, letterSpacing = 0.sp)
+
 // Double the Material display size for short readings. Relative tracking scales
 // with the numeral when auto-sizing long or negative temperatures.
-val hero = Typography().displayLarge.let { display ->
-    TextStyle(fontFamily = sans, fontWeight = FontWeight.Light,
-        fontSize = display.fontSize * 2, lineHeight = 1.em, letterSpacing = (-0.03).em)
+val hero = (Typography().displayLarge.fontSize * 2).let { size ->
+    TextStyle(fontFamily = sans(size), fontWeight = FontWeight.Light,
+        fontSize = size, lineHeight = 1.em, letterSpacing = (-0.03).em)
 }
 // The big number never shrinks below this.
 val heroMinSize = Typography().displaySmall.fontSize
-// The advice on its card, between Material's title sizes (docs/FORECAST_SCREEN.md).
-val adviceTitle = Typography().titleLarge.copy(fontFamily = sans, fontWeight = FontWeight.Medium,
-    fontSize = 20.sp, lineHeight = 28.sp)
+// The sizes below are from docs/DESIGN.md.
+val placeName = Typography().headlineSmall.solstice(FontWeight.Medium)
+// Between Material's title sizes.
+val adviceTitle = Typography().titleLarge.copy(fontSize = 20.sp, lineHeight = 28.sp).solstice(FontWeight.Medium)
+// The condition, high and low are one line of equal weight.
+val conditionLine = adviceTitle.copy(fontWeight = FontWeight.Normal)
 private val type = Typography().run {
     copy(
-        headlineLarge = headlineLarge.copy(fontFamily = sans, fontWeight = FontWeight.Medium),
-        headlineSmall = headlineSmall.copy(fontFamily = sans),
-        titleLarge = titleLarge.copy(fontFamily = sans),
-        titleMedium = titleMedium.copy(fontFamily = sans),
-        bodyLarge = bodyLarge.copy(fontFamily = sans),
-        bodyMedium = bodyMedium.copy(fontFamily = sans),
-        labelLarge = labelLarge.copy(fontFamily = sans),
-        labelMedium = labelMedium.copy(fontFamily = sans),
+        headlineLarge = headlineLarge.solstice(FontWeight.Medium),
+        headlineSmall = headlineSmall.solstice(),
+        titleLarge = titleLarge.solstice(),
+        titleMedium = titleMedium.solstice(),
+        bodyLarge = bodyLarge.solstice(),
+        bodyMedium = bodyMedium.solstice(),
+        bodySmall = bodySmall.solstice(),
+        labelLarge = labelLarge.solstice(),
+        labelMedium = labelMedium.solstice(),
     )
 }
 
