@@ -1,6 +1,5 @@
 <resources>
     <string name="app_name">Solstice</string>
-    <string name="sample">Sample data</string>
     <string name="stale">This forecast is out of date</string>
     <string name="unavailable">There’s no forecast for this place</string>
     <string name="missing">No data</string>
@@ -16,10 +15,14 @@
     <string name="storm">Storm</string>
     <string name="snow">Snow</string>
     <string name="fog">Fog</string>
-    <string name="cooling">Take a light jacket if you’ll be out this evening. It will get cooler.</string>
-    <string name="showers">Take an umbrella. It will rain on and off in the next few hours.</string>
-    <string name="warming">It will get warmer through the morning.</string>
-    <string name="visit_time">%1$s · %2$s h</string>
+    <string name="advice_jacket">Take a jacket if you go out</string>
+    <string name="advice_jacket_reason">It feels like %1$s° by %2$s</string>
+    <string name="advice_umbrella">Take an umbrella</string>
+    <plurals name="advice_umbrella_reason">
+        <item quantity="one">Rain will start around %1$s</item>
+        <item quantity="other">Rain will start around %1$s</item>
+    </plurals>
+    <string name="visit_time">%1$s, %2$s h</string>
     <string name="visiting">Visiting</string>
     <string name="search">Search</string>
     <string name="hint">City or country</string>
@@ -39,8 +42,6 @@
     <string name="retry">Try again</string>
     <string name="feels_label">Feels like</string>
     <string name="actual_label">Actual</string>
-    <string name="daily_high" translatable="false">↑ %1$s°</string>
-    <string name="daily_low" translatable="false">↓ %1$s°</string>
     <plurals name="hourly_drop">
         <item quantity="one">It will drop to %1$s° in the next hour</item>
         <item quantity="other">It will drop to %1$s° in the next %2$d hours</item>

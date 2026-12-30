@@ -18,7 +18,7 @@ SCENARIOS = {
     "forecast-night": "Tokyo night",
 }
 METHOD = (
-    "Sample, city, feels-like label, numeral and optional summary are screened on the three sky captures. "
+    "City, feels-like label, numeral and optional summary are screened on the three sky captures. "
     "Each sample needs five pixels that match the expected opaque sky ink. "
     "The script uses the less favorable median of the two-pixel strips above and below the visible text bounds. "
     "It converts sRGB channels to linear light, then divides the lighter luminance plus 0.05 by the "

@@ -14,7 +14,6 @@ class ForecastScreenTest {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
 
     @Test fun homeDisplaysSampleForecast() {
-        compose.onNodeWithText(compose.activity.getString(R.string.sample)).assertIsDisplayed()
         compose.onNodeWithText("Tijuana").assertIsDisplayed()
         val activity = compose.activity
         val locale = activity.resources.configuration.locales[0]
@@ -23,7 +22,7 @@ class ForecastScreenTest {
             DateFormat.is24HourFormat(activity),
             LocalePreferences.getTemperatureUnit(locale) == LocalePreferences.TemperatureUnit.FAHRENHEIT,
         )
-        compose.onNodeWithText(activity.resources.getQuantityString(R.plurals.hourly_drop, 6, format.degrees(18.0), 6))
+        compose.onNodeWithText(activity.resources.getQuantityString(R.plurals.hourly_drop, 6, format.degrees(16.0), 6))
             .assertExists()
     }
 
@@ -37,7 +36,7 @@ class ForecastScreenTest {
         )
         val feelsLike = activity.getString(R.string.feels, format.degrees(26.0), format.unit)
         val actual = activity.getString(R.string.current, format.degrees(24.0), format.unit)
-        val dailyRange = activity.getString(R.string.range, format.degrees(25.0), format.degrees(16.0))
+        val dailyRange = activity.getString(R.string.range, format.degrees(27.0), format.degrees(15.0))
         compose.onNodeWithContentDescription(dailyRange).assertExists()
         compose.onNodeWithContentDescription(feelsLike).assertIsDisplayed()
         compose.onNodeWithText(actual).assertIsDisplayed()

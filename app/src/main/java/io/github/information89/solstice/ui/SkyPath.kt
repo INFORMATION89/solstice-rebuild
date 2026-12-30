@@ -131,8 +131,8 @@ internal fun SkyPath(forecast: Forecast, path: SunPath, at: Instant, format: For
             val sunrise = R.string.sunrise
             val sunset = R.string.sunset
             Times(
-                start = { PathTime(start, stringResource(if (path.day) sunrise else sunset), Alignment.Start) },
-                end = { PathTime(end, stringResource(if (path.day) sunset else sunrise), Alignment.End) },
+                start = { PathTime(format.bareTime(path.start, zone), stringResource(if (path.day) sunrise else sunset), Alignment.Start) },
+                end = { PathTime(format.bareTime(path.end, zone), stringResource(if (path.day) sunset else sunrise), Alignment.End) },
                 pill = note?.let { { Pill(it) } },
             )
         }
@@ -166,18 +166,26 @@ private fun Curve(progress: Float, moonPhase: Double?, southern: Boolean) {
                 startY = radius, endY = base,
             )
             val marker = Offset(progress * size.width, y(progress))
+            // The line fades out toward the marker on both sides.
+            val fadeEnd = Layout.pathFadeEnd.toPx()
+            fun faded(color: Color) = Brush.radialGradient(
+                Layout.pathFadeStart / Layout.pathFadeEnd to color.copy(alpha = 0f), 1f to color,
+                center = marker, radius = fadeEnd,
+            )
+            val aheadLine = faded(ink.copy(alpha = Layout.pathAheadAlpha))
+            val goneLine = faded(gone)
             onDrawBehind {
                 drawPath(area, fill)
                 drawLine(ink.copy(alpha = Layout.horizonAlpha), Offset(0f, base), Offset(size.width, base),
                     strokeWidth = Layout.horizonStroke.toPx())
                 clipRect(left = marker.x) {
-                    drawPath(curve, ink.copy(alpha = Layout.pathAheadAlpha),
+                    drawPath(curve, aheadLine,
                         style = Stroke(Layout.pathAheadStroke.toPx()))
                 }
                 clipRect(right = marker.x) {
-                    drawPath(curve, gone, style = Stroke(Layout.pathGoneStroke.toPx()))
+                    drawPath(curve, goneLine, style = Stroke(Layout.pathGoneStroke.toPx()))
                 }
-                if (moonPhase == null) drawCircle(ink, radius, marker)
+                if (moonPhase == null) drawCircle(gone, radius, marker)
                 else drawMoon(marker, radius, moonPhase, southern, ink, behind)
             }
         })
@@ -210,8 +218,8 @@ private fun DrawScope.drawMoon(
 private fun PathTime(time: String, label: String, alignment: Alignment.Horizontal) {
     val type = MaterialTheme.typography
     Column(horizontalAlignment = alignment) {
-        Text(time, style = type.titleMedium)
-        Text(label, style = type.labelMedium)
+        Text(time, style = type.bodyLarge)
+        Text(label, style = type.bodySmall)
     }
 }
 
