@@ -71,7 +71,7 @@ object Samples : ForecastSource {
     private fun night(start: String, end: String) = SunPath(Instant.parse(start), Instant.parse(end), day = false)
 
     private fun day(high: Int, low: Int, sky: Condition, feelsHigh: Int? = null, feelsLow: Int? = null) =
-        Day(LocalDate.EPOCH, high.toDouble(), low.toDouble(), sky, feelsHigh?.toDouble(), feelsLow?.toDouble(),
+        Day(LocalDate.ofEpochDay(0), high.toDouble(), low.toDouble(), sky, feelsHigh?.toDouble(), feelsLow?.toDouble(),
             rainChance = if (sky == Rain || sky == Storm) .8 else .1)
 
     /** Dates the days, from the samples' own day. */

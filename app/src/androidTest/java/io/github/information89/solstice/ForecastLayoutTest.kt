@@ -101,8 +101,7 @@ class ForecastLayoutTest {
         row.performScrollTo()
         val hours = Samples.forecast(Samples.home)!!.upcoming()
         hours.forEach { hour ->
-            ui.onNodeWithText(format(english).time(hour.time, Samples.home.zone, compact = true),
-                useUnmergedTree = true).assertIsDisplayed()
+            ui.onNodeWithText(format(english).time(hour.time, Samples.home.zone, compact = true)).assertIsDisplayed()
         }
         val range = row.fetchSemanticsNode().config[SemanticsProperties.HorizontalScrollAxisRange]
         assertEquals(0f, range.maxValue(), 0f)
@@ -152,7 +151,7 @@ class ForecastLayoutTest {
         assertEquals(original, place.getUnclippedBoundsInRoot())
         val first = snapshot.upcoming().first()
         hourlyRow().performScrollTo()
-        ui.onNodeWithText(format(english).time(first.time, home.zone, compact = true), useUnmergedTree = true)
+        ui.onNodeWithText(format(english).time(first.time, home.zone, compact = true))
             .performScrollTo().assertIsDisplayed()
     }
 
@@ -516,6 +515,7 @@ class ForecastLayoutTest {
         val forecast = Samples.forecast(Samples.home)!!
         val last = format(locale).time(forecast.upcoming().last().time, Samples.home.zone, compact = true)
         hourlyRow().performScrollTo()
-        ui.onNodeWithText(last, useUnmergedTree = true).performScrollTo().assertIsDisplayed()
+        // As TalkBack finds it. The drawn text is a second node in the unmerged tree.
+        ui.onNodeWithText(last).performScrollTo().assertIsDisplayed()
     }
 }
