@@ -33,7 +33,7 @@ The wording on the Dec 28 mockups, checked on 2026-12-29 against the canvas page
 | Tonight, with no event (Marco, 2026-12-29, not on the mockups yet) | Take a jacket if you go out. It feels like 11° by 10 PM. |
 | Beside the line | Dry until Monday afternoon |
 | Monday | Take an umbrella. Wear boots. Heavy rain from 2 to 7 PM, so go out before 2. 80% chance |
-| Above the week | Dry again from Tuesday, and warmest on Wednesday at 22°. Friday may be stormy, but that could still change. |
+| Above the week (Marco, 2026-12-29, not on the mockups yet) | Dry again from Tuesday. Friday may be stormy, but that could still change. |
 | Quiet week | Nothing to prepare for. Dry all week, and warmest on Wednesday at 25°. |
 | Calendar, Monday | Leave for class before 8. Rain from 8 to 9 AM. Class starts at 9. 80% chance |
 | Calendar, beside the line | Dry again after 9 AM |
@@ -45,7 +45,7 @@ Where the mockups and the written pages differ (not settled):
 - The light and dark mockups say "to dinner" without showing that it comes from the calendar.
 - [Recommendations](RECOMMENDATIONS.md) has "Leave before 8 AM to stay dry" and "Pack a warm coat for London". The mockups have the shorter titles above.
 - [Outlook](OUTLOOK.md) lists the next hours that Forecast doesn't cover first, and runs 10 days. The mockups have no next hours and show 7 days.
-- "Warmest on Wednesday at 22°" means the days still to come. Today shows 24° right below it.
+- The light and dark mockups still say "warmest on Wednesday at 22°" above the week, with today at 24° right below. Marco dropped it on 2026-12-29. The quiet week and calendar lines still name the warmest day, and he hasn't decided those.
 - The summary says Friday may be stormy, and Friday's icon in the week shows rain.
 
 ## Each part's job
@@ -157,7 +157,7 @@ Sunscreen, wind and the others get theirs when their rules are settled.
 
 - 16 over 24 sp, ink color, 16 dp above and below. No icon, title or color.
 - One sentence between two cards: "Dry until Monday afternoon".
-- The text above the week card sums up what's left, in three lines at most: what's next, the warmest or coldest day, and what may still change.
+- The text above the week card sums up what's left, in three lines at most: what's next and what may still change. It leaves out the warmest day, because the week shows it (Marco, 2026-12-29).
 - It never repeats a card.
 
 ## The week card

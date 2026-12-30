@@ -10,6 +10,11 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-003 (2026-12-29): The line above Outlook's week
+Owner: "Write it down"
+He was asked whether to record "Dry again from Tuesday. Friday may be stormy, but that could still change" as the new line.
+The line no longer names the warmest day, because the week right below already shows it. The quiet week and calendar lines weren't part of the question.
+
 ## D-002 (2026-12-29): Outlook on a cool evening with no event
 Owner: "when you have calendar access enabled with solstice it should be able to tell you"
 Owner, asked whether to record "Take a jacket if you go out" for a cool evening with no event: "Write it down"

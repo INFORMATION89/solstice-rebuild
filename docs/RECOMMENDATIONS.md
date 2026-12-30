@@ -47,7 +47,7 @@ The rest of the data sits in the week card at the end of the page. A day with no
 | Tonight | Card: Take a jacket to dinner, or "Take a jacket if you go out" with no event | It feels like 11° by 10 PM |
 | Until Monday | Beside the line: Dry until Monday afternoon | |
 | Monday | Card: Take an umbrella | Wear boots. Heavy rain from 2 to 7 PM, so go out before 2 |
-| The rest | Beside the line: Dry again from Tuesday, and warmest on Wednesday at 22°. Friday may be stormy, but that could still change | |
+| The rest | Beside the line: Dry again from Tuesday. Friday may be stormy, but that could still change | |
 | The week | Temperatures and weather for each day | |
 
 ## How the advice is chosen
