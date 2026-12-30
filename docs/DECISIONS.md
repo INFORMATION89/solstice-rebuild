@@ -10,6 +10,10 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-004 (2026-12-29): A possible storm in Outlook's week
+Owner: "Show the storm icon"
+When the text says Friday may be stormy, Friday shows the storm icon in the week instead of rain. Its name and high stay in normal weight, because it isn't certain yet.
+
 ## D-003 (2026-12-29): The line above Outlook's week
 Owner: "Write it down"
 He was asked whether to record "Dry again from Tuesday. Friday may be stormy, but that could still change" as the new line.

@@ -46,7 +46,7 @@ Where the mockups and the written pages differ (not settled):
 - [Recommendations](RECOMMENDATIONS.md) has "Leave before 8 AM to stay dry" and "Pack a warm coat for London". The mockups have the shorter titles above.
 - [Outlook](OUTLOOK.md) lists the next hours that Forecast doesn't cover first, and runs 10 days. The mockups have no next hours and show 7 days.
 - The light and dark mockups still say "warmest on Wednesday at 22°" above the week, with today at 24° right below. Marco dropped it on 2026-12-29. The quiet week and calendar lines still name the warmest day, and he hasn't decided those.
-- The summary says Friday may be stormy, and Friday's icon in the week shows rain.
+- The light and dark mockups still show rain for Friday in the week. It should be the storm icon (Marco, 2026-12-29).
 
 ## Each part's job
 
@@ -178,6 +178,7 @@ Sunscreen, wind and the others get theirs when their rules are settled.
 
 - A pill is never shorter than half its width, so a day with one steady temperature still shows.
 - A day with serious weather has its high and its name in bold. Everyday advice, or a storm that may still change, doesn't.
+- When the text says a day may be stormy, that day shows the storm icon in the week (Marco, 2026-12-29).
 - The numbers carry the meaning. The colors only help.
 - **Days 8 to 10** are a swipe to the side in the same card (proposed). Ten columns don't fit at a readable size.
 
