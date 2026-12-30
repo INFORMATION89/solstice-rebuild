@@ -1,6 +1,6 @@
 # Outlook screen
 
-Status: fourth version, 2026-12-28. **Marco passed the light and dark design on 2026-12-29 and the quiet week and calendar on 2026-12-30.** Every Outlook picture is passed. He picked the layout ("A: line, then the week") and the card colors ("A, soft areas") on Dec 27, and asked for fixes on Dec 28. On Dec 29 he settled some wording and the storm icon, and the light and dark mockups were updated. On Dec 30 he changed the quiet week line and the calendar line above the week, and those mockups were updated. Lines marked proposed wait for him. Nothing here is built. [Outlook](OUTLOOK.md) owns what the page is for and [Recommendations](RECOMMENDATIONS.md) owns which advice shows. This page owns how it looks and moves.
+Status: fourth version, 2026-12-28. **Marco passed the light and dark design on 2026-12-29 and the quiet week and calendar on 2026-12-30.** Every Outlook picture is passed. He picked the layout ("A: line, then the week") and the card colors ("A, soft areas") on Dec 27, and asked for fixes on Dec 28. On Dec 29 he settled some wording and the storm icon, and the light and dark mockups were updated. On Dec 30 he changed the quiet week line and the calendar line above the week, and those mockups were updated. The same day he approved the four choices still marked proposed: days 8 to 10, the day sheets, the gap between two cards and the week as rows. How the next hours show is still open. Nothing here is built. [Outlook](OUTLOOK.md) owns what the page is for and [Recommendations](RECOMMENDATIONS.md) owns which advice shows. This page owns how it looks and moves.
 
 Outlook tells you what to do about the days ahead, then shows the week. A line beside the text leads from one card to the next. The week's temperatures close it.
 
@@ -43,7 +43,7 @@ The wording on the mockups, checked on 2026-12-29 against the canvas pages Outlo
 
 Where the mockups and the written pages differ (not settled):
 
-- [Outlook](OUTLOOK.md) lists the next hours that Forecast doesn't cover first, and runs 10 days. The mockups have no next hours and show 7 days.
+- [Outlook](OUTLOOK.md) lists the next hours that Forecast doesn't cover first. The mockups have no next hours. Marco is reviewing how the hours show (2026-12-30).
 
 ## Each part's job
 
@@ -147,7 +147,7 @@ Sunscreen, wind and the others get theirs when their rules are settled.
 - It runs in the gaps, beside the text, and lines up with the center of the icons.
 - It stops 4 dp before a card and starts again 4 dp after it, with round ends. Nothing is drawn inside a card.
 - The last piece ends 4 dp above the week card.
-- Two cards with no text between them have no line, only the 8 dp gap (proposed).
+- Two cards with no text between them have no line, only the 8 dp gap (Marco, 2026-12-30).
 - It's decoration. It never carries a meaning the text doesn't.
 
 ## Text beside the line
@@ -177,14 +177,14 @@ Sunscreen, wind and the others get theirs when their rules are settled.
 - A day with serious weather has its high and its name in bold. Everyday advice, or a storm that may still change, doesn't.
 - When the text says a day may be stormy, that day shows the storm icon in the week (Marco, 2026-12-29).
 - The numbers carry the meaning. The colors only help.
-- **Days 8 to 10** are a swipe to the side in the same card (proposed). Ten columns don't fit at a readable size.
+- **Days 8 to 10** are a swipe to the side in the same card (Marco, 2026-12-30). Ten columns don't fit at a readable size. A swipe that starts on the week card moves the days, and anywhere else it [changes the page](TOOLBAR.md).
 
 ## What you can do
 
 | Action | Result |
 | --- | --- |
 | Tap a card | The sheet for that weather, at that day |
-| Tap a day in the week card | Its sheet: hours, rain, wind and sun times. The next day opens with a swipe inside it (proposed) |
+| Tap a day in the week card | Its sheet: hours, rain, wind and sun times. The next day opens with a swipe inside it (Marco, 2026-12-30) |
 | Tap "Outlook" in the toolbar | Back to the top |
 | Pull down | Refreshes, as on Forecast |
 
@@ -218,7 +218,7 @@ Sheets follow [Sheets](SHEETS_AND_MOON.md), with theme glass, because this page 
 - TalkBack reads each card as one item, in the order of the page: "Monday. Take an umbrella. Wear boots. Heavy rain from 2 to 7 PM, so go out before 2".
 - It reads each day of the week card as one item: "Tuesday, partly cloudy, high 20, low 12", even where the icon is shared.
 - Cards are headings, so you can jump between them.
-- From 150% text, the week card turns into rows, a day on each, with the pill lying flat (proposed).
+- From 150% text, the week card turns into rows, a day on each, with the pill lying flat (Marco, 2026-12-30).
 - Right to left, the line moves to the right edge and the days run from the right.
 
 ## Build

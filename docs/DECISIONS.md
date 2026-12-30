@@ -10,6 +10,11 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-012 (2026-12-30): Four small choices in Outlook
+Owner: "We could review how the next few hours are gonna be displayed, first approve the rest of the choices."
+He was shown five choices and approved four. Swipe the week card sideways for days 8 to 10. Tap a day for its details, and swipe there for the next day. Two cards with no text between them get a small gap and no line. With very large text the week becomes a list, a day on each row.
+The fifth, leaving the next hours out of Outlook, is not approved. He wants to review it together with Forecast before any coding.
+
 ## D-011 (2026-12-30): The calendar design in Outlook
 Owner: "I pass it"
 He passed the calendar picture on the [Outlook screen](OUTLOOK_SCREEN.md), the last one waiting. Lines marked proposed still wait. This doesn't start any building.
