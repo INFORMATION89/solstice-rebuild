@@ -36,15 +36,13 @@ import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.roundToInt
 
-// The share of the width that lies flat on the horizon at each end.
-private const val flatEnd = .12f
 // Straight lines in the curve. A hundred puts a point where each flat end stops.
 private const val curveSteps = 100
 
 /** The curve's height at [x], both from 0 to 1. */
 internal fun pathHeight(x: Float): Float {
-    if (x <= flatEnd || x >= 1 - flatEnd) return 0f
-    val along = (x - flatEnd) / (1 - 2 * flatEnd)
+    if (x <= Layout.pathFlatEnd || x >= 1 - Layout.pathFlatEnd) return 0f
+    val along = (x - Layout.pathFlatEnd) / (1 - 2 * Layout.pathFlatEnd)
     return ((1 - cos(2 * PI * along)) / 2).toFloat()
 }
 

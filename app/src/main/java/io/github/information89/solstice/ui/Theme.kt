@@ -31,6 +31,8 @@ object Layout {
     val pathMaxHeight = 88.dp
     // The path is this many times as wide as it is tall.
     const val pathAspect = 5f
+    // The share of the width that lies flat on the horizon at each end.
+    const val pathFlatEnd = .12f
     val horizonStroke = 1.dp
     val pathAheadStroke = 2.dp
     val pathGoneStroke = 3.dp
