@@ -21,7 +21,7 @@ The current build lists places in a sheet, as text. The page below replaces it.
 | Part | Value | Where it comes from |
 | --- | --- | --- |
 | Page | White, or black in dark mode | [Marco, 2026-12-28](DESIGN.md#shared-by-every-page) |
-| Title | "Places", 32 over 40 sp, weight 500, 72 dp row | [The same on every page](DESIGN.md#shared-by-every-page) |
+| Title | "Places", 32 over 40 sp, weight 700, 72 dp row | [The same on every page](DESIGN.md#shared-by-every-page) |
 | Settings | A `settings` button at the end of the title, 48 dp (proposed) | The original app. [Settings](SETTINGS_SCREENS.md) |
 | Card | Full width, 16 dp at the sides, 8 dp apart, 28 dp corners | Same as [glass cards](GLASS_AND_CARDS.md) |
 | Inside | 16 dp on every side | Same |

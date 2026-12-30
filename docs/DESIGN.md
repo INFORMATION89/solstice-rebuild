@@ -78,7 +78,7 @@ The samples come from one wallpaper, so the phone's own colors differ. Text on t
 | Used for | Size and line height, sp | Weight |
 | --- | --- | --- |
 | The big temperature | 114 / 114 | 300 |
-| A page's title: Outlook, Places, Settings | 32 / 40 | 500 |
+| A page's title: Outlook, Places, Settings | 32 / 40 | 700 (Marco, 2026-12-30: "bolder") |
 | A place's temperature on its card | 32 / 40 | 400 |
 | The place on Forecast, a sheet's title | 24 / 32 | 500 |
 | The condition, high and low on Forecast | 20 / 28 | 400 |

@@ -70,7 +70,7 @@ Use them as ideas only. Don't copy their colors, icons or text.
 | Page | White `#FFFFFF`, black `#000000` | Marco, Dec 27 |
 | Text | `#111314` on white, `#FFFFFF` on black | The two ink colors of the [skies](BACKGROUND.md) |
 | Quieter text | The same ink at 85% | The same as [every card](GLASS_AND_CARDS.md#the-glass) since 2026-12-30 |
-| Title | "Outlook", 32 over 40 sp, weight 500, 24 dp above the first card | The same as Places and Settings |
+| Title | "Outlook", 32 over 40 sp, weight 700, 16 dp above the summary | The same as Places and Settings |
 | Edges | 16 dp | Same as the other pages |
 | Text column | 72 dp from the screen edge, in cards and beside the line | Edge 16, inset 16, icon 24, space 16 |
 | Line | 2 dp, ink at 25%, under the center of the icons | The 25% step the skies use |
@@ -155,20 +155,30 @@ Sunscreen, wind and the others get theirs when their rules are settled.
 - The text above the week card sums up what's left, in three lines at most: what's next and what may still change. It leaves out the warmest day, because the week shows it (Marco, 2026-12-29).
 - It never repeats a card.
 
+## The summary
+
+A short text under the title says what the week is like (Marco, 2026-12-30: "Having data is useful but paraprahg telling you so is more to me"). It's 16 over 24 sp in ink, with no card or line, and 16 dp above what follows. It replaces the lone sentence for a quiet week.
+
+1. **Rain, snow and storms:** the days with at least a 40% chance, by name. Three or more in a row become "from Wednesday to Friday".
+2. **The rest:** dry, only when every other day is known to be.
+3. **Highs:** the warmest and the coldest, in the order they come, when they're 4° or more apart. Otherwise, about how warm it stays.
+
+It covers seven days and leaves out anything unknown. The sentences are in [Text in the app](COPY.md) and wait for him.
+
 ## The week card
 
 | Part | Value | Where it comes from |
 | --- | --- | --- |
-| Fill | The theme's `surfaceContainer`, with a 1 dp `outlineVariant` outline | [Glass on a plain page](DESIGN.md#shared-by-every-page), the same as Settings |
+| Fill | The [same glass](GLASS_AND_CARDS.md#the-glass) as Forecast's cards, over a piece of the place's sky inside the card's shape | Marco, 2026-12-30: "All cards in the app use the same look". The piece of sky waits for his check |
 | Days | Seven, today first, in equal columns | Marco's old page |
 | High | 16 over 24 sp, weight 500 | |
 | Pill | 22 dp wide, fully round | Measured on the old page |
 | Temperatures | Feels-like, or actual if that's the big number on Forecast (Marco, 2026-12-29) | [Forecast screen](FORECAST_SCREEN.md#one-kind-of-temperature) |
-| Pill area | 112 dp tall, from the week's lowest low to its highest high | 8 dp grid |
+| Pill area | 56 dp tall (Marco, 2026-12-30: "way shorter"), from the week's lowest low to its highest high | 8 dp grid |
 | Pill color | Orange `#F37420` to Salvia Blue `#97ACC8`, by temperature on the same scale | Both from Wada 272, picked by eye as the pair closest to the old page |
 | Low | 14 over 20 sp, quieter text | |
 | Weather icon | 24 dp, once for each stretch, centered under the part of it you can see | |
-| Stretch line | 2 dp, outline color, on both sides of the icon when a stretch has two days or more | Same as the main line |
+| Stretch line | 2 dp, text color at 25%, on both sides of the icon when a stretch has two days or more | Same as the main line |
 | Day | 14 over 20 sp | |
 
 - A pill is never shorter than half its width, so a day with one steady temperature still shows.

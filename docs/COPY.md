@@ -72,6 +72,13 @@ Rewritten and **approved by Marco, 2026-12-28**. On 2026-12-30 he approved the r
 | Outlook, above the week (Marco, 2026-12-29) | Dry again from Tuesday. Friday may be stormy, but that could still change. | Dejará de llover el martes. Puede haber tormenta el viernes, pero el pronóstico todavía puede cambiar. | |
 | Outlook, quiet week (Marco, 2026-12-30) | It will stay dry all week. | No lloverá en toda la semana. | |
 | Outlook, week with a little rain and no advice | There will be a little rain on Thursday | Lloverá un poco el jueves | |
+| Outlook, summary (waits for Marco) | Rain is likely on Saturday. | Es probable que llueva el sábado. | |
+| Outlook, summary (waits for Marco) | Snow is likely from Wednesday to Friday. | Es probable que nieve del miércoles al viernes. | |
+| Outlook, summary (waits for Marco) | Storms are possible on Monday. | Puede haber tormenta el lunes. | |
+| Outlook, summary (waits for Marco) | The rest of the week will be dry. | No lloverá el resto de la semana. | |
+| Outlook, summary (waits for Marco) | Highs will drop from 27° today to 20° on Monday. | La máxima bajará de 27° hoy a 20° el lunes. | |
+| Outlook, summary (waits for Marco) | Highs will climb from 21° on Thursday to 28° on Sunday. | La máxima subirá de 21° el jueves a 28° el domingo. | |
+| Outlook, summary (waits for Marco) | Highs will stay around 24°. | La máxima se mantendrá cerca de 24°. | |
 | Outlook, above the week, after a trip card | It will stay dry here from Tuesday. | Dejará de llover el martes. | |
 | Outlook, beside the line | Dry until Monday afternoon | No lloverá hasta el lunes en la tarde | |
 | Outlook, beside the line | Dry again after 9 AM | Dejará de llover a las 9 AM | |

@@ -10,7 +10,7 @@ Someone opens Outlook from the toolbar and sees how warm the next days are and w
 
 1. **The tab:** Outlook joins the toolbar, left of Forecast. The app still opens on Forecast.
 2. **The week card:** seven days, and a swipe for days 8 to 10. See [The week card](OUTLOOK_SCREEN.md#the-week-card).
-3. **The sentence above it:** "It will stay dry all week.", with its short line. It shows only when all seven days are known and none meets the [rain rule](FORECAST.md#the-rain-rule-2026-11-22)'s 40% chance. Other weeks show no sentence.
+3. **The [summary](OUTLOOK_SCREEN.md#the-summary) above it:** which days are likely to be wet and how the highs change. Marco asked for it after seeing the first version.
 4. **Icons:** storm, snow and fog have their own, on Forecast too.
 
 ## Not in this slice

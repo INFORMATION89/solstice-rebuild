@@ -10,6 +10,14 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-032 (2026-12-30): Outlook says the week in words, and its card looks like the others
+Owner: "Week card doesn't repeat icons and shows a line, next six hours forecast does repeat icons"
+Owner: "All cards in the app use the same look, so it's missing haze material like the other ones"
+Owner: "I think the outlook heading needs to be bolder as well like in the original solstice"
+Owner: "a paragraph in pain text summary of what is going on in the week. Having data is useful but paraprahg telling you so is more to me."
+Owner: "I think the week card could be way shorter, too tall right now"
+Forecast's hours get one icon for each stretch, like the week. The agent put a piece of the place's sky behind the week card, because on a plain page the glass had nothing to show. That goes against the page's earlier "no sky" and waits for his check, like the words of the summary.
+
 ## D-031 (2026-12-30): Build Outlook's week card
 Owner: "Start building"
 He was asked about Outlook's week card and its tab: seven days, a swipe for days 8 to 10, with made-up weather. The scope is in [Slice 03](SLICE_03.md).

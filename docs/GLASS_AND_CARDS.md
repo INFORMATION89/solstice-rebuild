@@ -50,7 +50,7 @@ During a sky change the tint, text and outline change with the sky, in the same 
 2. **Reading or detail.** `titleMedium` for numbers, `bodyMedium` for a detail line, `labelMedium` for times.
 3. **Icon.** 24 dp, at the start, only when it helps tell cards apart.
 
-Hourly is the one card with a strip: temperature, icon, time, in that order, for the next 6 hours. It scrolls sideways only when the text is large. The later hours are [in its sheet](FORECAST.md#sheets-2026-11-22-refined-2026-11-23), a tap away (Marco, 2026-12-30).
+Hourly is the one card with a strip: temperature, icon, time, in that order, for the next 6 hours. Hours in a row with the same weather share one icon, with a line to both sides, like [Outlook's week](OUTLOOK_SCREEN.md#the-week-card) (Marco, 2026-12-30). It scrolls sideways only when the text is large. The later hours are [in its sheet](FORECAST.md#sheets-2026-11-22-refined-2026-11-23), a tap away (Marco, 2026-12-30).
 
 Which cards exist, their order and when they show is in [Forecast](FORECAST.md#cards). Every sentence follows [Text in the app](COPY.md).
 
@@ -72,7 +72,7 @@ TalkBack reads a card as one button: title, reading, detail.
 
 Outlook, Places and Settings have no sky. **The page is white in light mode and black in dark mode, and only glass gets a tint (Marco, 2026-12-28).** The values are in [Design docs](DESIGN.md#shared-by-every-page).
 
-Cards keep the same shape, padding and 1 dp outline. They are filled with `surfaceContainer` and outlined with `outlineVariant`, in Settings and in Outlook's week card. Outlook's advice cards take three quiet colors from the weather instead, see [Outlook screen](OUTLOOK_SCREEN.md). A place's card is its sky.
+Cards keep the same shape, padding and 1 dp outline. They are filled with `surfaceContainer` and outlined with `outlineVariant`, in Settings. Outlook's week card has the same glass as Forecast's, over a piece of the sky (2026-12-30). Outlook's advice cards take three quiet colors from the weather instead, see [Outlook screen](OUTLOOK_SCREEN.md). A place's card is its sky.
 
 The [toolbar](TOOLBAR.md), sheets and messages are glass too, but content moves under them, so they need real blur. Their docs own those values.
 
