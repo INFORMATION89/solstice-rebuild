@@ -1,6 +1,6 @@
 # Outlook screen
 
-Status: fourth version, 2026-12-28. **Marco passed the light and dark design on 2026-12-29 and the quiet week and calendar on 2026-12-30.** Every Outlook picture is passed. He picked the layout ("A: line, then the week") and the card colors ("A, soft areas") on Dec 27, and asked for fixes on Dec 28. On Dec 29 he settled some wording and the storm icon, and the light and dark mockups were updated. On Dec 30 he changed the quiet week line and the calendar line above the week, and those mockups were updated. The same day he approved the four choices still marked proposed: days 8 to 10, the day sheets, the gap between two cards and the week as rows. He also decided that Outlook only names hours when something is happening. Nothing here is built. [Outlook](OUTLOOK.md) owns what the page is for and [Recommendations](RECOMMENDATIONS.md) owns which advice shows. This page owns how it looks and moves.
+Status: fourth version, 2026-12-28. **Marco passed the light and dark design on 2026-12-29 and the quiet week and calendar on 2026-12-30.** Every Outlook picture is passed. He picked the layout ("A: line, then the week") and the card colors ("A, soft areas") on Dec 27, and asked for fixes on Dec 28. On Dec 29 he settled some wording and the storm icon, and the light and dark mockups were updated. On Dec 30 he changed the quiet week line and the calendar line above the week, and those mockups were updated. The same day he approved the four choices still marked proposed: days 8 to 10, the day sheets, the gap between two cards and the week as rows. He also decided that Outlook only names hours when something is happening. The week card and the tab are on `claude/outlook` ([Slice 03](SLICE_03.md)). [Outlook](OUTLOOK.md) owns what the page is for and [Recommendations](RECOMMENDATIONS.md) owns which advice shows. This page owns how it looks and moves.
 
 Outlook tells you what to do about the days ahead, then shows the week. A line beside the text leads from one card to the next. The week's temperatures close it.
 
@@ -69,7 +69,7 @@ Use them as ideas only. Don't copy their colors, icons or text.
 | --- | --- | --- |
 | Page | White `#FFFFFF`, black `#000000` | Marco, Dec 27 |
 | Text | `#111314` on white, `#FFFFFF` on black | The two ink colors of the [skies](BACKGROUND.md) |
-| Quieter text | The same ink at 75% | The 25, 50 and 75% steps the skies use |
+| Quieter text | The same ink at 85% | The same as [every card](GLASS_AND_CARDS.md#the-glass) since 2026-12-30 |
 | Title | "Outlook", 32 over 40 sp, weight 500, 24 dp above the first card | The same as Places and Settings |
 | Edges | 16 dp | Same as the other pages |
 | Text column | 72 dp from the screen edge, in cards and beside the line | Edge 16, inset 16, icon 24, space 16 |
@@ -167,7 +167,7 @@ Sunscreen, wind and the others get theirs when their rules are settled.
 | Pill area | 112 dp tall, from the week's lowest low to its highest high | 8 dp grid |
 | Pill color | Orange `#F37420` to Salvia Blue `#97ACC8`, by temperature on the same scale | Both from Wada 272, picked by eye as the pair closest to the old page |
 | Low | 14 over 20 sp, quieter text | |
-| Weather icon | 24 dp, once for each stretch, centered under it | |
+| Weather icon | 24 dp, once for each stretch, centered under the part of it you can see | |
 | Stretch line | 2 dp, outline color, on both sides of the icon when a stretch has two days or more | Same as the main line |
 | Day | 14 over 20 sp | |
 

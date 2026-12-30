@@ -6,8 +6,8 @@ One page about now. Replace old lines, don't add a log. Branches, next steps and
 
 One line each, most important first. Ask the top one, and delete it once it's answered.
 
-1. Start building [Outlook's](OUTLOOK_SCREEN.md#build) week card and its tab?
-2. Is "Pronóstico" right for the Forecast tab in Spanish?
+1. Does [Outlook's week card](SLICE_03.md) look right on the phone?
+2. Spanish names, in one batch: "Pronóstico" for Forecast, "Próximos días" for Outlook and "Hoy" for today?
 3. Should the jacket advice show at any time of day, not only in the evening? A 10° morning in Paris shows none.
 4. The search menu's own batch: its design, and Haze on it.
 5. Try the pull to refresh build on a real phone, once steps 1 and 2 in [CONTINUE](CONTINUE.md#next) are done.

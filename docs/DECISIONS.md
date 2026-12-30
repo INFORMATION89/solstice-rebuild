@@ -10,6 +10,10 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-031 (2026-12-30): Build Outlook's week card
+Owner: "Start building"
+He was asked about Outlook's week card and its tab: seven days, a swipe for days 8 to 10, with made-up weather. The scope is in [Slice 03](SLICE_03.md).
+
 ## D-030 (2026-12-30): The sun path's height changes with the season
 Owner: "Change with the season"
 The top of the space is the sun straight overhead, so winter days are lower. The other choice was a curve that always fills the space.
