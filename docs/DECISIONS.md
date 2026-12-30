@@ -10,6 +10,10 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-034 (2026-12-30): White cards for now, tinting stays open
+Owner: "For now fine, leave open for future tinting of the cards, like in weather timeline"
+Outlook's week card stays white. Tinting the cards can come back later. The [card colors](OUTLOOK_SCREEN.md#card-colors) for advice cards, passed on 2026-12-29, are a start.
+
 ## D-033 (2026-12-30): Outlook's words, and white cards without the sky
 Owner: "Words sound right, but you see what's going on with the cards on outlook? They have the background from the forecast page, I want the white material we decided on"
 This approves the summary's sentences in both languages, and "Próximos días", "Pronóstico" and "Hoy". The week card loses its piece of sky. It's white on the white page and black on the black one, with a thin outline.

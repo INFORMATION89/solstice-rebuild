@@ -169,7 +169,7 @@ It covers seven days and leaves out anything unknown. The sentences are in [Text
 
 | Part | Value | Where it comes from |
 | --- | --- | --- |
-| Fill | The white material: white on the white page, black on the black one. A plain page has nothing to blur | Marco, 2026-12-30: "I want the white material we decided on". Never a piece of the sky |
+| Fill | The white material: white on the white page, black on the black one. A plain page has nothing to blur | Marco, 2026-12-30: "I want the white material we decided on". Never a piece of the sky. A tint like Weather Timeline's is open for later (Marco, 2026-12-30) |
 | Outline | 1 dp, ink at 12% on white, white at 25% on black | The same as the advice cards |
 | Days | Seven, today first, in equal columns | Marco's old page |
 | High | 16 over 24 sp, weight 500 | |
