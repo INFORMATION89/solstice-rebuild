@@ -9,5 +9,5 @@ One line each, most important first. Ask the top one, and delete it once it's an
 1. Start Outlook's advice cards? Their [look](OUTLOOK_SCREEN.md#advice-cards) is passed, but what counts as a big temperature change, heat or a cold snap isn't agreed.
 2. Should the jacket advice show at any time of day, not only in the evening? A 10° morning in Paris shows none.
 3. The search menu's own batch: its design, and Haze on it.
-4. Try the pull to refresh build on a real phone, once steps 1 and 2 in [CONTINUE](CONTINUE.md#next) are done.
+4. Try the pull to refresh build on a real phone, once step 5 in [CONTINUE](CONTINUE.md#next) is done.
 5. Later: tint Outlook's cards, like Weather Timeline.

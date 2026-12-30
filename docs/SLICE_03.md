@@ -1,6 +1,6 @@
 # Slice 03: The week ahead on Outlook
 
-Status: approved by Marco, 2026-12-30: "Start building". The code is on `claude/outlook`, on top of the [toolbar](TOOLBAR.md). He still has to check it on his phone.
+Status: approved by Marco, 2026-12-30: "Start building". The code is on `claude/outlook`, on top of the [toolbar](TOOLBAR.md). He saw it on his phone on 2026-12-30: "For now fine".
 
 ## Outcome
 
