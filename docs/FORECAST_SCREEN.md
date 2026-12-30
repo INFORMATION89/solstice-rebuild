@@ -58,13 +58,14 @@ Line heights are Material's. "Gap" is the space above the row.
 
 ## Sun and moon path
 
-A low bell curve on a horizon line, as wide as the column and a fifth as tall, between 56 and 88 dp.
+The sun's real height above a horizon line (Marco, 2026-12-30: "refine the curve using real values and design guidelines"), as wide as the column and a fifth as tall, between 56 and 88 dp.
 
 | Part | Value |
 | --- | --- |
-| Shape | Flat on the horizon for the first and last 12%, highest in the middle |
+| Shape | The sine of the sun's angle above the horizon at the place, from sunrise to sunset, as for the [sky's light](BACKGROUND.md#light). At night, how far the sun is below it. Not where the moon is |
+| Height | The top of the space is the sun straight overhead, so winter days are lower (waits for his pick). Apple's [chart guidance](https://developer.apple.com/design/human-interface-guidelines/charts) suggests a fixed range when the limits have a meaning |
 | Horizon | 1 dp, text color at 25% |
-| Part still to come | 2 dp, text color at 50% |
+| Part still to come | 2 dp, text color at 70%, for the 3:1 that [Android](https://developer.android.com/design/ui/mobile/guides/foundations/accessibility) asks of lines and icons |
 | Part already gone | 3 dp, full strength |
 | Fill under the curve | 25% at the top, fading to nothing at the horizon |
 | Marker | 16 dp. A plain dot by day, in the same color as the part already gone. The moon's phase at night, tilted like the real moon seen from that place at that time (Marco, 2026-12-29) |

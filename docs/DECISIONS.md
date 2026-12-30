@@ -10,6 +10,10 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-029 (2026-12-30): The sun path uses real values
+Owner: "I think maybe refine the curve using real values and design guidelines, not copied directly from the reference"
+The curve now follows the sun's real height at the place. This replaces the bell that flattens into the horizon. He still has to pick between a height that changes with the season (on his phone) and one that always fills the space.
+
 ## D-028 (2026-12-30): Forecast's clearer levels stay
 Owner: "Yes"
 He was asked if he wants to keep all three changes from D-027: smaller labels, a stronger condition line, and the advice icon in a colored circle.
