@@ -106,7 +106,7 @@ Marco asked to check more places and climates, then adjust. The biggest new sour
 
 ## Outlook's first cards
 
-**Proposed, 2026-12-30.** Marco asked for these rules and hasn't approved them. The limits and the new words both wait for him. Every temperature is feels-like, or actual when that's the big number on Forecast.
+**Proposed, 2026-12-30.** Marco asked for these rules. He turned down the first limits because heat only started at 39° ([D-035](DECISIONS.md)). The new limits and the words wait for him. Every temperature is feels-like, or actual when that's the big number on Forecast.
 
 | Card | When it shows | Bold | Where the limit comes from |
 | --- | --- | --- | --- |
@@ -115,34 +115,37 @@ Marco asked to check more places and climates, then adjust. The biggest new sour
 | Cold snap | The high drops 10° or more from the day before, and the low is under 8° | Yes | Our pick, from the count below. 8° is the coat's limit |
 | Heavy rain | The rain rule, with 7.6 mm or more in an hour | Yes | The same step as the [rain card](RAIN_CARD.md) |
 | Rain or snow | The rain rule | No | Decided, [FORECAST](FORECAST.md) |
-| Big change | The high moves 8° or more from the day before, and what to wear changes with it | No | Our pick, from the count below |
+| Hot | The high is 29° or more, on the first day after three cooler ones | No | Marco, 2026-12-30: "more than 28/29 is already hot". The exact 29° is our pick |
+| Big change | The high moves 6° or more from the day before, and what to wear changes with it | No | Our pick, from the count below |
 | Jacket or coat | The first day that needs it, when none of the three days before did | No | The clothing limits above. Three days is our pick |
 
 - **Which one wins:** the order of the table. One card for each day, and a second piece of advice opens the sentence.
 - **Several days in a row** get one card, on the first day, that says until when. Rain on separate days keeps separate cards.
 - **How far:** cards reach five days ahead, today included. Days 6 to 10 only get text with "may".
 - **Missing data:** a rule that lacks a number it needs says nothing.
-- **No card, only text:** clearing skies, and a change that doesn't change what to wear, such as 38° to 29°.
+- **No card, only text:** clearing skies, and a change that doesn't change what to wear, such as 38° to 30°.
 - **Later:** wind, and sunscreen, because UV's design is pending and UV 3 would give a card on most days.
 
 ### How often they would show
 
 Counted from [Open-Meteo's past weather](https://open-meteo.com/en/docs/historical-weather-api), 2023 to 2025, as an average for one year. These are model values for the city, not a station's, and they are what happened, not what was forecast.
 
-| Place | Heat, days (separate runs) | Cold snaps | Big changes, before checking clothes | First jacket | First coat |
-| --- | --- | --- | --- | --- | --- |
-| Tijuana | 0 | 0 | 1 | 5 | 9 |
-| Ciudad de México | 0 | 0 | 1 | 0 | 11 |
-| Monterrey | 33 (12) | 5 | 24 | 8 | 10 |
-| Mérida | 143 (22) | 0 | 8 | 5 | 0 |
-| Mexicali | 99 (9) | 1 | 6 | 5 | 9 |
-| Phoenix | 86 (8) | 1 | 3 | 4 | 4 |
-| New York | 3 (2) | 10 | 27 | 7 | 5 |
-| Chicago | 1 (1) | 13 | 34 | 6 | 5 |
-| Paris | 0 | 1 | 6 | 3 | 8 |
+| Place | Days at 29° or more | Hot cards | Days at 39° or more | Cold snaps | Big changes | First jacket | First coat |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Tijuana | 21 | 6 | 0 | 0 | 4 | 5 | 9 |
+| Ciudad de México | 27 | 4 | 0 | 0 | 5 | 0 | 11 |
+| Monterrey | 227 | 13 | 33 | 5 | 39 | 8 | 10 |
+| Mérida | 339 | 4 | 143 | 0 | 1 | 5 | 0 |
+| Mexicali | 195 | 5 | 99 | 1 | 10 | 5 | 9 |
+| Phoenix | 182 | 6 | 86 | 1 | 10 | 4 | 4 |
+| New York | 68 | 10 | 3 | 10 | 47 | 7 | 5 |
+| Chicago | 38 | 9 | 1 | 13 | 50 | 6 | 5 |
+| Paris | 26 | 8 | 0 | 1 | 17 | 3 | 8 |
 
-- Heat from 32°, where that service starts "extreme caution", would cover 306 days a year in Mérida. That's why the card starts at 39°.
-- A cold snap from 8° instead of 10° would come 22 times a year in Chicago and 16 in New York.
+- **Hot needs the three cooler days.** Without them, Mérida would get a card 339 days a year.
+- **Big change at 8°** would come once a year in Tijuana and in Ciudad de México. At 6° it's 4 and 5.
+- **A cold snap stays at 10°.** Smaller drops already get the big change card.
+- Big changes can fall on the same day as another card, so the columns don't add up to a total.
 - Storms and heavy rain weren't counted. The first and last days of the three years can miss a run.
 - **Limit:** the US limit is for its own heat index in the shade. Feels-like can use another formula, so check Meridian's before release.
 
@@ -155,6 +158,7 @@ Texts already approved in [Text in the app](COPY.md) stay as they are. Numbers, 
 | Storm | Stay indoors from 4 to 7 PM. A storm is likely. 60% chance | Quédate bajo techo de 4 a 7 PM. Es probable que haya tormenta. 60% de probabilidad |
 | Dangerous heat | Avoid the sun from 1 to 5 PM. It will feel like 41°, so drink plenty of water. | Evita el sol de 1 a 5 PM. Se sentirá como 41°, así que toma mucha agua. |
 | Dangerous heat, several days | Avoid the afternoon sun. It will feel like 39° or more until Friday. | Evita el sol de la tarde. Se sentirá como 39° o más hasta el viernes. |
+| Hot | Wear something light. It will feel like 30°. | Usa ropa ligera. Se sentirá como 30°. |
 | Cold snap | Take a coat. It will feel 12° colder than Tuesday. | Lleva abrigo. Se sentirá 12° más frío que el martes. |
 | Big change, colder | Take a jacket. It will feel 9° colder than Tuesday. | Lleva chamarra. Se sentirá 9° más frío que el martes. |
 | Big change, warmer | Wear something light. It will feel 9° warmer than Tuesday. | Usa ropa ligera. Se sentirá 9° más cálido que el martes. |

@@ -10,6 +10,10 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-035 (2026-12-30): Heat starts near 28° or 29°
+Owner: "I would say more than 28/29 is already hot no? I would count something in that range as already heat, reevaluate your values"
+He turned down the first limits for [Outlook's cards](RECOMMENDATIONS.md#outlooks-first-cards), where heat only started at 39°. The new limits still wait for him. He also wants some of the words changed, and hasn't said which.
+
 ## D-034 (2026-12-30): White cards for now, tinting stays open
 Owner: "For now fine, leave open for future tinting of the cards, like in weather timeline"
 Outlook's week card stays white. Tinting the cards can come back later. The [card colors](OUTLOOK_SCREEN.md#card-colors) for advice cards, passed on 2026-12-29, are a start.
