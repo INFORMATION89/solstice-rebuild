@@ -57,7 +57,7 @@ Picture: [the toolbar on each page](references/toolbar.jpg). Its weather is samp
 
 | | Forecast | Outlook and Places |
 | --- | --- | --- |
-| Glass tint | The sky's Base, 35% on light skies and 55% on dark ones, as on [cards](GLASS_AND_CARDS.md#the-glass) (2026-12-30) | Theme `surfaceContainerHigh`, 75% |
+| Glass tint | 30% white on light skies, 30% of the sky's Base on dark ones, as on [cards](GLASS_AND_CARDS.md#the-glass) (Marco, 2026-12-30) | Theme `surfaceContainerHigh`, 75% |
 | Outline, 1 dp | White, 50% on dark-text skies and 25% on light-text skies | Theme `outlineVariant` |
 | Selected tab | The sky's Side color | Theme `secondaryContainer` |
 | Icons and names | The sky's text color | Theme `onSurface`, `onSecondaryContainer` when selected |
@@ -67,7 +67,7 @@ Picture: [the toolbar on each page](references/toolbar.jpg). Its weather is samp
 - Between pages the colors follow the swipe.
 - Outlook and Places have a white or black page, and the toolbar keeps its tint because it's glass ([Marco, 2026-12-28](DESIGN.md#shared-by-every-page)).
 - **Why 75% on Outlook and Places.** LOOK_AND_FEEL.md says 40%. If a weather-colored card passes under it, icons drop to 1.8:1 in dark mode and 2.8:1 in light. At 75% the worst case is 4.8:1. Proposed.
-- Checked on all 17 skies: a selected name on Side is at least 5.6:1. Icons on the blurred glass were at least 6.4:1 at the earlier 50% tint. Measure again at 35%.
+- Checked on all 17 skies: a selected name on Side is at least 5.6:1. Icons on the blurred glass were at least 6.4:1 at the earlier 50% tint. Measure again at 30%.
 - Side is close to Base on some skies, such as Clear day and Cloudy night. The filled icon and the name also mark the selected tab, so color is never the only sign.
 
 ## What passes underneath

@@ -10,6 +10,10 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-026 (2026-12-30): Bright white glass
+Owner: "Bright white glass"
+He chose it from four options pictured on his phone. On light skies the cards and the toolbar get 30% white over the blurred sky, in place of the sky's gray-blue Base. Dark skies get 30% Base. Small text on cards goes from 75% to 85% so it stays readable.
+
 ## D-025 (2026-12-30): A smaller advice title
 Owner: "Take a jacket if you go out text feels a bit too big, right now, at least to me the text feels a bit too flat, I don't see a lot of hierchy."
 The advice title goes from 20 sp to 16 sp, the size of the other card titles. The rest of the hierarchy waits for his answer to the critique. He also said "I think the haze material is too thick, could you give me options?", and that choice is open.

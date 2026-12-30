@@ -86,7 +86,7 @@ The helpful text, on a [glass card](GLASS_AND_CARDS.md). Marco chose a card over
 | --- | --- |
 | Icon | 24 dp, 16 dp before the text. A hanger for clothes, an umbrella for rain |
 | Advice | `titleMedium`, 16 over 24 sp, weight 500 (Marco, 2026-12-30, 20 sp was "a bit too big") |
-| Reason | 14 over 20 sp, at 75% |
+| Reason | 14 over 20 sp, at 85% |
 
 It comes after an official warning and a full rain card, and before Hourly (proposed). [Recommendations](RECOMMENDATIONS.md) owns which advice shows. The sentences in the pictures are placeholders. A cool evening says "Take a jacket if you go out", the same as Outlook (Marco, 2026-12-30), not "Take a light layer".
 
@@ -118,7 +118,7 @@ Decided (Marco, 2026-12-29):
 | Row | [Glass card](GLASS_AND_CARDS.md), at least 56 dp tall, 8 dp apart |
 | In a row | Remove or add, the card's icon, its name, the handle. Icons 24 dp, 16 dp apart, each button with a 48 dp touch area |
 | Name | 16 over 24 sp, weight 500 |
-| Line under it | 14 over 20 sp, at 75% |
+| Line under it | 14 over 20 sp, at 85% |
 | Icons | `do_not_disturb_on` to remove, `add_circle` to add, `drag_handle` to move |
 | More cards | A title like a card's, 24 dp above and 8 dp below |
 | Done, and the message | The [toolbar's colors](TOOLBAR.md#color) on a plain page. Done is `secondaryContainer` |
