@@ -10,6 +10,10 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-008 (2026-12-30): The quiet week design in Outlook
+Owner: "I pass it"
+He passed the quiet week picture on the [Outlook screen](OUTLOOK_SCREEN.md) with the line "It will stay dry all week." The calendar picture and lines marked proposed still wait. This doesn't start any building.
+
 ## D-007 (2026-12-30): New words for the quiet week line
 Owner: "not loving the nothing to prepare for line in english either"
 Owner, picking from three options: "It will stay dry all week."
