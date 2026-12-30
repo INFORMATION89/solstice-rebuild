@@ -1,6 +1,6 @@
 # Toolbar and navigation
 
-Status: **Marco passed the design on 2026-12-30.** The toolbar's shape, its parts and its animation are decided (Nov 21 and 22). Glass follows the sky, Search shows only on Places, and the build starts from the Motion UI toolbar (Dec 27). Sizes come from Material. Lines marked proposed or open wait for him. Nothing here is built.
+Status: **Marco passed the design on 2026-12-30.** The toolbar's shape, its parts and its animation are decided (Nov 21 and 22). Glass follows the sky, Search shows only on Places, and the build starts from the Motion UI toolbar (Dec 27). Sizes come from Material. Lines marked proposed or open wait for him. The first version, with Forecast and Places, is on `claude/toolbar`.
 
 One toolbar floats at the bottom of every page. It has a pill with the three pages and room for one round button beside it.
 
@@ -15,8 +15,6 @@ Picture: [the toolbar on each page](references/toolbar.jpg). Its weather is samp
 - It never shrinks or hides on scroll.
 - On Forecast it takes the sky's colors, not the phone's theme.
 - The button grows out of the pill. It doesn't fade in on its own.
-
-The current build has two separate buttons in theme colors instead: Places, and Search in pink. This replaces them.
 
 ## Parts
 

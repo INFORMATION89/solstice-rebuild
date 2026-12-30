@@ -10,6 +10,10 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-022 (2026-12-30): The toolbar now, the search menu later
+Owner: "Before, the search menu is missing the haze material as well, not sure if you rather do that later with a focused search menu batch. We can work on the toolbar"
+The first toolbar has Forecast and Places, with taps and swipes. The search menu gets Haze in its own batch, because its design is still pending.
+
 ## D-021 (2026-12-30): The toolbar design, and Haze on Forecast's cards
 Owner: "Pass toolbar and I do want that material in the forecast cards"
 He passed the [toolbar](TOOLBAR.md) after seeing its picture. Lines marked proposed or open still wait. This doesn't start building it.
