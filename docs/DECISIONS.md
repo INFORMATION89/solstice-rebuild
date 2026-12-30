@@ -10,8 +10,10 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
-## D-035 (2026-12-30): Heat starts near 28° or 29°
+## D-035 (2026-12-30): Heat starts at 28°, or lower in cooler places
 Owner: "I would say more than 28/29 is already hot no? I would count something in that range as already heat, reevaluate your values"
+Owner: "for your first question take this into account with your numbers"
+With that he sent a picture: "25–29°C: Warm (can feel hot in direct sun or cooler climates)". On the question card he had marked 28° over 29°.
 He turned down the first limits for [Outlook's cards](RECOMMENDATIONS.md#outlooks-first-cards), where heat only started at 39°. The new limits still wait for him. He also wants some of the words changed, and hasn't said which.
 
 ## D-034 (2026-12-30): White cards for now, tinting stays open

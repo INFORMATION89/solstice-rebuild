@@ -115,11 +115,13 @@ Marco asked to check more places and climates, then adjust. The biggest new sour
 | Cold snap | The high drops 10° or more from the day before, and the low is under 8° | Yes | Our pick, from the count below. 8° is the coat's limit |
 | Heavy rain | The rain rule, with 7.6 mm or more in an hour | Yes | The same step as the [rain card](RAIN_CARD.md) |
 | Rain or snow | The rain rule | No | Decided, [FORECAST](FORECAST.md) |
-| Hot | The high is 29° or more, on the first day after three cooler ones | No | Marco, 2026-12-30: "more than 28/29 is already hot". The exact 29° is our pick |
+| Hot | The high is 28° or more, or 25° or more in a cooler place, on the first day after three that weren't hot | No | Marco picked 28° and sent a scale that calls 25 to 29° warm, "can feel hot in direct sun or cooler climates" ([D-035](DECISIONS.md)). What counts as cooler is our pick |
 | Big change | The high moves 6° or more from the day before, and what to wear changes with it | No | Our pick, from the count below |
 | Jacket or coat | The first day that needs it, when none of the three days before did | No | The clothing limits above. Three days is our pick |
 
 - **Which one wins:** the order of the table. One card for each day, and a second piece of advice opens the sentence.
+- **A cooler place** is one where the highs of the last 30 days average under 20°. It uses the place on screen.
+- **Direct sun** doesn't lower the limit. From 25° on any sunny day, Ciudad de México would go from 8 hot cards a year to 14, and Mérida would get none, because it would never stop counting as hot.
 - **Several days in a row** get one card, on the first day, that says until when. Rain on separate days keeps separate cards.
 - **How far:** cards reach five days ahead, today included. Days 6 to 10 only get text with "may".
 - **Missing data:** a rule that lacks a number it needs says nothing.
@@ -130,19 +132,19 @@ Marco asked to check more places and climates, then adjust. The biggest new sour
 
 Counted from [Open-Meteo's past weather](https://open-meteo.com/en/docs/historical-weather-api), 2023 to 2025, as an average for one year. These are model values for the city, not a station's, and they are what happened, not what was forecast.
 
-| Place | Days at 29° or more | Hot cards | Days at 39° or more | Cold snaps | Big changes | First jacket | First coat |
+| Place | Days at 28° or more | Hot cards | Days at 39° or more | Cold snaps | Big changes | First jacket | First coat |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Tijuana | 21 | 6 | 0 | 0 | 4 | 5 | 9 |
-| Ciudad de México | 27 | 4 | 0 | 0 | 5 | 0 | 11 |
-| Monterrey | 227 | 13 | 33 | 5 | 39 | 8 | 10 |
-| Mérida | 339 | 4 | 143 | 0 | 1 | 5 | 0 |
-| Mexicali | 195 | 5 | 99 | 1 | 10 | 5 | 9 |
-| Phoenix | 182 | 6 | 86 | 1 | 10 | 4 | 4 |
-| New York | 68 | 10 | 3 | 10 | 47 | 7 | 5 |
-| Chicago | 38 | 9 | 1 | 13 | 50 | 6 | 5 |
-| Paris | 26 | 8 | 0 | 1 | 17 | 3 | 8 |
+| Tijuana | 33 | 9 | 0 | 0 | 4 | 5 | 9 |
+| Ciudad de México | 45 | 8 | 0 | 0 | 5 | 0 | 11 |
+| Monterrey | 241 | 15 | 33 | 5 | 39 | 8 | 10 |
+| Mérida | 346 | 2 | 143 | 0 | 1 | 5 | 0 |
+| Mexicali | 203 | 7 | 99 | 1 | 10 | 5 | 9 |
+| Phoenix | 189 | 6 | 86 | 1 | 10 | 4 | 4 |
+| New York | 78 | 12 | 3 | 10 | 47 | 7 | 5 |
+| Chicago | 50 | 13 | 1 | 13 | 50 | 6 | 5 |
+| Paris | 33 | 8 | 0 | 1 | 17 | 3 | 8 |
 
-- **Hot needs the three cooler days.** Without them, Mérida would get a card 339 days a year.
+- **Hot needs the three days before.** Without them, Mérida would get a card 346 days a year. Hot cards include the 25° limit for cooler places.
 - **Big change at 8°** would come once a year in Tijuana and in Ciudad de México. At 6° it's 4 and 5.
 - **A cold snap stays at 10°.** Smaller drops already get the big change card.
 - Big changes can fall on the same day as another card, so the columns don't add up to a total.
