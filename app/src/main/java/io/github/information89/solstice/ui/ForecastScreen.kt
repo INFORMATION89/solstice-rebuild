@@ -264,7 +264,7 @@ private fun AdviceCard(advice: Advice, zone: ZoneId, format: Formatting) {
         Row(horizontalArrangement = Arrangement.spacedBy(Layout.group), verticalAlignment = Alignment.CenterVertically) {
             Icon(painterResource(icon), contentDescription = null, Modifier.size(Layout.symbol))
             Column(Modifier.weight(1f)) {
-                Text(title, Modifier.semantics { heading() }, style = adviceTitle)
+                Text(title, Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
                 reason?.let { Text(it, color = secondaryContentColor, style = MaterialTheme.typography.bodyMedium) }
             }
         }

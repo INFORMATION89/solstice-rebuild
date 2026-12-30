@@ -173,10 +173,8 @@ val hero = (Typography().displayLarge.fontSize * 2).let { size ->
 val heroMinSize = Typography().displaySmall.fontSize
 // The sizes below are from docs/DESIGN.md.
 val placeName = Typography().headlineSmall.solstice(FontWeight.Medium)
-// Between Material's title sizes.
-val adviceTitle = Typography().titleLarge.copy(fontSize = 20.sp, lineHeight = 28.sp).solstice(FontWeight.Medium)
-// The condition, high and low are one line of equal weight.
-val conditionLine = adviceTitle.copy(fontWeight = FontWeight.Normal)
+// The condition, high and low are one line of equal weight. Between Material's title sizes.
+val conditionLine = Typography().titleLarge.copy(fontSize = 20.sp, lineHeight = 28.sp).solstice(FontWeight.Normal)
 private val type = Typography().run {
     copy(
         headlineLarge = headlineLarge.solstice(FontWeight.Medium),

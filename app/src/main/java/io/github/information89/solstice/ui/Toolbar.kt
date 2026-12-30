@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
@@ -201,15 +202,18 @@ private fun TabButton(
     tab: ToolbarTab, selected: Boolean, share: () -> Float, name: () -> Float, colors: ToolbarColors, onClick: () -> Unit,
 ) {
     val tint = { lerp(colors.ink, colors.selectedInk, share()) }
+    val outlined = painterResource(tab.icon)
+    val solid = painterResource(tab.selectedIcon)
     CustomLayout(
         content = {
-            // The filled icon fades in over the outlined one, which leaves in the second half, so the pair never dims.
-            Box(Modifier.size(Layout.symbol)) {
-                Icon(painterResource(tab.icon), tint = tint, contentDescription = null,
-                    modifier = Modifier.fillMaxSize().graphicsLayer { alpha = (2 - 2 * share()).coerceAtMost(1f) })
-                Icon(painterResource(tab.selectedIcon), tint = tint, contentDescription = null,
-                    modifier = Modifier.fillMaxSize().graphicsLayer { alpha = share() })
-            }
+            // Drawn in one piece, without layers of their own: a layer blinks for a frame when a tap's ripple starts.
+            Spacer(Modifier.size(Layout.symbol).drawBehind {
+                val filled = share()
+                val color = ColorFilter.tint(tint())
+                // The filled icon fades in over the outlined one, which leaves in the second half, so the pair never dims.
+                with(outlined) { draw(size, alpha = (2 - 2 * filled).coerceAtMost(1f), colorFilter = color) }
+                with(solid) { draw(size, alpha = filled, colorFilter = color) }
+            })
             BasicText(tab.name, Modifier.graphicsLayer { alpha = name() }.clearAndSetSemantics {},
                 style = MaterialTheme.typography.labelLarge, maxLines = 1, softWrap = false, color = tint)
         },
