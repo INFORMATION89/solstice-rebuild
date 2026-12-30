@@ -10,6 +10,10 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-023 (2026-12-30): How the first toolbar feels
+Owner: "yes!"
+He was asked to swipe slowly between Forecast and Places on his phone and say whether the bar feels right. This doesn't approve merging. The Spanish name of the Forecast tab wasn't part of the question.
+
 ## D-022 (2026-12-30): The toolbar now, the search menu later
 Owner: "Before, the search menu is missing the haze material as well, not sure if you rather do that later with a focused search menu batch. We can work on the toolbar"
 The first toolbar has Forecast and Places, with taps and swipes. The search menu gets Haze in its own batch, because its design is still pending.
