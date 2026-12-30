@@ -63,7 +63,7 @@ The sun's real height above a horizon line (Marco, 2026-12-30: "refine the curve
 | Part | Value |
 | --- | --- |
 | Shape | The sine of the sun's angle above the horizon at the place, from sunrise to sunset, as for the [sky's light](BACKGROUND.md#light). At night, how far the sun is below it. Not where the moon is |
-| Height | The top of the space is the sun straight overhead, so winter days are lower (waits for his pick). Apple's [chart guidance](https://developer.apple.com/design/human-interface-guidelines/charts) suggests a fixed range when the limits have a meaning |
+| Height | The top of the space is the sun straight overhead, so winter days are lower (Marco, 2026-12-30: "Change with the season"). Apple's [chart guidance](https://developer.apple.com/design/human-interface-guidelines/charts) suggests a fixed range when the limits have a meaning |
 | Horizon | 1 dp, text color at 25% |
 | Part still to come | 2 dp, text color at 70%, for the 3:1 that [Android](https://developer.android.com/design/ui/mobile/guides/foundations/accessibility) asks of lines and icons |
 | Part already gone | 3 dp, full strength |
