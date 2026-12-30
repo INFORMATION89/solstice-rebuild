@@ -24,6 +24,8 @@ object Layout {
     val space = 8.dp
     val tight = 4.dp
     val symbol = 24.dp
+    // Material's list avatar.
+    val iconCircle = 40.dp
     // Sun and moon path (docs/FORECAST_SCREEN.md).
     val pathMinHeight = 56.dp
     val pathMaxHeight = 88.dp
@@ -174,7 +176,7 @@ val heroMinSize = Typography().displaySmall.fontSize
 // The sizes below are from docs/DESIGN.md.
 val placeName = Typography().headlineSmall.solstice(FontWeight.Medium)
 // The condition, high and low are one line of equal weight. Between Material's title sizes.
-val conditionLine = Typography().titleLarge.copy(fontSize = 20.sp, lineHeight = 28.sp).solstice(FontWeight.Normal)
+val conditionLine = Typography().titleLarge.copy(fontSize = 20.sp, lineHeight = 28.sp).solstice(FontWeight.Medium)
 private val type = Typography().run {
     copy(
         headlineLarge = headlineLarge.solstice(FontWeight.Medium),

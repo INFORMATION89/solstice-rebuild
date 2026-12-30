@@ -3,6 +3,7 @@ package io.github.information89.solstice.ui
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -128,7 +129,7 @@ private fun ForecastBody(
         val region = place.region.takeUnless { it.isBlank() || it.equals(place.name, ignoreCase = true) }
         region?.let {
             Spacer(Modifier.height(Layout.regionGap))
-            Text(it, textAlign = TextAlign.Center, style = type.bodyLarge)
+            Text(it, textAlign = TextAlign.Center, style = type.bodyMedium)
         }
         if (forecast == null || time == null) {
             Text(stringResource(R.string.unavailable), Modifier.padding(Layout.section), textAlign = TextAlign.Center)
@@ -177,7 +178,7 @@ private fun TemperatureHero(forecast: Forecast, readings: Readings, format: Form
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Text(stringResource(if (readings.apparent) R.string.feels_label else R.string.actual_label),
-                    style = type.bodyLarge, textAlign = TextAlign.Center)
+                    style = type.bodyMedium, textAlign = TextAlign.Center)
                 BasicText(stringResource(R.string.temperature, degrees),
                     style = hero.copy(color = LocalContentColor.current),
                     maxLines = 1, autoSize = TextAutoSize.StepBased(heroMinSize, hero.fontSize))
@@ -188,7 +189,7 @@ private fun TemperatureHero(forecast: Forecast, readings: Readings, format: Form
     if (readings.apparent && forecast.currentC != null) {
         Spacer(Modifier.height(Layout.actualGap))
         Text(stringResource(R.string.current, format.degrees(forecast.currentC), format.unit),
-            style = type.bodyLarge, textAlign = TextAlign.Center)
+            style = type.bodyMedium, textAlign = TextAlign.Center)
     }
 }
 
@@ -262,7 +263,13 @@ private fun AdviceCard(advice: Advice, zone: ZoneId, format: Formatting) {
     }
     GlassCard {
         Row(horizontalArrangement = Arrangement.spacedBy(Layout.group), verticalAlignment = Alignment.CenterVertically) {
-            Icon(painterResource(icon), contentDescription = null, Modifier.size(Layout.symbol))
+            // The sky's accent, as on the toolbar's selected tab.
+            val sky = LocalSkyBackdrop.current?.sky
+            Box(Modifier.size(Layout.iconCircle).background(sky?.side ?: MaterialTheme.colorScheme.secondaryContainer, CircleShape),
+                Alignment.Center) {
+                Icon(painterResource(icon), contentDescription = null, Modifier.size(Layout.symbol),
+                    tint = sky?.foreground ?: MaterialTheme.colorScheme.onSecondaryContainer)
+            }
             Column(Modifier.weight(1f)) {
                 Text(title, Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
                 reason?.let { Text(it, color = secondaryContentColor, style = MaterialTheme.typography.bodyMedium) }
