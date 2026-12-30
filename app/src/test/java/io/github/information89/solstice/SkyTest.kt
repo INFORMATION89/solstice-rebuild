@@ -117,9 +117,9 @@ class SkyTest {
         }
     }
 
-    // How much of the sky's Base lies over it in Haze 2.2.0's HazeMaterials.thin.
-    private val thinOnLight = .6f
-    private val thinOnDark = .65f
+    // How much of the sky's Base lies over it in Haze 2.2.0's HazeMaterials.ultraThin.
+    private val glassOnLight = .35f
+    private val glassOnDark = .55f
 
     @Test fun cardTextStaysReadableOnEverySky() {
         val lowest = listOf(1f, Layout.secondaryTextAlpha).map { alpha ->
@@ -127,7 +127,7 @@ class SkyTest {
                 val elevation = if (name.night) -30.0 else 30.0
                 val sky = composeSky(SkyChoice(name), elevation, false, null, Instant.EPOCH)
                 val base = luminance(sky.base.red, sky.base.green, sky.base.blue)
-                name to worstContrast(sky, if (base >= .5) thinOnLight else thinOnDark, alpha)
+                name to worstContrast(sky, if (base >= .5) glassOnLight else glassOnDark, alpha)
             }.minBy { it.second }
         }
         lowest.forEach { (name, worst) ->

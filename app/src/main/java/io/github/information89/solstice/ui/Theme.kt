@@ -83,9 +83,9 @@ object Layout {
     // The bar, its space to the system bar, and the space above it that keeps the last row clear.
     val barClearance = gutter + barHeight + gutter
     val barBlur = 24.dp
-    // Haze's thin material over a sky, and more over a plain page, where cards of any color can pass under.
-    const val barTintLightSky = .60f
-    const val barTintDarkSky = .65f
+    // Haze's ultra thin material over a sky, and more over a plain page, where cards of any color can pass under.
+    const val barTintLightSky = .35f
+    const val barTintDarkSky = .55f
     const val barTintPlain = .75f
     // The title on a plain page.
     val titleRow = 72.dp

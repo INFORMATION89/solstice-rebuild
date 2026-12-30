@@ -203,8 +203,13 @@ private fun TabButton(
     val tint = { lerp(colors.ink, colors.selectedInk, share()) }
     CustomLayout(
         content = {
-            Icon(painterResource(if (selected) tab.selectedIcon else tab.icon), tint = tint, contentDescription = null,
-                modifier = Modifier.size(Layout.symbol))
+            // The filled icon fades in over the outlined one, which leaves in the second half, so the pair never dims.
+            Box(Modifier.size(Layout.symbol)) {
+                Icon(painterResource(tab.icon), tint = tint, contentDescription = null,
+                    modifier = Modifier.fillMaxSize().graphicsLayer { alpha = (2 - 2 * share()).coerceAtMost(1f) })
+                Icon(painterResource(tab.selectedIcon), tint = tint, contentDescription = null,
+                    modifier = Modifier.fillMaxSize().graphicsLayer { alpha = share() })
+            }
             BasicText(tab.name, Modifier.graphicsLayer { alpha = name() }.clearAndSetSemantics {},
                 style = MaterialTheme.typography.labelLarge, maxLines = 1, softWrap = false, color = tint)
         },

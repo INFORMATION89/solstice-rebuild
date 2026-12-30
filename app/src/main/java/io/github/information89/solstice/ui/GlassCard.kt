@@ -44,7 +44,7 @@ internal fun GlassCard(modifier: Modifier = Modifier, content: @Composable Colum
 }
 
 /**
- * The card's glass, cut to [shape]: Haze's thin material in the sky's base color, and a white outline.
+ * The card's glass, cut to [shape]: Haze's ultra thin material in the sky's base color, and a white outline.
  * Plain off the sky.
  */
 @Composable
@@ -58,7 +58,7 @@ internal fun Modifier.glass(backdrop: SkyBackdrop?, shape: Shape): Modifier {
     val fill = if (backdrop != null) {
         val base = backdrop.sky.base
         // Android 10 and 11 don't blur, so they get a stronger tint.
-        val material = HazeMaterials.thin(containerColor = base).then {
+        val material = HazeMaterials.ultraThin(containerColor = base).then {
             fallbackColorEffect(HazeColorEffect.tint(base.copy(alpha = Layout.glassWithoutBlurAlpha)))
         }
         Modifier.hazeBlur(HazeInput.Sources(backdrop.haze), material)
