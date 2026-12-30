@@ -10,6 +10,11 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-006 (2026-12-30): The quiet week line in Outlook
+Owner: "Shorten it"
+He was asked whether to shorten the line to "Nothing to prepare for. Dry all week", to match the line above the week on the main screen.
+It no longer names the warmest day, because the week below shows it. The quiet week picture itself and the calendar line still wait for him.
+
 ## D-005 (2026-12-29): The light and dark Outlook design
 Owner: "I pass it"
 He passed the light and dark [Outlook screen](OUTLOOK_SCREEN.md) after seeing the updated picture. The quiet week and calendar pictures weren't part of the question, and lines marked proposed still wait. This doesn't start any building.
