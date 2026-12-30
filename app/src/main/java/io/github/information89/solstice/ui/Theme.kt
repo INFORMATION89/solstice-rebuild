@@ -31,13 +31,12 @@ object Layout {
     val pathMaxHeight = 88.dp
     // The path is this many times as wide as it is tall.
     const val pathAspect = 5f
-    // The share of the width that lies flat on the horizon at each end.
-    const val pathFlatEnd = .12f
     val horizonStroke = 1.dp
     val pathAheadStroke = 2.dp
     val pathGoneStroke = 3.dp
     const val horizonAlpha = .25f
-    const val pathAheadAlpha = .50f
+    // 3:1 against every sky, as Android asks of lines and icons.
+    const val pathAheadAlpha = .70f
     const val pathFillAlpha = .25f
     val pathMarker = 16.dp
     // The line's distance from the marker's center, where it's gone and where it's back to full.
