@@ -1,6 +1,6 @@
 # Toolbar and navigation
 
-Status: draft for Marco, 2026-12-27. The toolbar's shape, its parts and its animation are decided (Nov 21 and 22). Glass follows the sky, Search shows only on Places, and the build starts from the Motion UI toolbar (Dec 27). Sizes come from Material. Lines marked proposed or open wait for him. Nothing here is built.
+Status: **Marco passed the design on 2026-12-30.** The toolbar's shape, its parts and its animation are decided (Nov 21 and 22). Glass follows the sky, Search shows only on Places, and the build starts from the Motion UI toolbar (Dec 27). Sizes come from Material. Lines marked proposed or open wait for him. Nothing here is built.
 
 One toolbar floats at the bottom of every page. It has a pill with the three pages and room for one round button beside it.
 
@@ -162,7 +162,7 @@ Keep the Apache header on adapted files and record the source in the PR. The ori
 4. Search growing out with the swipe, then the preview change.
 5. Hold and drag that follows the finger.
 
-Compose's `backdropBlur` is in the UI 1.14 beta and not in the 1.13 the app uses, so step 3 starts with a small test on the Pixel 7. If it isn't ready, ship the 75% tint. Outlook joins the pill when that page exists. No empty tab before then.
+Step 3 uses Haze, like [Forecast's cards](GLASS_AND_CARDS.md#the-glass). Compose's `backdropBlur` is only in a beta. Outlook joins the pill when that page exists. No empty tab before then.
 
 ## Other docs to change with this
 

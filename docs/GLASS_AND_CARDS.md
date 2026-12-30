@@ -2,7 +2,7 @@
 
 Status: draft for Marco, 2026-12-27. Decided: cards are glass with a thin outline ("Back to glass", Dec 26), and glass follows the sky (Dec 27). The values wait for his check on the phone. The app still has a solid hourly card.
 
-A card is a pane of glass over the [background](BACKGROUND.md). The sky shows through it, the grain and stars don't, and a thin white line marks its edge.
+A card is a pane of glass over the [background](BACKGROUND.md). The sky shows through it blurred, its grain and stars don't, and a thin white line marks its edge.
 
 Picture: [cards on five skies](references/glass-cards.jpg). Card text in it is sample text.
 
@@ -17,14 +17,15 @@ Picture: [cards on five skies](references/glass-cards.jpg). Card text in it is s
 
 | Value | Set to | Where it comes from |
 | --- | --- | --- |
-| Behind the card | The sky at that spot, without grain or stars | The original look |
-| Tint | The sky's own Base color, 50% | The lowest quarter step where all card text passes 4.5:1 on all 17 skies. At 25%, secondary text drops to 4.2:1 on rain, twilight and clear night |
+| Material | Haze's `HazeMaterials.thin`: a 24 dp blur of the sky and a fine grain of its own | Marco, 2026-12-30: "I do want that material in the forecast cards". `thin` waits for his check |
+| Tint | The sky's own Base color, 60% on light skies and 65% on dark ones | Haze's values for `thin`. All card text passes 4.5:1 on all 17 skies |
+| Without blur (Android 10 and 11) | Base at 75% | The same as the [toolbar](TOOLBAR.md#what-passes-underneath) |
 | Outline | 1 dp, inside the edge, white | Width is Material's outlined card |
 | Outline strength | 50% on skies with dark text, 25% on skies with light text | By eye, in quarter steps. Tune on the phone |
 | Corners | 28 dp | Material's extra large shape |
 | Shadow | None | The outline does the job |
 | Text and icons | The sky's text color | [Background](BACKGROUND.md#skies) |
-| Secondary text | The same color at 75% | The lowest contrast is 4.9:1, on rain |
+| Secondary text | The same color at 75% | The lowest contrast is 5.4:1, on rain |
 
 This replaces options A to D in [Look and feel](LOOK_AND_FEEL.md#card-material-options-open-2026-11-24) and the 40% glass for cards.
 
@@ -81,10 +82,10 @@ The [toolbar](TOOLBAR.md), sheets and messages are glass too, but content moves 
 
 ## Build
 
-1. **No live blur for cards.** The sky is already soft, so the card draws the same sky fields again with grain and stars off, shifted to where the card sits, then the tint and outline. It works on every supported Android version and needs no library.
+1. **Haze blurs the sky behind the card (2026-12-30).** The sky is its own layer, marked as Haze's source. This replaces the app's own copy of the sky.
 2. Read the scroll position while drawing, so a scroll doesn't rebuild the card.
 3. One `GlassCard` for the app. Remove the theme colors and the night check from the hourly card.
-4. For the toolbar and sheets, look at Compose's `backdropBlur` first. It is in the Compose UI 1.14 beta and not in the 1.13 the app uses. It blurs on Android 12 and up.
+4. The toolbar and sheets use Haze too. It blurs on Android 12 and up. Compose's own `backdropBlur` is only in the UI 1.14 beta.
 
 Write it new. Don't open the original app's glass or card files (see [AGENTS](../AGENTS.md#engineering)).
 

@@ -58,7 +58,8 @@ Design and behavior work from the original app that may come back is listed in [
 | [Outlook screen](OUTLOOK_SCREEN.md) | Light and dark passed on Dec 29, the quiet week, the calendar and the choices marked proposed on Dec 30. Building waits for an approved slice |
 | UV: the button, the card and the [sun sheet](SHEETS_AND_MOON.md#sun-sheet) | Pending |
 | [Moon](SHEETS_AND_MOON.md#moon-sheet) | Pending. Only the idea of the real moon and the dial stay |
-| Background, glass and cards, rain card, toolbar, places and search, alerts and messages, settings and first screens | Pending |
+| [Toolbar](TOOLBAR.md) | Passed on Dec 30. Lines marked proposed or open still wait. Building waits for an approved slice |
+| Background, glass and cards, rain card, places and search, alerts and messages, settings and first screens | Pending |
 
 ## Shared by every page
 

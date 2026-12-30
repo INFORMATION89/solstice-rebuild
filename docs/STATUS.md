@@ -6,5 +6,7 @@ One page about now. Replace old lines, don't add a log. Branches, next steps and
 
 One line each, most important first. Ask the top one, and delete it once it's answered.
 
-1. Should the jacket advice show at any time of day, not only in the evening? A 10° morning in Paris shows none.
-2. Try the pull to refresh build on a real phone, once steps 1 and 2 in [CONTINUE](CONTINUE.md#next) are done.
+1. Start building the [toolbar](TOOLBAR.md)?
+2. Does the Haze `thin` material on Forecast's cards look right on the phone?
+3. Should the jacket advice show at any time of day, not only in the evening? A 10° morning in Paris shows none.
+4. Try the pull to refresh build on a real phone, once steps 1 and 2 in [CONTINUE](CONTINUE.md#next) are done.

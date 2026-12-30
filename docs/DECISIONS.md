@@ -10,6 +10,11 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-021 (2026-12-30): The toolbar design, and Haze on Forecast's cards
+Owner: "Pass toolbar and I do want that material in the forecast cards"
+He passed the [toolbar](TOOLBAR.md) after seeing its picture. Lines marked proposed or open still wait. This doesn't start building it.
+Forecast's cards use a [Haze](https://github.com/chrisbanes/haze) material instead of the app's own glass. He was told the cards didn't need it, and he wants it. He didn't pick which of Haze's materials. `thin` was the agent's choice and waits for his check.
+
 ## D-020 (2026-12-30): Forecast's new text sizes
 Owner: "Looks right"
 He was asked whether the condition and the high and low look right at one size, 20 over 28 sp. This doesn't approve merging.

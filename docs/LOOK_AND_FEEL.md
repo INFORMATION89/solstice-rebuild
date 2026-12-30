@@ -83,6 +83,6 @@ Android first in structure, iOS quality in feel. Check both before proposing any
 Research from 2026-12-04, to verify against current releases before use:
 
 - Compose UI 1.13 documents progressive blur, with uniform layer blur on API 31+ and spatially varying blur on API 33+. Start with dim, uniform or progressive treatment per device and test on API 29, 31, 33 and current.
-- Haze (`dev.chrisbanes.haze`) is an option only if native APIs fail an agreed visual or performance check.
+- Haze (`dev.chrisbanes.haze`) draws the glass (Marco, 2026-12-30), starting with [Forecast's cards](GLASS_AND_CARDS.md#the-glass).
 - Navigation 3 is the candidate for the shell and settings. Check return, cancel, overlays, focus and restoration.
 - No reorder or astronomy library has been chosen.
