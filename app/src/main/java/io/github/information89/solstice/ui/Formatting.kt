@@ -33,7 +33,8 @@ class Formatting(private val locale: Locale, private val use24h: Boolean, privat
         return (if (sameHalf) bareHour(span.from, zone) else time(span.from, zone, compact = true)) to time(span.to, zone, compact = true)
     }
 
-    private fun bareHour(time: Instant, zone: ZoneId): String =
+    /** Without AM or PM. */
+    fun bareHour(time: Instant, zone: ZoneId): String =
         if (use24h || time.atZone(zone).minute != 0) bareTime(time, zone) else whole(spokenHour(time, zone))
 
     /** The hour as people say it, for "la 1" and "las 2" in Spanish. */
