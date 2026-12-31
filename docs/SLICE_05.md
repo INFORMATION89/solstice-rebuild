@@ -1,6 +1,6 @@
 # Slice 05: Live weather
 
-Status: approved by Marco, 2026-12-31 ([D-047](DECISIONS.md)). It's being built on `claude/live-weather`.
+Status: approved by Marco, 2026-12-31 ([D-047](DECISIONS.md)). Built on `claude/live-weather`. Marco hasn't seen it on his phone.
 
 ## Outcome
 
@@ -33,6 +33,12 @@ Read from its code at `7f98357`, not from a live test. Its Android package check
 5. **Past days:** the app keeps each day's high and low for 30 days, on the phone only.
 
 An hour's rain in Meridian covers the hour before its time. Solstice moves it, or every rain card would be an hour late.
+
+## Filled in while building
+
+- **A day's icon** comes from its own hours: a storm, snow or rain of at least 0.2 mm in an hour, or else the usual daytime weather. Open-Meteo names a day after its worst hour, so a sunny day said "Fog".
+- **A day with real rain is never called dry,** even when the chance is low.
+- **Today's dangerous heat card** goes away once no hour left feels like 39°.
 
 ## What people will notice
 

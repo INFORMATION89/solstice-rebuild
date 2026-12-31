@@ -17,7 +17,9 @@ Each branch sits on the one above it, and nothing is merged. The app is on the l
 | `claude/outlook`, [PR #34](https://github.com/INFORMATION89/solstice-rebuild/pull/34) | Outlook's summary and week card | [Checks passed](https://github.com/INFORMATION89/solstice-rebuild/actions/runs/52861098601) at `01075f1` |
 | `claude/outlook-advice`, [PR #35](https://github.com/INFORMATION89/solstice-rebuild/pull/35) | Outlook's advice cards ([Slice 04](SLICE_04.md)) | Checks passed at `f1c1e90`. #37 changes its look |
 | `claude/sun-path-edges`, [PR #36](https://github.com/INFORMATION89/solstice-rebuild/pull/36) | The sun path without its baseline, and simpler hours | Checks passed. Seen on the Pixel 7 |
-| `claude/outlook-glass`, [PR #37](https://github.com/INFORMATION89/solstice-rebuild/pull/37) | Outlook's soft sky, one-color cards, rings and joined days. **This is the build to install** | Checks passed at `bf8b3d1`. On Marco's phone. He has not judged the lighter cards yet |
+| `claude/outlook-glass`, [PR #37](https://github.com/INFORMATION89/solstice-rebuild/pull/37) | Outlook's soft sky, one-color cards, rings and joined days. | Checks passed at `bf8b3d1`. On Marco's phone. He has not judged the lighter cards yet |
+| `claude/no-temperature-label`, [PR #38](https://github.com/INFORMATION89/solstice-rebuild/pull/38) | No label over the big number | Not seen on a phone |
+| `claude/live-weather`, [PR #39](https://github.com/INFORMATION89/solstice-rebuild/pull/39) | Real weather ([Slice 05](SLICE_05.md)). **This is the build to install** | Needs review by another session. Not seen on a phone |
 
 Beside that line:
 
@@ -30,23 +32,15 @@ Beside that line:
 
 In order. The session or agent that wrote the code can't do its review.
 
-### 1. Real weather, and no label over the big number
-- Goal: Forecast and Outlook show the real weather for the places already in the app. The number has no "Feels like" or "Actual" above it.
-- Where: `claude/no-temperature-label`, then `claude/live-weather`, on top of [#37](https://github.com/INFORMATION89/solstice-rebuild/pull/37). [Slice 05](SLICE_05.md), D-046 and D-047 in [DECISIONS](DECISIONS.md).
-- Limits: only Meridian `v0.1.0-alpha.2`, through `forecast()`. Tests never use the network. No new sentences. No merge.
-- Done when: its tests, lint and release build pass, and each branch has a pull request.
-- Model: standard (Sonnet) for the code (Marco, 2026-12-31).
-- State: in progress (Claude Code, a Sonnet agent, since 2026-12-31)
-
-### 2. Check what live weather sends and keeps
+### 1. Check what live weather sends and keeps
 - Goal: the app sends only what Marco approved, and an old forecast never looks current.
-- Where: the live weather pull request, and [the review of Open-Meteo](DATA_AND_PRIVACY.md#open-meteo-reviewed-2026-12-31).
+- Where: [#39](https://github.com/INFORMATION89/solstice-rebuild/pull/39), and [the review of Open-Meteo](DATA_AND_PRIVACY.md#open-meteo-reviewed-2026-12-31).
 - Limits: review only, change no code. Read the merged manifest, the network calls, the new libraries and licenses, and the file that keeps past days.
 - Done when: the pull request has a comment with the problems found, or saying there are none.
 - Model: strong (Opus), because it's network access and location.
-- State: open, after task 1
+- State: open
 
-### 3. Check that saved places can't be lost
+### 2. Check that saved places can't be lost
 - Goal: the places someone saved are still there after an update, a crash or opening the new Places page.
 - Where: `PlaceStore.kt`, `PlacesViewModel.kt` and the backup rules in #16, then the change to `PlacesViewModel.kt` in #33. Tests: `PlacesTest`, `PlaceRecoveryTest`.
 - Limits: review only, change no code. [AGENTS](../AGENTS.md#testing) asks for this review by another session.
@@ -54,7 +48,7 @@ In order. The session or agent that wrote the code can't do its review.
 - Model: strong (Opus), because it's saved data.
 - State: open
 
-### 4. Check the new glass library and the app settings file
+### 3. Check the new glass library and the app settings file
 - Goal: the app asks for no new permission, sends nothing to a new place and uses only code it's allowed to use.
 - Where: both `AndroidManifest.xml` files in #25, and `haze-blur-materials` 2.2.0 in `app/build.gradle.kts` in #32, with its license and what it brings along.
 - Limits: review only, change no code. Marco chose Haze ([D-021](DECISIONS.md)), so don't propose replacing it for its looks.
@@ -72,7 +66,7 @@ Nothing else can start without Marco. The rest is in [STATUS](STATUS.md#waiting-
 - **Toolbar:** no dragging, press squeeze or fade above it. The search button doesn't stretch.
 - **Search menu:** no glass. It gets its own batch.
 - **Forecast:** no sheet with more hours, no rain graph, and the moon doesn't tilt.
-- **Everywhere:** sample weather only.
+- **Everywhere:** search only knows the nine places in the app, and calls them sample cities.
 
 ## Good to know
 
