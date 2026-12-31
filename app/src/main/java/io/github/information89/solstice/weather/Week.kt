@@ -31,7 +31,7 @@ fun stretches(weather: List<Condition?>): List<Stretch> = buildList {
 
 private val wet = setOf(Condition.Rain, Condition.Storm, Condition.Snow)
 
-private val Day.isDry get() =
+internal val Day.isDry get() =
     condition != null && condition !in wet && rainChance != null && rainChance < rainChanceMin
 private val Day.isWet get() = condition in wet && rainChance != null && rainChance >= rainChanceMin
 

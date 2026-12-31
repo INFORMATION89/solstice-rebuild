@@ -4,7 +4,16 @@ Outlook shows the days ahead for the place you have open. Tap the calendar in th
 
 ## What to expect
 
-A short text sums up the next seven days: which days are likely to be wet, and how the highs change. It leaves out anything the forecast doesn't know.
+A short text sums up the next seven days: which days are likely to be wet, and how the highs change. It leaves out anything the forecast doesn't know, and what a card already says.
+
+## Advice
+
+A day that needs something gets a card, up to five days ahead. The card says what to do first, then why and when: take an umbrella, wear something light, stay indoors during a storm. A quiet week has no cards.
+
+- Each day has one card at most. If two things matter, the bigger one is the title.
+- A hot, warm or cold evening card shows on the first day that needs it, not every day after.
+- Bold titles are for storms, heavy rain, dangerous heat and cold snaps. That day is bold in the week too.
+- The text between two cards says how long it stays dry.
 
 ## The week
 
@@ -14,4 +23,4 @@ The weather icon shows once for days in a row with the same weather. The line be
 
 Swipe the card to the left to see days 8 to 10. With large text, each day gets its own row instead.
 
-This build uses sample weather. Advice for the days ahead and the details of each day aren't in it yet.
+This build uses sample weather. Tapping a card or a day doesn't open anything yet.

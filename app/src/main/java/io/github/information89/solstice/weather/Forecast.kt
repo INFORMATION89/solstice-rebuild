@@ -30,6 +30,7 @@ data class Day(
     val apparentLowC: Double? = null,
     /** 0 to 1. */
     val rainChance: Double? = null,
+    val hours: List<Hour> = emptyList(),
 )
 
 /** Sunrise to sunset when [day], otherwise sunset to the next sunrise. */
@@ -62,6 +63,8 @@ data class Forecast(
     val apparentLowC: Double? = null,
     /** Today first. */
     val days: List<Day> = emptyList(),
+    /** The month before today, to compare with. */
+    val past: List<Day> = emptyList(),
 ) {
     fun upcoming(): List<Hour> {
         val start = valid ?: return emptyList()

@@ -13,16 +13,16 @@ sealed interface Advice {
 // The rain rule for hourly data (docs/FORECAST.md).
 internal const val rainChanceMin = .4
 private const val rainMmMin = .2
-// Feels-like limits (docs/RECOMMENDATIONS.md). A coat's advice has no approved words yet.
-private const val jacketBelowC = 18.0
-private const val coatBelowC = 8.0
+// Feels-like limits (docs/RECOMMENDATIONS.md). Forecast has no coat advice yet.
+internal const val jacketBelowC = 18.0
+internal const val coatBelowC = 8.0
 // The summary's evening switch (docs/FORECAST.md).
-private const val eveningStartHour = 18
+internal const val eveningStartHour = 18
 
 private val Condition?.isRain get() = this == Condition.Rain || this == Condition.Storm
 
-private val Hour.isRainy get() =
-    condition.isRain && (rainChance ?: 0.0) >= rainChanceMin && (rainMm ?: 0.0) >= rainMmMin
+internal val Hour.isLikelyWet get() = (rainChance ?: 0.0) >= rainChanceMin && (rainMm ?: 0.0) >= rainMmMin
+internal val Hour.isRainy get() = condition.isRain && isLikelyWet
 
 /** The one piece of advice that matters most, or null. What to take comes before what to wear. */
 fun Forecast.advice(): Advice? {

@@ -31,6 +31,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
@@ -59,11 +60,15 @@ private class DayColumn(
     val name: String, val high: String?, val low: String?, val condition: Condition?, val description: String,
     /** Null without both temperatures. */
     val pill: ((least: Float) -> Pair<Float, Float>)?,
-)
+    /** Its high and name are bold. */
+    val serious: Boolean,
+) {
+    val weight get() = if (serious) FontWeight.Bold else null
+}
 
 /** The week's temperatures and weather. Days 8 to 10 are a swipe to the side. */
 @Composable
-internal fun WeekCard(days: List<DayReading>, today: LocalDate) {
+internal fun WeekCard(days: List<DayReading>, today: LocalDate, serious: Set<LocalDate>) {
     val locale = LocalConfiguration.current.locales[0]
     val format = formatting()
     val warmest = days.mapNotNull { it.highC }.maxOrNull()
@@ -84,6 +89,7 @@ internal fun WeekCard(days: List<DayReading>, today: LocalDate) {
             ).joinToString(", "),
             if (high == null || low == null || coldest == null || warmest == null) null
             else { least -> pillSpan(high, low, coldest, warmest, least) },
+            day.date in serious,
         )
     }
     val stretches = remember(days) { stretches(days.map { it.day.condition }) }
@@ -91,9 +97,10 @@ internal fun WeekCard(days: List<DayReading>, today: LocalDate) {
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             val density = LocalDensity.current
             val measurer = rememberTextMeasurer()
+            val type = MaterialTheme.typography
             val column = maxWidth / columns.size.coerceIn(1, daysInWeek)
             val widest = with(density) {
-                columns.maxOf { measurer.measure(it.name, MaterialTheme.typography.bodyMedium, maxLines = 1).size.width }.toDp()
+                columns.maxOf { measurer.measure(it.name, type.bodyMedium.copy(fontWeight = it.weight ?: type.bodyMedium.fontWeight), maxLines = 1).size.width }.toDp()
             }
             if (density.fontScale >= Layout.dayRowsFontScale || widest > column) DayRows(columns, stretches)
             else DayColumns(columns, stretches, column)
@@ -101,7 +108,9 @@ internal fun WeekCard(days: List<DayReading>, today: LocalDate) {
     }
 }
 
-private fun String.capitalized(locale: Locale) = replaceFirstChar { it.titlecase(locale) }
+internal fun String.capitalized(locale: Locale) = replaceFirstChar { it.titlecase(locale) }
+
+internal fun dayName(date: LocalDate, locale: Locale): String = date.dayOfWeek.getDisplayName(DayStyle.FULL, locale)
 
 @Composable
 private fun DayColumns(days: List<DayColumn>, stretches: List<Stretch>, column: Dp) {
@@ -135,7 +144,7 @@ private fun DayColumns(days: List<DayColumn>, stretches: List<Stretch>, column: 
                 days.forEach { day ->
                     Column(Modifier.width(column), horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(Layout.tight)) {
-                        Text(day.high.orEmpty(), maxLines = 1, softWrap = false, style = type.titleMedium)
+                        Text(day.high.orEmpty(), fontWeight = day.weight, maxLines = 1, softWrap = false, style = type.titleMedium)
                         Spacer(Modifier.size(Layout.dayPill, Layout.dayPillArea).pill(day, upright = true))
                         Text(day.low.orEmpty(), color = secondaryContentColor, maxLines = 1, softWrap = false, style = type.bodyMedium)
                     }
@@ -146,7 +155,7 @@ private fun DayColumns(days: List<DayColumn>, stretches: List<Stretch>, column: 
             Spacer(Modifier.height(Layout.tight))
             Row {
                 days.forEach { Box(Modifier.width(column), Alignment.Center) {
-                    Text(it.name, maxLines = 1, softWrap = false, style = type.bodyMedium)
+                    Text(it.name, fontWeight = it.weight, maxLines = 1, softWrap = false, style = type.bodyMedium)
                 } }
             }
         }
@@ -216,13 +225,13 @@ private fun DayRows(days: List<DayColumn>, stretches: List<Stretch>) {
             Column(Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = day.description },
                 verticalArrangement = Arrangement.spacedBy(Layout.tight)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(Layout.space), verticalAlignment = Alignment.CenterVertically) {
-                    Text(day.name, Modifier.weight(1f), style = type.bodyMedium)
+                    Text(day.name, Modifier.weight(1f), fontWeight = day.weight, style = type.bodyMedium)
                     // Once for each stretch, on its first day.
                     stretches.find { it.first == index }?.let {
                         Icon(painterResource(it.condition.icon), contentDescription = null, Modifier.size(Layout.symbol))
                     }
                     day.low?.let { Text(it, color = secondaryContentColor, style = type.bodyMedium) }
-                    day.high?.let { Text(it, style = type.titleMedium) }
+                    day.high?.let { Text(it, fontWeight = day.weight, style = type.titleMedium) }
                 }
                 Spacer(Modifier.fillMaxWidth().height(Layout.dayPill).pill(day, upright = false))
             }
