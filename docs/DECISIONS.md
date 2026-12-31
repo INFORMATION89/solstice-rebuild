@@ -10,6 +10,14 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-040 (2026-12-31): Simpler hours on Forecast
+Owner: "Also remove the PM/AM from the hourly card, and center the numbers, I think it would look nicer"
+The hours show as "7", and TalkBack still reads AM and PM. The digits are centered over the icon, with the degree sign hanging outside, which is how the agent read "center the numbers".
+
+## D-039 (2026-12-31): The sun path runs out to the edges
+Owner: "the only think I'd change is removing the gray baseline we have below the sun path and also extending the edges a bit and fading them out."
+He sent a reference where the path goes flat at both ends and fades out at the edge of the screen. The [path](FORECAST_SCREEN.md#sun-and-moon-path) keeps the sun's real height from D-029 and D-030. The dots at sunrise and sunset in the reference weren't asked for.
+
 ## D-038 (2026-12-31): Build Outlook's advice cards
 Owner: "Start building"
 He was asked whether to build the cards as in [Slice 04](SLICE_04.md). That covers white and black cards with an outline, a house for storms, a water bottle for dangerous heat, and "Take a coat if you go out" with its Spanish. Merging still waits for his word.

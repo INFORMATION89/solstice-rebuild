@@ -58,18 +58,18 @@ Line heights are Material's. "Gap" is the space above the row.
 
 ## Sun and moon path
 
-The sun's real height above a horizon line (Marco, 2026-12-30: "refine the curve using real values and design guidelines"), as wide as the column and a fifth as tall, between 56 and 88 dp.
+The sun's real height above the horizon (Marco, 2026-12-30: "refine the curve using real values and design guidelines"), as wide as the column and a fifth as tall, between 56 and 88 dp.
 
 | Part | Value |
 | --- | --- |
 | Shape | The sine of the sun's angle above the horizon at the place, from sunrise to sunset, as for the [sky's light](BACKGROUND.md#light). At night, how far the sun is below it. Not where the moon is |
 | Height | The top of the space is the sun straight overhead, so winter days are lower (Marco, 2026-12-30: "Change with the season"). Apple's [chart guidance](https://developer.apple.com/design/human-interface-guidelines/charts) suggests a fixed range when the limits have a meaning |
-| Horizon | 1 dp, text color at 25% |
+| Ends | No baseline. The curve bends into a flat line over 8 dp and fades out at the screen's edge (Marco, 2026-12-31). Sunrise and sunset sit 16 dp in from the column's edges, over their times |
 | Part still to come | 2 dp, text color at 70%, for the 3:1 that [Android](https://developer.android.com/design/ui/mobile/guides/foundations/accessibility) asks of lines and icons |
 | Part already gone | 3 dp, full strength |
 | Fill under the curve | 25% at the top, fading to nothing at the horizon |
 | Marker | 16 dp. A plain dot by day, in the same color as the part already gone. The moon's phase at night, tilted like the real moon seen from that place at that time (Marco, 2026-12-29) |
-| Line near the marker | It fades out on both sides (Marco, 2026-12-29). Full strength 32 dp from the marker's center, gone at 10 dp (values proposed). The horizon doesn't fade |
+| Line near the marker | It fades out on both sides (Marco, 2026-12-29). Full strength 32 dp from the marker's center, gone at 10 dp (values proposed). |
 
 - By day it runs from sunrise to sunset, at night from sunset to sunrise.
 - The marker sits at the share of that time already gone, left to right. The background's light uses the same position.

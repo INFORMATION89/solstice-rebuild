@@ -15,7 +15,8 @@ Each branch sits on the one above it, and nothing is merged. The app is on the l
 | `claude/haze-cards`, [PR #32](https://github.com/INFORMATION89/solstice-rebuild/pull/32) | Glass on Forecast's cards | Checks passed. Needs review by another session |
 | `claude/toolbar`, [PR #33](https://github.com/INFORMATION89/solstice-rebuild/pull/33) | The toolbar, clearer text levels, sun path from real times | Checks passed. Needs review by another session |
 | `claude/outlook`, [PR #34](https://github.com/INFORMATION89/solstice-rebuild/pull/34) | Outlook's summary and week card | [Checks passed](https://github.com/INFORMATION89/solstice-rebuild/actions/runs/52861098601) at `01075f1` |
-| `claude/outlook-advice`, [PR #35](https://github.com/INFORMATION89/solstice-rebuild/pull/35) | Outlook's advice cards ([Slice 04](SLICE_04.md)). **This is the build to install** | Seen on the Pixel 7 in light mode. Marco has not judged it |
+| `claude/outlook-advice`, [PR #35](https://github.com/INFORMATION89/solstice-rebuild/pull/35) | Outlook's advice cards ([Slice 04](SLICE_04.md)) | Seen on the Pixel 7 in light mode. Marco has not judged it |
+| `claude/sun-path-edges`, on top of #35 | The sun path without its baseline, and simpler hours. **This is the build to install** | Not seen on a phone |
 
 Beside that line:
 
