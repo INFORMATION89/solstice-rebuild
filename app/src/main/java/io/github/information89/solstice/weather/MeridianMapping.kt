@@ -37,8 +37,15 @@ fun toSolstice(place: Place, data: MeridianForecast, fetchedAt: Instant, stale: 
         // A part of a day would give a wrong high or low. Days have 23 or 25 hours when the clock changes.
         val apparent = own.mapNotNull { it.apparentC }
             .takeIf { it.size == own.size && own.size.toLong() == hoursIn(date, zone) }
-        Day(date, day.maxTemperatureC, day.minTemperatureC, day.condition?.toCondition(isDay = true),
-            apparent?.maxOrNull(), apparent?.minOrNull(), day.precipitationProbabilityPercent?.div(100.0), own)
+        // The provider counts the day's sky and rain an hour off from the hours here, so a whole day is read from its own.
+        val whole = own.size.toLong() == hoursIn(date, zone) && own.all { it.condition != null }
+        val chances = own.mapNotNull { it.rainChance }
+        // Nothing follows the last hour of the forecast, so its chance is never known.
+        val allChances = chances.size == own.size || own.lastOrNull() == hours.lastOrNull()
+        Day(date, day.maxTemperatureC, day.minTemperatureC,
+            if (whole) dayCondition(own, zone) else day.condition?.toCondition(isDay = true),
+            apparent?.maxOrNull(), apparent?.minOrNull(),
+            if (whole && allChances) chances.maxOrNull() else day.precipitationProbabilityPercent?.div(100.0), own)
     }.sortedBy { it.date }
     val todays = days.firstOrNull { it.date == today }
     // One day without feels-like highs hides the whole week, and the far end is where they run out.
@@ -55,6 +62,18 @@ fun toSolstice(place: Place, data: MeridianForecast, fetchedAt: Instant, stale: 
 
 private fun hoursIn(date: LocalDate, zone: ZoneId) =
     Duration.between(date.atStartOfDay(zone), date.plusDays(1).atStartOfDay(zone)).toHours()
+
+// Less rain than this in an hour is a trace, which doesn't make a day a wet one.
+private const val wetHourMm = .2
+
+/** The most serious wet weather that brings real rain or snow, however unlikely, or else the usual daytime sky. */
+private fun dayCondition(hours: List<Hour>, zone: ZoneId): Condition {
+    val wet = hours.filter { (it.rainMm ?: 0.0) >= wetHourMm }.map { it.condition }
+    return listOf(Condition.Storm, Condition.Snow, Condition.Rain).firstOrNull { it in wet }
+        ?: hours.filter { it.time.atZone(zone).hour in daytime }.mapNotNull { it.condition }
+            .filter { it !in wetWeather }.map { if (it == Condition.ClearNight) Condition.Sunny else it }.usual()
+        ?: Condition.Cloudy
+}
 
 /**
  * Meridian's temperature is at its hour, but its rain is for the hour before. An hour here starts at its time,

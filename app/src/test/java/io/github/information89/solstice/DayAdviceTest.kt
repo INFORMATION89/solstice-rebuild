@@ -55,6 +55,22 @@ class DayAdviceTest {
         assertTrue(highs(40.0, before = 40.0).main(0) is DayAdvice.DangerousHeat)
     }
 
+    @Test fun dangerousHeatLeavesTodayOnceItHasPassed() {
+        fun heat(now: Int, tomorrow: Double) = highs(40.0, tomorrow, before = 38.0).let { forecast ->
+            val hours = listOf(14 to 40.0, 19 to 33.0, 20 to 31.0).map { (hour, feels) -> Hour(at(today, hour), feels, Sunny, feels) }
+            forecast.copy(valid = at(today, now),
+                days = forecast.days.mapIndexed { i, day -> if (i == 0) day.copy(hours = hours) else day })
+        }
+        assertTrue(heat(now = 8, tomorrow = 30.0).main(0) is DayAdvice.DangerousHeat)
+        val evening = heat(now = 18, tomorrow = 30.0).outlook()
+        assertFalse(evening.cards.any { it.day.date == today })
+        assertTrue(evening.seriousDays.isEmpty())
+        val again = heat(now = 18, tomorrow = 41.0).outlook()
+        assertEquals(listOf(today.plusDays(1)), again.cards.map { it.day.date })
+        assertTrue(again.cards.single().main is DayAdvice.DangerousHeat)
+        assertEquals(setOf(today.plusDays(1)), again.seriousDays)
+    }
+
     @Test fun colderAndWarmerDays() {
         val monday = today
         assertEquals(DayAdvice.Colder(10.0, monday, coat = true, serious = true), highs(20.0, 10.0, low = 7.9, lowBefore = 7.0).main(1))

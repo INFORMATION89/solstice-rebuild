@@ -124,6 +124,51 @@ class MeridianMappingTest {
         assertEquals(4, bare.days.size)
     }
 
+    @Test fun rainAtMidnightBelongsToTheDayBefore() {
+        val midnight = start(date.plusDays(1), place.zone)
+        val daily = listOf(day(date), day(date.plusDays(1)).copy(
+            condition = WeatherCondition.DRIZZLE_LIGHT, precipitationProbabilityPercent = 84.0))
+        val forecast = map(data(daily = daily, hourly = hours(date, 3) {
+            if (it == midnight) hour(it, rain = .3, chance = 84.0, condition = WeatherCondition.DRIZZLE_LIGHT) else hour(it)
+        }))!!
+        assertEquals(Condition.Rain, forecast.days[0].condition)
+        assertEquals(.84, forecast.days[0].rainChance!!, 1e-9)
+        assertEquals(Condition.Sunny, forecast.days[1].condition)
+        assertEquals(0.0, forecast.days[1].rainChance!!, 0.0)
+    }
+
+    @Test fun oneFoggyHourLeavesASunnyDay() {
+        val foggy = start(date, place.zone).plusSeconds(8 * 3600)
+        val daily = listOf(day(date).copy(condition = WeatherCondition.FOG))
+        val forecast = map(data(daily = daily, hourly = hours(date, 2) {
+            if (it == foggy) hour(it, condition = WeatherCondition.FOG) else hour(it)
+        }))!!
+        assertEquals(Condition.Sunny, forecast.days.single().condition)
+    }
+
+    @Test fun realRainMakesAWetDayHoweverUnlikely() {
+        val wet = noon.plusSeconds(2 * 3600)
+        val forecast = map(data(daily = listOf(day(date)), hourly = hours(date, 2) {
+            if (it == wet) hour(it, rain = 12.0, chance = 37.0, condition = WeatherCondition.RAIN_HEAVY) else hour(it)
+        }))!!
+        assertEquals(Condition.Rain, forecast.days.single().condition)
+        assertEquals(.37, forecast.days.single().rainChance!!, 1e-9)
+    }
+
+    @Test fun aDayWithAMissingHourKeepsTheProvidersValues() {
+        val daily = listOf(day(date).copy(condition = WeatherCondition.FOG, precipitationProbabilityPercent = 84.0))
+        val all = hours(date, 2)
+        // A complete day follows, or the one with the gap would be dropped for having no feels-like high.
+        val both = daily + day(date.plusDays(1))
+        val gap = map(data(daily = both, hourly = all.filterIndexed { index, _ -> index != 5 }))!!.days.first()
+        assertEquals(Condition.Fog, gap.condition)
+        assertEquals(.84, gap.rainChance!!, 1e-9)
+        // The forecast's last day has no chance for its final hour and still counts.
+        val last = map(data(daily = daily, hourly = hours(date, 1)))!!.days.single()
+        assertEquals(Condition.Sunny, last.condition)
+        assertEquals(0.0, last.rainChance!!, 0.0)
+    }
+
     @Test fun oldOrStaleDataIsStale() {
         assertEquals(Freshness.Live, map(data(), fetched = noon.minusSeconds(3600))!!.freshness)
         assertEquals(Freshness.Stale, map(data(), fetched = noon.minusSeconds(3601))!!.freshness)
