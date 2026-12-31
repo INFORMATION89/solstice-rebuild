@@ -100,6 +100,15 @@ object Layout {
     val outlookTitleGap = space
     val timeline = 2.dp
     const val timelineAlpha = .25f
+    // The rings at the ends of the line sit in a cutout of the card's edge.
+    val timelineRing = 12.dp
+    val timelineRingGap = tight
+    const val timelineLinkAlpha = .5f
+    // Forecast's sky behind Outlook. Less of it when its brightness goes against the theme's, so text stays readable.
+    const val softSky = .5f
+    const val softSkyAgainstTheme = .25f
+    // The one color of an advice card. Half as strong as on alerts, so the sky shows through (Marco, 2026-12-31).
+    const val cardTint = .25f
     val dayPill = 22.dp
     val dayPillArea = 56.dp
     // A day with one steady temperature still shows.

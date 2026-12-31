@@ -1,6 +1,6 @@
 # Outlook
 
-Outlook shows the days ahead for the place you have open. Tap the calendar in the toolbar, or swipe right from the forecast. Back returns to the forecast.
+Outlook shows the days ahead for the place you have open. Tap the calendar in the toolbar, or swipe right from the forecast. Back returns to the forecast. Behind the page is a soft version of the forecast's sky.
 
 ## What to expect
 
@@ -10,10 +10,12 @@ A short text sums up the next seven days: which days are likely to be wet, and h
 
 A day that needs something gets a card, up to five days ahead. The card says what to do first, then why and when: take an umbrella, wear something light, stay indoors during a storm. A quiet week has no cards.
 
-- Each day has one card at most. If two things matter, the bigger one is the title.
+- Rain, snow or storms on days in a row share one card, such as "Today through Thursday". If one of those days has heavy rain, the card says which in bold.
+- Each day is in one card at most. If two things matter, the bigger one is the title.
 - A hot, warm or cold evening card shows on the first day that needs it, not every day after.
 - Bold titles are for storms, heavy rain, dangerous heat and cold snaps. That day is bold in the week too.
-- The text between two cards says how long it stays dry.
+- Each card has one color, from that weather's own sky: blue for rain, violet for a storm, yellow for heat.
+- Between two cards, an icon and a text say how long it stays dry, what the weather is like and how warm it gets.
 
 ## The week
 

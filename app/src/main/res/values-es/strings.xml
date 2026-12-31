@@ -44,6 +44,7 @@
     <string name="yesterday">ayer</string>
     <string name="than_day">el %1$s</string>
     <string name="chance">%1$s de probabilidad</string>
+    <string name="dry_weather">%1$s, hasta %2$s°</string>
     <string name="dry_until_morning">No lloverá hasta el %1$s en la mañana</string>
     <string name="dry_until_afternoon">No lloverá hasta el %1$s en la tarde</string>
     <string name="dry_until_evening">No lloverá hasta el %1$s en la noche</string>
@@ -71,6 +72,26 @@
     </plurals>
     <string name="card_boots">Usa botas</string>
     <string name="card_snow">Nevará de %1$s a %2$s.</string>
+    <string name="today_and">Hoy y el %1$s</string>
+    <string name="days_and">El %1$s y el %2$s</string>
+    <string name="today_through">De hoy al %1$s</string>
+    <string name="days_through">Del %1$s al %2$s</string>
+    <string name="span_today">hoy de %1$s a %2$s</string>
+    <string name="span_day">el %1$s de %2$s a %3$s</string>
+    <string name="chance_up_to">Hasta %1$s de probabilidad</string>
+    <string name="card_rain_two">Lloverá %1$s.</string>
+    <string name="card_rain_daily">Lloverá todos los días.</string>
+    <string name="card_rain_mornings">Lloverá todos los días, sobre todo en la mañana.</string>
+    <string name="card_rain_afternoons">Lloverá todos los días, sobre todo en la tarde.</string>
+    <string name="card_rain_evenings">Lloverá todos los días, sobre todo en la noche.</string>
+    <string name="card_heaviest_today">Hoy lloverá más fuerte, así que usa botas.</string>
+    <string name="card_heaviest">El %1$s lloverá más fuerte, así que usa botas.</string>
+    <string name="card_snow_two">Nevará %1$s.</string>
+    <string name="card_snow_daily">Nevará todos los días.</string>
+    <string name="card_snow_mornings">Nevará todos los días, sobre todo en la mañana.</string>
+    <string name="card_snow_afternoons">Nevará todos los días, sobre todo en la tarde.</string>
+    <string name="card_snow_evenings">Nevará todos los días, sobre todo en la noche.</string>
+    <string name="card_storms">Quédate bajo techo durante las tormentas</string>
     <string name="forecast">Pronóstico</string>
     <string name="places">Lugares</string>
     <string name="clear_query">Borrar búsqueda</string>

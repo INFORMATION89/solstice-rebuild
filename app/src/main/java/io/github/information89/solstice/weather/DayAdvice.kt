@@ -30,23 +30,37 @@ sealed interface DayAdvice {
     val isWet get() = this is Storm || this is Rain || this is Snow
 }
 
-/** What to do on [day]. [also] is a second piece of advice. */
-data class DayCard(val day: Day, val main: DayAdvice, val also: DayAdvice? = null, val before: DryUntil? = null) {
+/** What to do on [days], one after the other, with the advice for each in [each]. [also] is a second piece of advice. */
+data class DayCard(
+    val days: List<Day>, val each: List<DayAdvice>, val also: DayAdvice? = null, val before: DryUntil? = null,
+) {
+    val day get() = days.first()
+    val main get() = each.first()
     val isWet get() = main.isWet || also?.isWet == true
+
+    /** Rain, snow or storms on the day right after, with nothing else to say. */
+    fun joins(next: DayCard) = main.isWet && main::class == next.main::class && also == null && next.also == null &&
+        next.day.date == days.last().date.plusDays(1)
 }
 
-/** It stays dry from the card before until this one, which starts at [at]. */
-data class DryUntil(val at: Instant)
+/**
+ * It stays dry from the card before until this one, which starts at [at]. [sky] and [highC] are for the daytime in
+ * between, the usual weather and how warm it gets. Null when an hour isn't known or it's only dry overnight.
+ */
+data class DryUntil(val at: Instant, val sky: Condition? = null, val highC: Double? = null)
 
 data class Outlook(
     val cards: List<DayCard>,
     /** Every day from this one on is known to be dry. Set after a last card with rain. */
     val dryAgain: LocalDate?,
+    /** The usual weather from [dryAgain] on. */
+    val skyAfter: Condition?,
     val seriousDays: Set<LocalDate>,
 )
 
 private const val daysWithCards = 5
 private const val daysBefore = 3
+private val daytime = 7..18
 private const val heavyRainMm = 7.6
 internal const val dangerousHeatC = 39.0
 private const val hotC = 28.0
@@ -66,9 +80,12 @@ private fun List<Hour>.span() =
     if (isEmpty()) null else Span(first().time, last().time + Duration.ofHours(1))
 private fun List<Hour>.chance() = maxOf { it.rainChance ?: 0.0 }
 
+/** The most common one, or the first of a tie. */
+private fun List<Condition>.usual() = groupingBy { it }.eachCount().maxByOrNull { it.value }?.key
+
 /** Advice for the next five days, one card a day at most. A rule without the numbers it needs says nothing. */
 fun Forecast.outlook(): Outlook {
-    val start = valid ?: return Outlook(emptyList(), null, emptySet())
+    val start = valid ?: return Outlook(emptyList(), null, null, emptySet())
     val week = week().take(daysInWeek)
     val apparent = apparentC != null
     val known = (past.map { DayReading(it, if (apparent) it.apparentHighC else it.highC, if (apparent) it.apparentLowC else it.lowC) } + week)
@@ -110,6 +127,18 @@ fun Forecast.outlook(): Outlook {
 
     val wetFrom = hours.mapValues { (_, hours) -> hours.filter { it.isWet }.span()?.from }
     fun isDry(day: Day) = day.isDry && wetFrom[day.date] == null
+    fun dryUntil(previous: Day, at: Instant): DryUntil {
+        val lastWet = hours[previous.date].orEmpty().lastOrNull { it.isWet }?.time
+        val from = lastWet?.plus(Duration.ofHours(1)) ?: previous.date.plusDays(1).atStartOfDay(place.zone).toInstant()
+        val known = hours.values.flatten().associateBy { it.time }
+        val between = generateSequence(from) { it + Duration.ofHours(1) }.takeWhile { it < at }
+            .filter { it.atZone(place.zone).hour in daytime }.map { known[it] }.toList()
+        val skies = between.mapNotNull { it?.condition }
+        val highs = between.mapNotNull { if (apparent) it?.apparentC else it?.temperatureC }
+        val sky = skies.usual()?.takeUnless { it in wetWeather }
+        return if (sky == null || skies.size < between.size || highs.size < between.size) DryUntil(at)
+            else DryUntil(at, if (sky == Condition.ClearNight) Condition.Sunny else sky, highs.max())
+    }
     val cards = mutableListOf<DayCard>()
     week.take(daysWithCards).forEachIndexed { index, (day) ->
         val advice = advice(day.date)
@@ -120,13 +149,20 @@ fun Forecast.outlook(): Outlook {
             week.subList(week.indexOfFirst { it.day == previous.day } + 1, index).all { isDry(it.day) }
         // Heavy rain already asks for two things: an umbrella and boots.
         val also = advice.getOrNull(1).takeUnless { (advice[0] as? DayAdvice.Rain)?.heavy == true }
-        cards += DayCard(day, advice[0], also, if (dry) DryUntil(wet) else null)
+        cards += DayCard(listOf(day), listOf(advice[0]), also, if (dry) dryUntil(previous.day, wet) else null)
     }
     val rest = cards.lastOrNull()?.takeIf { it.isWet }
         ?.let { last -> week.filter { it.day.date > last.day.date } }.orEmpty()
+    val joined = cards.fold(emptyList<DayCard>()) { done, card ->
+        val last = done.lastOrNull()
+        if (last?.joins(card) != true) done + card
+        else done.dropLast(1) + last.copy(days = last.days + card.days, each = last.each + card.each)
+    }
+    val dryAgain = rest.firstOrNull()?.day?.date?.takeIf { week.size == daysInWeek && rest.all { isDry(it.day) } }
     return Outlook(
-        cards,
-        dryAgain = rest.firstOrNull()?.day?.date?.takeIf { week.size == daysInWeek && rest.all { isDry(it.day) } },
+        joined,
+        dryAgain,
+        skyAfter = if (dryAgain == null) null else rest.mapNotNull { it.day.condition }.usual(),
         seriousDays = (cards.filter { it.main.serious }.map { it.day.date } + week.take(daysWithCards).map { it.day.date }.filter(::isDangerous)).toSet(),
     )
 }
@@ -166,7 +202,7 @@ private fun Forecast.temperatureAdvice(
 
 /** The summary without what the cards already say. */
 fun WeekSummary.without(cards: List<DayCard>): WeekSummary {
-    val told = cards.filter { it.isWet }.map { it.day.date }.toSet()
+    val told = cards.filter { it.isWet }.flatMap { it.days }.map { it.date }.toSet()
     val left = wet.mapValues { (_, days) -> days.filter { it.date !in told } }.filterValues { it.isNotEmpty() }
     val temperatures = cards.filter { !it.main.isWet || it.also?.isWet == false }.map { it.day.date }
     return copy(

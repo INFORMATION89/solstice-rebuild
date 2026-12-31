@@ -19,6 +19,7 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
@@ -68,7 +69,7 @@ private class DayColumn(
 
 /** The week's temperatures and weather. Days 8 to 10 are a swipe to the side. */
 @Composable
-internal fun WeekCard(days: List<DayReading>, today: LocalDate, serious: Set<LocalDate>) {
+internal fun WeekCard(days: List<DayReading>, today: LocalDate, serious: Set<LocalDate>, shape: Shape = MaterialTheme.shapes.extraLarge) {
     val locale = LocalConfiguration.current.locales[0]
     val format = formatting()
     val warmest = days.mapNotNull { it.highC }.maxOrNull()
@@ -93,7 +94,7 @@ internal fun WeekCard(days: List<DayReading>, today: LocalDate, serious: Set<Loc
         )
     }
     val stretches = remember(days) { stretches(days.map { it.day.condition }) }
-    GlassCard {
+    GlassCard(shape = shape) {
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             val density = LocalDensity.current
             val measurer = rememberTextMeasurer()

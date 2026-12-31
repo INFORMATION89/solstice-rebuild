@@ -43,6 +43,7 @@
     <string name="yesterday">yesterday</string>
     <string name="than_day">%1$s</string>
     <string name="chance">%1$s chance</string>
+    <string name="dry_weather">%1$s, up to %2$s°</string>
     <string name="dry_until_morning">Dry until %1$s morning</string>
     <string name="dry_until_afternoon">Dry until %1$s afternoon</string>
     <string name="dry_until_evening">Dry until %1$s evening</string>
@@ -70,6 +71,26 @@
     </plurals>
     <string name="card_boots">Wear boots</string>
     <string name="card_snow">Snow from %1$s to %2$s.</string>
+    <string name="today_and">Today and %1$s</string>
+    <string name="days_and">%1$s and %2$s</string>
+    <string name="today_through">Today through %1$s</string>
+    <string name="days_through">%1$s through %2$s</string>
+    <string name="span_today">today from %1$s to %2$s</string>
+    <string name="span_day">%1$s from %2$s to %3$s</string>
+    <string name="chance_up_to">Up to %1$s chance</string>
+    <string name="card_rain_two">Rain %1$s.</string>
+    <string name="card_rain_daily">Rain every day.</string>
+    <string name="card_rain_mornings">Rain every day, mostly in the morning.</string>
+    <string name="card_rain_afternoons">Rain every day, mostly in the afternoon.</string>
+    <string name="card_rain_evenings">Rain every day, mostly in the evening.</string>
+    <string name="card_heaviest_today">Today will be the heaviest, so wear boots.</string>
+    <string name="card_heaviest">%1$s will be the heaviest, so wear boots.</string>
+    <string name="card_snow_two">Snow %1$s.</string>
+    <string name="card_snow_daily">Snow every day.</string>
+    <string name="card_snow_mornings">Snow every day, mostly in the morning.</string>
+    <string name="card_snow_afternoons">Snow every day, mostly in the afternoon.</string>
+    <string name="card_snow_evenings">Snow every day, mostly in the evening.</string>
+    <string name="card_storms">Stay indoors during the storms</string>
     <string name="forecast">Forecast</string>
     <string name="places">Places</string>
     <string name="clear_query">Clear search</string>

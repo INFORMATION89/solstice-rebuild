@@ -33,14 +33,17 @@ internal val LocalSkyBackdrop = staticCompositionLocalOf<SkyBackdrop?> { null }
 internal val secondaryContentColor: Color
     @Composable get() = LocalContentColor.current.copy(alpha = Layout.secondaryTextAlpha)
 
-/** The one card of the app (docs/GLASS_AND_CARDS.md). */
+/** The one card of the app (docs/GLASS_AND_CARDS.md). [tint] is mixed into the glass, on advice cards. */
 @Composable
-internal fun GlassCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+internal fun GlassCard(
+    modifier: Modifier = Modifier, shape: Shape = MaterialTheme.shapes.extraLarge, tint: Color? = null,
+    content: @Composable ColumnScope.() -> Unit,
+) {
     val backdrop = LocalSkyBackdrop.current
     val ink = backdrop?.sky?.foreground ?: pageInk
     CompositionLocalProvider(LocalContentColor provides ink) {
         Column(
-            modifier.fillMaxWidth().glass(backdrop, MaterialTheme.shapes.extraLarge).padding(Layout.cardInset),
+            modifier.fillMaxWidth().glass(backdrop, shape, tint).padding(Layout.cardInset),
             verticalArrangement = Arrangement.spacedBy(Layout.space),
             content = content,
         )
@@ -53,7 +56,7 @@ internal fun GlassCard(modifier: Modifier = Modifier, content: @Composable Colum
  * shows the card.
  */
 @Composable
-internal fun Modifier.glass(backdrop: SkyBackdrop?, shape: Shape): Modifier {
+internal fun Modifier.glass(backdrop: SkyBackdrop?, shape: Shape, tint: Color? = null): Modifier {
     val outline = when {
         backdrop == null && isSystemInDarkTheme() -> Color.White.copy(alpha = Layout.outlineOnLightText)
         backdrop == null -> pageInk.copy(alpha = Layout.outlineOnPage)
@@ -61,13 +64,14 @@ internal fun Modifier.glass(backdrop: SkyBackdrop?, shape: Shape): Modifier {
         else -> Color.White.copy(alpha = Layout.outlineOnDarkText)
     }
     val fill = if (backdrop != null) {
-        val tint = backdrop.sky.glass
+        val glass = backdrop.sky.glass
         // Android 10 and 11 don't blur, so they get a stronger tint.
         val material = HazeMaterials.ultraThin(containerColor = backdrop.sky.base).then {
-            colorEffects(listOf(HazeColorEffect.tint(tint.copy(alpha = Layout.glassTint))))
-            fallbackColorEffect(HazeColorEffect.tint(tint.copy(alpha = Layout.glassWithoutBlurAlpha)))
+            colorEffects(listOf(HazeColorEffect.tint(glass.copy(alpha = Layout.glassTint))))
+            fallbackColorEffect(HazeColorEffect.tint(glass.copy(alpha = Layout.glassWithoutBlurAlpha)))
         }
         Modifier.hazeBlur(HazeInput.Sources(backdrop.haze), material)
     } else Modifier.background(pageColor)
-    return clip(shape).then(fill).border(Layout.cardOutline, outline, shape)
+    val color = if (tint == null) Modifier else Modifier.background(tint.copy(alpha = Layout.cardTint))
+    return clip(shape).then(fill).then(color).border(Layout.cardOutline, outline, shape)
 }

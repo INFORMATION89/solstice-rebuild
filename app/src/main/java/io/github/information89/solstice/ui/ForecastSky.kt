@@ -5,9 +5,16 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RadialGradient
 import android.graphics.Shader
+import androidx.compose.ui.graphics.Paint as GraphicsPaint
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
@@ -141,7 +148,10 @@ private val falloffPositions = FloatArray(falloffStops) { it / (falloffStops - 1
  * The fields and lights at half size, without grain or stars. The bitmap is kept
  * until the sky or the size changes.
  */
-internal class SkyImage {
+internal class SkyImage(
+    /** The part of the sky to the left of Forecast, for Outlook. */
+    private val left: Boolean = false,
+) {
     private var bitmap: Bitmap? = null
     private var image: ImageBitmap? = null
     private var drawn: Sky? = null
@@ -169,6 +179,7 @@ internal class SkyImage {
         canvas.drawColor(sky.base.toArgb())
         val w = width.toFloat()
         val h = height.toFloat()
+        if (left) canvas.translate(w, 0f)
         canvas.field(sky.upper, 1f, 0f, 0f, w, h * .75f)
         canvas.field(sky.side, 1f, w, h * .5f, w, h * .5f)
         canvas.field(sky.low, 1f, 0f, h, w * 1.25f, h * .5f)
@@ -243,11 +254,64 @@ private val stars = Random(31).let { random ->
     }
 }
 
+/** How much of the sky shows on a page of the theme's color. */
+internal fun softness(sky: Sky, page: Color) =
+    if ((sky.foreground.luminance() < .5f) == (page.luminance() >= .5f)) Layout.softSky else Layout.softSkyAgainstTheme
+
+/** The sky's colors faded into [page], with the page's own text color. */
+internal fun Sky.softened(page: Color, ink: Color): Sky {
+    val strength = softness(this, page)
+    // A straight mix in sRGB, as the sky itself.
+    fun soft(color: Color) = color.copy(alpha = strength).compositeOver(page)
+    return copy(base = soft(base), upper = soft(upper), side = soft(side), low = soft(low), foreground = ink,
+        lights = lights.map { it.copy(color = soft(it.color)) }, stars = 0f)
+}
+
+/**
+ * The sky to the left of Forecast, faded into [page], without stars or grain. [toForecast] is how far the swipe
+ * to Forecast is, 0 to 1. The right side gets its full color as the two pages meet, so they show one sky.
+ */
+internal fun Modifier.softSky(sky: Sky, image: SkyImage, page: Color, toForecast: () -> Float) = drawWithCache {
+    val width = size.width.toInt()
+    val height = size.height.toInt()
+    val fields = image.render(sky, width, height, Layout.readingMaxWidth.toPx())
+    val cover = 1 - softness(sky, page)
+    val grain = grainOf(sky)
+    onDrawBehind {
+        if (fields != null) drawSkyImage(fields, IntSize(width, height))
+        val meeting = (toForecast() * swipeToFullSky).coerceIn(0f, 1f)
+        drawRect(Brush.horizontalGradient(.5f to page.copy(alpha = cover), 1f to page.copy(alpha = cover * (1 - meeting))))
+        // Forecast's grain fades in with the color.
+        if (meeting > 0f) drawContext.canvas.run {
+            val half = Offset(size.width / 2, 0f)
+            saveLayer(Rect(half, Size(size.width / 2, size.height)), GraphicsPaint())
+            drawGrain(grain)
+            drawRect(Brush.horizontalGradient(0f to Color.Transparent, 1f to Color.Black.copy(alpha = meeting), startX = half.x, endX = size.width),
+                topLeft = half, blendMode = BlendMode.DstIn)
+            restore()
+        }
+    }
+}
+
+// The sky is full at the edge after a tenth of the swipe, before much of Forecast shows.
+private const val swipeToFullSky = 10f
+
 internal fun Modifier.forecastSky(sky: Sky, image: SkyImage) = drawWithCache {
     val width = size.width.toInt()
     val height = size.height.toInt()
     val fields = image.render(sky, width, height, Layout.readingMaxWidth.toPx())
-    val texture = grain
+    val grain = grainOf(sky)
+    onDrawBehind {
+        if (fields != null) drawSkyImage(fields, IntSize(width, height))
+        if (sky.stars > 0f) drawStars(sky)
+        drawGrain(grain)
+    }
+}
+
+/** The grain over [sky] and how strong its light and dark dots are. */
+private class SkyGrain(val texture: Grain, val lighten: Float, val darken: Float)
+
+private fun grainOf(sky: Sky): SkyGrain {
     // Grain lightens or darkens by the same amount around the sky's average level.
     val level = listOf(sky.base, sky.upper, sky.side, sky.low)
         .map { (it.red + it.green + it.blue) / 3 }.average().toFloat()
@@ -255,12 +319,12 @@ internal fun Modifier.forecastSky(sky: Sky, image: SkyImage) = drawWithCache {
     val reach = sqrt(3f) * lerp(grainDay, grainNight, sky.night)
     val lighten = (reach / (1 - level)).coerceAtMost(1f)
     val darken = (reach / level).coerceAtMost(1f)
-    onDrawBehind {
-        if (fields != null) drawSkyImage(fields, IntSize(width, height))
-        if (sky.stars > 0f) drawStars(sky)
-        drawRect(texture.lighter, alpha = lighten)
-        drawRect(texture.darker, alpha = darken)
-    }
+    return SkyGrain(grain, lighten, darken)
+}
+
+private fun DrawScope.drawGrain(grain: SkyGrain) {
+    drawRect(grain.texture.lighter, alpha = grain.lighten)
+    drawRect(grain.texture.darker, alpha = grain.darken)
 }
 
 private fun DrawScope.drawSkyImage(image: ImageBitmap, size: IntSize) =

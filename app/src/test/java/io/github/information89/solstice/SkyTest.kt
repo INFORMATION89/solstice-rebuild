@@ -1,6 +1,7 @@
 package io.github.information89.solstice
 
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import io.github.information89.solstice.ui.Layout
 import io.github.information89.solstice.ui.Sky
 import io.github.information89.solstice.ui.SkyChoice
@@ -9,7 +10,9 @@ import io.github.information89.solstice.ui.SkyName.*
 import io.github.information89.solstice.ui.chooseSky
 import io.github.information89.solstice.ui.composeSky
 import io.github.information89.solstice.ui.glass
+import io.github.information89.solstice.ui.plainInk
 import io.github.information89.solstice.ui.resolveSky
+import io.github.information89.solstice.ui.softened
 import io.github.information89.solstice.weather.Condition
 import io.github.information89.solstice.weather.Samples
 import io.github.information89.solstice.weather.SunPath
@@ -129,6 +132,31 @@ class SkyTest {
         lowest.forEach { (name, worst) ->
             println("card lowest $name %.2f".format(worst))
             assertTrue("$name $worst", worst >= 4.5)
+        }
+    }
+
+    /** Outlook in both themes, with every color a card can have, over the flat colors of every sky. */
+    @Test fun outlookStaysReadableOverEverySky() {
+        val tints = listOf(StormDay.colors.side, RainDay.colors.side, SnowDay.colors.low, ClearNight.colors.side, ClearDay.colors.side)
+        fun mix(under: Color, over: Color, share: Float) = over.copy(alpha = share).compositeOver(under)
+        fun contrast(under: Color, ink: Color): Double {
+            val (dark, light) = listOf(under, ink).map { luminance(it.red, it.green, it.blue) }.sorted()
+            return (light + .05) / (dark + .05)
+        }
+        for ((page, ink) in listOf(Color.White to plainInk, Color.Black to Color.White)) for (name in SkyName.entries) {
+            val sky = composeSky(SkyChoice(name), if (name.night) -30.0 else 30.0, false, null, Instant.EPOCH).softened(page, ink)
+            val light = sky.lights.last()
+            for (color in listOf(sky.base, sky.upper, sky.low, mix(sky.base, light.color, light.strength))) {
+                val glass = mix(color, sky.glass, Layout.glassTint)
+                for (under in listOf(color, glass)) {
+                    val worst = contrast(under, mix(under, ink, Layout.secondaryTextAlpha))
+                    assertTrue("$name $page $worst", worst >= 4.5)
+                }
+                for (tint in tints) {
+                    val worst = contrast(mix(glass, tint, Layout.cardTint), ink)
+                    assertTrue("$name $page $tint $worst", worst >= 4.5)
+                }
+            }
         }
     }
 

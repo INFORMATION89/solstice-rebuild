@@ -93,7 +93,7 @@ private fun Solstice(model: PlacesViewModel) {
         Box(Modifier.fillMaxSize()) {
             HorizontalPager(pages, Modifier.fillMaxSize()) { index ->
                 when (Page.entries[index]) {
-                    Page.Outlook -> Box(Modifier.hazeSource(underToolbar)) { OutlookPage(forecast, outlookList) }
+                    Page.Outlook -> Box(Modifier.hazeSource(underToolbar)) { OutlookPage(forecast, outlookList, sky, toForecast = position) }
                     Page.Forecast -> ForecastScreen(place, forecast, sky = sky, underToolbar = underToolbar)
                     Page.Places -> Box(Modifier.hazeSource(underToolbar)) { PlacesPage(state, model, placesList) }
                 }
