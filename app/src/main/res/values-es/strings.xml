@@ -98,7 +98,7 @@
     <string name="places">Lugares</string>
     <string name="clear_query">Borrar búsqueda</string>
     <string name="empty">Busca una ciudad de ejemplo como Seúl o París.</string>
-    <string name="no_results">Ningún lugar de ejemplo coincide con tu búsqueda</string>
+    <string name="no_results">Ningún lugar coincide con tu búsqueda</string>
     <string name="cancel">Cancelar</string>
     <string name="close">Cerrar</string>
     <string name="add">Agregar</string>

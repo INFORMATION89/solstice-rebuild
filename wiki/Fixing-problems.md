@@ -1,6 +1,6 @@
 # Fixing problems
 
-## "No sample places match your search"
+## "No places match your search"
 
 The test build knows only a short list of cities. Try Seoul, Paris, Tokyo, São Paulo, Kathmandu or Mexico City.
 
