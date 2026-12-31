@@ -35,7 +35,7 @@ In order. The session or agent that wrote the code can't do its review.
 ### 1. Check what live weather sends and keeps
 - Goal: the app sends only what Marco approved, and an old forecast never looks current.
 - Where: [#39](https://github.com/INFORMATION89/solstice-rebuild/pull/39), and [the review of Open-Meteo](DATA_AND_PRIVACY.md#open-meteo-reviewed-2026-12-31).
-- Limits: review only, change no code. Read the merged manifest, the network calls, the new libraries and licenses, and the file that keeps past days.
+- Limits: review only, change no code. Read the merged manifest (only internet access and the connection check, D-048), the network calls, the new libraries and licenses, and the file that keeps past days.
 - Done when: the pull request has a comment with the problems found, or saying there are none.
 - Model: strong (Opus), because it's network access and location.
 - State: open

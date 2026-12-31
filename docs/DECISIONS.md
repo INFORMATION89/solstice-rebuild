@@ -10,6 +10,10 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-048 (2026-12-31): Solstice checks whether the phone has a connection
+Owner: "Yes, add the check"
+The app gets one more Android permission, `ACCESS_NETWORK_STATE`. It only shows whether there's a connection, and Android gives it without asking. An old forecast can then say "You're offline. This forecast is from 11:20 PM."
+
 ## D-047 (2026-12-31): Build live weather
 Owner: "Yes but also remove feels like text from the screen and adjust the layout from it"
 The yes is to [Slice 05](SLICE_05.md), including sending each place's rounded location to Open-Meteo. He was told what Open-Meteo sees, that it's free only for non-commercial use, and that Meridian's file becomes public inside Solstice.

@@ -39,7 +39,8 @@ An hour's rain in Meridian covers the hour before its time. Solstice moves it, o
 - **A day's icon** comes from its own hours: a storm, snow or rain of at least 0.2 mm in an hour, or else the usual daytime weather. Open-Meteo names a day after its worst hour, so a sunny day said "Fog".
 - **A day with real rain is never called dry,** even when the chance is low.
 - **One request per refresh.** Meridian allows about three a minute and counts failed ones, so asking twice made "Try again" fail for up to a minute.
-- **Meridian doesn't say why it returns saved data,** so the app can't tell that the phone is offline. Whether to check that itself waits for Marco.
+- **Meridian doesn't say why it returns saved data,** so the app asks Android whether there's a connection (Marco, 2026-12-31, D-048).
+- **Old means more than an hour old.** Until then, only the "Updated" line shows the age.
 - **Today's dangerous heat card** goes away once no hour left feels like 39°.
 
 ## What people will notice
