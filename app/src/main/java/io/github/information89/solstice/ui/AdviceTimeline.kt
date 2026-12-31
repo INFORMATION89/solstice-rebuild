@@ -85,7 +85,8 @@ private fun AdviceCard(card: DayCard, today: LocalDate, zone: ZoneId) {
                 Text(if (card.day.date == today) stringResource(R.string.today) else dayName(card.day.date, locale).capitalized(locale),
                     color = secondaryContentColor, style = type.labelLarge)
                 Text(main.title, style = conditionLine, fontWeight = if (card.main.serious) FontWeight.Bold else null)
-                Text(listOfNotNull(also?.action, main.reason).joinToString(" "),
+                // In Spanish, "p.m." already ends a sentence.
+                Text(listOfNotNull(also?.action, main.reason).joinToString(" ").replace("..", "."),
                     color = secondaryContentColor, style = type.bodyMedium)
                 main.chance?.let {
                     Text(stringResource(R.string.chance, format.percent(it.toFloat())),
