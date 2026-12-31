@@ -86,6 +86,8 @@ object Layout {
     val barHeight = 64.dp
     val barInset = space
     val barTab = 48.dp
+    /** Android accessibility: a touch target is at least 48 dp. */
+    val linkRow = 48.dp
     val barTabGap = tight
     val barTabPadding = 16.dp
     val barNameGap = space

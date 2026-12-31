@@ -1,6 +1,8 @@
 <resources>
     <string name="app_name">Solstice</string>
     <string name="stale">Este pronóstico no está al día</string>
+    <string name="offline_from">No tienes conexión. Este pronóstico es de las %1$s.</string>
+    <string name="updated">Actualizado hace %1$s min</string>
     <string name="unavailable">No hay pronóstico para este lugar</string>
     <string name="missing">Sin datos</string>
     <string name="temperature">%1$s°</string>

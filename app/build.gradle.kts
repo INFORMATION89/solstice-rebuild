@@ -13,13 +13,23 @@ android {
         minSdk = 29
         targetSdk = 37
         versionCode = 1
-        versionName = "0.1-sample"
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        versionName = "0.1"
+        testInstrumentationRunner = "io.github.information89.solstice.SampleRunner"
     }
     buildFeatures { compose = true }
 }
 
 dependencies {
+    // Meridian and the libraries its release lists (libs/meridian/README.md).
+    implementation(files("libs/meridian/meridian-engine-v0.1.0-alpha.2.aar"))
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.7.1")
+    runtimeOnly("org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0")
+    runtimeOnly("io.ktor:ktor-client-core:3.6.1")
+    runtimeOnly("io.ktor:ktor-client-android:3.6.1")
+    implementation(files("libs/meridian/meridian-storage-sqlite-v0.1.0-alpha.2.aar"))
+    runtimeOnly("app.cash.sqldelight:runtime:2.4.1")
+    runtimeOnly("app.cash.sqldelight:android-driver:2.4.1")
     val bom = platform("androidx.compose:compose-bom:2026.11.01")
     implementation(bom)
     implementation("androidx.datastore:datastore-preferences:1.3.0")

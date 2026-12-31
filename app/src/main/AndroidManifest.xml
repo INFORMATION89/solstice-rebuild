@@ -1,5 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Only for the forecasts Meridian asks Open-Meteo for. -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <application
+        android:name=".SolsticeApp"
         android:allowBackup="false"
         android:fullBackupContent="false"
         android:dataExtractionRules="@xml/local_only"

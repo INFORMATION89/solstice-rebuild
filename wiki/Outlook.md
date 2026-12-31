@@ -25,4 +25,4 @@ The weather icon shows once for days in a row with the same weather. The line be
 
 Swipe the card to the left to see days 8 to 10. With large text, each day gets its own row instead.
 
-This build uses sample weather. Tapping a card or a day doesn't open anything yet.
+The source of the forecast and its licence are at the end of the page. Tapping a card or a day doesn't open anything yet.

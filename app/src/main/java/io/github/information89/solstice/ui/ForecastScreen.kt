@@ -66,6 +66,9 @@ internal fun ForecastScreen(
     sky: Sky? = remember(forecast) { forecast?.let(::resolveSky) },
     /** What passes under the toolbar. */
     underToolbar: HazeState = rememberHazeState(),
+    /** Where the forecast stands: loading or failed, its age and its credits. */
+    about: PlaceWeather = PlaceWeather(),
+    onRetry: () -> Unit = {},
     /** Covers the bottom of the screen. The last row scrolls clear of it. */
     toolbar: @Composable BoxScope.() -> Unit = {},
 ) {
@@ -82,7 +85,7 @@ internal fun ForecastScreen(
                 Spacer(background.fillMaxSize())
                 key(place.id) {
                     CompositionLocalProvider(LocalSkyBackdrop provides sky?.let { SkyBackdrop(it, haze) }) {
-                        ForecastBody(place, forecast, visiting, deviceZone, Modifier.windowInsetsPadding(
+                        ForecastBody(place, forecast, about, onRetry, visiting, deviceZone, Modifier.windowInsetsPadding(
                             WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)))
                     }
                 }
@@ -96,6 +99,8 @@ internal fun ForecastScreen(
 private fun ForecastBody(
     place: Place,
     forecast: Forecast?,
+    about: PlaceWeather,
+    onRetry: () -> Unit,
     visiting: Boolean,
     deviceZone: ZoneId,
     modifier: Modifier,
@@ -136,7 +141,11 @@ private fun ForecastBody(
             Text(it, textAlign = TextAlign.Center, style = type.bodyMedium)
         }
         if (forecast == null || time == null) {
-            Text(stringResource(R.string.unavailable), Modifier.padding(Layout.section), textAlign = TextAlign.Center)
+            // While it loads the place stands alone.
+            if (!about.loading) {
+                Text(stringResource(R.string.unavailable), Modifier.padding(Layout.section), textAlign = TextAlign.Center)
+                RetryButton(onRetry)
+            }
             return@Column
         }
         Spacer(Modifier.height(Layout.heroGap))
@@ -157,7 +166,13 @@ private fun ForecastBody(
         }
         if (forecast.freshness == Freshness.Stale) {
             Spacer(Modifier.height(Layout.ageGap))
-            Text(stringResource(R.string.stale), style = type.bodySmall, textAlign = TextAlign.Center)
+            Text(oldForecast(forecast, about), style = type.bodySmall, textAlign = TextAlign.Center)
+        }
+        // Always the last row.
+        val minutes = minutesOld(about)
+        if (minutes != null || about.credits.isNotEmpty()) {
+            Spacer(Modifier.height(Layout.ageGap))
+            DataCredits(minutes, about.credits)
         }
     }
 }

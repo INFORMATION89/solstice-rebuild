@@ -7,7 +7,7 @@
 3. When two places share a name, the region and country tell them apart, for example Paris, Île-de-France and Paris, Texas.
 4. Tap a result to preview it.
 
-The backspace symbol in the search field clears what you typed, and the x beside the field closes search. The test build only knows a few sample cities, such as Seoul, Paris, Tokyo and Mexico City.
+The backspace symbol in the search field clears what you typed, and the x beside the field closes search. The test build only knows a short list of cities, such as Seoul, Paris, Tokyo and Mexico City.
 
 ## Preview a place
 

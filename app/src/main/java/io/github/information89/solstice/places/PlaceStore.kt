@@ -5,7 +5,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.*
 import androidx.datastore.preferences.preferencesDataStore
-import io.github.information89.solstice.weather.ForecastSource
+import io.github.information89.solstice.weather.WeatherSource
 import kotlinx.coroutines.flow.first
 
 val Context.placeData by preferencesDataStore(
@@ -13,7 +13,7 @@ val Context.placeData by preferencesDataStore(
     corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
 )
 
-class PlaceStore(private val data: DataStore<Preferences>, private val source: ForecastSource) {
+class PlaceStore(private val data: DataStore<Preferences>, private val source: WeatherSource) {
     private val saved = stringSetPreferencesKey("saved")
     private val selected = stringPreferencesKey("selected")
 

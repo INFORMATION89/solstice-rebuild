@@ -14,7 +14,7 @@ data class Place(
 )
 
 enum class Condition { Sunny, ClearNight, PartlyCloudy, Cloudy, Rain, Storm, Snow, Fog }
-enum class Freshness { Sample, Stale }
+enum class Freshness { Sample, Live, Stale }
 
 data class Hour(
     val time: Instant, val temperatureC: Double?, val condition: Condition?,
@@ -72,8 +72,23 @@ data class Forecast(
     }
 }
 
-interface ForecastSource {
+/** The line a data source's licence asks for next to its data. */
+data class Credit(val text: String, val url: String, val licence: String, val licenceUrl: String)
+
+/** What a source had for a place. [forecast] is null when there was nothing to show. */
+data class WeatherResult(
+    val forecast: Forecast?,
+    val credits: List<Credit> = emptyList(),
+    /** Null for samples, which have no age. */
+    val fetchedAt: Instant? = null,
+    /** The refresh failed for lack of a connection. */
+    val offline: Boolean = false,
+    /** The same data read at a later time, so an old hour never shows as now. */
+    val at: (Instant) -> Forecast? = { forecast },
+)
+
+interface WeatherSource {
     val places: List<Place>
     val home: Place
-    fun forecast(place: Place): Forecast?
+    suspend fun forecast(place: Place, now: Instant): WeatherResult
 }

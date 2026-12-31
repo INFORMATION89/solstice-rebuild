@@ -6,7 +6,7 @@ output=$(mktemp -d /tmp/solstice-forecast-audit.XXXXXXXX)
 run="audit-$(python3 -c 'import uuid; print(uuid.uuid4().hex)')"
 app=io.github.information89.solstice.rebuild
 class=io.github.information89.solstice.ForecastLayoutTest
-instrumentation="$app.test/androidx.test.runner.AndroidJUnitRunner"
+instrumentation="$app.test/io.github.information89.solstice.SampleRunner"
 
 echo "Forecast audit output: $output"
 adb get-state | grep -qx device
