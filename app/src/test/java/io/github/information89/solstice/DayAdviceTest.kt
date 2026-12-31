@@ -131,6 +131,26 @@ class DayAdviceTest {
         assertTrue(weekSummary(rain.week()).without(rain.outlook().cards).wet.isEmpty())
     }
 
+    @Test fun theLineSaysHowTheDryHoursAre() {
+        fun Forecast.dry(index: Int, sky: Condition?, hours: IntRange, feels: Double) = copy(
+            days = days.mapIndexed { i, day ->
+                if (i != index) day else day.copy(hours = (day.hours + hours.map { Hour(at(day.date, it), 20.0, sky, feels, 0.0, 0.0) }))
+            })
+        fun between(sky: Condition?) = highs(*mild).wet(1, Rain, 10..15).wet(3, Storm, 14..18)
+            .dry(1, Cloudy, 16..23, 18.0).dry(2, sky, 0..23, 21.0).dry(3, Sunny, 0..13, 19.0).outlook().cards.last().before
+        val until = at(today.plusDays(3), 14)
+        assertEquals(DryUntil(until, Sunny, 21.0), between(Sunny))
+        // Neither an unknown hour nor rain that is unlikely gets a name.
+        assertEquals(DryUntil(until), between(null))
+        assertEquals(DryUntil(until), between(Rain))
+        // Only the nights in between.
+        assertNull(highs(*mild).wet(1, Rain, 10..18).wet(2, Storm, 7..9).outlook().cards.last().before!!.sky)
+        // After the last wet day, the usual weather. Without one there's nothing to say.
+        val dryAgain = highs(*mild).wet(1, Rain, 14..18)
+        assertEquals(dryAgain.days[2].condition, dryAgain.outlook().skyAfter)
+        assertNull(highs(*mild).outlook().skyAfter)
+    }
+
     @Test fun missingNumbersSayNothing() {
         assertNull(highs(22.0, null, 28.0).main(2))
         // Without a full month, 25 to 27° could be hot or warm.

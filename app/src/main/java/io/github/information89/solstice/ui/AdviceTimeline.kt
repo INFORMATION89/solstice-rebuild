@@ -2,6 +2,8 @@ package io.github.information89.solstice.ui
 
 import android.icu.text.ListFormatter
 import androidx.annotation.DrawableRes
+import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
@@ -28,6 +30,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
+import io.github.information89.solstice.weather.Condition
 import io.github.information89.solstice.R
 import io.github.information89.solstice.weather.*
 import java.time.LocalDate
@@ -65,8 +68,9 @@ internal fun AdviceTimeline(
 ) {
     val locale = LocalConfiguration.current.locales[0]
     val cards = outlook.cards
-    // The text above each card, then the one above the week.
-    val texts = cards.map { card ->
+    val format = formatting()
+    // What goes above each card, then above the week.
+    val gaps = cards.map { card ->
         card.before?.let {
             val time = it.at.atZone(zone)
             val part = when (partOf(time.hour)) {
@@ -74,20 +78,24 @@ internal fun AdviceTimeline(
                 DayPart.Afternoon -> R.string.dry_until_afternoon
                 DayPart.Evening -> R.string.dry_until_evening
             }
-            stringResource(part, dayName(time.toLocalDate(), locale))
+            val detail = if (it.sky == null || it.highC == null) null
+                else stringResource(R.string.dry_weather, stringResource(it.sky.label), format.degrees(it.highC))
+            Gap(stringResource(part, dayName(time.toLocalDate(), locale)), detail, it.sky)
         }
     } + if (cards.isEmpty()) null else {
         val dry = outlook.dryAgain?.let { stringResource(R.string.dry_again, dayName(it, locale)) }
-        if (dry != null && summary.isNotEmpty()) "$dry. $summary" else dry ?: summary.ifEmpty { null }
+        val sky = outlook.skyAfter?.let { stringResource(it.label) }
+        val detail = if (sky != null && summary.isNotEmpty()) "$sky. $summary" else sky ?: summary.ifEmpty { null }
+        if (dry == null && detail == null) null else Gap(dry, detail, outlook.skyAfter)
     }
     val corners = MaterialTheme.shapes.extraLarge
     Column {
         cards.forEachIndexed { index, card ->
-            if (index > 0) Between(texts[index])
-            AdviceCard(card, today, zone, NotchedShape(corners, top = texts[index] != null, bottom = texts[index + 1] != null))
+            if (index > 0) Between(gaps[index])
+            AdviceCard(card, today, zone, NotchedShape(corners, top = gaps[index] != null, bottom = gaps[index + 1] != null))
         }
-        if (cards.isNotEmpty()) Between(texts.last())
-        week(NotchedShape(corners, top = texts.last() != null, bottom = false))
+        if (cards.isNotEmpty()) Between(gaps.last())
+        week(NotchedShape(corners, top = gaps.last() != null, bottom = false))
     }
 }
 
@@ -112,23 +120,39 @@ private fun Density.timelineX(width: Float, direction: LayoutDirection): Float {
     return if (direction == LayoutDirection.Ltr) center else width - center
 }
 
-/** The space between two cards. The line is only there beside a text. */
+/** What the time between two cards is like. */
+private data class Gap(val title: String?, val detail: String?, val sky: Condition?)
+
+/** The space between two cards. The line is only there beside a text, and stops around its weather icon. */
 @Composable
-private fun Between(text: String?) {
-    if (text == null) {
+private fun Between(gap: Gap?) {
+    if (gap == null) {
         Spacer(Modifier.height(Layout.cardGap))
         return
     }
     val line = LocalContentColor.current.copy(alpha = Layout.timelineLinkAlpha)
-    Text(text, Modifier.fillMaxWidth().drawBehind {
-        val x = timelineX(size.width, layoutDirection)
-        val stroke = Layout.timeline.toPx()
-        val ring = Layout.timelineRing.toPx() / 2
-        drawLine(line, Offset(x, ring), Offset(x, size.height - ring), stroke)
-        // Centered on the cards' edges.
-        for (y in listOf(0f, size.height)) drawCircle(line, ring - stroke / 2, Offset(x, y), style = Stroke(stroke))
-    }.padding(start = Layout.cardInset + Layout.symbol + Layout.group, top = Layout.section, bottom = Layout.section),
-        color = secondaryContentColor, style = MaterialTheme.typography.bodyMedium)
+    Row(
+        Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}.drawBehind {
+            val x = timelineX(size.width, layoutDirection)
+            val stroke = Layout.timeline.toPx()
+            val ring = Layout.timelineRing.toPx() / 2
+            val icon = if (gap.sky == null) 0f else (Layout.symbol / 2 + Layout.tight).toPx()
+            drawLine(line, Offset(x, ring), Offset(x, center.y - icon), stroke)
+            drawLine(line, Offset(x, center.y + icon), Offset(x, size.height - ring), stroke)
+            // Centered on the cards' edges.
+            for (y in listOf(0f, size.height)) drawCircle(line, ring - stroke / 2, Offset(x, y), style = Stroke(stroke))
+        }.padding(horizontal = Layout.cardInset, vertical = Layout.section),
+        Arrangement.spacedBy(Layout.group), Alignment.CenterVertically,
+    ) {
+        // The text names the weather.
+        if (gap.sky != null) Icon(painterResource(gap.sky.icon), contentDescription = null, Modifier.size(Layout.symbol))
+        else Spacer(Modifier.width(Layout.symbol))
+        Column(Modifier.weight(1f)) {
+            val type = MaterialTheme.typography
+            gap.title?.let { Text(it, style = type.titleMedium) }
+            gap.detail?.let { Text(it, color = secondaryContentColor, style = type.bodyMedium) }
+        }
+    }
 }
 
 @Composable

@@ -13,7 +13,6 @@ import io.github.information89.solstice.ui.glass
 import io.github.information89.solstice.ui.plainInk
 import io.github.information89.solstice.ui.resolveSky
 import io.github.information89.solstice.ui.softened
-import io.github.information89.solstice.ui.tintStrength
 import io.github.information89.solstice.weather.Condition
 import io.github.information89.solstice.weather.Samples
 import io.github.information89.solstice.weather.SunPath
@@ -154,7 +153,7 @@ class SkyTest {
                     assertTrue("$name $page $worst", worst >= 4.5)
                 }
                 for (tint in tints) {
-                    val worst = contrast(mix(glass, tint, tintStrength(tint, ink)), ink)
+                    val worst = contrast(mix(glass, tint, Layout.cardTint), ink)
                     assertTrue("$name $page $tint $worst", worst >= 4.5)
                 }
             }

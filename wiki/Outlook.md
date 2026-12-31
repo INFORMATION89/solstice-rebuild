@@ -15,7 +15,7 @@ A day that needs something gets a card, up to five days ahead. The card says wha
 - A hot, warm or cold evening card shows on the first day that needs it, not every day after.
 - Bold titles are for storms, heavy rain, dangerous heat and cold snaps. That day is bold in the week too.
 - Each card has one color, from that weather's own sky: blue for rain, violet for a storm, yellow for heat.
-- The text between two cards says how long it stays dry.
+- Between two cards, an icon and a text say how long it stays dry, what the weather is like and how warm it gets.
 
 ## The week
 

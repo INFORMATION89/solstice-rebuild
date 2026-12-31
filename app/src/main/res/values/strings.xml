@@ -43,6 +43,7 @@
     <string name="yesterday">yesterday</string>
     <string name="than_day">%1$s</string>
     <string name="chance">%1$s chance</string>
+    <string name="dry_weather">%1$s, up to %2$s°</string>
     <string name="dry_until_morning">Dry until %1$s morning</string>
     <string name="dry_until_afternoon">Dry until %1$s afternoon</string>
     <string name="dry_until_evening">Dry until %1$s evening</string>

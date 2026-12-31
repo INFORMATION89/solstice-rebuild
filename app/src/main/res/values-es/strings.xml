@@ -44,6 +44,7 @@
     <string name="yesterday">ayer</string>
     <string name="than_day">el %1$s</string>
     <string name="chance">%1$s de probabilidad</string>
+    <string name="dry_weather">%1$s, hasta %2$s°</string>
     <string name="dry_until_morning">No lloverá hasta el %1$s en la mañana</string>
     <string name="dry_until_afternoon">No lloverá hasta el %1$s en la tarde</string>
     <string name="dry_until_evening">No lloverá hasta el %1$s en la noche</string>

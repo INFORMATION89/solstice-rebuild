@@ -29,11 +29,11 @@ fun stretches(weather: List<Condition?>): List<Stretch> = buildList {
     }
 }
 
-private val wet = setOf(Condition.Rain, Condition.Storm, Condition.Snow)
+internal val wetWeather = setOf(Condition.Rain, Condition.Storm, Condition.Snow)
 
 internal val Day.isDry get() =
-    condition != null && condition !in wet && rainChance != null && rainChance < rainChanceMin
-private val Day.isWet get() = condition in wet && rainChance != null && rainChance >= rainChanceMin
+    condition != null && condition !in wetWeather && rainChance != null && rainChance < rainChanceMin
+private val Day.isWet get() = condition in wetWeather && rainChance != null && rainChance >= rainChanceMin
 
 /** The warmest and the coldest high, in the order they come. */
 data class HighChange(val from: DayReading, val to: DayReading)

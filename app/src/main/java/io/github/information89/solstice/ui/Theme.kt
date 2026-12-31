@@ -107,9 +107,8 @@ object Layout {
     // Forecast's sky behind Outlook. Less of it when its brightness goes against the theme's, so text stays readable.
     const val softSky = .5f
     const val softSkyAgainstTheme = .25f
-    // The one color of an advice card, as on alerts. Less of a light color in the dark theme.
-    const val cardTint = .5f
-    const val cardTintLightOnDark = .25f
+    // The one color of an advice card. Half as strong as on alerts, so the sky shows through (Marco, 2026-12-31).
+    const val cardTint = .25f
     val dayPill = 22.dp
     val dayPillArea = 56.dp
     // A day with one steady temperature still shows.
