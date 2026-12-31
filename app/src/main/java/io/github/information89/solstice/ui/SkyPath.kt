@@ -15,7 +15,6 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipRect
@@ -26,6 +25,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.util.lerp
@@ -179,19 +179,27 @@ private fun Curve(heights: List<Float>, progress: Float, moonPhase: Double?, sou
             // The marker's radius is left free above the top and below the horizon.
             val base = size.height - radius
             fun y(x: Float) = base - heightAt(heights, x) * (base - radius)
+            val inset = Layout.pathInset.toPx()
+            val span = size.width - 2 * inset
+            fun x(share: Float) = inset + share * span
+            val bend = Layout.pathBend.toPx()
             val curve = Path().apply {
-                moveTo(0f, base)
-                for (step in 1..curveSteps) {
-                    val x = step.toFloat() / curveSteps
-                    lineTo(x * size.width, y(x))
+                moveTo(inset - bend, base)
+                val share = bend / span
+                quadraticTo(inset, base, x(share), y(share))
+                for (step in 1..<curveSteps) {
+                    val at = step.toFloat() / curveSteps
+                    if (at > share && at < 1 - share) lineTo(x(at), y(at))
                 }
+                lineTo(x(1 - share), y(1 - share))
+                quadraticTo(x(1f), base, x(1f) + bend, base)
             }
             val area = Path().apply { addPath(curve); close() }
             val fill = Brush.verticalGradient(
                 listOf(gone.copy(alpha = Layout.pathFillAlpha), gone.copy(alpha = 0f)),
                 startY = radius, endY = base,
             )
-            val marker = Offset(progress * size.width, y(progress))
+            val marker = Offset(x(progress), y(progress))
             // The line fades out toward the marker on both sides.
             val fadeEnd = Layout.pathFadeEnd.toPx()
             fun faded(color: Color) = Brush.radialGradient(
@@ -200,16 +208,27 @@ private fun Curve(heights: List<Float>, progress: Float, moonPhase: Double?, sou
             )
             val aheadLine = faded(ink.copy(alpha = Layout.pathAheadAlpha))
             val goneLine = faded(gone)
+            // From the curve to the screen's edge, past this column's own.
+            val out = Layout.gutter.toPx()
+            val fadeStart = Layout.pathFadeStart.toPx()
+            fun DrawScope.tail(from: Float, to: Float, color: Color, stroke: Dp) {
+                val clear = ((abs(from - marker.x) - fadeStart) / (fadeEnd - fadeStart)).coerceIn(0f, 1f)
+                drawLine(
+                    Brush.horizontalGradient(0f to color.copy(alpha = color.alpha * clear), 1f to color.copy(alpha = 0f),
+                        startX = from, endX = to),
+                    Offset(from, base), Offset(to, base), stroke.toPx(),
+                )
+            }
             onDrawBehind {
                 drawPath(area, fill)
-                drawLine(ink.copy(alpha = Layout.horizonAlpha), Offset(0f, base), Offset(size.width, base),
-                    strokeWidth = Layout.horizonStroke.toPx())
+                tail(inset - bend, -out, gone, Layout.pathGoneStroke)
+                tail(x(1f) + bend, size.width + out, ink.copy(alpha = Layout.pathAheadAlpha), Layout.pathAheadStroke)
                 clipRect(left = marker.x) {
                     drawPath(curve, aheadLine,
-                        style = Stroke(Layout.pathAheadStroke.toPx(), cap = StrokeCap.Round))
+                        style = Stroke(Layout.pathAheadStroke.toPx()))
                 }
                 clipRect(right = marker.x) {
-                    drawPath(curve, goneLine, style = Stroke(Layout.pathGoneStroke.toPx(), cap = StrokeCap.Round))
+                    drawPath(curve, goneLine, style = Stroke(Layout.pathGoneStroke.toPx()))
                 }
                 if (moonPhase == null) drawCircle(gone, radius, marker)
                 else drawMoon(marker, radius, moonPhase, southern, ink, behind)

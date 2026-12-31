@@ -36,4 +36,4 @@ You see one at a time, and rain comes first. When neither applies, there's no ca
 
 A glass card lets the sky show through. Its title says what the temperature will do, such as "It will drop to 18° in the next 6 hours". A change under 2 °C counts as staying the same. It only talks about temperature. Rain shows as icons.
 
-One column per hour with the temperature, the conditions and the time, so you can see whether it gets colder before you head home. With large text, swipe the row sideways to see the later hours.
+One column per hour with the temperature, the conditions and the hour, so you can see whether it gets colder before you head home. With large text, swipe the row sideways to see the later hours.

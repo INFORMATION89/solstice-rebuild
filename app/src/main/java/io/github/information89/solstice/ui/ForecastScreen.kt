@@ -297,14 +297,22 @@ private fun Hourly(readings: Readings, zone: ZoneId, format: Formatting) {
             celsius?.let { stringResource(R.string.temperature, format.degrees(it)) } ?: stringResource(R.string.missing)
         }
         val times = hours.map { format.time(it.hour.time, zone, compact = true) }
+        // The path above says which half of the day it is. TalkBack still reads AM and PM.
+        val shownTimes = hours.map { format.bareHour(it.hour.time, zone) }
         val stretches = remember(hours) { stretches(hours.map { it.hour.condition }) }
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             val measurer = rememberTextMeasurer()
+            // The digits are centered over the icon and the hour, and the degree sign hangs outside.
+            // A minus sign already balances it.
+            val degree = measurer.measure("°", type.titleMedium, maxLines = 1).size.width
+            fun hang(celsius: Double?) = if (celsius == null || !format.degrees(celsius).first().isDigit()) 0 else degree
             // Equal columns that fill the card, or scroll when the text needs more room.
             val column = with(LocalDensity.current) {
                 val widest = maxOf(
-                    temperatures.maxOf { measurer.measure(it, type.titleMedium, maxLines = 1).size.width },
-                    times.maxOf { measurer.measure(it, type.labelMedium, maxLines = 1).size.width },
+                    temperatures.indices.maxOf {
+                        measurer.measure(temperatures[it], type.titleMedium, maxLines = 1).size.width + hang(hours[it].celsius)
+                    },
+                    shownTimes.maxOf { measurer.measure(it, type.labelMedium, maxLines = 1).size.width },
                 ) + Layout.space.roundToPx()
                 maxOf(constraints.maxWidth / hours.size, widest).toDp()
             }
@@ -312,9 +320,14 @@ private fun Hourly(readings: Readings, zone: ZoneId, format: Formatting) {
             val scroll = rememberScrollState()
             Box(Modifier.horizontalScroll(scroll)) {
                 Column(Modifier.clearAndSetSemantics {}, verticalArrangement = Arrangement.spacedBy(Layout.tight)) {
-                    Row { temperatures.forEach { InColumn(column) { Text(it, maxLines = 1, softWrap = false, style = type.titleMedium) } } }
+                    Row { temperatures.forEachIndexed { index, it ->
+                        InColumn(column) {
+                            Text(it, Modifier.padding(start = with(LocalDensity.current) { hang(hours[index].celsius).toDp() }),
+                                maxLines = 1, softWrap = false, style = type.titleMedium)
+                        }
+                    } }
                     Weather(stretches, column, hours.size, seen = width, scroll)
-                    Row { times.forEach {
+                    Row { shownTimes.forEach {
                         InColumn(column) { Text(it, color = secondary, maxLines = 1, softWrap = false, style = type.labelMedium) }
                     } }
                 }

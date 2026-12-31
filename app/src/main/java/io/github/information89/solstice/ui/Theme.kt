@@ -31,10 +31,12 @@ object Layout {
     val pathMaxHeight = 88.dp
     // The path is this many times as wide as it is tall.
     const val pathAspect = 5f
-    val horizonStroke = 1.dp
+    // Sunrise and sunset sit this far in, over the middle of their times.
+    val pathInset = group
+    // Where the curve bends into the flat line that fades out at the screen's edge.
+    val pathBend = space
     val pathAheadStroke = 2.dp
     val pathGoneStroke = 3.dp
-    const val horizonAlpha = .25f
     // 3:1 against every sky, as Android asks of lines and icons.
     const val pathAheadAlpha = .70f
     const val pathFillAlpha = .25f
