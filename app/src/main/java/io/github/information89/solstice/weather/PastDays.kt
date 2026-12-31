@@ -5,6 +5,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.*
 import androidx.datastore.preferences.preferencesDataStore
+import java.time.Instant
 import java.time.LocalDate
 import java.time.format.DateTimeParseException
 import kotlinx.coroutines.CancellationException
@@ -39,19 +40,34 @@ internal fun keepDays(kept: List<Day>, record: Day?, today: LocalDate): List<Day
         .filter { it.date >= today.minusDays(DAYS_KEPT) && it.date <= today }
         .associateBy { it.date }.values.sortedBy { it.date }
 
-/** What each place's days were like, to compare today with. */
+// Place ids have no colon, so this can't be one.
+private fun successKey(placeId: String) = longPreferencesKey("fetched_at:$placeId")
+
+/** What each place's days were like, to compare today with, and when it was last fetched. */
 class PastDays(private val data: DataStore<Preferences>) {
-    /** The kept days, after saving [record] when given. A failure never holds back the forecast. */
-    suspend fun days(placeId: String, today: LocalDate, record: Day?): List<Day> {
+    /** When the place's forecast last came through. Null when unknown. */
+    suspend fun lastSuccess(placeId: String): Instant? = try {
+        (data.data.first().asMap()[successKey(placeId)] as? Long)?.let(Instant::ofEpochMilli)
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (_: Exception) {
+        null
+    }
+
+    /** The kept days, after saving [record] and [fetched] when given. A failure never holds back the forecast. */
+    suspend fun days(placeId: String, today: LocalDate, record: Day?, fetched: Instant? = null): List<Day> {
         val key = stringPreferencesKey(placeId)
         // Even valid protobuf can contain a value of another type.
         fun read(prefs: Preferences) = decodeDays(prefs.asMap()[key] as? String ?: "")
         var kept = emptyList<Day>()
         try {
             kept = keepDays(read(data.data.first()), record = null, today)
-            if (record != null) {
-                data.edit { prefs -> prefs[key] = encodeDays(keepDays(read(prefs), record, today)) }
-                kept = keepDays(kept, record, today)
+            if (record != null || fetched != null) {
+                data.edit { prefs ->
+                    if (record != null) prefs[key] = encodeDays(keepDays(read(prefs), record, today))
+                    if (fetched != null) prefs[successKey(placeId)] = fetched.toEpochMilli()
+                }
+                if (record != null) kept = keepDays(kept, record, today)
             }
         } catch (cancelled: CancellationException) {
             throw cancelled

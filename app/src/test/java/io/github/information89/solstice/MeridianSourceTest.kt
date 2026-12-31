@@ -1,0 +1,60 @@
+package io.github.information89.solstice
+
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.emptyPreferences
+import io.github.information89.solstice.weather.*
+import io.meridian.Cache
+import io.meridian.Outcome
+import io.meridian.Problem
+import java.time.Instant
+import kotlin.time.Duration.Companion.days
+import kotlin.time.toKotlinInstant
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.*
+import org.junit.Test
+import io.meridian.Forecast as MeridianForecast
+
+class MeridianSourceTest {
+    private val now = Instant.parse("2026-09-15T19:00:00Z")
+    private val stale = Cache.AllowStale(7.days)
+
+    private class Memory : DataStore<Preferences> {
+        override val data = MutableStateFlow(emptyPreferences())
+        override suspend fun updateData(transform: suspend (t: Preferences) -> Preferences) =
+            transform(data.value).also { data.value = it }
+    }
+
+    @Test fun savedDataIsPreferredOnlyRightAfterAFetch() {
+        assertEquals(stale, cacheFor(null, now))
+        assertEquals(Cache.PreferFresh, cacheFor(now.minusSeconds(14 * 60), now))
+        assertEquals(stale, cacheFor(now.minusSeconds(15 * 60), now))
+        assertEquals(stale, cacheFor(now.plusSeconds(1), now))
+    }
+
+    @Test fun aRefreshAsksOnceAndRemembersOnlyAFreshAnswer() = runBlocking {
+        val asked = mutableListOf<Cache>()
+        var answer: Outcome<MeridianForecast> = Outcome.Failed(Problem.OFFLINE, emptyList())
+        val past = PastDays(Memory())
+        val source = MeridianSource(past) { _, cache -> answer.also { asked += cache } }
+        val place = PlaceCatalog.home
+        fun ok(fetched: Instant, stale: Boolean) =
+            Outcome.Ok(MeridianForecast(place.zone.id, null, emptyList(), emptyList()), fetched.toKotlinInstant(), stale, emptyList())
+
+        assertTrue(source.forecast(place, now).offline)
+        assertEquals(listOf<Cache>(stale), asked)
+        assertNull(past.lastSuccess(place.id))
+
+        // Why the data is old isn't known, so it isn't called offline.
+        answer = ok(now.minusSeconds(3600), stale = true)
+        assertFalse(source.forecast(place, now).offline)
+        assertNull(past.lastSuccess(place.id))
+
+        answer = ok(now, stale = false)
+        source.forecast(place, now)
+        assertEquals(now, past.lastSuccess(place.id))
+        source.forecast(place, now.plusSeconds(60))
+        assertEquals(listOf(stale, stale, stale, Cache.PreferFresh), asked)
+    }
+}
