@@ -14,14 +14,14 @@ From top to bottom:
 
 - **Local time.** When the time there differs from your phone's, the first line shows the place's clock and the difference, such as **+2 h**. A place you haven't saved says **Visiting** there.
 - **Place.** The city and its region.
-- **Feels like.** The large number: how warm it feels once wind and humidity are counted. It's often the number that decides what you wear.
+- **The large number.** How warm it feels once wind and humidity are counted. It's often the number that decides what you wear. It has no label on screen; a screen reader says whether it's the feels-like or the actual temperature.
 - **Conditions, high and low.** Sunny, cloudy, rain and so on, with today's highest (↑) and lowest (↓) temperature beside it.
-- **Actual temperature.** What a thermometer would show.
+- **Actual temperature.** What a thermometer would show, named under the conditions.
 - **Sun and moon path.** A low curve from sunrise to sunset by day, and from sunset to sunrise by night. The line fades near the dot by day, or near the moon's phase by night. That spot shows how much of that time had passed in the sample. Between the two times you see the UV index by day or the moon's phase by night, and in the last hour, the minutes left.
 
 The background follows both the time of day and the weather in the sample. A clear or partly cloudy sky goes through sunrise, day, sunset, twilight and night. Cloudy, rain, storm, snow and fog each have a day sky and a night sky. A soft light sits where the sun is, and a clear night has stars.
 
-The high, the low and the hours are feels-like too, so they match the large number. If there's no feels-like value, they all show the actual temperature, and the large number says **Actual** above it. If both are missing, it says **No data**.
+The high, the low and the hours are feels-like too, so they match the large number. If there's no feels-like value, they all show the actual temperature, and the separate actual temperature line isn't shown. If both are missing, it says **No data**.
 
 ## The advice card
 

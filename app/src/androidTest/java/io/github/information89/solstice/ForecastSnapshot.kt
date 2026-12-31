@@ -64,7 +64,7 @@ internal fun writeForecastSnapshot(
 
     val contrast = JSONObject()
     if (skyInk != null) {
-        val labels = listOf("city", "heroLabel", "numeral") +
+        val labels = listOf("city", "numeral") +
             if ("summary" in visible) listOf("summary") else emptyList()
         for (name in labels) {
             val threshold = if (name == "numeral") 3.0 else 4.5

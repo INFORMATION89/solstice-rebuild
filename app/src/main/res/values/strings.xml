@@ -106,8 +106,6 @@
     <string name="save_error">Couldn’t save this place. Try again.</string>
     <string name="load_error">Couldn’t load your places.</string>
     <string name="retry">Try again</string>
-    <string name="feels_label">Feels like</string>
-    <string name="actual_label">Actual</string>
     <plurals name="hourly_drop">
         <item quantity="one">It will drop to %1$s° in the next hour</item>
         <item quantity="other">It will drop to %1$s° in the next %2$d hours</item>

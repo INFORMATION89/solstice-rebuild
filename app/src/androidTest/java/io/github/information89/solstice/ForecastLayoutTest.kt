@@ -434,7 +434,6 @@ class ForecastLayoutTest {
             "clock" to hasText(label(R.string.visit_time, format.time(valid, place.zone), format.signedOffset(offset).orEmpty())),
             "city" to hasText(place.name),
             "region" to hasText(place.region),
-            "heroLabel" to hasText(label(R.string.feels_label)),
             "numeral" to hasText(label(R.string.temperature, apparent)),
             "hero" to hasContentDescription(label(R.string.feels, apparent, format.unit)),
             "actual" to hasText(label(R.string.current, current, format.unit)),
