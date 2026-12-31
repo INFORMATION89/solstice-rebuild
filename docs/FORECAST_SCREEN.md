@@ -8,8 +8,8 @@ Pictures: [clear day, clear night and rain](references/forecast-screen.jpg). The
 
 ## Don't regress
 
-- Feels-like is the big number, with its label above it. The high and low sit beside the condition, and the actual temperature has the row below to itself.
-- Never mix feels-like and actual without a label. See [One kind of temperature](#one-kind-of-temperature).
+- Feels-like is the big number, with no label above it (Marco, 2026-12-31). The high and low sit beside the condition, and the actual temperature has the row below to itself.
+- Never mix feels-like and actual on one screen without naming the second one. See [One kind of temperature](#one-kind-of-temperature).
 - Advice is a card right under the sun path. Its title is the same size as the other cards' (Marco, 2026-12-30).
 - The marker on the path has the same color as the part already gone. Never black on orange.
 - No AM or PM on the path.
@@ -27,8 +27,8 @@ Line heights are Material's. "Gap" is the space above the row.
 | 1 | [Clock with real hands](PLACES_AND_SEARCH.md#the-small-clock), time and difference: "11:00 PM, +8 h". Only for a place in another time zone. "Visiting" goes before it on the same line (Marco, 2026-12-30). Its 20 dp stay empty otherwise, so the place never jumps | 14 over 20 sp, weight 500 | 0 |
 | 2 | Place, with a 20 dp location arrow before it when it's where you are, 8 dp apart | 24 over 32 sp, weight 500 | 24 dp |
 | 3 | Region, or city under a neighborhood | 14 over 20 sp (Marco, 2026-12-30) | 4 dp |
-| 4 | "Feels like" | 14 over 20 sp (Marco, 2026-12-30) | 16 dp |
-| 5 | The big number | 114 over 114 sp, weight 300 | 0 |
+| 4 | No row. "Feels like" went away (Marco, 2026-12-31) | | |
+| 5 | The big number | 114 over 114 sp, weight 300 | 4 dp, so the region is about as far from the digits as the condition is |
 | 6 | Condition, then high ↑ and low ↓ (Marco, 2026-12-29) | All three 20 over 28 sp, weight 500 (Marco, 2026-12-30). They always match (Marco, 2026-12-30, after a bold condition beside a small high and low looked weird). 16 dp before the high and 8 dp before the low. The arrows are drawn, 16 dp, because the font has none | -4 dp, so the space looks the same above and below the number |
 | 7 | "Actual 20°C" | 14 over 20 sp (Marco, 2026-12-30) | 4 dp |
 | 8 | Sun or moon path | See below | 24 dp |
@@ -144,7 +144,7 @@ Also proposed:
 | Opened before | The saved forecast at once, with its age under the cards |
 | No forecast and no saved one | The place, one sentence and Try again |
 | Old forecast | The same screen. How it says its age is [open](#open) |
-| Feels-like is missing | Actual temperature becomes the big number, labeled "Actual". The condition stays under it |
+| Feels-like is missing | Actual temperature becomes the big number, with no label (Marco, 2026-12-31). TalkBack says it's the actual one. The condition stays under it |
 | Another value is missing | Its row goes away and the gap closes |
 | Refresh | [Pull to refresh](PULL_TO_REFRESH.md) |
 
@@ -160,7 +160,7 @@ Also proposed:
 
 ## Reading order and size
 
-- TalkBack reads top to bottom. The feels-like label and number are one item, high and low are one item, and the path reads as one sentence with both times and where we are between them.
+- TalkBack reads top to bottom. The number is one item and says "Feels like 26°C" or "Actual 24°C", high and low are one item, and the path reads as one sentence with both times and where we are between them.
 - The place is a heading. So is each card's title.
 - At 200% text everything wraps and the page scrolls. The hourly strip scrolls sideways.
 - In a short window the same column scrolls. There is no second layout.

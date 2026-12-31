@@ -30,6 +30,24 @@ Meridian is the intended engine. Until it qualifies, Solstice runs on determinis
 - Keep the public privacy notice in step with every change to a data flow, provider, permission, build variant or sharing feature.
 - Lessons from the old app's audit (2026-11-27): Android Auto Backup copies preferences and databases by default unless backup rules say otherwise, deleting a place doesn't clear separate location preferences or the HTTP cache, and a 50 MiB HTTP cache keeps responses. Decide each of these on purpose in the rebuild.
 
+### Open-Meteo, reviewed 2026-12-31
+
+Marco approved this recipient for [Slice 05](SLICE_05.md). The facts come from Meridian `v0.1.0-alpha.2`'s code and [Open-Meteo's terms and privacy page](https://open-meteo.com/en/terms), read that day.
+
+| | |
+| --- | --- |
+| Why | The forecast for the place that is open or being previewed |
+| Where it goes | `api.open-meteo.com`, over HTTPS, straight from the phone. OpenMeteo GmbH, under Swiss law |
+| What is sent | The place's coordinates, rounded to two decimals (about 1 km), and which weather values are wanted. No name, account or identifier |
+| What it also sees | The phone's internet address, as with any website. Its page says it may collect addresses for maintenance and misuse |
+| When | When a place opens or the app comes back, at most every 15 minutes for each place |
+| Kept by Open-Meteo | Server logs that can include coordinates, for troubleshooting. Its page says it deletes them after 90 days and doesn't share them |
+| Kept on the phone | The last forecast, 7 days at most, and each day's high and low for 30 days. Neither goes into phone backups |
+| Terms | Free for non-commercial use, under 10,000 calls a day. Apps with subscriptions or ads don't count as non-commercial. Donations are fine |
+| Credit | A link next to the data and a link to the CC BY 4.0 license |
+
+Put this in the public privacy notice before release. Never say that nothing leaves the phone.
+
 ## Data contribution and transparency (2026-11-25)
 
 The same principles apply to Solstice and Meridian, with separate consent for each.

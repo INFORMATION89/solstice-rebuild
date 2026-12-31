@@ -1,6 +1,6 @@
 # Slice 05: Live weather
 
-Status: proposed, 2026-12-31. Marco asked for a short plan before any code. Nothing here is built.
+Status: approved by Marco, 2026-12-31 ([D-047](DECISIONS.md)). It's being built on `claude/live-weather`.
 
 ## Outcome
 
@@ -28,7 +28,7 @@ Read from its code at `7f98357`, not from a live test. Its Android package check
 
 1. **Real weather** on Forecast and Outlook for the places the app already has. Samples stay in tests and previews only.
 2. **Refresh:** when a place opens and its forecast is over 15 minutes old.
-3. **States:** loading, no connection with an old forecast, and no connection with nothing saved. Any sentence that isn't in [Copy](COPY.md) yet goes to Marco first.
+3. **States:** loading, no connection with an old forecast, and no connection with nothing saved, as in [Forecast screen](FORECAST_SCREEN.md#states) and [Outlook screen](OUTLOOK_SCREEN.md#states). Any sentence that isn't in [Copy](COPY.md) yet goes to Marco first.
 4. **Credit:** the source and its link wherever the weather shows.
 5. **Past days:** the app keeps each day's high and low for 30 days, on the phone only.
 
@@ -43,8 +43,8 @@ An hour's rain in Meridian covers the hour before its time. Solstice moves it, o
 ## Privacy and terms
 
 - The app asks for internet access for the first time.
-- **Open-Meteo** gets the place's coordinates, rounded to about 1 km, and the phone's internet address. That's a new data recipient, so it needs Marco's yes and the written review in [Data and privacy](DATA_AND_PRIVACY.md#privacy-rules).
-- Open-Meteo is free only for non-commercial use. Selling Solstice or adding ads would need a paid plan or another source.
+- **Open-Meteo** gets the place's coordinates, rounded to about 1 km, and the phone's internet address. Marco said yes, and the written review is in [Data and privacy](DATA_AND_PRIVACY.md#open-meteo-reviewed-2026-12-31).
+- Open-Meteo is free only for non-commercial use. Subscriptions, ads or selling Solstice would need a paid plan or another source.
 
 ## Not in this slice
 

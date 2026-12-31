@@ -10,6 +10,14 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-047 (2026-12-31): Build live weather
+Owner: "Yes but also remove feels like text from the screen and adjust the layout from it"
+The yes is to [Slice 05](SLICE_05.md), including sending each place's rounded location to Open-Meteo. He was told what Open-Meteo sees, that it's free only for non-commercial use, and that Meridian's file becomes public inside Solstice.
+
+## D-046 (2026-12-31): No label over the big number
+Owner: "remove feels like text from the screen and adjust the layout from it Same happen when using actual temp."
+"Feels like" and "Actual" no longer sit above the number. TalkBack still says which one it is, and the row under the condition still says "Actual 20°C". This replaces the label in the [Forecast screen](FORECAST_SCREEN.md).
+
 ## D-045 (2026-12-31): Live weather starts from Meridian v0.1.0-alpha.2
 Owner: "yes to both, and use my phone"
 He was asked to confirm two things he had decided in another session. This is the second: Solstice 1.0 gets its weather from that version. First comes a short plan of what becomes real and what stays a sample, in [Slice 05](SLICE_05.md). He hasn't approved the plan or any merge.
