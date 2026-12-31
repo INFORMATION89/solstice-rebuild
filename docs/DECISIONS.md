@@ -10,6 +10,14 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-045 (2026-12-31): Live weather starts from Meridian v0.1.0-alpha.2
+Owner: "yes to both, and use my phone"
+He was asked to confirm two things he had decided in another session. This is the second: Solstice 1.0 gets its weather from that version. First comes a short plan of what becomes real and what stays a sample, in [Slice 05](SLICE_05.md). He hasn't approved the plan or any merge.
+
+## D-044 (2026-12-31): The rain countdown comes after 1.0
+Owner: "yes to both, and use my phone"
+The first of the two. This replaces the countdown in the [1.0 decisions](RELEASE.md#10-decisions-2026-12-21) of Dec 21. Official warnings and the evening "tomorrow" note stay in 1.0.
+
 ## D-043 (2026-12-31): Lighter cards and a fuller timeline on Outlook
 Owner: "I think the glass is way too thick or the color too intense in the cards. Also I think the content of the timeline feels to empty. Maybe we could add icons to the conditions on the text"
 From a drawing he picked 25% color, not 15% or color only on serious days. For the timeline he picked an icon and a second line, not only an icon. This changes the 50% of D-041, and weather icons now show on the line too.

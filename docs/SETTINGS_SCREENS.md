@@ -133,7 +133,7 @@ The routine questions for Outlook and the data contribution step will use this s
 
 1. The first screen, because the app needs a place before anything else.
 2. The Settings page with Units, Notifications and About, and only rows that already work.
-3. The rain sheet, once the countdown works.
+3. The rain sheet, once the countdown works. That's after 1.0 (Marco, 2026-12-31).
 4. Settings search, once there are enough rows to need it.
 
 An empty section never ships. Its row shows up with its first working setting.

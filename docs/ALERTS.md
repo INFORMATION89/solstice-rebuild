@@ -18,7 +18,7 @@ Solstice reaches out when something matters and then gets out of the way (see [W
 
 | Alert | Default | Person sets | Ends or repeats |
 | --- | --- | --- | --- |
-| Precipitation soon, with a live countdown | Off | Heads-up 10, **15** or 20 minutes before; which places | Ends when it starts or the chance passes. Once per rain spell, then 3 hours quiet |
+| Precipitation soon, with a live countdown. After 1.0 (Marco, 2026-12-31) | Off | Heads-up 10, **15** or 20 minutes before; which places | Ends when it starts or the chance passes. Once per rain spell, then 3 hours quiet |
 | Official warnings | **On**, severe and above | Minimum level: all, moderate, severe, extreme | Once per warning; again only when updated or upgraded |
 | Tomorrow, in the evening | Off | Time (default 8:00 PM) | Once a day; skipped when nothing is worth saying |
 | Very high UV | Off | Level (default 8, WHO "very high") | Once a day, in the morning before it gets there |
@@ -31,7 +31,7 @@ Solstice reaches out when something matters and then gets out of the way (see [W
 - In the card's own sheet: the rain sheet has the countdown switch, the UV sheet the UV alert.
 - All together in Settings › Notifications.
 - For the other alerts, the first time someone opens a card that has an alert, a one-line hint under its title.
-- In onboarding, the rain countdown only, as a small sheet after the forecast loads (2026-11-24, confirmed 2026-12-21). See [Settings and onboarding](SETTINGS_AND_ONBOARDING.md#onboarding).
+- In onboarding, once the countdown exists (after 1.0), the rain countdown only, as a small sheet after the forecast loads (2026-11-24, confirmed 2026-12-21). See [Settings and onboarding](SETTINGS_AND_ONBOARDING.md#onboarding).
 
 ## How it runs
 

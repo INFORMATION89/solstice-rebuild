@@ -17,7 +17,7 @@ Each branch sits on the one above it, and nothing is merged. The app is on the l
 | `claude/outlook`, [PR #34](https://github.com/INFORMATION89/solstice-rebuild/pull/34) | Outlook's summary and week card | [Checks passed](https://github.com/INFORMATION89/solstice-rebuild/actions/runs/52861098601) at `01075f1` |
 | `claude/outlook-advice`, [PR #35](https://github.com/INFORMATION89/solstice-rebuild/pull/35) | Outlook's advice cards ([Slice 04](SLICE_04.md)) | Seen on the Pixel 7 in light mode. Marco has not judged it |
 | `claude/sun-path-edges`, on top of #35 | The sun path without its baseline, and simpler hours | Checks passed. Seen on the Pixel 7 |
-| `claude/outlook-glass`, on top of #36 | Outlook's soft sky, one-color cards, rings and joined days. **This is the build to install** | Marco saw the first version on his phone. The lighter cards and the icons on the line aren't seen yet |
+| `claude/outlook-glass`, on top of #36 | Outlook's soft sky, one-color cards, rings and joined days. **This is the build to install** | On Marco's phone, in light and dark mode. He has not judged the lighter cards yet |
 
 Beside that line:
 
@@ -75,4 +75,4 @@ Expect conflicts in `README.md`, this page and, on `codex/pull-to-refresh`, `wik
 - Android 10 to 13: nobody has run the app there.
 - The sun path in a far-north winter.
 - Rights for fonts, icons and sample assets, and the dependency licenses, need a check before release.
-- Live weather waits for Meridian's Android package and its source terms. [Releases and 1.0](RELEASE.md) has the full list.
+- Live weather has a proposed plan, [Slice 05](SLICE_05.md), on Meridian `v0.1.0-alpha.2`. It waits for Marco's yes. [Releases and 1.0](RELEASE.md) has the full list.

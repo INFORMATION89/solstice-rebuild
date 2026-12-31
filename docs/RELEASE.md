@@ -11,7 +11,7 @@ The smallest complete Solstice that can be recommended as a stable everyday weat
 These override the baseline below where they differ.
 
 - **Forecast cards:** the seven on by default: Alerts, Rain and snow, Hourly, What to wear, UV, Air quality, Wind. Feels-like detail, humidity and dew point, pressure, visibility and pollen come after 1.0.
-- **Alerts:** the rain countdown, official warnings and the evening "tomorrow" note. Very high UV and frost tonight come after 1.0.
+- **Alerts:** official warnings and the evening "tomorrow" note. Very high UV and frost tonight come after 1.0, and so does the rain countdown (Marco, 2026-12-31).
 - **Widgets:** none in 1.0. The first Solstice widget is planned for 1.1.
 - **Languages:** English and Mexican Spanish (tú). Marco reviews every string before release. Weblate opens for other languages after the first public release.
 - **Official alert coverage:** Mexico (SMN, all of Mexico, rain alerts as published today) and the United States (National Weather Service). The US source is new Meridian work before 1.0. Everywhere else, the Alerts setting and the rain sheet say official warnings aren't available there yet.
@@ -27,7 +27,7 @@ The exact 1.0 scope is being defined with Marco. The list below is the 2026-11-2
 
 **Outlook and guidance:** the first Outlook experience, a short summary of changes ahead, What to wear (clothing, footwear, rain and sun protection), sun and moon including the moon dial.
 
-**Alerts:** official warnings with issuer, severity and validity where covered; notification controls with the permission explained first; only the rain heads-up and countdown from the proactive set; everything dismissible and nothing core depends on notifications.
+**Alerts:** official warnings with issuer, severity and validity where covered; notification controls with the permission explained first; the rain heads-up and countdown come after 1.0 (Marco, 2026-12-31); everything dismissible and nothing core depends on notifications.
 
 **Settings, privacy and quality:** units, appearance, language where translations ship, notification controls; TalkBack, touch targets, contrast, large text and gesture alternatives; designed loading, empty, error, permission-denied and offline states; no ads, tracking, social features or accounts; no telemetry or contribution by default; complete source credits, license notices and a reviewed privacy notice.
 
