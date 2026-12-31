@@ -10,6 +10,10 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-043 (2026-12-31): Lighter cards and a fuller timeline on Outlook
+Owner: "I think the glass is way too thick or the color too intense in the cards. Also I think the content of the timeline feels to empty. Maybe we could add icons to the conditions on the text"
+From a drawing he picked 25% color, not 15% or color only on serious days. For the timeline he picked an icon and a second line, not only an icon. This changes the 50% of D-041, and weather icons now show on the line too.
+
 ## D-042 (2026-12-31): Outlook joins days with the same advice
 Owner: "what if we consider combining cards when they show the same advice?"
 Rain, snow or storms on days in a row share one card. Of the choices, he took "B with the font rules so Storms and more extreme situations have bolder text, also apply to other similar conditions". The sentences are in [Text in the app](COPY.md).

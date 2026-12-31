@@ -83,6 +83,7 @@ Rewritten and **approved by Marco, 2026-12-28**. On 2026-12-30 he approved the r
 | Outlook, summary (Marco, 2026-12-30) | Highs will stay around 24°. | La máxima se mantendrá cerca de 24°. | |
 | Outlook, above the week, after a trip card | It will stay dry here from Tuesday. | Dejará de llover el martes. | |
 | Outlook, beside the line | Dry until Monday afternoon | No lloverá hasta el lunes en la tarde | |
+| Outlook, beside the line, second line (Marco, 2026-12-31) | Partly cloudy, up to 19° | Medio nublado, hasta 19° | |
 | Outlook, beside the line | Dry again after 9 AM | Dejará de llover a las 9 AM | |
 | Outlook, heavy rain | Wear boots. | Usa botas. | |
 | Outlook, dinner in the calendar | Take a jacket to dinner | Lleva chamarra a la cena | |

@@ -17,7 +17,7 @@ Each branch sits on the one above it, and nothing is merged. The app is on the l
 | `claude/outlook`, [PR #34](https://github.com/INFORMATION89/solstice-rebuild/pull/34) | Outlook's summary and week card | [Checks passed](https://github.com/INFORMATION89/solstice-rebuild/actions/runs/52861098601) at `01075f1` |
 | `claude/outlook-advice`, [PR #35](https://github.com/INFORMATION89/solstice-rebuild/pull/35) | Outlook's advice cards ([Slice 04](SLICE_04.md)) | Seen on the Pixel 7 in light mode. Marco has not judged it |
 | `claude/sun-path-edges`, on top of #35 | The sun path without its baseline, and simpler hours | Checks passed. Seen on the Pixel 7 |
-| `claude/outlook-glass`, on top of #36 | Outlook's soft sky, one-color cards, rings and joined days. **This is the build on Marco's phone** | Seen on the Pixel 7. Marco has not judged it |
+| `claude/outlook-glass`, on top of #36 | Outlook's soft sky, one-color cards, rings and joined days. **This is the build to install** | Marco saw the first version on his phone. The lighter cards and the icons on the line aren't seen yet |
 
 Beside that line:
 

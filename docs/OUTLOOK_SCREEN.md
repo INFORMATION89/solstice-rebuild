@@ -16,7 +16,7 @@ Pictures: [Outlook in light and dark mode](references/outlook.jpg), [a quiet wee
 - The weather tints the card with one color, as on alerts, see [Card colors](#card-colors). No colored circles.
 - Never a straight fade, corner to corner or top to bottom, and never violet into blue. Marco turned both down for looking like AI design.
 - A card's icon is what to take, wear or do, never the weather.
-- Weather icons only show under the pills, once for each stretch of the same weather.
+- Weather icons show under the pills, once for each stretch of the same weather, and on the line. Never on a card.
 - The pills stand upright and go from orange to blue.
 - Bold is only for a day with serious weather: its title, and its high and name in the week. Numbers in a sentence are never bold.
 - A quiet week stays quiet. No advice is made up to fill the page.
@@ -107,7 +107,7 @@ Letters are Google Sans Flex, like the rest of the app.
 
 ### Card colors
 
-One color for each card, mixed into the glass as on [alerts](ALERTS_AND_MESSAGES.md#colors) (Marco, 2026-12-31). It comes from that weather's own [sky](BACKGROUND.md), so a rain card matches a rainy sky.
+One color for each card, mixed into the glass, like on [alerts](ALERTS_AND_MESSAGES.md#colors) but lighter (Marco, 2026-12-31). It comes from that weather's own [sky](BACKGROUND.md), so a rain card matches a rainy sky.
 
 | Advice | Color | From the sky of |
 | --- | --- | --- |
@@ -117,7 +117,7 @@ One color for each card, mixed into the glass as on [alerts](ALERTS_AND_MESSAGES
 | Jacket or coat in the evening | `#364186` | Clear night |
 | Heat, hot, warmer | `#F9D695` | Clear day |
 
-- **How strong:** 50%. In dark mode, the two light colors are 25%, because white text on them was under 4.5:1.
+- **How strong:** 25%, half of an alert, so the sky shows through (Marco, 2026-12-31). He found 50% too intense on his phone.
 - Text is at full strength, at least 4.5:1 on every sky in both themes. A test checks it.
 - Orange and red are only for official warnings and very high UV. Dangerous heat uses the same yellow as heat, with a bold title.
 - The week card has no color.
@@ -143,9 +143,17 @@ Sunscreen, wind and the others get theirs when their rules are settled.
 
 ## Text beside the line
 
-- 16 over 24 sp, ink color, 16 dp above and below. No icon, title or color.
-- One sentence between two cards: "Dry until Monday afternoon".
-- The text above the week card sums up what's left, in three lines at most: what's next and what may still change. It leaves out the warmest day, because the week shows it (Marco, 2026-12-29).
+Marco, 2026-12-31: "the content of the timeline feels to empty".
+
+| Part | Value |
+| --- | --- |
+| Icon | The weather, 24 dp, on the line. The line stops 4 dp before it and starts again 4 dp after |
+| First line | 16 over 24 sp, weight 500, ink: "Dry until Friday afternoon" |
+| Second line | 14 over 20 sp, quieter text: "Partly cloudy, up to 19°" |
+| Space | 16 dp above and below |
+
+- **Between two cards:** the most common weather in the dry hours from 7 AM to 7 PM, and the warmest of them. If one of those hours isn't known, or it's only dry overnight, only the first line shows.
+- **Above the week:** "Dry again from Saturday", then the usual weather of those days and the [summary](#the-summary) without what the cards say. It leaves out the warmest day on its own, because the week shows it (Marco, 2026-12-29).
 - It never repeats a card.
 
 ## The summary
