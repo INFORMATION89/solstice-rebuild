@@ -1,6 +1,8 @@
 package io.github.information89.solstice.weather
 
 import android.content.Context
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import io.meridian.Cache
 import io.meridian.Forecast as MeridianForecast
 import io.meridian.LatLon
@@ -30,12 +32,22 @@ private fun meridianIn(context: Context): suspend (LatLon, Cache) -> Outcome<Mer
     return { location, cache -> meridian.forecast(location, cache) }
 }
 
+// Validated too, because a network behind a sign-in page is set up for the internet but doesn't reach it.
+// Android gives no active network when there is none, or when this app is blocked from it.
+private fun connectionIn(context: Context): () -> Boolean = {
+    val manager = context.getSystemService(ConnectivityManager::class.java)
+    val network = manager.getNetworkCapabilities(manager.activeNetwork)
+    network != null && network.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
+        network.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+}
+
 /** Real weather, through Meridian. It saves what it fetches for up to 7 days. */
 class MeridianSource(
     private val past: PastDays,
+    private val connected: () -> Boolean,
     private val ask: suspend (LatLon, Cache) -> Outcome<MeridianForecast>,
 ) : WeatherSource {
-    constructor(context: Context, past: PastDays) : this(past, meridianIn(context))
+    constructor(context: Context, past: PastDays) : this(past, connectionIn(context), meridianIn(context))
 
     override val home = PlaceCatalog.home
     override val places = PlaceCatalog.places
@@ -54,10 +66,10 @@ class MeridianSource(
         val location = LatLon(place.latitude ?: return WeatherResult(null), place.longitude ?: return WeatherResult(null))
         // One call only: failed attempts count against Meridian's few requests a minute too.
         val outcome = ask(location, cacheFor(past.lastSuccess(place.id), now))
-        // Meridian doesn't say why it fell back on stale data, so only a failure can be known to be offline.
-        if (outcome !is Outcome.Ok) {
-            return WeatherResult(null, offline = (outcome as Outcome.Failed).problem == Problem.OFFLINE)
-        }
+        // Meridian doesn't say why it fell back on stale data, so the phone is asked. A check that fails knows nothing.
+        val offline = (outcome as? Outcome.Failed)?.problem == Problem.OFFLINE ||
+            (outcome !is Outcome.Ok || outcome.stale) && !runCatching(connected).getOrDefault(true)
+        if (outcome !is Outcome.Ok) return WeatherResult(null, offline = offline)
 
         val data = outcome.value
         val fetchedAt = outcome.fetchedAt.toJavaInstant()
@@ -72,7 +84,7 @@ class MeridianSource(
         return WeatherResult(
             read(now, first),
             outcome.attributions.map { Credit(it.text, it.url, it.licence, it.licenceUrl) },
-            fetchedAt, offline = false, at = ::read,
+            fetchedAt, offline = offline, at = ::read,
         )
     }
 }

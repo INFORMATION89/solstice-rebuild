@@ -38,7 +38,7 @@ class MeridianSourceTest {
         val asked = mutableListOf<Cache>()
         var answer: Outcome<MeridianForecast> = Outcome.Failed(Problem.OFFLINE, emptyList())
         val past = PastDays(Memory())
-        val source = MeridianSource(past) { _, cache -> answer.also { asked += cache } }
+        val source = MeridianSource(past, { true }) { _, cache -> answer.also { asked += cache } }
         val place = PlaceCatalog.home
         fun ok(fetched: Instant, stale: Boolean) =
             Outcome.Ok(MeridianForecast(place.zone.id, null, emptyList(), emptyList()), fetched.toKotlinInstant(), stale, emptyList())
@@ -47,7 +47,7 @@ class MeridianSourceTest {
         assertEquals(listOf<Cache>(stale), asked)
         assertNull(past.lastSuccess(place.id))
 
-        // Why the data is old isn't known, so it isn't called offline.
+        // With a connection, why the data is old isn't known, so it isn't called offline.
         answer = ok(now.minusSeconds(3600), stale = true)
         assertFalse(source.forecast(place, now).offline)
         assertNull(past.lastSuccess(place.id))
@@ -59,11 +59,28 @@ class MeridianSourceTest {
         assertEquals(listOf(stale, stale, stale, Cache.PreferFresh), asked)
     }
 
+    @Test fun offlineNeedsAnUnansweredRequestAndNoConnection() = runBlocking {
+        val place = PlaceCatalog.home
+        fun ok(stale: Boolean) = Outcome.Ok(
+            MeridianForecast(place.zone.id, null, emptyList(), emptyList()), now.toKotlinInstant(), stale, emptyList(),
+        )
+        suspend fun offline(answer: Outcome<MeridianForecast>, connected: () -> Boolean) =
+            MeridianSource(PastDays(Memory()), connected) { _, _ -> answer }.forecast(place, now).offline
+        val failed = Outcome.Failed(Problem.TIMEOUT, emptyList())
+
+        assertTrue(offline(ok(stale = true)) { false })
+        assertFalse(offline(ok(stale = true)) { true })
+        assertFalse(offline(ok(stale = false)) { false })
+        assertTrue(offline(failed) { false })
+        assertFalse(offline(failed) { true })
+        assertFalse(offline(failed) { throw SecurityException() })
+    }
+
     @Test fun aStaleAnswerIsOldOnlyByItsAge() = runBlocking {
         val place = PlaceCatalog.home
         val current = Current(now.toKotlinInstant(), 20.0, null, null, null, null, null, null, null, null, true)
         val data = MeridianForecast(place.zone.id, current, emptyList(), emptyList())
-        suspend fun freshness(age: Long) = MeridianSource(PastDays(Memory())) { _, _ ->
+        suspend fun freshness(age: Long) = MeridianSource(PastDays(Memory()), { true }) { _, _ ->
             Outcome.Ok(data, now.minusSeconds(age).toKotlinInstant(), true, emptyList())
         }.forecast(place, now).forecast!!.freshness
 

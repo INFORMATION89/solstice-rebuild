@@ -75,6 +75,17 @@ class WeatherViewModelTest {
         assertFalse(shown.loading)
     }
 
+    @Test fun anOfflineAnswerSaysSoUntilARefreshSucceeds() {
+        model.refresh(place)
+        answer.complete(result(time.minusSeconds(4 * 3600)).copy(offline = true))
+        assertTrue(shown.offline)
+        assertEquals(Freshness.Stale, shown.forecast!!.freshness)
+        answer = CompletableDeferred()
+        load()
+        assertFalse(shown.offline)
+        assertEquals(Freshness.Live, shown.forecast!!.freshness)
+    }
+
     @Test fun aFirstFailureShowsNothingAndCanBeRetried() {
         model.refresh(place)
         answer.complete(WeatherResult(null))
