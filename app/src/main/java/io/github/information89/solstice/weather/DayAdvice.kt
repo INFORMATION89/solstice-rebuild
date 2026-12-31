@@ -30,9 +30,17 @@ sealed interface DayAdvice {
     val isWet get() = this is Storm || this is Rain || this is Snow
 }
 
-/** What to do on [day]. [also] is a second piece of advice. */
-data class DayCard(val day: Day, val main: DayAdvice, val also: DayAdvice? = null, val before: DryUntil? = null) {
+/** What to do on [days], one after the other, with the advice for each in [each]. [also] is a second piece of advice. */
+data class DayCard(
+    val days: List<Day>, val each: List<DayAdvice>, val also: DayAdvice? = null, val before: DryUntil? = null,
+) {
+    val day get() = days.first()
+    val main get() = each.first()
     val isWet get() = main.isWet || also?.isWet == true
+
+    /** Rain, snow or storms on the day right after, with nothing else to say. */
+    fun joins(next: DayCard) = main.isWet && main::class == next.main::class && also == null && next.also == null &&
+        next.day.date == days.last().date.plusDays(1)
 }
 
 /** It stays dry from the card before until this one, which starts at [at]. */
@@ -120,12 +128,17 @@ fun Forecast.outlook(): Outlook {
             week.subList(week.indexOfFirst { it.day == previous.day } + 1, index).all { isDry(it.day) }
         // Heavy rain already asks for two things: an umbrella and boots.
         val also = advice.getOrNull(1).takeUnless { (advice[0] as? DayAdvice.Rain)?.heavy == true }
-        cards += DayCard(day, advice[0], also, if (dry) DryUntil(wet) else null)
+        cards += DayCard(listOf(day), listOf(advice[0]), also, if (dry) DryUntil(wet) else null)
     }
     val rest = cards.lastOrNull()?.takeIf { it.isWet }
         ?.let { last -> week.filter { it.day.date > last.day.date } }.orEmpty()
+    val joined = cards.fold(emptyList<DayCard>()) { done, card ->
+        val last = done.lastOrNull()
+        if (last?.joins(card) != true) done + card
+        else done.dropLast(1) + last.copy(days = last.days + card.days, each = last.each + card.each)
+    }
     return Outlook(
-        cards,
+        joined,
         dryAgain = rest.firstOrNull()?.day?.date?.takeIf { week.size == daysInWeek && rest.all { isDry(it.day) } },
         seriousDays = (cards.filter { it.main.serious }.map { it.day.date } + week.take(daysWithCards).map { it.day.date }.filter(::isDangerous)).toSet(),
     )
@@ -166,7 +179,7 @@ private fun Forecast.temperatureAdvice(
 
 /** The summary without what the cards already say. */
 fun WeekSummary.without(cards: List<DayCard>): WeekSummary {
-    val told = cards.filter { it.isWet }.map { it.day.date }.toSet()
+    val told = cards.filter { it.isWet }.flatMap { it.days }.map { it.date }.toSet()
     val left = wet.mapValues { (_, days) -> days.filter { it.date !in told } }.filterValues { it.isNotEmpty() }
     val temperatures = cards.filter { !it.main.isWet || it.also?.isWet == false }.map { it.day.date }
     return copy(

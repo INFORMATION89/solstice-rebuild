@@ -12,19 +12,25 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
+import dev.chrisbanes.haze.hazeSource
+import dev.chrisbanes.haze.rememberHazeState
 import io.github.information89.solstice.R
 import io.github.information89.solstice.weather.*
 import java.time.LocalDate
 import java.time.format.TextStyle as DayStyle
 
-/** The days ahead (docs/OUTLOOK_SCREEN.md). */
+/** The days ahead (docs/OUTLOOK_SCREEN.md). [toForecast] is how far the swipe to Forecast is, 0 to 1. */
 @Composable
-internal fun OutlookPage(forecast: Forecast?, list: LazyListState) {
+internal fun OutlookPage(forecast: Forecast?, list: LazyListState, sky: Sky?, toForecast: () -> Float) {
     val ink = pageInk
+    val page = pageColor
     val days = remember(forecast) { forecast?.week().orEmpty() }
-    PlainPage(stringResource(R.string.outlook), list) {
+    val haze = rememberHazeState()
+    val image = remember { SkyImage(left = true) }
+    val backdrop = remember(sky, page, ink) { sky?.let { SkyBackdrop(it.softened(page, ink), haze) } }
+    PlainPage(stringResource(R.string.outlook), list, sky?.let { Modifier.hazeSource(haze).softSky(it, image, page, toForecast) }) {
         item {
-            CompositionLocalProvider(LocalContentColor provides ink) {
+            CompositionLocalProvider(LocalContentColor provides ink, LocalSkyBackdrop provides backdrop) {
                 Column(Modifier.fillMaxWidth().padding(horizontal = Layout.gutter)) {
                     val style = MaterialTheme.typography
                     if (forecast?.freshness == Freshness.Stale) Text(stringResource(R.string.stale), style = style.bodySmall)
@@ -33,12 +39,14 @@ internal fun OutlookPage(forecast: Forecast?, list: LazyListState) {
                         val today = forecast!!.valid!!.atZone(forecast.place.zone).toLocalDate()
                         val outlook = remember(forecast) { forecast.outlook() }
                         val summary = remember(days, outlook) { weekSummary(days).without(outlook.cards) }.text(today)
-                        if (summary.isNotEmpty()) {
+                        // With advice to give, the summary comes after it.
+                        if (outlook.cards.isEmpty() && summary.isNotEmpty()) {
                             Text(summary, style = style.bodyLarge)
                             Spacer(Modifier.height(Layout.group))
                         }
-                        AdviceTimeline(outlook, today, forecast.place.zone)
-                        WeekCard(days, today, outlook.seriousDays)
+                        AdviceTimeline(outlook, summary, today, forecast.place.zone) { shape ->
+                            WeekCard(days, today, outlook.seriousDays, shape)
+                        }
                     }
                 }
             }

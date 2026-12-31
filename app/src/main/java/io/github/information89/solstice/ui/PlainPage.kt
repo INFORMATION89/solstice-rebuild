@@ -22,14 +22,15 @@ internal val pageInk: Color
 internal val pageColor: Color
     @Composable get() = if (isSystemInDarkTheme()) Color.Black else Color.White
 
-/** A page without a sky, white or black, under its big title (docs/DESIGN.md). */
+/** A page under its big title, white or black (docs/DESIGN.md). [behind] is drawn over that color. */
 @Composable
-internal fun PlainPage(title: String, list: LazyListState, content: LazyListScope.() -> Unit) {
+internal fun PlainPage(title: String, list: LazyListState, behind: Modifier? = null, content: LazyListScope.() -> Unit) {
     val page = pageColor
     val ink = pageInk
     val sides = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)
     val bottom = WindowInsets.systemBars.asPaddingValues().calculateBottomPadding()
     Box(Modifier.fillMaxSize().background(page), Alignment.TopCenter) {
+        behind?.let { Spacer(it.fillMaxSize()) }
         LazyColumn(
             Modifier.widthIn(max = Layout.readingMaxWidth).fillMaxSize().windowInsetsPadding(sides),
             state = list,

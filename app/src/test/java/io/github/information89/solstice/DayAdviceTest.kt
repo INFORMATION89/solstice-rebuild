@@ -112,6 +112,25 @@ class DayAdviceTest {
         assertTrue(storm.also is DayAdvice.Rain)
     }
 
+    @Test fun daysInARowWithTheSameAdviceShareACard() {
+        fun days(forecast: Forecast) = forecast.outlook().cards.map { card -> card.days.map { it.date.dayOfMonth - today.dayOfMonth } }
+        val rain = highs(*mild).wet(0, Rain, 14..18).wet(1, Rain, 14..18, mm = 8.0).wet(2, Rain, 14..18)
+        val card = rain.outlook().cards.single()
+        assertEquals(listOf(false, true, false), card.each.map { it.serious })
+        assertEquals(setOf(today.plusDays(1)), rain.outlook().seriousDays)
+        assertEquals(today.plusDays(3), rain.outlook().dryAgain)
+        // A storm asks for something else, and a dry day ends the row.
+        assertEquals(listOf(listOf(0, 1), listOf(2), listOf(4)),
+            days(highs(*mild).wet(0, Rain, 14..18).wet(1, Rain, 14..18).wet(2, Storm, 14..18).wet(4, Rain, 14..18)))
+        assertEquals(listOf(listOf(1, 2)), days(highs(*mild).wet(1, Storm, 14..18).wet(2, Storm, 14..18)))
+        assertEquals(listOf(listOf(1, 2)), days(highs(*mild).wet(1, Snow, 14..18).wet(2, Snow, 14..18)))
+        // A day with more to say keeps its own card.
+        assertEquals(listOf(listOf(0), listOf(1)),
+            days(highs(22.0, 30.0, 30.0, 30.0, 30.0, 30.0, 30.0).wet(0, Rain, 14..18).wet(1, Rain, 14..18)))
+        // Every joined day is left out of the summary.
+        assertTrue(weekSummary(rain.week()).without(rain.outlook().cards).wet.isEmpty())
+    }
+
     @Test fun missingNumbersSayNothing() {
         assertNull(highs(22.0, null, 28.0).main(2))
         // Without a full month, 25 to 27° could be hot or warm.

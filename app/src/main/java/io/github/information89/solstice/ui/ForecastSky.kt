@@ -8,6 +8,9 @@ import android.graphics.Shader
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
@@ -141,7 +144,10 @@ private val falloffPositions = FloatArray(falloffStops) { it / (falloffStops - 1
  * The fields and lights at half size, without grain or stars. The bitmap is kept
  * until the sky or the size changes.
  */
-internal class SkyImage {
+internal class SkyImage(
+    /** The part of the sky to the left of Forecast, for Outlook. */
+    private val left: Boolean = false,
+) {
     private var bitmap: Bitmap? = null
     private var image: ImageBitmap? = null
     private var drawn: Sky? = null
@@ -169,6 +175,7 @@ internal class SkyImage {
         canvas.drawColor(sky.base.toArgb())
         val w = width.toFloat()
         val h = height.toFloat()
+        if (left) canvas.translate(w, 0f)
         canvas.field(sky.upper, 1f, 0f, 0f, w, h * .75f)
         canvas.field(sky.side, 1f, w, h * .5f, w, h * .5f)
         canvas.field(sky.low, 1f, 0f, h, w * 1.25f, h * .5f)
@@ -242,6 +249,38 @@ private val stars = Random(31).let { random ->
         )
     }
 }
+
+/** How much of the sky shows on a page of the theme's color. */
+internal fun softness(sky: Sky, page: Color) =
+    if ((sky.foreground.luminance() < .5f) == (page.luminance() >= .5f)) Layout.softSky else Layout.softSkyAgainstTheme
+
+/** The sky's colors faded into [page], with the page's own text color. */
+internal fun Sky.softened(page: Color, ink: Color): Sky {
+    val strength = softness(this, page)
+    // A straight mix in sRGB, as the sky itself.
+    fun soft(color: Color) = color.copy(alpha = strength).compositeOver(page)
+    return copy(base = soft(base), upper = soft(upper), side = soft(side), low = soft(low), foreground = ink,
+        lights = lights.map { it.copy(color = soft(it.color)) }, stars = 0f)
+}
+
+/**
+ * The sky to the left of Forecast, faded into [page], without stars or grain. [toForecast] is how far the swipe
+ * to Forecast is, 0 to 1. The right side gets its full color as the two pages meet, so they show one sky.
+ */
+internal fun Modifier.softSky(sky: Sky, image: SkyImage, page: Color, toForecast: () -> Float) = drawWithCache {
+    val width = size.width.toInt()
+    val height = size.height.toInt()
+    val fields = image.render(sky, width, height, Layout.readingMaxWidth.toPx())
+    val cover = 1 - softness(sky, page)
+    onDrawBehind {
+        if (fields != null) drawSkyImage(fields, IntSize(width, height))
+        val meeting = (toForecast() * swipeToFullSky).coerceIn(0f, 1f)
+        drawRect(Brush.horizontalGradient(.5f to page.copy(alpha = cover), 1f to page.copy(alpha = cover * (1 - meeting))))
+    }
+}
+
+// The sky is full at the edge after a quarter of the swipe.
+private const val swipeToFullSky = 4f
 
 internal fun Modifier.forecastSky(sky: Sky, image: SkyImage) = drawWithCache {
     val width = size.width.toInt()
