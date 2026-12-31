@@ -36,7 +36,10 @@ internal fun OutlookPage(
             CompositionLocalProvider(LocalContentColor provides ink, LocalSkyBackdrop provides backdrop) {
                 Column(Modifier.fillMaxWidth().padding(horizontal = Layout.gutter)) {
                     val style = MaterialTheme.typography
-                    if (forecast?.freshness == Freshness.Stale) Text(oldForecast(forecast, about), style = style.bodySmall)
+                    if (forecast?.freshness == Freshness.Stale) {
+                        Text(oldForecast(forecast, about), style = style.bodySmall)
+                        Spacer(Modifier.height(Layout.ageGap))
+                    }
                     if (forecast == null && about.loading) WeekOutline()
                     else if (days.isEmpty()) {
                         Text(stringResource(R.string.unavailable), style = style.bodyLarge)

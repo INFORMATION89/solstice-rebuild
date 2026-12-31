@@ -61,12 +61,11 @@ class MeridianSource(
 
         val data = outcome.value
         val fetchedAt = outcome.fetchedAt.toJavaInstant()
-        val stale = outcome.stale
-        fun map(at: Instant) = toSolstice(place, data, fetchedAt, stale, at)
+        fun map(at: Instant) = toSolstice(place, data, fetchedAt, at)
         val first = map(now)
         val today = now.atZone(place.zone).toLocalDate()
         val record = first?.takeIf { it.freshness == Freshness.Live }?.days?.firstOrNull { it.date == today }
-        val kept = past.days(place.id, today, record, fetched = fetchedAt.takeUnless { stale })
+        val kept = past.days(place.id, today, record, fetched = fetchedAt.takeUnless { outcome.stale })
         fun read(at: Instant, mapped: Forecast? = map(at)) =
             mapped?.copy(past = keepDays(kept, record = null, at.atZone(place.zone).toLocalDate())
                 .filter { it.date < at.atZone(place.zone).toLocalDate() })

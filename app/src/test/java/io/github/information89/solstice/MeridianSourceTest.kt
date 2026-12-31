@@ -5,6 +5,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.emptyPreferences
 import io.github.information89.solstice.weather.*
 import io.meridian.Cache
+import io.meridian.Current
 import io.meridian.Outcome
 import io.meridian.Problem
 import java.time.Instant
@@ -56,5 +57,17 @@ class MeridianSourceTest {
         assertEquals(now, past.lastSuccess(place.id))
         source.forecast(place, now.plusSeconds(60))
         assertEquals(listOf(stale, stale, stale, Cache.PreferFresh), asked)
+    }
+
+    @Test fun aStaleAnswerIsOldOnlyByItsAge() = runBlocking {
+        val place = PlaceCatalog.home
+        val current = Current(now.toKotlinInstant(), 20.0, null, null, null, null, null, null, null, null, true)
+        val data = MeridianForecast(place.zone.id, current, emptyList(), emptyList())
+        suspend fun freshness(age: Long) = MeridianSource(PastDays(Memory())) { _, _ ->
+            Outcome.Ok(data, now.minusSeconds(age).toKotlinInstant(), true, emptyList())
+        }.forecast(place, now).forecast!!.freshness
+
+        assertEquals(Freshness.Live, freshness(6 * 60))
+        assertEquals(Freshness.Stale, freshness(3601))
     }
 }

@@ -16,7 +16,7 @@ private val anHour = Duration.ofHours(1)
  * Meridian's data as the screens read it at [now], in the place's own zone. Null when it has nothing for this hour.
  * [Forecast.past] is left empty, as Meridian keeps no past days.
  */
-fun toSolstice(place: Place, data: MeridianForecast, fetchedAt: Instant, stale: Boolean, now: Instant): Forecast? {
+fun toSolstice(place: Place, data: MeridianForecast, fetchedAt: Instant, now: Instant): Forecast? {
     val zone = place.zone
     val today = now.atZone(zone).toLocalDate()
     val byTime = data.hourly.associateBy { it.time.toJavaInstant() }
@@ -52,7 +52,7 @@ fun toSolstice(place: Place, data: MeridianForecast, fetchedAt: Instant, stale: 
     if (apparentC != null) days = days.dropLastWhile { it.apparentHighC == null || it.apparentLowC == null }
 
     return Forecast(
-        place, "Meridian", if (stale || Duration.between(fetchedAt, now) > anHour) Freshness.Stale else Freshness.Live,
+        place, "Meridian", if (Duration.between(fetchedAt, now) > anHour) Freshness.Stale else Freshness.Live,
         issued = fetchedAt, valid = now, currentC, apparentC, todays?.highC, todays?.lowC, condition,
         sunPath(place, data, today, now), hours.filter { it.time.atZone(zone).toLocalDate() >= today },
         uv = thisHour?.let { byTime[it.time]?.uvIndex }, moonPhase = moonPhase(now),

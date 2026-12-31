@@ -48,8 +48,8 @@ class MeridianMappingTest {
         daily: List<MeridianDay> = (-1L..2L).map { day(date.plusDays(it)) },
     ) = MeridianForecast(place.zone.id, current, hourly, daily)
 
-    private fun map(data: MeridianForecast, now: Instant = noon, fetched: Instant = now, stale: Boolean = false, at: Place = place) =
-        toSolstice(at, data, fetched, stale, now)
+    private fun map(data: MeridianForecast, now: Instant = noon, fetched: Instant = now, at: Place = place) =
+        toSolstice(at, data, fetched, now)
 
     @Test fun aRecentCurrentIsUsedAndAnOldOneGivesWayToTheHour() {
         val data = data(current(noon.minusSeconds(3600)))
@@ -169,10 +169,9 @@ class MeridianMappingTest {
         assertEquals(0.0, last.rainChance!!, 0.0)
     }
 
-    @Test fun oldOrStaleDataIsStale() {
+    @Test fun dataFetchedOverAnHourAgoIsStale() {
         assertEquals(Freshness.Live, map(data(), fetched = noon.minusSeconds(3600))!!.freshness)
         assertEquals(Freshness.Stale, map(data(), fetched = noon.minusSeconds(3601))!!.freshness)
-        assertEquals(Freshness.Stale, map(data(), stale = true)!!.freshness)
     }
 
     @Test fun theSunsPathCoversNow() {
