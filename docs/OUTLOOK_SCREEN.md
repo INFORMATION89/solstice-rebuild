@@ -1,6 +1,6 @@
 # Outlook screen
 
-Status: fourth version, 2026-12-28. **Marco passed the light and dark design on 2026-12-29 and the quiet week and calendar on 2026-12-30.** Every Outlook picture is passed. He picked the layout ("A: line, then the week") and the card colors ("A, soft areas") on Dec 27, and asked for fixes on Dec 28. On Dec 29 he settled some wording and the storm icon, and the light and dark mockups were updated. On Dec 30 he changed the quiet week line and the calendar line above the week, and those mockups were updated. The same day he approved the four choices still marked proposed: days 8 to 10, the day sheets, the gap between two cards and the week as rows. He also decided that Outlook only names hours when something is happening. The week card and the tab are on `claude/outlook` ([Slice 03](SLICE_03.md)). [Outlook](OUTLOOK.md) owns what the page is for and [Recommendations](RECOMMENDATIONS.md) owns which advice shows. This page owns how it looks and moves.
+Status: fifth version, 2026-12-31. **Marco approved the soft sky, one color a card, the rings and joined days from a drawing ("Build it").** They're on `claude/outlook-glass`, and nobody has seen them on a phone. The pictures below still show the fourth version. What follows is its history. **Marco passed the light and dark design on 2026-12-29 and the quiet week and calendar on 2026-12-30.** Every Outlook picture is passed. He picked the layout ("A: line, then the week") and the card colors ("A, soft areas") on Dec 27, and asked for fixes on Dec 28. On Dec 29 he settled some wording and the storm icon, and the light and dark mockups were updated. On Dec 30 he changed the quiet week line and the calendar line above the week, and those mockups were updated. The same day he approved the four choices still marked proposed: days 8 to 10, the day sheets, the gap between two cards and the week as rows. He also decided that Outlook only names hours when something is happening. The week card and the tab are on `claude/outlook` ([Slice 03](SLICE_03.md)). [Outlook](OUTLOOK.md) owns what the page is for and [Recommendations](RECOMMENDATIONS.md) owns which advice shows. This page owns how it looks and moves.
 
 Outlook tells you what to do about the days ahead, then shows the week. A line beside the text leads from one card to the next. The week's temperatures close it.
 
@@ -9,11 +9,11 @@ Pictures: [Outlook in light and dark mode](references/outlook.jpg), [a quiet wee
 ## Don't regress
 
 - Action first, data second. A card's title says what to do.
-- The line stays, but only between the cards. It never enters a card or touches one (Marco, 2026-12-28).
+- The line stays between the cards and ends in a ring set into each card's edge (Marco, 2026-12-31). It never runs through a card.
 - A card only for a day that needs something. The pills cover the rest.
-- Plain white page in light mode, plain black in dark mode, [like every page without a sky](DESIGN.md#shared-by-every-page). No sky, no grain.
+- Forecast's sky, faded into white in light mode and black in dark mode, see [The sky](#the-sky). No stars, no grain.
 - The line is quieter than the advice. It was 4 dp in full ink, and it was the first thing you saw.
-- The condition tints the card with three colors from one Wada combination, mixed as soft areas, see [Card colors](#card-colors). No stronger, no colored circles.
+- The weather tints the card with one color, as on alerts, see [Card colors](#card-colors). No colored circles.
 - Never a straight fade, corner to corner or top to bottom, and never violet into blue. Marco turned both down for looking like AI design.
 - A card's icon is what to take, wear or do, never the weather.
 - Weather icons only show under the pills, once for each stretch of the same weather.
@@ -67,67 +67,60 @@ Use them as ideas only. Don't copy their colors, icons or text.
 
 | Part | Value | Where it comes from |
 | --- | --- | --- |
-| Page | White `#FFFFFF`, black `#000000` | Marco, Dec 27 |
+| Page | [Forecast's sky](#the-sky) faded into white `#FFFFFF` or black `#000000` | Marco, 2026-12-31 |
 | Text | `#111314` on white, `#FFFFFF` on black | The two ink colors of the [skies](BACKGROUND.md) |
 | Quieter text | The same ink at 85% | The same as [every card](GLASS_AND_CARDS.md#the-glass) since 2026-12-30 |
 | Title | "Outlook", 32 over 40 sp, weight 700, 16 dp above the summary | The same as Places and Settings |
 | Edges | 16 dp | Same as the other pages |
 | Text column | 72 dp from the screen edge, in cards and beside the line | Edge 16, inset 16, icon 24, space 16 |
-| Line | 2 dp, ink at 25%, under the center of the icons | The 25% step the skies use |
+| Line | 2 dp, ink at 50%, under the center of the icons | [The line](#the-line) |
 
 Letters are Google Sans Flex, like the rest of the app.
+
+### The sky
+
+- It's the part of the sky to the left of Forecast, made from the same colors, so it fits any screen size.
+- **Strength:** 50% over the page. 25% when the sky's brightness goes against the theme's, such as a night sky in light mode, so text stays readable.
+- While you swipe to Forecast, its right side gets the full color, so the two pages meet as one sky.
+- It doesn't move. When Forecast's real background is built, this part should come from it.
+- With no sky known, the page is plain white or black.
 
 ## Advice cards
 
 | Part | Value |
 | --- | --- |
-| Shape | 28 dp corners, 16 dp inside, 1 dp outline: white at 25% on black, ink at 12% on white |
-| Fill | Three quiet colors for that weather, see [Card colors](#card-colors) |
+| Shape | 28 dp corners, 16 dp inside, and the outline of [every glass card](GLASS_AND_CARDS.md#the-glass) |
+| Fill | Glass with one color for that weather, see [Card colors](#card-colors) |
 | Icon | 24 dp, ink color, at the top left |
 | When | 14 over 20 sp, weight 500, quieter text: "Tonight", "Monday" |
 | What to do | 20 over 28 sp, weight 500, two lines at most |
 | Why and when | 14 over 20 sp, quieter text |
 | Chance, on rain advice | The same style, on its own line: "80% chance" (Marco, 2026-12-28) |
 
-- **Glass:** on a plain page there's nothing behind the card to blur, so the glass reads as a soft tint with a thin outline. The toolbar still blurs what scrolls under it.
+- **Glass:** the card blurs the soft sky behind it.
 - **Weight 700 for the title** only on a day with heavy rain, a storm, dangerous heat or a cold snap. Everything else is 500.
-- **One card for each day.** Two pieces of advice for the same day become one: the bigger one is the title and the other opens the sentence, "Wear boots. Heavy rain from 2 to 7 PM".
+- **Days in a row with rain, snow or storms share a card** (Marco, 2026-12-31): "Today and Wednesday", "Monday through Wednesday". Two days name their hours. Three or more say which part of the day, when more than half of the hours are in it. The chance is the highest, as "Up to 80% chance". A day of heavy rain gets its own bold sentence. A day with a second piece of advice keeps its own card.
+- **One card for each other day.** Two pieces of advice for the same day become one: the bigger one is the title and the other opens the sentence, "Wear boots. Heavy rain from 2 to 7 PM".
 - **No data row,** apart from the chance of rain. The other numbers that matter are already in the sentence. The rest is under the pills or a tap away.
 - **Too far to be sure:** no card. It goes beside the line as "may", like Friday's storm in the picture.
 - **An official warning** keeps its [own look](ALERTS_AND_MESSAGES.md) and comes first on the line.
 
 ### Card colors
 
-Every card mixes three swatches of one combination from Sanzo Wada's *A Dictionary of Color Combinations*. The first fills the card. The other two sit over it as soft areas.
+One color for each card, mixed into the glass as on [alerts](ALERTS_AND_MESSAGES.md#colors) (Marco, 2026-12-31). It comes from that weather's own [sky](BACKGROUND.md), so a rain card matches a rainy sky.
 
-| Weather | Wada | Fills the card | Second | Third | Areas |
-| --- | --- | --- | --- | --- | --- |
-| Clear | 294 | Salvia Blue `#97ACC8` | Sulpher Yellow `#F5ECC2` | Cream Yellow `#FDBF68` | High |
-| Partly cloudy | 321 | Salvia Blue `#97ACC8` | Sulpher Yellow `#F5ECC2` | Light Brown Drab `#B59392` | High |
-| Clear night | 126 | Deep Lyons Blue `#1C4286` | Ivory Buff `#EBD3A2` | Yellow Ocher `#E2B540` | Low |
-| Partly cloudy night | 199 | Deep Lyons Blue `#1C4286` | Light Brownish Olive `#806E4B` | Ochre Red `#AB544D` | Low |
-| Cloudy | 139 | Neutral Gray `#B6BFC1` | Salvia Blue `#97ACC8` | Deep Indigo `#051230` | Wide |
-| Rain | 279 | Dark Tyrian Blue `#12354E` | Ecru `#C2AE93` | Vinaceous Cinnamon `#EEA78C` | High |
-| Storm | 245 | Slate Color `#34454C` | Oil Green `#819238` | Dark Tyrian Blue `#12354E` | Wide |
-| Snow | 330 | Nile Blue `#BCE4E5` | Olive Buff `#C1C494` | Salvia Blue `#97ACC8` | Wide |
-| Fog | 303 | Neutral Gray `#B6BFC1` | Naples Yellow `#FBE6A0` | Deep Slate Olive `#253122` | Wide |
+| Advice | Color | From the sky of |
+| --- | --- | --- |
+| Rain | `#446286` | Rain by day |
+| Storm | `#5F386F` | Storm by day |
+| Snow, cold snap, colder | `#B3D6DE` | Snow by day |
+| Jacket or coat in the evening | `#364186` | Clear night |
+| Heat, hot, warmer | `#F9D695` | Clear day |
 
-**How strong.** Each swatch is mixed 25% into the page color. On the black page, swatches darker than L* 35 are mixed 50%, because at 25% they disappear. Both are steps the skies use. The swatches are opaque once mixed, so nothing depends on what's behind the card.
-
-**Where the areas sit.** They show where the light is in that weather. Positions and sizes are quarters of the card.
-
-| Areas | Second: center, radius | Third: center, radius | Why |
-| --- | --- | --- | --- |
-| High | 75%, 0%. 75% by 125% | 100%, 0%. 50% by 100% | The sun, or the break in the clouds after rain |
-| Low | 100%, 100%. 100% by 125% | 100%, 100%. 50% by 75% | Light near the horizon at night |
-| Wide | 50%, 0%. 75% by 125% | 100%, 100%. 50% by 100% | An even sky, light above and heavier below |
-
-- Centers are x then y, from the top left. A radius is a share of the card's width, then of its height.
-- Each area fades from its center as `(1 - d²)²`, the same curve as the [sky](BACKGROUND.md#layers-bottom-to-top). It reaches zero with no visible edge.
-- Cloudy, rain, storm, snow and fog use the same colors day and night.
-- Nothing in the card moves, and there is no grain.
-- **Contrast,** calculated across the whole card in every weather: the quieter text is at least 4.7:1 on white and 6.1:1 on black.
-- Right to left, the areas flip with the card.
+- **How strong:** 50%. In dark mode, the two light colors are 25%, because white text on them was under 4.5:1.
+- Text is at full strength, at least 4.5:1 on every sky in both themes. A test checks it.
+- Orange and red are only for official warnings and very high UV. Dangerous heat uses the same yellow as heat, with a bold title.
+- The week card has no color.
 
 ### Card icons
 
@@ -143,9 +136,9 @@ Sunscreen, wind and the others get theirs when their rules are settled.
 ## The line
 
 - It runs in the gaps, beside the text, and lines up with the center of the icons.
-- It stops 4 dp before a card and starts again 4 dp after it, with round ends. Nothing is drawn inside a card.
-- The last piece ends 4 dp above the week card.
-- Two cards with no text between them have no line, only the 8 dp gap (Marco, 2026-12-30).
+- It ends in a ring at both ends, centered on the card's edge. The ring is 12 dp across, and the card's outline curves around it with 4 dp between them (Marco, 2026-12-31).
+- 2 dp, ink at 50%, so the rings stay visible over the sky.
+- Two cards with no text between them have no line or rings, only the 8 dp gap (Marco, 2026-12-30).
 - It's decoration. It never carries a meaning the text doesn't.
 
 ## Text beside the line
@@ -169,8 +162,8 @@ It covers seven days and leaves out anything unknown. The sentences are in [Text
 
 | Part | Value | Where it comes from |
 | --- | --- | --- |
-| Fill | The white material: white on the white page, black on the black one. A plain page has nothing to blur | Marco, 2026-12-30: "I want the white material we decided on". Never a piece of the sky. A tint like Weather Timeline's is open for later (Marco, 2026-12-30) |
-| Outline | 1 dp, ink at 12% on white, white at 25% on black | The same as the advice cards |
+| Fill | The white material, as glass over the soft sky, with no color of its own | Marco, 2026-12-30: "I want the white material we decided on". Never a piece of the sky. A tint like Weather Timeline's is open for later (Marco, 2026-12-30) |
+| Outline | The outline of every glass card | The same as the advice cards |
 | Days | Seven, today first, in equal columns | Marco's old page |
 | High | 16 over 24 sp, weight 500 | |
 | Pill | 22 dp wide, fully round | Measured on the old page |
@@ -256,10 +249,11 @@ The limits and words for step 3 are [agreed](RECOMMENDATIONS.md#outlooks-first-c
 - A plain first version with a card for every day and one blue tint.
 - A page with the pills but no line.
 - The whole week on the line, with flat pills. Nothing showed twice, but advice and data mixed.
-- One flat tint a card: "it's too plain".
+- One flat tint a card: "it's too plain" (Dec 27, on a plain page). Marco chose one color on Dec 31, on glass over the sky.
 - Two colors blended corner to corner, violet to blue: "Subtler so it doesn't look too much like ai design".
 - One color fading down the card: "Not too to bottom gradient, mix three colors from wada, now it looks even more like ai".
-- The three colors as flat shapes with clean edges, drawn next to the soft areas. Marco picked the soft areas.
+- The three colors as flat shapes with clean edges, drawn next to the soft areas.
+- Three Wada colors in each card as soft areas, until Dec 31: "maybe we should change the tinting idea".
 
 ## Sources
 

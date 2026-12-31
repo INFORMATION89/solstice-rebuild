@@ -98,6 +98,14 @@ Rewritten and **approved by Marco, 2026-12-28**. On 2026-12-30 he approved the r
 | Outlook card, big change, warmer (Marco, 2026-12-30) | Wear something light. It will feel 9° warmer than Tuesday. | Usa ropa ligera. Se sentirá 9° más cálido que el martes. | |
 | Outlook card, snow (Marco, 2026-12-30) | Wear boots. Snow from 8 to 11 AM. 70% chance | Usa botas. Nevará de 8 a 11 AM. 70% de probabilidad | |
 | Outlook card, first coat (Marco, 2026-12-31) | Take a coat if you go out. It feels like 5° by 10 PM. | Lleva abrigo si vas a salir. Se sentirá como 5° a las 10 PM. | |
+| Outlook card, joined, rain, two days (Marco, 2026-12-31) | Take an umbrella. Rain today from 7 to 9 PM and Wednesday from 2 to 7 PM. | Lleva paraguas. Lloverá hoy de 7 a 9 p.m. y el miércoles de 2 a 7 p.m. | |
+| Outlook card, joined, rain, three days or more (Marco, 2026-12-31) | Rain every day, mostly in the afternoon. | Lloverá todos los días, sobre todo en la tarde. | |
+| Outlook card, joined, the day of heavy rain, in bold (Marco, 2026-12-31) | Thursday will be the heaviest, so wear boots. | El jueves lloverá más fuerte, así que usa botas. | |
+| Outlook card, joined, snow, three days or more (Marco, 2026-12-31) | Snow every day, mostly in the morning. | Nevará todos los días, sobre todo en la mañana. | |
+| Outlook card, joined, storms, two days (Marco, 2026-12-31) | Stay indoors during the storms. Friday from 4 to 7 PM and Saturday from 2 to 5 PM. | Quédate bajo techo durante las tormentas. El viernes de 4 a 7 p.m. y el sábado de 2 a 5 p.m. | |
+| Outlook card, joined, chance over several days (Marco, 2026-12-31) | Up to 80% chance | Hasta 80% de probabilidad | |
+| Outlook card, joined, two days (Marco, 2026-12-31) | Today and Wednesday | Hoy y el miércoles | |
+| Outlook card, joined, three days or more (Marco, 2026-12-31) | Monday through Wednesday | Del lunes al miércoles | |
 | Rain card, one line | Rain will start around 6 PM | Lloverá cerca de las 6 PM | |
 | Rain card, raining but the forecast is dry | It's raining now | Está lloviendo | |
 | Rain alert switch | Tell me before it rains | Avísame antes de que llueva | |

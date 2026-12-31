@@ -10,6 +10,14 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-042 (2026-12-31): Outlook joins days with the same advice
+Owner: "what if we consider combining cards when they show the same advice?"
+Rain, snow or storms on days in a row share one card. Of the choices, he took "B with the font rules so Storms and more extreme situations have bolder text, also apply to other similar conditions". The sentences are in [Text in the app](COPY.md).
+
+## D-041 (2026-12-31): Outlook gets a soft sky and one color in each card
+Owner: "I want to do a monochrome tint like the alert tint we have in a canvas."
+He then saw a drawing with the tint, Forecast's sky faded behind the page and rings in the cards' edges, and said "Build it". For the line he wanted "something like an insert, so the card's outline should also reflect that ring". This replaces the three-color cards, the plain page on Outlook and the line that never touches a card. [Outlook screen](OUTLOOK_SCREEN.md) has the values.
+
 ## D-040 (2026-12-31): Simpler hours on Forecast
 Owner: "Also remove the PM/AM from the hourly card, and center the numbers, I think it would look nicer"
 The hours show as "7", and TalkBack still reads AM and PM. The digits are centered over the icon, with the degree sign hanging outside, which is how the agent read "center the numbers".

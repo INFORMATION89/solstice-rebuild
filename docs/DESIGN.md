@@ -63,7 +63,7 @@ Design and behavior work from the original app that may come back is listed in [
 
 ## Shared by every page
 
-**Plain pages are white in light mode and black in dark mode (Marco, 2026-12-28).** That's `#FFFFFF` and `#000000`, on Outlook, Places and Settings. Only things made of glass get a tint: cards, the toolbar, sheets and messages. The wallpaper's color never tints a page. Pages with a sky keep their sky, except while you [edit Forecast's cards](FORECAST_SCREEN.md#editing-cards) (2026-12-29).
+**Plain pages are white in light mode and black in dark mode (Marco, 2026-12-28).** That's `#FFFFFF` and `#000000`, on Places and Settings. Outlook had it too until 2026-12-31, and now shows [a soft sky](OUTLOOK_SCREEN.md#the-sky). Only things made of glass get a tint: cards, the toolbar, sheets and messages. The wallpaper's color never tints a page. Pages with a sky keep their sky, except while you [edit Forecast's cards](FORECAST_SCREEN.md#editing-cards) (2026-12-29).
 
 | Glass on a plain page | Light sample | Dark sample | From the theme |
 | --- | --- | --- | --- |
