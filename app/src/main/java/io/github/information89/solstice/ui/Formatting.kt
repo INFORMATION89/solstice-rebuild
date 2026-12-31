@@ -6,6 +6,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.text.util.LocalePreferences
+import io.github.information89.solstice.weather.Span
 import java.text.NumberFormat
 import java.time.Instant
 import java.time.ZoneId
@@ -26,6 +27,15 @@ class Formatting(private val locale: Locale, private val use24h: Boolean, privat
     fun time(time: Instant, zone: ZoneId, compact: Boolean = false): String =
         (if (compact && time.atZone(zone).minute == 0) hour else clock).format(time.atZone(zone))
 
+    /** The first and last hour. "2" and "7 PM" when both are in the same half of the day. */
+    fun hours(span: Span, zone: ZoneId): Pair<String, String> {
+        val sameHalf = span.from.atZone(zone).hour / 12 == span.to.atZone(zone).hour / 12
+        return (if (sameHalf) bareHour(span.from, zone) else time(span.from, zone, compact = true)) to time(span.to, zone, compact = true)
+    }
+
+    private fun bareHour(time: Instant, zone: ZoneId): String =
+        if (use24h || time.atZone(zone).minute != 0) bareTime(time, zone) else whole(spokenHour(time, zone))
+
     /** The hour as people say it, for "la 1" and "las 2" in Spanish. */
     fun spokenHour(time: Instant, zone: ZoneId): Int =
         time.atZone(zone).let { if (use24h) it.hour else (it.hour + 11) % 12 + 1 }
@@ -42,6 +52,8 @@ class Formatting(private val locale: Locale, private val use24h: Boolean, privat
     fun whole(value: Int): String = number.format(value)
     fun percent(fraction: Float): String = share.format(fraction.toDouble())
     fun degrees(celsius: Double): String = number.format(if (fahrenheit) celsius * 1.8 + 32 else celsius)
+    /** How many degrees apart two temperatures are. */
+    fun difference(celsius: Double): String = number.format(if (fahrenheit) celsius * 1.8 else celsius)
     val unit get() = if (fahrenheit) "°F" else "°C"
 }
 

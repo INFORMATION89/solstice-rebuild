@@ -6,6 +6,8 @@ import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.ZoneId
 import java.time.temporal.ChronoUnit
+import kotlin.math.PI
+import kotlin.math.cos
 
 /** Independent local snapshots. These timestamps do not follow the device clock. */
 object Samples : ForecastSource {
@@ -62,7 +64,7 @@ object Samples : ForecastSource {
         sample(kathmandu, "05:50", daylight("2026-09-15T00:04:00Z", "2026-09-15T12:24:00Z"), Sunny, 14, 13, 24, 12, 24, 11,
             hour(15, Sunny, 14), hour(16, Sunny, 15), hour(18, Sunny, 18), hour(19, PartlyCloudy, 19), hour(21, PartlyCloudy, 21), hour(22, Sunny, 22)).copy(uv = 0.0,
             days = week(day(24, 12, PartlyCloudy, 24, 11), day(23, 12, PartlyCloudy, 23, 11), day(22, 13, Rain, 22, 13), day(21, 13, Rain, 21, 12), day(23, 12, Sunny, 23, 11))),
-    ).associateBy { it.place.id }
+    ).map { it.withDayHours() }.associateBy { it.place.id }
 
     override fun forecast(place: Place) = snapshots[place.id]
 
@@ -73,6 +75,24 @@ object Samples : ForecastSource {
     private fun day(high: Int, low: Int, sky: Condition, feelsHigh: Int? = null, feelsLow: Int? = null) =
         Day(LocalDate.ofEpochDay(0), high.toDouble(), low.toDouble(), sky, feelsHigh?.toDouble(), feelsLow?.toDouble(),
             rainChance = if (sky == Rain || sky == Storm) .8 else .1)
+
+    /** Today has the forecast's own hours. The other days get made-up ones, coldest at 5 AM and warmest at 3 PM. */
+    private fun Forecast.withDayHours() = copy(
+        days = days.mapIndexed { index, day ->
+            day.copy(hours = if (index == 0) hours else (0..23).map { hour ->
+                val warmth = if (hour in 5..15) (1 - cos(PI * (hour - 5) / 10)) / 2 else (1 + cos(PI * ((hour + 9) % 24) / 14)) / 2
+                fun at(low: Double?, high: Double?) = if (low == null || high == null) null else low + (high - low) * warmth
+                val wet = day.condition == Rain && hour in 14..18 || day.condition == Storm && hour in 16..18
+                Hour(day.date.atTime(hour, 0).atZone(place.zone).toInstant(), at(day.lowC, day.highC),
+                    if (wet || day.condition !in setOf(Rain, Storm)) day.condition else Cloudy, at(day.apparentLowC, day.apparentHighC),
+                    rainChance = if (wet) day.rainChance else .1,
+                    // The second day of rain in a row is a heavy one.
+                    rainMm = if (!wet) 0.0 else if (days[index - 1].condition == Rain) 8.0 else 1.0)
+            })
+        },
+        // A month like today.
+        past = (30L downTo 1).map { days.first().copy(date = days.first().date.minusDays(it)) },
+    )
 
     /** Dates the days, from the samples' own day. */
     private fun week(vararg days: Day) =

@@ -17,7 +17,7 @@ import io.github.information89.solstice.weather.*
 import java.time.LocalDate
 import java.time.format.TextStyle as DayStyle
 
-/** The days ahead (docs/OUTLOOK_SCREEN.md). The advice cards come later, above the week. */
+/** The days ahead (docs/OUTLOOK_SCREEN.md). */
 @Composable
 internal fun OutlookPage(forecast: Forecast?, list: LazyListState) {
     val ink = pageInk
@@ -31,12 +31,14 @@ internal fun OutlookPage(forecast: Forecast?, list: LazyListState) {
                     if (days.isEmpty()) Text(stringResource(R.string.unavailable), style = style.bodyLarge)
                     else {
                         val today = forecast!!.valid!!.atZone(forecast.place.zone).toLocalDate()
-                        val summary = remember(days) { weekSummary(days) }.text(today)
+                        val outlook = remember(forecast) { forecast.outlook() }
+                        val summary = remember(days, outlook) { weekSummary(days).without(outlook.cards) }.text(today)
                         if (summary.isNotEmpty()) {
                             Text(summary, style = style.bodyLarge)
                             Spacer(Modifier.height(Layout.group))
                         }
-                        WeekCard(days, today)
+                        AdviceTimeline(outlook, today, forecast.place.zone)
+                        WeekCard(days, today, outlook.seriousDays)
                     }
                 }
             }
