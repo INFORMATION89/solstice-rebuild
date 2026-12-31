@@ -107,8 +107,6 @@
     <string name="save_error">No se pudo guardar este lugar. Inténtalo de nuevo.</string>
     <string name="load_error">No se pudieron cargar tus lugares.</string>
     <string name="retry">Intentar de nuevo</string>
-    <string name="feels_label">Se siente como</string>
-    <string name="actual_label">Temperatura real</string>
     <plurals name="hourly_drop">
         <item quantity="one">Bajará a %1$s° en la próxima hora</item>
         <item quantity="many">Bajará a %1$s° en las próximas %2$d horas</item>

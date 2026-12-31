@@ -1,9 +1,11 @@
 package io.github.information89.solstice
 
+import android.text.format.DateFormat
 import android.view.KeyEvent
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
+import androidx.core.text.util.LocalePreferences
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.datastore.preferences.core.edit
@@ -11,6 +13,8 @@ import kotlinx.coroutines.flow.first
 import androidx.test.core.app.ActivityScenario
 import androidx.test.platform.app.InstrumentationRegistry
 import io.github.information89.solstice.places.placeData
+import io.github.information89.solstice.ui.Formatting
+import io.github.information89.solstice.weather.Samples
 import kotlinx.coroutines.runBlocking
 import org.junit.Rule
 import org.junit.Test
@@ -71,8 +75,13 @@ class JourneyTest {
             find(field).performTextInput("Sao Paulo")
             result("São Paulo").performClick()
             find(text(R.string.visiting)).assertIsDisplayed()
-            ui.onNode(text(R.string.actual_label), useUnmergedTree = true).assertIsDisplayed()
-            ui.onNode(text(R.string.feels_label), useUnmergedTree = true).assertDoesNotExist()
+            // Only TalkBack says which kind the big number is: actual here, not feels-like.
+            val locale = context.resources.configuration.locales[0]
+            val format = Formatting(locale, DateFormat.is24HourFormat(context),
+                LocalePreferences.getTemperatureUnit(locale) == LocalePreferences.TemperatureUnit.FAHRENHEIT)
+            val degrees = format.degrees(Samples.places.single { it.name == "São Paulo" }.let(Samples::forecast)!!.currentC!!)
+            find(hasContentDescription(context.getString(R.string.current, degrees, format.unit))).assertIsDisplayed()
+            ui.onNode(hasContentDescription(context.getString(R.string.feels, degrees, format.unit))).assertDoesNotExist()
         }
     }
 

@@ -139,7 +139,7 @@ private fun ForecastBody(
             Text(stringResource(R.string.unavailable), Modifier.padding(Layout.section), textAlign = TextAlign.Center)
             return@Column
         }
-        Spacer(Modifier.height(Layout.feelsGap))
+        Spacer(Modifier.height(Layout.heroGap))
         val readings = remember(forecast) { forecast.readings() }
         TemperatureHero(forecast, readings, format)
         forecast.sun?.let { sun ->
@@ -177,16 +177,10 @@ private fun TemperatureHero(forecast: Forecast, readings: Readings, format: Form
             val description = stringResource(
                 if (readings.apparent) R.string.feels else R.string.current, degrees, format.unit,
             )
-            Column(
+            BasicText(stringResource(R.string.temperature, degrees),
                 Modifier.clearAndSetSemantics { contentDescription = description },
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                Text(stringResource(if (readings.apparent) R.string.feels_label else R.string.actual_label),
-                    style = type.bodyMedium, textAlign = TextAlign.Center)
-                BasicText(stringResource(R.string.temperature, degrees),
-                    style = hero.copy(color = LocalContentColor.current),
-                    maxLines = 1, autoSize = TextAutoSize.StepBased(heroMinSize, hero.fontSize))
-            }
+                style = hero.copy(color = LocalContentColor.current),
+                maxLines = 1, autoSize = TextAutoSize.StepBased(heroMinSize, hero.fontSize))
         }
         ConditionAndRange(forecast.condition, readings, format)
     }

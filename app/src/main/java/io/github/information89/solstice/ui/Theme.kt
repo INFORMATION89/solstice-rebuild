@@ -57,7 +57,8 @@ object Layout {
     val clockStroke = 1.5.dp
     val placeGap = section
     val regionGap = tight
-    val feelsGap = group
+    // The big number's own line already leaves room above it, so it sits as far from the region as from the condition.
+    val heroGap = tight
     // Closes the space the big number's own line leaves below it.
     val conditionGap = (-4).dp
     val conditionRangeGap = group
