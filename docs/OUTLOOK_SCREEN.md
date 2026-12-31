@@ -238,7 +238,7 @@ Sheets follow [Sheets](SHEETS_AND_MOON.md), with theme glass, because this page 
 4. Calendar advice.
 5. Day sheets.
 
-The limits and words for step 3 are [agreed](RECOMMENDATIONS.md#outlooks-first-cards). Steps 2 and 3 are in [Slice 04](SLICE_04.md), which waits for Marco.
+The limits and words for step 3 are [agreed](RECOMMENDATIONS.md#outlooks-first-cards). Steps 2 and 3 are in [Slice 04](SLICE_04.md), on `claude/outlook-advice`.
 
 ## Done when
 

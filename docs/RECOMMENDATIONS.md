@@ -106,7 +106,7 @@ Marco asked to check more places and climates, then adjust. The biggest new sour
 
 ## Outlook's first cards
 
-**Limits approved by Marco, 2026-12-30** ([D-036](DECISIONS.md)), with a middle step for when it's getting warmer. The exact values of that step are our pick. The words are approved too. Building waits for his yes to [Slice 04](SLICE_04.md). Every temperature is feels-like, or actual when that's the big number on Forecast.
+**Limits approved by Marco, 2026-12-30** ([D-036](DECISIONS.md)), with a middle step for when it's getting warmer. The exact values of that step are our pick. The words are approved too. He approved building them on 2026-12-31, in [Slice 04](SLICE_04.md). Every temperature is feels-like, or actual when that's the big number on Forecast.
 
 | Card | When it shows | Bold | Where the limit comes from |
 | --- | --- | --- | --- |

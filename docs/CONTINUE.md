@@ -14,7 +14,8 @@ Each branch sits on the one above it, and nothing is merged. The app is on the l
 | `claude/forecast-advice`, [PR #31](https://github.com/INFORMATION89/solstice-rebuild/pull/31) | Matching temperatures and the advice card | Checks passed |
 | `claude/haze-cards`, [PR #32](https://github.com/INFORMATION89/solstice-rebuild/pull/32) | Glass on Forecast's cards | Checks passed. Needs review by another session |
 | `claude/toolbar`, [PR #33](https://github.com/INFORMATION89/solstice-rebuild/pull/33) | The toolbar, clearer text levels, sun path from real times | Checks passed. Needs review by another session |
-| `claude/outlook`, [PR #34](https://github.com/INFORMATION89/solstice-rebuild/pull/34) | Outlook's summary and week card. **This is the build to install** | [Checks passed](https://github.com/INFORMATION89/solstice-rebuild/actions/runs/52861098601) at `01075f1` |
+| `claude/outlook`, [PR #34](https://github.com/INFORMATION89/solstice-rebuild/pull/34) | Outlook's summary and week card | [Checks passed](https://github.com/INFORMATION89/solstice-rebuild/actions/runs/52861098601) at `01075f1` |
+| `claude/outlook-advice`, [PR #35](https://github.com/INFORMATION89/solstice-rebuild/pull/35) | Outlook's advice cards ([Slice 04](SLICE_04.md)). **This is the build to install** | Not seen on a phone |
 
 Beside that line:
 
@@ -43,13 +44,13 @@ In order. Neither needs a build. A session that didn't write the code does them,
 - Model: strong (Opus), because it's permissions and a new dependency.
 - State: open
 
-Nothing else can start without Marco. Outlook's advice cards, the search menu and the merge are in [STATUS](STATUS.md#waiting-for-the-owner). Merge only on his word, from #16 up, and close #8 and #9 only when he says so.
+Nothing else can start without Marco. The look at Outlook's cards, the search menu and the merge are in [STATUS](STATUS.md#waiting-for-the-owner). Merge only on his word, from #16 up, and close #8 and #9 only when he says so.
 
 ## Where the app still differs from the design
 
 [DESIGN.md](DESIGN.md) wins on looks.
 
-- **Outlook:** no advice cards, no line or text between them, no bold for serious days, no day sheets. Nothing hints that the week swipes to days 8 to 10.
+- **Outlook:** the advice cards have no color, and no sheets open from a card or a day. Nothing hints that the week swipes to days 8 to 10.
 - **Toolbar:** no dragging, press squeeze or fade above it. The search button doesn't stretch.
 - **Search menu:** no glass. It gets its own batch.
 - **Forecast:** no sheet with more hours, no rain graph, and the moon doesn't tilt.

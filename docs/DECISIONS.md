@@ -10,6 +10,10 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-038 (2026-12-31): Build Outlook's advice cards
+Owner: "Start building"
+He was asked whether to build the cards as in [Slice 04](SLICE_04.md). That covers white and black cards with an outline, a house for storms, a water bottle for dangerous heat, and "Take a coat if you go out" with its Spanish. Merging still waits for his word.
+
 ## D-037 (2026-12-30): The words for Outlook's cards
 Owner: "They all sound right"
 He was asked which sentences sound off: storm, heat, getting warmer, colder or warmer than the day before, or snow. This approves all nine, in both languages. They're in [Text in the app](COPY.md).
