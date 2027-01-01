@@ -23,6 +23,9 @@ private val Condition?.isRain get() = this == Condition.Rain || this == Conditio
 
 internal val Hour.isLikelyWet get() = (rainChance ?: 0.0) >= rainChanceMin && (rainMm ?: 0.0) >= rainMmMin
 internal val Hour.isRainy get() = condition.isRain && isLikelyWet
+/** The sky to show: a cloud for rain that's unlikely. With no chance or amount, we don't know that it is. */
+internal val Hour.likelyCondition get() =
+    if (condition == Condition.Rain && rainChance != null && rainMm != null && !isLikelyWet) Condition.Cloudy else condition
 
 /** The one piece of advice that matters most, or null. What to take comes before what to wear. */
 fun Forecast.advice(): Advice? {

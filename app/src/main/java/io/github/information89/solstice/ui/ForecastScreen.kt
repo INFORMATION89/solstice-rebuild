@@ -308,7 +308,7 @@ private fun Hourly(readings: Readings, zone: ZoneId, format: Formatting) {
         val times = hours.map { format.time(it.hour.time, zone, compact = true) }
         // The path above says which half of the day it is. TalkBack still reads AM and PM.
         val shownTimes = hours.map { format.bareHour(it.hour.time, zone) }
-        val stretches = remember(hours) { stretches(hours.map { it.hour.condition }) }
+        val stretches = remember(hours) { stretches(hours.map { it.hour.likelyCondition }) }
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             val measurer = rememberTextMeasurer()
             // The digits are centered over the icon and the hour, and the degree sign hangs outside.
@@ -343,7 +343,7 @@ private fun Hourly(readings: Readings, zone: ZoneId, format: Formatting) {
                 // What TalkBack reads: an hour at a time, even where the icon is shared.
                 Row(Modifier.matchParentSize()) {
                     hours.forEachIndexed { index, (hour, _) ->
-                        val sky = hour.condition?.let { stringResource(it.label) }
+                        val sky = hour.likelyCondition?.let { stringResource(it.label) }
                         Box(Modifier.width(column).fillMaxHeight().semantics {
                             this[SemanticsProperties.Text] =
                                 listOfNotNull(temperatures[index], sky, times[index]).map(::AnnotatedString)
