@@ -6,6 +6,8 @@ import java.text.Normalizer
 import java.time.ZoneId
 import java.util.Locale
 import kotlin.math.abs
+import kotlin.math.cos
+import kotlin.math.hypot
 import kotlin.math.roundToInt
 
 // A saved place outside the catalog describes itself in one string, its fields joined by tabs:
@@ -79,6 +81,20 @@ private val catalogNumbers = mapOf(
 
 private const val MOST_RESULTS = 20
 
+// GeoNames numbers of Paris, New York, Tokyo and London, which take turns under Popular.
+private val worldCities = listOf("2988507", "5128581", "1850147", "2643743")
+
+// Two popular cities of one country are at least this far apart, so one metro area shows once.
+private const val POPULAR_APART_KM = 100.0
+
+/** How far apart two places are, close enough for choosing what to suggest. */
+private fun kilometers(a: Place, b: Place): Double {
+    val latitude = a.latitude ?: return 0.0
+    val other = b.latitude ?: return 0.0
+    val east = ((b.longitude ?: 0.0) - (a.longitude ?: 0.0)).let { ((it + 540) % 360) - 180 }
+    return 111.2 * hypot(other - latitude, east * cos(Math.toRadians((latitude + other) / 2)))
+}
+
 // How far apart, in degrees each way, two positions of one city can be.
 private const val SAME_PLACE = 0.05
 
@@ -99,6 +115,8 @@ private class City(
     private val line: String?,
     val known: Place? = null,
 ) {
+    val number get() = line?.substringBefore(SEPARATOR)
+
     /** Null when this phone can't use the line. */
     fun place(catalog: List<Place>): Place? = known ?: line?.let { placeFrom("gn:$it", catalog) }
 
@@ -197,6 +215,28 @@ class CityList private constructor(private val catalog: List<Place>, private val
             if (found[0].size == MOST_RESULTS) break
         }
         return found.flatten().take(MOST_RESULTS)
+    }
+
+    /**
+     * What Popular shows: the two biggest cities of [country], then two of the world's, which change with [day].
+     * One in [taken] gives its spot to the next.
+     */
+    fun popular(country: String, day: Long, taken: Set<String>): List<Place> {
+        val near = mutableListOf<Place>()
+        for (city in cities) {
+            if (near.size == 2) break
+            if (city.code != country) continue
+            val place = city.place(catalog) ?: continue
+            if (place.id !in taken && near.all { kilometers(it, place) >= POPULAR_APART_KM }) near += place
+        }
+        val first = Math.floorMod(day, worldCities.size.toLong()).toInt()
+        val world = worldCities.indices.asSequence()
+            .mapNotNull { at -> cities.find { it.number == worldCities[(first + at) % worldCities.size] } }
+            .filter { it.code != country }
+            .mapNotNull { it.place(catalog) }
+            .filter { it.id !in taken }
+            .take(2)
+        return near + world
     }
 
     /** The places an online answer means. One that is also in this list is the list's place, with its id. */

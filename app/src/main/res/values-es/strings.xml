@@ -3,6 +3,7 @@
     <string name="stale">Este pronóstico no está al día</string>
     <string name="offline_from">No tienes conexión. Este pronóstico es de las %1$s.</string>
     <string name="updated">Actualizado hace %1$s min</string>
+    <string name="updated_now">Actualizado hace un momento</string>
     <string name="unavailable">No hay pronóstico para este lugar</string>
     <string name="missing">Sin datos</string>
     <string name="temperature">%1$s°</string>
@@ -98,10 +99,15 @@
     <string name="forecast">Pronóstico</string>
     <string name="places">Lugares</string>
     <string name="clear_query">Borrar búsqueda</string>
-    <string name="empty">Busca una ciudad de ejemplo como Seúl o París.</string>
-    <string name="no_results">Ningún lugar coincide con tu búsqueda</string>
+    <string name="popular">Populares</string>
+    <string name="recent">Recientes</string>
+    <string name="clear_recent">Borrar</string>
+    <string name="select">Elegir</string>
+    <string name="no_results">No hay lugares con el nombre “%1$s” en tu teléfono.</string>
+    <string name="no_results_online">No hay lugares con el nombre “%1$s”. Prueba con una ciudad cercana.</string>
+    <string name="no_results_offline">No hay lugares con el nombre “%1$s” en tu teléfono. Conéctate a internet para buscar más.</string>
+    <string name="city_credit">Ciudades de GeoNames, CC BY 4.0</string>
     <string name="cancel">Cancelar</string>
-    <string name="close">Cerrar</string>
     <string name="add">Agregar</string>
     <string name="open">Abrir</string>
     <string name="home">Casa</string>

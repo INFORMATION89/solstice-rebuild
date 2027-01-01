@@ -50,7 +50,9 @@ internal fun minutesOld(about: PlaceWeather): Long? {
 /** The data's age, then who it's from with a link to them and to their licence. */
 @Composable
 internal fun DataCredits(minutes: Long?, credits: List<Credit>, modifier: Modifier = Modifier) {
-    val age = minutes?.let { stringResource(R.string.updated, formatting().whole(it.toInt())) }
+    val age = minutes?.let {
+        if (it == 0L) stringResource(R.string.updated_now) else stringResource(R.string.updated, formatting().whole(it.toInt()))
+    }
     if (age == null && credits.isEmpty()) return
     val uri = LocalUriHandler.current
     val styles = TextLinkStyles(SpanStyle(color = LocalContentColor.current, textDecoration = TextDecoration.Underline))

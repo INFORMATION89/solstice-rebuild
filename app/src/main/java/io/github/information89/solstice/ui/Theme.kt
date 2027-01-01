@@ -31,10 +31,8 @@ object Layout {
     val pathMaxHeight = 88.dp
     // The path is this many times as wide as it is tall.
     const val pathAspect = 5f
-    // Sunrise and sunset sit this far in, over the middle of their times.
-    val pathInset = group
-    // Where the curve bends into the flat line that fades out at the screen's edge.
-    val pathBend = space
+    // The path's line fades in over this share of the width at both ends. Marco's pick, 2027-01-01.
+    const val pathEndFade = .16f
     val pathAheadStroke = 2.dp
     val pathGoneStroke = 3.dp
     // 3:1 against every sky, as Android asks of lines and icons.
@@ -118,6 +116,26 @@ object Layout {
     val dayPillMin = dayPill / 2
     // From larger text than this, each day is a row.
     const val dayRowsFontScale = 1.5f
+    // Search (docs/PLACES_AND_SEARCH.md).
+    val sheetCorner = 28.dp
+    // "Theme glass at 75%", blurred as much as the toolbar.
+    const val sheetTint = .75f
+    val sheetBlur = barBlur
+    // Material's drag handle.
+    val handleWidth = 32.dp
+    val handleHeight = 4.dp
+    val searchField = 56.dp
+    val searchRow = 72.dp
+    val searchRowGap = 2.dp
+    // Material's extra small corner between rows, and the sheet's at a group's ends.
+    val searchRowCorner = 4.dp
+    val searchGroupCorner = sheetCorner
+    // Rows fade out over the list's own padding, so at rest none is faded. Marco's picture.
+    val searchFade = group
+    // How far below its spot a new row starts.
+    val searchRowRise = space
+    // From larger text than this, the clock goes on its own line, as the days do.
+    const val searchRowsFontScale = dayRowsFontScale
 }
 
 private const val darkInk = 0xff111314

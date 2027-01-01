@@ -8,6 +8,7 @@ import io.github.information89.solstice.weather.Place
 import io.github.information89.solstice.weather.PlaceAnswer
 import java.io.IOException
 import java.io.InputStream
+import java.time.LocalDate
 import java.util.Locale
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
@@ -24,6 +25,9 @@ enum class Overlay { None, Search, Preview }
 /** What came of asking online about a query the list has nothing for. [Asking] includes the pause first. */
 enum class Online { NotAsked, Asking, Waiting, Nothing, Offline, Failed }
 
+// Rows search shows before typing. Each recent place takes one from Popular.
+private const val SPOTS = 4
+
 // How long a query stays unchanged before it is sent.
 internal const val PAUSE_MS = 1_000L
 
@@ -37,6 +41,9 @@ data class PlacesState(
     val results: List<Place> = emptyList(),
     /** About [searched]. */
     val online: Online = Online.NotAsked,
+    /** Shown before typing: the places last opened from search, newest first, and some to fill the spots left. */
+    val recents: List<Place> = emptyList(),
+    val popular: List<Place> = emptyList(),
     val busy: Boolean = false,
     val failed: Boolean = false,
     /** Goes up each time a place is opened, so the app can return to Forecast. */
@@ -52,6 +59,8 @@ class PlacesViewModel(
     private val pause: Long = PAUSE_MS,
     /** For tests. */
     private val testScope: CoroutineScope? = null,
+    /** What was opened from search before. Without it, none are kept. */
+    private val recents: RecentStore? = null,
     /** The city list inside the app. Without it, search finds the catalog's places. */
     private val openList: (() -> InputStream)? = null,
 ) : ViewModel() {
@@ -86,6 +95,8 @@ class PlacesViewModel(
         }
     }
     private var matching: Job? = null
+    private var suggesting: Job? = null
+    private var remembering: Job? = null
 
     init {
         load()
@@ -116,8 +127,51 @@ class PlacesViewModel(
         }
     }
 
+    /** A row of search. A saved place opens at once, another is previewed, and either becomes recent. */
+    fun choose(place: Place) {
+        if (state.value.busy) return
+        recents?.let { remember { it.add(place) } }
+        if (place.id in state.value.saved?.ids.orEmpty()) select(place) else preview(place)
+    }
+
+    /** The keyboard's Done. It opens the best match, once what is typed has its answer. */
+    fun chooseBest() {
+        val now = state.value
+        if (now.searched == now.query) now.results.firstOrNull()?.let(::choose)
+    }
+
+    fun clearRecents() {
+        recents?.let {
+            remember { it.clear() }
+            suggest()
+        }
+    }
+
+    private fun remember(change: suspend () -> Unit) {
+        val earlier = remembering
+        remembering = scope.launch {
+            earlier?.join()
+            change()
+        }
+    }
+
+    private fun suggest() {
+        suggesting?.cancel()
+        suggesting = scope.launch {
+            val list = cities.await()
+            remembering?.join()
+            val recent = recents?.read().orEmpty()
+            val taken = state.value.saved?.ids.orEmpty() + recent.map { it.id }
+            val popular = withContext(Dispatchers.Default) {
+                list.popular(Locale.getDefault().country, LocalDate.now().toEpochDay(), taken)
+            }
+            mutable.value = state.value.copy(recents = recent, popular = popular.take((SPOTS - recent.size).coerceAtLeast(0)))
+        }
+    }
+
     private fun openSearch() {
         cities.start()
+        suggest()
         val query = state.value.query
         // An ask that a preview cancelled starts over.
         val unfinished = query != state.value.searched || state.value.online in listOf(Online.Asking, Online.Waiting)
@@ -184,6 +238,8 @@ class PlacesViewModel(
                 val opened = state.value.opened + if (closeOnSuccess) 1 else 0
                 mutable.value = state.value.copy(saved = saved, busy = false, opened = opened)
                 if (closeOnSuccess) show(Overlay.None)
+                // Search restored before the places were read doesn't know yet which are saved.
+                else if (state.value.overlay == Overlay.Search) suggest()
             } catch (_: IOException) {
                 mutable.value = state.value.copy(busy = false, failed = true)
             }
