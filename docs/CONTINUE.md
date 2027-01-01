@@ -24,7 +24,8 @@ Each branch sits on the one above it, and nothing is merged. The app is on the l
 | `claude/weather-age`, [PR #41](https://github.com/INFORMATION89/solstice-rebuild/pull/41) | The forecast's age stays true while the app is open, and a thermometer when the weather isn't known | Reviewed, nothing left to fix. On a phone, places and the thermometer are right. Not seen there: new weather arriving by itself |
 | `claude/likely-rain-icon`, [PR #42](https://github.com/INFORMATION89/solstice-rebuild/pull/42) | A cloud on the hourly card when rain is unlikely | Checks passed. On Marco's phone, the card itself not checked |
 | `claude/outlook-maybe-rain`, [PR #43](https://github.com/INFORMATION89/solstice-rebuild/pull/43) | The line and a sentence when there may be a little rain between two cards. **This is the build to install** | Checks passed. Not tried on a phone |
-| `claude/city-list`, [PR #44](https://github.com/INFORMATION89/solstice-rebuild/pull/44) | Finding and saving any city from a list on the phone ([Slice 06](SLICE_06.md), step 1) | In review by another session |
+| `claude/city-list`, [PR #44](https://github.com/INFORMATION89/solstice-rebuild/pull/44) | Finding and saving any city from a list on the phone ([Slice 06](SLICE_06.md), step 1) | Saving reviewed, no problems. Its phone tests run again after a faster way to read the list |
+| `claude/online-search`, [PR #45](https://github.com/INFORMATION89/solstice-rebuild/pull/45) | Asking Open-Meteo for places the list doesn't have (step 2) | Reviewed. Five problems, being fixed |
 
 Beside that line:
 

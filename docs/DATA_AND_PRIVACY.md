@@ -56,8 +56,8 @@ Marco approved this for [Slice 06](SLICE_06.md) (D-054). The facts come from Mer
 | Why | Finding a place that isn't in the city list on the phone, such as a small town |
 | Where it goes | `geocoding-api.open-meteo.com`, over HTTPS, straight from the phone |
 | What is sent | The text typed in search and the app's language. No location, name, account or identifier |
-| When | Only when the list has no match, from three letters on and after a pause in typing. At most four times a minute |
-| Kept on the phone | Nothing on disk, unless the person opens or saves the place. Answers stay in memory until the app closes |
+| When | Only when the list has no match, from three letters on and after a pause of one second. At most two questions a minute, and one that fails may be sent again by Meridian |
+| Kept on the phone | The typed text is never written to disk. Answers stay in memory until the app closes. A place that is opened stays in Recent, and its name and position stay about 30 days with its daily highs and lows |
 
 Put both tables in the public privacy notice before release. Never say that nothing leaves the phone.
 

@@ -19,7 +19,8 @@ Someone types the name of any city in the world, sees it at once, looks at its w
 ## Limits
 
 - City names show as GeoNames writes them, mostly in English. "Londres" finds London, but the row says London. GeoNames keeps names by language in a 205 MB file, so that's a separate decision.
-- Meridian shares one limit, ten units a minute, between weather and search. That's why search asks online so rarely.
+- Meridian shares one limit, ten units a minute, between weather and search. A forecast takes about three and a search one, so search asks at most twice a minute.
+- Phones with old time zone data can find Kyiv, but Meridian may refuse its forecast there, because it reads the time zone itself. That needs a fix in Meridian.
 
 ## Not in this slice
 
