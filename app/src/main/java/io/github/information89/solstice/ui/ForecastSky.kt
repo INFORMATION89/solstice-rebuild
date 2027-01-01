@@ -312,6 +312,12 @@ internal fun Modifier.forecastSky(sky: Sky, image: SkyImage) = drawWithCache {
 private class SkyGrain(val texture: Grain, val lighten: Float, val darken: Float)
 
 private fun grainOf(sky: Sky): SkyGrain {
+    val (lighten, darken) = grainStrengths(sky)
+    return SkyGrain(grain, lighten, darken)
+}
+
+/** How strong the light and the dark dots are. */
+private fun grainStrengths(sky: Sky): Pair<Float, Float> {
     // Grain lightens or darkens by the same amount around the sky's average level.
     val level = listOf(sky.base, sky.upper, sky.side, sky.low)
         .map { (it.red + it.green + it.blue) / 3 }.average().toFloat()
@@ -319,7 +325,29 @@ private fun grainOf(sky: Sky): SkyGrain {
     val reach = sqrt(3f) * lerp(grainDay, grainNight, sky.night)
     val lighten = (reach / (1 - level)).coerceAtMost(1f)
     val darken = (reach / level).coerceAtMost(1f)
-    return SkyGrain(grain, lighten, darken)
+    return lighten to darken
+}
+
+/**
+ * The grain on a place's card only moves away from the text color, so small text stays readable
+ * (docs/PLACES_AND_SEARCH.md): the color the dots are, and how strong they are.
+ */
+internal fun cardGrain(sky: Sky): Pair<Color, Float> {
+    val (lighten, darken) = grainStrengths(sky)
+    return if (sky.foreground.luminance() > .5f) Color.Black to darken else Color.White to lighten
+}
+
+/** A card's sky, which stands still. Stars are left off, because they would sit behind the text. */
+internal fun Modifier.cardSky(sky: Sky, image: SkyImage) = drawWithCache {
+    val width = size.width.toInt()
+    val height = size.height.toInt()
+    val fields = image.render(sky, width, height, Layout.readingMaxWidth.toPx())
+    val (color, strength) = cardGrain(sky)
+    val dots = if (color == Color.Black) grain.darker else grain.lighter
+    onDrawBehind {
+        if (fields != null) drawSkyImage(fields, IntSize(width, height))
+        drawRect(dots, alpha = strength)
+    }
 }
 
 private fun DrawScope.drawGrain(grain: SkyGrain) {

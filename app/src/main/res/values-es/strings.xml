@@ -149,4 +149,19 @@
     <string name="moon_waning_crescent">Luna menguante</string>
     <string name="path_day">Amanecer a las %1$s, atardecer a las %2$s. Ha pasado el %3$s del día.</string>
     <string name="path_night">Atardecer a las %1$s, amanecer a las %2$s. Ha pasado el %3$s de la noche.</string>
+    <string name="visit_time_tomorrow">%1$s de mañana, %2$s h</string>
+    <string name="visit_time_yesterday">%1$s de ayer, %2$s h</string>
+    <string name="updated_hours">Actualizado hace %1$s h</string>
+    <string name="spoken_tomorrow">%1$s de mañana</string>
+    <string name="spoken_yesterday">%1$s de ayer</string>
+    <plurals name="spoken_hours">
+        <item quantity="one">%1$s hora</item>
+        <item quantity="other">%1$s horas</item>
+    </plurals>
+    <plurals name="spoken_minutes">
+        <item quantity="one">%1$s minuto</item>
+        <item quantity="other">%1$s minutos</item>
+    </plurals>
+    <string name="spoken_ahead">%1$s adelante</string>
+    <string name="spoken_behind">%1$s atrás</string>
 </resources>

@@ -133,7 +133,7 @@ private fun Solstice(model: PlacesViewModel, weather: WeatherViewModel) {
                         about = current, onRetry = { weather.refresh(place) })
                     Page.Places -> Box(Modifier.hazeSource(underToolbar)) {
                         LaunchedEffect(Unit) { model.readList() }
-                        PlacesPage(state, model, placesList)
+                        PlacesPage(state, model, places, placesList)
                     }
                 }
             }

@@ -116,6 +116,11 @@ object Layout {
     val dayPillMin = dayPill / 2
     // From larger text than this, each day is a row.
     const val dayRowsFontScale = 1.5f
+    // Place cards (docs/PLACES_AND_SEARCH.md).
+    val placeClock = 20.dp
+    val placeCondition = 20.dp
+    // From larger text than this, the temperature goes under the name, and the time and condition get their own lines.
+    const val placeCardsFontScale = dayRowsFontScale
     // Search (docs/PLACES_AND_SEARCH.md).
     val sheetCorner = 28.dp
     // "Theme glass at 75%", blurred as much as the toolbar.
@@ -226,6 +231,9 @@ val heroMinSize = Typography().displaySmall.fontSize
 val placeName = Typography().headlineSmall.solstice(FontWeight.Medium)
 // The condition, high and low are one line of equal weight. Between Material's title sizes.
 val conditionLine = Typography().titleLarge.copy(fontSize = 20.sp, lineHeight = 28.sp).solstice(FontWeight.Medium)
+// A place's name and temperature on its card. The name shrinks once to titleMedium.
+val cardName = conditionLine
+val cardTemperature = Typography().headlineLarge.solstice(FontWeight.Normal)
 private val type = Typography().run {
     copy(
         headlineLarge = headlineLarge.solstice(FontWeight.Bold),
