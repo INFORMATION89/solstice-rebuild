@@ -109,6 +109,21 @@ internal fun WeekCard(days: List<DayReading>, today: LocalDate, serious: Set<Loc
     }
 }
 
+/** The week card before there are values: its outline, as tall as with them. */
+@Composable
+internal fun WeekOutline() {
+    val type = MaterialTheme.typography
+    GlassCard {
+        Column(verticalArrangement = Arrangement.spacedBy(Layout.tight)) {
+            Text("", style = type.titleMedium)
+            Spacer(Modifier.height(Layout.dayPillArea))
+            Text("", style = type.bodyMedium)
+            Spacer(Modifier.height(Layout.symbol))
+            Text("", style = type.bodyMedium)
+        }
+    }
+}
+
 internal fun String.capitalized(locale: Locale) = replaceFirstChar { it.titlecase(locale) }
 
 internal fun dayName(date: LocalDate, locale: Locale): String = date.dayOfWeek.getDisplayName(DayStyle.FULL, locale)

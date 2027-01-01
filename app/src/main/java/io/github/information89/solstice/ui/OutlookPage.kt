@@ -21,7 +21,10 @@ import java.time.format.TextStyle as DayStyle
 
 /** The days ahead (docs/OUTLOOK_SCREEN.md). [toForecast] is how far the swipe to Forecast is, 0 to 1. */
 @Composable
-internal fun OutlookPage(forecast: Forecast?, list: LazyListState, sky: Sky?, toForecast: () -> Float) {
+internal fun OutlookPage(
+    forecast: Forecast?, list: LazyListState, sky: Sky?, toForecast: () -> Float,
+    about: PlaceWeather = PlaceWeather(), onRetry: () -> Unit = {},
+) {
     val ink = pageInk
     val page = pageColor
     val days = remember(forecast) { forecast?.week().orEmpty() }
@@ -33,9 +36,15 @@ internal fun OutlookPage(forecast: Forecast?, list: LazyListState, sky: Sky?, to
             CompositionLocalProvider(LocalContentColor provides ink, LocalSkyBackdrop provides backdrop) {
                 Column(Modifier.fillMaxWidth().padding(horizontal = Layout.gutter)) {
                     val style = MaterialTheme.typography
-                    if (forecast?.freshness == Freshness.Stale) Text(stringResource(R.string.stale), style = style.bodySmall)
-                    if (days.isEmpty()) Text(stringResource(R.string.unavailable), style = style.bodyLarge)
-                    else {
+                    if (forecast?.freshness == Freshness.Stale) {
+                        Text(oldForecast(forecast, about), style = style.bodySmall)
+                        Spacer(Modifier.height(Layout.ageGap))
+                    }
+                    if (forecast == null && about.loading) WeekOutline()
+                    else if (days.isEmpty()) {
+                        Text(stringResource(R.string.unavailable), style = style.bodyLarge)
+                        if (forecast == null) RetryButton(onRetry)
+                    } else {
                         val today = forecast!!.valid!!.atZone(forecast.place.zone).toLocalDate()
                         val outlook = remember(forecast) { forecast.outlook() }
                         val summary = remember(days, outlook) { weekSummary(days).without(outlook.cards) }.text(today)
@@ -47,6 +56,10 @@ internal fun OutlookPage(forecast: Forecast?, list: LazyListState, sky: Sky?, to
                         AdviceTimeline(outlook, summary, today, forecast.place.zone) { shape ->
                             WeekCard(days, today, outlook.seriousDays, shape)
                         }
+                    }
+                    if (forecast != null && about.credits.isNotEmpty()) {
+                        Spacer(Modifier.height(Layout.ageGap))
+                        DataCredits(minutes = null, about.credits)
                     }
                 }
             }

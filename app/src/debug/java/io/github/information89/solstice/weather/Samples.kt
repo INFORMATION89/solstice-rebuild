@@ -9,30 +9,12 @@ import java.time.temporal.ChronoUnit
 import kotlin.math.PI
 import kotlin.math.cos
 
-/** Independent local snapshots. These timestamps do not follow the device clock. */
-object Samples : ForecastSource {
-    override val home = Place("mx-tij", "Tijuana", "Baja California", "México", ZoneId.of("America/Tijuana"),
-        latitude = 32.5149, longitude = -117.0382)
-    private val seoul = Place("kr-sel", "Seoul", "Seoul", "South Korea", ZoneId.of("Asia/Seoul"), listOf("Seúl", "Corea del Sur"),
-        latitude = 37.5665, longitude = 126.978)
-    private val mexico = Place("mx-cdmx", "Ciudad de México", "CDMX", "México", ZoneId.of("America/Mexico_City"), listOf("Mexico City"),
-        latitude = 19.4326, longitude = -99.1332)
-    private val tokyo = Place("jp-tyo", "Tokyo", "Kantō", "Japan", ZoneId.of("Asia/Tokyo"), listOf("Tokio", "Japón"),
-        latitude = 35.6762, longitude = 139.6503)
-    private val paris = Place("fr-par", "Paris", "Île-de-France", "France", ZoneId.of("Europe/Paris"), listOf("Francia"),
-        latitude = 48.8566, longitude = 2.3522)
-    private val texas = Place("us-prx", "Paris", "Texas", "United States", ZoneId.of("America/Chicago"), listOf("Estados Unidos"),
-        latitude = 33.6609, longitude = -95.5555)
-    private val sao = Place("br-sao", "São Paulo", "São Paulo", "Brasil", ZoneId.of("America/Sao_Paulo"),
-        latitude = -23.5505, longitude = -46.6333)
-    private val kathmandu = Place("np-ktm", "Kathmandu", "Bagmati", "Nepal", ZoneId.of("Asia/Kathmandu"),
-        latitude = 27.7172, longitude = 85.324)
-    private val missing = Place("mx-scl", "San Cristóbal de las Casas", "Chiapas", "México", mexico.zone,
-        latitude = 16.737, longitude = -92.6376)
+/** Made-up snapshots for tests and previews. These timestamps do not follow the device clock. */
+object Samples : WeatherSource {
+    override val home = PlaceCatalog.home
+    override val places = PlaceCatalog.places
 
-    override val places = listOf(home, seoul, mexico, tokyo, paris, texas, sao, kathmandu, missing)
-
-    private val snapshots = listOf(
+    private val snapshots = with(PlaceCatalog) { listOf(
         sample(home, "14:20", daylight("2026-09-15T13:32:00Z", "2026-09-16T01:54:00Z"), Sunny, 24, 26, 25, 16, 27, 15,
             hour(25, Sunny, 26), hour(24, Sunny, 25), hour(23, PartlyCloudy, 24), hour(22, PartlyCloudy, 22), hour(20, Sunny, 19), hour(18, ClearNight, 16)).copy(uv = 6.0,
             days = week(day(25, 16, Sunny, 27, 15), day(24, 16, Sunny, 26, 15), day(24, 15, Sunny, 25, 14), day(23, 15, PartlyCloudy, 24, 14), day(22, 15, PartlyCloudy, 23, 14),
@@ -64,9 +46,11 @@ object Samples : ForecastSource {
         sample(kathmandu, "05:50", daylight("2026-09-15T00:04:00Z", "2026-09-15T12:24:00Z"), Sunny, 14, 13, 24, 12, 24, 11,
             hour(15, Sunny, 14), hour(16, Sunny, 15), hour(18, Sunny, 18), hour(19, PartlyCloudy, 19), hour(21, PartlyCloudy, 21), hour(22, Sunny, 22)).copy(uv = 0.0,
             days = week(day(24, 12, PartlyCloudy, 24, 11), day(23, 12, PartlyCloudy, 23, 11), day(22, 13, Rain, 22, 13), day(21, 13, Rain, 21, 12), day(23, 12, Sunny, 23, 11))),
-    ).map { it.withDayHours() }.associateBy { it.place.id }
+    ) }.map { it.withDayHours() }.associateBy { it.place.id }
 
-    override fun forecast(place: Place) = snapshots[place.id]
+    fun forecast(place: Place) = snapshots[place.id]
+
+    override suspend fun forecast(place: Place, now: Instant) = WeatherResult(forecast(place))
 
     // Sunrise and sunset at -0.833° for each place, rounded to the minute.
     private fun daylight(start: String, end: String) = SunPath(Instant.parse(start), Instant.parse(end), day = true)

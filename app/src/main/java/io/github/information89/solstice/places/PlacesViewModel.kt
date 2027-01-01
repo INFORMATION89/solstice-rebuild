@@ -3,7 +3,7 @@ package io.github.information89.solstice.places
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import io.github.information89.solstice.weather.ForecastSource
+import io.github.information89.solstice.weather.WeatherSource
 import io.github.information89.solstice.weather.Place
 import java.io.IOException
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -24,7 +24,7 @@ data class PlacesState(
 )
 
 class PlacesViewModel(
-    val source: ForecastSource,
+    val source: WeatherSource,
     private val store: PlaceStore,
     private val handle: SavedStateHandle,
 ) : ViewModel() {

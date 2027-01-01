@@ -1,6 +1,6 @@
 # The forecast
 
-The test build uses made-up sample weather. It doesn't change with the real weather.
+The forecast comes from [Open-Meteo](https://open-meteo.com/). Solstice asks for a newer one when you open a place or come back to the app and the last one is 15 minutes old or more.
 
 Solstice opens on the last place you used, or your home place the first time. The current weather is at the top and the next hours are below it.
 
@@ -17,11 +17,21 @@ From top to bottom:
 - **The large number.** How warm it feels once wind and humidity are counted. It's often the number that decides what you wear. It has no label on screen; a screen reader says whether it's the feels-like or the actual temperature.
 - **Conditions, high and low.** Sunny, cloudy, rain and so on, with today's highest (↑) and lowest (↓) temperature beside it.
 - **Actual temperature.** What a thermometer would show, named under the conditions.
-- **Sun and moon path.** A low curve from sunrise to sunset by day, and from sunset to sunrise by night. The line fades near the dot by day, or near the moon's phase by night. That spot shows how much of that time had passed in the sample. Between the two times you see the UV index by day or the moon's phase by night, and in the last hour, the minutes left.
+- **Sun and moon path.** A low curve from sunrise to sunset by day, and from sunset to sunrise by night. The line fades near the dot by day, or near the moon's phase by night. That spot shows how much of that time has passed. Between the two times you see the UV index by day or the moon's phase by night, and in the last hour, the minutes left.
 
-The background follows both the time of day and the weather in the sample. A clear or partly cloudy sky goes through sunrise, day, sunset, twilight and night. Cloudy, rain, storm, snow and fog each have a day sky and a night sky. A soft light sits where the sun is, and a clear night has stars.
+The background follows both the time of day and the weather. A clear or partly cloudy sky goes through sunrise, day, sunset, twilight and night. Cloudy, rain, storm, snow and fog each have a day sky and a night sky. A soft light sits where the sun is, and a clear night has stars.
 
 The high, the low and the hours are feels-like too, so they match the large number. If there's no feels-like value, they all show the actual temperature, and the separate actual temperature line isn't shown. If both are missing, it says **No data**.
+
+## While it loads, and without a connection
+
+While the first forecast loads, you see the place's name. If none can be had, the screen says **There's no forecast for this place** and offers **Try again**.
+
+A forecast you already have stays on screen while Solstice asks for a new one. If that fails and the forecast is more than an hour old, a line says **This forecast is out of date**. When Solstice knows the phone is offline, it says **You’re offline. This forecast is from** and the time instead.
+
+## Age and source
+
+The last row says how long ago the forecast was fetched, while that's under an hour, and who it comes from. Tap the name or the licence to open its page.
 
 ## The advice card
 

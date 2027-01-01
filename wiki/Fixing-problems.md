@@ -1,12 +1,12 @@
 # Fixing problems
 
-## "No sample places match your search"
+## "No places match your search"
 
-The test build knows only a few sample cities. Try Seoul, Paris, Tokyo, São Paulo, Kathmandu or Mexico City.
+The test build knows only a short list of cities. Try Seoul, Paris, Tokyo, São Paulo, Kathmandu or Mexico City.
 
 ## "There's no forecast for this place"
 
-Solstice has no forecast for that place. In the test build, San Cristóbal de las Casas shows this on purpose so the message can be checked.
+Solstice couldn't get a forecast. Check your connection, then tap **Try again**.
 
 ## "Couldn't save this place"
 

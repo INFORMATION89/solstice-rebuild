@@ -16,14 +16,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.information89.solstice.places.*
 import io.github.information89.solstice.ui.*
 import io.github.information89.solstice.weather.Condition
-import io.github.information89.solstice.weather.Samples
+import io.github.information89.solstice.weather.PlaceWeather
+import io.github.information89.solstice.weather.WeatherViewModel
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
 import kotlinx.coroutines.launch
@@ -32,17 +33,19 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        val source = (application as SolsticeApp).weather
         setContent {
             val model = viewModel {
-                PlacesViewModel(Samples, PlaceStore(applicationContext.placeData, Samples), createSavedStateHandle())
+                PlacesViewModel(source, PlaceStore(applicationContext.placeData, source), createSavedStateHandle())
             }
-            SolsticeTheme { Solstice(model) }
+            val weather = viewModel { WeatherViewModel(source) }
+            SolsticeTheme { Solstice(model, weather) }
         }
     }
 }
 
 @Composable
-private fun Solstice(model: PlacesViewModel) {
+private fun Solstice(model: PlacesViewModel, weather: WeatherViewModel) {
     val state by model.state.collectAsStateWithLifecycle()
     val saved = state.saved
     if (saved == null) {
@@ -59,14 +62,23 @@ private fun Solstice(model: PlacesViewModel) {
     }
     val source = model.source
     val place = source.places.first { it.id == saved.selected }
-    val forecast = remember(place) { source.forecast(place) }
+    val preview = state.preview
+    val asked = preview ?: place
+    // Also on every resume, so an old hour never stays on screen.
+    LifecycleResumeEffect(asked.id) {
+        weather.refresh(asked)
+        onPauseOrDispose {}
+    }
+    val places by weather.state.collectAsStateWithLifecycle()
+    // Nothing is known before the first ask.
+    val current = places[place.id] ?: PlaceWeather(loading = true)
+    val forecast = current.forecast
     val sky = remember(forecast) { forecast?.let(::resolveSky) }
     val pages = rememberPagerState(initialPage = Page.Forecast.ordinal) { Page.entries.size }
     val page = Page.entries[pages.currentPage]
     val outlookList = rememberLazyListState()
     val placesList = rememberLazyListState()
     val scope = rememberCoroutineScope()
-    val preview = state.preview
 
     // Opening a place shows it on Forecast.
     var opened by rememberSaveable { mutableIntStateOf(state.opened) }
@@ -93,8 +105,10 @@ private fun Solstice(model: PlacesViewModel) {
         Box(Modifier.fillMaxSize()) {
             HorizontalPager(pages, Modifier.fillMaxSize()) { index ->
                 when (Page.entries[index]) {
-                    Page.Outlook -> Box(Modifier.hazeSource(underToolbar)) { OutlookPage(forecast, outlookList, sky, toForecast = position) }
-                    Page.Forecast -> ForecastScreen(place, forecast, sky = sky, underToolbar = underToolbar)
+                    Page.Outlook -> Box(Modifier.hazeSource(underToolbar)) { OutlookPage(forecast, outlookList, sky, toForecast = position,
+                        about = current, onRetry = { weather.refresh(place) }) }
+                    Page.Forecast -> ForecastScreen(place, forecast, sky = sky, underToolbar = underToolbar,
+                        about = current, onRetry = { weather.refresh(place) })
                     Page.Places -> Box(Modifier.hazeSource(underToolbar)) { PlacesPage(state, model, placesList) }
                 }
             }
@@ -120,12 +134,14 @@ private fun Solstice(model: PlacesViewModel) {
             )
         }
     } else {
-        val previewed = remember(preview) { source.forecast(preview) }
+        val about = places[preview.id] ?: PlaceWeather(loading = true)
+        val previewed = about.forecast
         val previewSky = remember(previewed) { previewed?.let(::resolveSky) }
         val underToolbar = rememberHazeState()
         val known = preview.id in saved.ids
         SystemBarIcons(previewSky?.foreground ?: MaterialTheme.colorScheme.onSurface)
-        ForecastScreen(preview, previewed, visiting = !known, sky = previewSky, underToolbar = underToolbar) {
+        ForecastScreen(preview, previewed, visiting = !known, sky = previewSky, underToolbar = underToolbar,
+            about = about, onRetry = { weather.refresh(preview) }) {
             PreviewToolbar(known, state.busy, state.failed, underToolbar, rememberToolbarColors(previewSky),
                 onCancel = model::back, onOpen = { model.select(preview) }, Modifier.align(Alignment.BottomCenter))
         }
@@ -139,12 +155,4 @@ private fun Solstice(model: PlacesViewModel) {
     if (state.overlay == Overlay.Search || leaving) {
         SearchSheet(state, model)
     }
-}
-
-@Preview
-@Preview(fontScale = 1.8f, widthDp = 320)
-@Preview(uiMode = android.content.res.Configuration.UI_MODE_NIGHT_YES)
-@Composable
-private fun ForecastPreview() {
-    SolsticeTheme { ForecastScreen(Samples.home, Samples.forecast(Samples.home)) }
 }

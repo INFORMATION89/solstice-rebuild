@@ -60,7 +60,7 @@ data class Outlook(
 
 private const val daysWithCards = 5
 private const val daysBefore = 3
-private val daytime = 7..18
+internal val daytime = 7..18
 private const val heavyRainMm = 7.6
 internal const val dangerousHeatC = 39.0
 private const val hotC = 28.0
@@ -81,7 +81,7 @@ private fun List<Hour>.span() =
 private fun List<Hour>.chance() = maxOf { it.rainChance ?: 0.0 }
 
 /** The most common one, or the first of a tie. */
-private fun List<Condition>.usual() = groupingBy { it }.eachCount().maxByOrNull { it.value }?.key
+internal fun List<Condition>.usual() = groupingBy { it }.eachCount().maxByOrNull { it.value }?.key
 
 /** Advice for the next five days, one card a day at most. A rule without the numbers it needs says nothing. */
 fun Forecast.outlook(): Outlook {
@@ -100,7 +100,13 @@ fun Forecast.outlook(): Outlook {
     // Null when there isn't a full month to tell whether the place is a cooler one.
     val hotFrom = week.firstOrNull()?.day?.date?.daysBefore(coolerPlaceDays)?.map(::high)
         ?.takeIf { null !in it }?.let { highs -> if (highs.filterNotNull().average() < coolerPlaceC) warmC else hotC }
-    fun isDangerous(date: LocalDate) = apparent && (high(date) ?: 0.0) >= dangerousHeatC
+    fun reachesDanger(date: LocalDate) = apparent && (high(date) ?: 0.0) >= dangerousHeatC
+    // Today's heat is over once none of the hours left, the one under way included, feels that hot.
+    val today = start.atZone(place.zone).toLocalDate()
+    val left = week.firstOrNull()?.day?.takeIf { it.date == today }?.hours.orEmpty()
+        .filter { it.time + Duration.ofHours(1) > start }
+    val heatOver = left.isNotEmpty() && left.all { it.apparentC != null && it.apparentC < dangerousHeatC }
+    fun isDangerous(date: LocalDate) = reachesDanger(date) && !(date == today && heatOver)
 
     fun advice(date: LocalDate): List<DayAdvice> = buildList {
         val ahead = hours[date].orEmpty()
@@ -121,8 +127,8 @@ fun Forecast.outlook(): Outlook {
         val rainAdvice = rain.span()?.let { DayAdvice.Rain(it, rain.chance(), rain.any { hour -> hour.rainMm!! >= heavyRainMm }) }
         rainAdvice?.let(::add)
         snow.span()?.let { add(DayAdvice.Snow(it, snow.chance())) }
-        // Dangerous heat already says what to do about a warm day.
-        if (!isDangerous(date)) addAll(temperature.filter { !it.serious })
+        // Dangerous heat already says what to do about a warm day, also once it has passed.
+        if (!reachesDanger(date)) addAll(temperature.filter { !it.serious })
     }
 
     val wetFrom = hours.mapValues { (_, hours) -> hours.filter { it.isWet }.span()?.from }
