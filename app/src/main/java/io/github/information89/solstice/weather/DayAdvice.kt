@@ -33,6 +33,8 @@ sealed interface DayAdvice {
 /** What to do on [days], one after the other, with the advice for each in [each]. [also] is a second piece of advice. */
 data class DayCard(
     val days: List<Day>, val each: List<DayAdvice>, val also: DayAdvice? = null, val before: DryUntil? = null,
+    /** Days since the card before that may have a little rain. Set only when the others are dry. */
+    val mayRain: List<Day> = emptyList(),
 ) {
     val day get() = days.first()
     val main get() = each.first()
@@ -145,17 +147,23 @@ fun Forecast.outlook(): Outlook {
         return if (sky == null || skies.size < between.size || highs.size < between.size) DryUntil(at)
             else DryUntil(at, if (sky == Condition.ClearNight) Condition.Sunny else sky, highs.max())
     }
+    // Too unlikely for a card, but not dry either. Snow, storms and heavy rain aren't "a little rain".
+    fun mayRain(day: Day) = day.condition != null && day.rainChance != null && !isDry(day) && wetFrom[day.date] == null &&
+        (listOf(day.condition) + day.hours.map { it.condition }).none { it == Condition.Storm || it == Condition.Snow } &&
+        day.hours.none { (it.rainMm ?: 0.0) >= heavyRainMm }
     val cards = mutableListOf<DayCard>()
     week.take(daysWithCards).forEachIndexed { index, (day) ->
         val advice = advice(day.date)
         if (advice.isEmpty()) return@forEachIndexed
         val previous = cards.lastOrNull()
         val wet = wetFrom[day.date]
-        val dry = previous != null && wet != null && (previous.isWet || isDry(previous.day)) &&
-            week.subList(week.indexOfFirst { it.day == previous.day } + 1, index).all { isDry(it.day) }
+        val between = if (previous == null) emptyList()
+            else week.subList(week.indexOfFirst { it.day == previous.day } + 1, index).map { it.day }
+        val dry = previous != null && wet != null && (previous.isWet || isDry(previous.day)) && between.all { isDry(it) }
+        val maybe = between.filter(::mayRain).takeIf { maybe -> between.all { it in maybe || isDry(it) } }.orEmpty()
         // Heavy rain already asks for two things: an umbrella and boots.
         val also = advice.getOrNull(1).takeUnless { (advice[0] as? DayAdvice.Rain)?.heavy == true }
-        cards += DayCard(listOf(day), listOf(advice[0]), also, if (dry) dryUntil(previous.day, wet) else null)
+        cards += DayCard(listOf(day), listOf(advice[0]), also, if (dry) dryUntil(previous.day, wet) else null, maybe)
     }
     val rest = cards.lastOrNull()?.takeIf { it.isWet }
         ?.let { last -> week.filter { it.day.date > last.day.date } }.orEmpty()
