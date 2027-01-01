@@ -12,6 +12,8 @@ import androidx.datastore.preferences.core.edit
 import kotlinx.coroutines.flow.first
 import androidx.test.core.app.ActivityScenario
 import androidx.test.platform.app.InstrumentationRegistry
+import io.github.information89.solstice.weather.PlaceCatalog
+import io.github.information89.solstice.places.PlaceStore
 import io.github.information89.solstice.places.placeData
 import io.github.information89.solstice.places.recentData
 import io.github.information89.solstice.ui.Formatting
@@ -87,6 +89,47 @@ class JourneyTest {
             val degrees = format.degrees(Samples.places.single { it.name == "São Paulo" }.let(Samples::forecast)!!.currentC!!)
             find(hasContentDescription(context.getString(R.string.current, degrees, format.unit))).assertIsDisplayed()
             ui.onNode(hasContentDescription(context.getString(R.string.feels, degrees, format.unit))).assertDoesNotExist()
+        }
+    }
+
+    @Test fun editPlacesRemovesUndoesAndMovesWithButtons() {
+        val data = context.placeData
+        val original = runBlocking { data.data.first() }
+        // The app fills an empty file from its second copy, so that is set aside too.
+        val copy = File(context.noBackupFilesDir, "places")
+        val originalCopy = copy.takeIf { it.exists() }?.readBytes()
+        runBlocking { data.edit { it.clear() } }
+        copy.delete()
+        try {
+            runBlocking {
+                val store = PlaceStore(data, Samples, copy)
+                store.load()
+                store.select(PlaceCatalog.tokyo)
+                store.select(PlaceCatalog.paris)
+                store.select(Samples.home)
+            }
+            ActivityScenario.launch(MainActivity::class.java).use {
+                fun described(id: Int, name: String) = find(hasContentDescription(context.getString(id, name)) and hasClickAction())
+                fun order(vararg names: String) = ui.waitUntil(10_000) {
+                    val tops = names.map { name -> ui.onAllNodes(hasText(name)).fetchSemanticsNodes().singleOrNull()?.positionInRoot?.y }
+                    tops.all { it != null } && tops.filterNotNull().zipWithNext().all { (above, below) -> above < below }
+                }
+                tab(R.string.places)
+                click(R.string.edit_places)
+                order("Tijuana", "Tokyo", "Paris")
+                described(R.string.remove_place, "Tokyo").performClick()
+                ui.waitUntil(10_000) { ui.onAllNodes(hasText("Tokyo")).fetchSemanticsNodes().isEmpty() }
+                click(R.string.undo)
+                order("Tijuana", "Tokyo", "Paris")
+                described(R.string.move_place, "Paris").performClick()
+                click(R.string.move_up)
+                order("Tijuana", "Paris", "Tokyo")
+                click(R.string.done)
+                find(text(R.string.edit_places) and hasClickAction()).assertExists()
+            }
+        } finally {
+            runBlocking { data.updateData { original } }
+            if (originalCopy == null) copy.delete() else copy.writeBytes(originalCopy)
         }
     }
 

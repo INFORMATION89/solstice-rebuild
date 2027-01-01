@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.pager.HorizontalPager
@@ -101,6 +102,12 @@ private fun Solstice(model: PlacesViewModel, weather: WeatherViewModel) {
     // What the toolbar and the search sheet blur.
     val underSheet = rememberHazeState()
 
+    // Editing places ends with Done or Back, on leaving the page, and when only Home is left with nothing to undo.
+    var editing by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(page, preview, saved.places.size, state.removed) {
+        if (page != Page.Places || preview != null || saved.places.size == 1 && state.removed.isEmpty()) editing = false
+    }
+
     // Opening a place shows it on Forecast.
     var opened by rememberSaveable { mutableIntStateOf(state.opened) }
     LaunchedEffect(state.opened) {
@@ -112,6 +119,8 @@ private fun Solstice(model: PlacesViewModel, weather: WeatherViewModel) {
         scope.launch { pages.animateScrollToPage(Page.Forecast.ordinal) }
     }
     BackHandler(enabled = state.overlay == Overlay.Preview, onBack = model::back)
+    // Added last, so it goes before the page's own Back.
+    BackHandler(enabled = editing) { editing = false }
 
     if (preview == null) {
         SystemBarIcons(if (page == Page.Forecast && sky != null) sky.foreground else MaterialTheme.colorScheme.onSurface)
@@ -125,7 +134,7 @@ private fun Solstice(model: PlacesViewModel, weather: WeatherViewModel) {
             ToolbarTab(stringResource(R.string.places), R.drawable.ic_map, R.drawable.ic_map_filled),
         )
         Box(Modifier.fillMaxSize()) {
-            HorizontalPager(pages, Modifier.fillMaxSize()) { index ->
+            HorizontalPager(pages, Modifier.fillMaxSize(), userScrollEnabled = !editing) { index ->
                 when (Page.entries[index]) {
                     Page.Outlook -> Box(Modifier.hazeSource(underToolbar)) { OutlookPage(forecast, outlookList, sky, toForecast = position,
                         about = current, onRetry = { weather.refresh(place) }) }
@@ -133,30 +142,38 @@ private fun Solstice(model: PlacesViewModel, weather: WeatherViewModel) {
                         about = current, onRetry = { weather.refresh(place) })
                     Page.Places -> Box(Modifier.hazeSource(underToolbar)) {
                         LaunchedEffect(Unit) { model.readList() }
-                        PlacesPage(state, model, places, placesList)
+                        PlacesPage(state, model, places, placesList, editing, onEdit = { editing = true })
                     }
                 }
             }
-            Toolbar(
-                tabs, page, position,
-                // The big title already names the other pages until it scrolls away.
-                nameShown = {
-                    when (it) {
-                        Page.Outlook -> outlookList.titleGone()
-                        Page.Forecast -> 1f
-                        Page.Places -> placesList.titleGone()
-                    }
-                },
-                underToolbar, rememberToolbarColors(sky, plain = { 1 - selection(position(), Page.Forecast.ordinal) }),
-                onPage = {
-                    scope.launch {
-                        if (it == page && it == Page.Outlook) outlookList.animateScrollToItem(0)
-                        else pages.animateScrollToPage(it.ordinal)
-                    }
-                },
-                onSearch = model::search,
-                Modifier.align(Alignment.BottomCenter),
-            )
+            val colors = rememberToolbarColors(sky, plain = { 1 - selection(position(), Page.Forecast.ordinal) })
+            Column(Modifier.align(Alignment.BottomCenter), horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(Layout.space)) {
+                // Before the toolbar, so a message comes up from behind it.
+                PlacesMessage(state, model, visible = page == Page.Places, underToolbar, colors)
+                Crossfade(editing, animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec(), label = "toolbar") { done ->
+                    if (done) DoneToolbar(underToolbar, colors, onDone = { editing = false })
+                    else Toolbar(
+                        tabs, page, position,
+                        // The big title already names the other pages until it scrolls away.
+                        nameShown = {
+                            when (it) {
+                                Page.Outlook -> outlookList.titleGone()
+                                Page.Forecast -> 1f
+                                Page.Places -> placesList.titleGone()
+                            }
+                        },
+                        underToolbar, colors,
+                        onPage = {
+                            scope.launch {
+                                if (it == page && it == Page.Outlook) outlookList.animateScrollToItem(0)
+                                else pages.animateScrollToPage(it.ordinal)
+                            }
+                        },
+                        onSearch = model::search,
+                    )
+                }
+            }
         }
     } else {
         val about = places[preview.id] ?: PlaceWeather(loading = true)

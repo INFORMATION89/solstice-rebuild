@@ -68,3 +68,20 @@ private fun Cards(content: @Composable ColumnScope.() -> Unit) {
 @Composable
 private fun Card(place: Place, under: String, weather: PlaceWeather, phone: java.time.ZoneId) =
     PlaceCard(place, under, weather, now, CardSky(), phone = phone)
+
+@Preview
+@Preview(uiMode = Configuration.UI_MODE_NIGHT_YES)
+@Preview(heightDp = 900, fontScale = 2f)
+@Preview(locale = "ar")
+@Composable
+private fun PlaceEditingPreview() {
+    val rows = listOf(Samples.home to "Home", PlaceCatalog.tokyo to "Japan", PlaceCatalog.paris to "France")
+    Cards {
+        rows.forEachIndexed { index, (place, under) ->
+            PlaceCard(place, under, sample(place), now, CardSky(), editing = true, row = {
+                EditRow(place.name, under, home = index == 0, canUp = index > 1, canDown = index < rows.lastIndex,
+                    onRemove = {}, onUp = {}, onDown = {})
+            })
+        }
+    }
+}
