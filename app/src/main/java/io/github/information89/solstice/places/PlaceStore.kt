@@ -18,6 +18,7 @@ val Context.placeData by preferencesDataStore(
 )
 
 // Raised when the file changes in a way an older version would damage by writing to it.
+// Every later version must sign its own number in the checksum: one that matches ours means the number is damaged.
 private const val FORMAT = 1
 
 class PlaceStore(
@@ -37,13 +38,17 @@ class PlaceStore(
 
     private fun chosen(prefs: Preferences) = prefs.asMap()[selected] as? String
 
-    private fun newer(prefs: Preferences) = ((prefs.asMap()[format] as? Number)?.toLong() ?: 0) > FORMAT
+    private fun newer(prefs: Preferences) =
+        ((prefs.asMap()[format] as? Number)?.toLong() ?: 0) > FORMAT && !signed(prefs)
+
+    /** Saved by this format, whatever the number now says. */
+    private fun signed(prefs: Preferences) = prefs.asMap()[checksum] != null && !mismatched(prefs)
 
     /** Files saved before there was a checksum have none, and are taken as they are. */
     private fun mismatched(prefs: Preferences): Boolean {
         val sum = prefs.asMap()[checksum] ?: return false
         val chosen = chosen(prefs) ?: return true
-        return sum != StoredPlaces(ids(prefs), chosen).checksum()
+        return sum != StoredPlaces(ids(prefs), chosen).checksum(FORMAT)
     }
 
     /** Every save writes both values, so a file that lacks either isn't whole. */
@@ -57,7 +62,7 @@ class PlaceStore(
     private fun MutablePreferences.save(ids: Set<String>, chosen: String) {
         this[saved] = ids
         this[selected] = chosen
-        this[checksum] = StoredPlaces(ids, chosen).checksum()
+        this[checksum] = StoredPlaces(ids, chosen).checksum(FORMAT)
         this[format] = FORMAT
     }
 
@@ -67,6 +72,13 @@ class PlaceStore(
         if (spare == null || newer(this) || stored(this) != null) return
         if (mismatched(this)) save(spare.ids, spare.selected)
         else save(ids(this) + spare.ids, chosen(this) ?: spare.selected)
+    }
+
+    private fun damagedNumber(prefs: Preferences) = signed(prefs) && prefs.asMap()[format] != FORMAT
+
+    private fun MutablePreferences.repair(spare: StoredPlaces?) {
+        restore(spare)
+        if (damagedNumber(this)) this[format] = FORMAT
     }
 
     private fun decode(prefs: Preferences) =
@@ -84,12 +96,12 @@ class PlaceStore(
     suspend fun load(): SavedPlaces {
         var prefs = data.data.first()
         val spare = readCopy()
-        if (spare != null && !newer(prefs) && stored(prefs) == null) {
+        if (damagedNumber(prefs) || spare != null && !newer(prefs) && stored(prefs) == null) {
             prefs = try {
-                data.edit { it.restore(spare) }
+                data.edit { it.repair(spare) }
             } catch (_: IOException) {
                 // The places still show, and the next save puts them back in the file.
-                prefs.toMutablePreferences().apply { restore(spare) }
+                prefs.toMutablePreferences().apply { repair(spare) }
             }
         }
         keepCopy(prefs)
