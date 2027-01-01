@@ -163,8 +163,8 @@ Each step is one pull request, after [Places](SLICE_07.md) is finished, because 
 
 | Step | What | Review by another session | Waits for |
 | --- | --- | --- | --- |
-| 1 | One engine and one set of sentences for Forecast and Outlook | No. A test compares both | |
-| 2 | Your day: the rest of the day on Forecast, no night rain, a jacket at any hour, rain twice a day | No | 1 |
+| 1 | One engine and one set of sentences for Forecast and Outlook. [Slice 10](SLICE_10.md) builds the rain and storm part first | No. A test compares both | |
+| 2 | Your day: the rest of the day on Forecast, no night rain, a jacket at any hour, rain twice a day. Slice 10 does this for rain | No | 1 |
 | 3 | The replay, outside the app. Marco gets the result in a few lines | Opus reads the numbers | 2 |
 | 4 | What changed since you last looked | No | 1 |
 | 5 | The evening note: a switch, the permission, and one forecast a day in the background | Yes, Opus. Permission and a new library | 1, Settings |
