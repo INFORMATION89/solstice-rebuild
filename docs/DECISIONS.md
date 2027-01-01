@@ -10,6 +10,11 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-071 (2027-01-01): Where "It could rain hard" starts
+Owner (software-work chat, 2027-01-01): "How do we fix the last inconsistency?"
+Owner (software-work chat, 2027-01-01): "Yes, add and merge it"
+SMN marked 50 to 75 mm severe for Sonora that day and moderate on Dec 2. So the sentence and the boots show when a notice states 50 mm or more, or when it's marked severe or extreme. A notice with no readable amount and the US warnings go by the level alone. This settles choice 11 of [Slice 10](SLICE_10.md#where-it-could-rain-hard-starts), left open in D-069. Replaced: starting at severe alone. Building waits for his word.
+
 ## D-070 (2027-01-01): The hourly sheet is a strip of skies, with one line as the backup
 Owner (moon and cards task, 2027-01-01): "Yes to merging both but I also liked the one line idea for temperature graph, this on is more creative and interesting but not sure how it will work out in practice"
 Earlier that day he picked idea 1 of three and said "I don't understand axis / graph", so each temperature is now on the line. This passes the [hourly sheet](SHEETS_AND_MOON.md#hourly-sheet) as drawn, except the lines marked proposed. If the skies don't work on his phone, the line goes on plain glass and the rest stays. It replaces the 48 hours with wind, feels-like and humidity planned on December 30: days have their own strip, and Meridian has no hourly humidity. Turned down: idea 2, a list of the hours with a bar for each. Building waits for his word.
