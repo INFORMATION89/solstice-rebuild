@@ -153,6 +153,7 @@ Marco, 2026-12-31: "the content of the timeline feels to empty".
 | Space | 16 dp above and below |
 
 - **Between two cards:** the most common weather in the dry hours from 7 AM to 7 PM, and the warmest of them. If one of those hours isn't known, or it's only dry overnight, only the first line shows.
+- **A small chance of rain between two cards:** "There may be a little rain on Sunday", with that day's weather icon and no second line (Marco, 2026-12-31). It's for days that don't meet the [rain rule](FORECAST.md#the-rain-rule-2026-11-22) but aren't dry either. Possible snow, storms or heavy rain have no sentence yet, so they show no line.
 - **Above the week:** "Dry again from Saturday", then the usual weather of those days and the [summary](#the-summary) without what the cards say. It leaves out the warmest day on its own, because the week shows it (Marco, 2026-12-29).
 - It never repeats a card.
 

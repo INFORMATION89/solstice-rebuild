@@ -10,6 +10,11 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-053 (2026-12-31): Say when there may be a little rain between two cards
+Owner: "Isn't this missing the line for the timeline?"
+Owner: "Line with a sentence (Recommended)"
+He saw no line between a Friday and Saturday card and a Monday card, because Sunday had a small chance of rain. The line now shows there, with a weather icon and "There may be a little rain on Sunday". He turned down a plain line between every pair of cards, and leaving it out. Cards on days right after each other still have no line.
+
 ## D-052 (2026-12-31): A cloud on the hourly card when rain is unlikely
 Owner: "Yes!"
 He said it when asked whether the hourly card should show a cloud when rain is unlikely. A rain icon there now means the [rain rule](FORECAST.md#the-rain-rule-2026-11-22) is met. He was told that a small chance of rain no longer shows on the card. When the chance isn't known, the rain icon stays. Storms and snow weren't part of the question, so they stay as they were.

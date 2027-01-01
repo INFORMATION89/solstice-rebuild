@@ -22,7 +22,8 @@ Each branch sits on the one above it, and nothing is merged. The app is on the l
 | `claude/live-weather`, [PR #39](https://github.com/INFORMATION89/solstice-rebuild/pull/39) | Real weather ([Slice 05](SLICE_05.md)). | Reviewed. Its problems are fixed in #40 and #41. Seen on a phone, with and without a connection |
 | `claude/keep-places`, [PR #40](https://github.com/INFORMATION89/solstice-rebuild/pull/40) | Saved places survive a damaged file | Reviewed, nothing left to fix. Not tried on a phone |
 | `claude/weather-age`, [PR #41](https://github.com/INFORMATION89/solstice-rebuild/pull/41) | The forecast's age stays true while the app is open, and a thermometer when the weather isn't known | Reviewed, nothing left to fix. On a phone, places and the thermometer are right. Not seen there: new weather arriving by itself |
-| `claude/likely-rain-icon`, [PR #42](https://github.com/INFORMATION89/solstice-rebuild/pull/42) | A cloud on the hourly card when rain is unlikely. **This is the build to install** | Not tried on a phone |
+| `claude/likely-rain-icon`, [PR #42](https://github.com/INFORMATION89/solstice-rebuild/pull/42) | A cloud on the hourly card when rain is unlikely | Checks passed. On Marco's phone, the card itself not checked |
+| `claude/outlook-maybe-rain`, [PR #43](https://github.com/INFORMATION89/solstice-rebuild/pull/43) | The line and a sentence when there may be a little rain between two cards. **This is the build to install** | Not tried on a phone |
 
 Beside that line:
 
@@ -37,7 +38,7 @@ In order. The session or agent that wrote the code can't do its review.
 
 ### 1. Check that everything lines up on Forecast and Outlook
 - Goal: text, icons, cards, the sun path and the timeline share the same edges and centers, and nothing looks a little off.
-- Where: `ui/ForecastScreen.kt`, `ui/OutlookPage.kt`, `ui/AdviceTimeline.kt`, `ui/WeekCard.kt` and the toolbar, on the newest build (#42 or later). The right positions are in [Forecast screen](FORECAST_SCREEN.md) and [Outlook screen](OUTLOOK_SCREEN.md).
+- Where: `ui/ForecastScreen.kt`, `ui/OutlookPage.kt`, `ui/AdviceTimeline.kt`, `ui/WeekCard.kt` and the toolbar, on the newest build (#43 or later). The right positions are in [Forecast screen](FORECAST_SCREEN.md) and [Outlook screen](OUTLOOK_SCREEN.md).
 - How: measure real positions instead of judging by eye. Cover both languages, normal and 200% text, a narrow and a wide screen, a day and a night, and weeks with and without cards. Include icons next to text, the degree signs, both pages' margins and titles, and the gaps between cards.
 - Limits: fix what differs from a written value. If no value is written, or a fix would change a look Marco chose, list it for him with a picture and don't change it. His phone only after "use my phone".
 - Done when: a list gives each element's measured and expected position, every difference from a written value is fixed, and the app builds.

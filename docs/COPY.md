@@ -72,6 +72,7 @@ Rewritten and **approved by Marco, 2026-12-28**. On 2026-12-30 he approved the r
 | Outlook, above the week (Marco, 2026-12-29) | Dry again from Tuesday. Friday may be stormy, but that could still change. | Dejará de llover el martes. Puede haber tormenta el viernes, pero el pronóstico todavía puede cambiar. | |
 | Outlook, quiet week (Marco, 2026-12-30) | It will stay dry all week. | No lloverá en toda la semana. | |
 | Outlook, week with a little rain and no advice | There will be a little rain on Thursday | Lloverá un poco el jueves | |
+| Outlook, between two cards, a small chance of rain | There may be a little rain on Sunday | Puede que llueva un poco el domingo | Marco passed the English on 2026-12-31, not the Spanish |
 | Toolbar and page names (Marco, 2026-12-30) | Outlook, Forecast | Próximos días, Pronóstico | |
 | Outlook, first day of the week (Marco, 2026-12-30) | Today | Hoy | |
 | Outlook, summary (Marco, 2026-12-30) | Rain is likely on Saturday. | Es probable que llueva el sábado. | |
