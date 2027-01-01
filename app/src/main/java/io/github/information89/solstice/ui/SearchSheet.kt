@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -202,7 +203,7 @@ private fun Rows(state: PlacesState, model: PlacesViewModel, saved: SavedPlaces,
     LazyColumn(
         modifier.fillMaxWidth()
             .animateContentSize(MaterialTheme.motionScheme.defaultSpatialSpec())
-            .fadingEdges(list, MaterialTheme.colorScheme.surface),
+            .fadingEdges(list, MaterialTheme.colorScheme.surfaceContainerHigh),
         state = list,
         reverseLayout = true,
         contentPadding = PaddingValues(horizontal = Layout.gutter, vertical = Layout.searchFade),
