@@ -121,6 +121,29 @@ object Layout {
     val placeCondition = 20.dp
     // From larger text than this, the temperature goes under the name, and the time and condition get their own lines.
     const val placeCardsFontScale = dayRowsFontScale
+    // Editing places (docs/PLACES_AND_SEARCH.md).
+    val placeRow = 56.dp
+    val rowIconInset = 16.dp
+    val rowIconGap = 16.dp
+    val menuGap = tight
+    val menuCorner = 16.dp
+    val menuInset = 16.dp
+    val menuShadow = 0.dp
+    // How far a card is swiped to remove it. Material's SwipeToDismissBox default. Waiting for Marco's phone.
+    val swipeRemove = 56.dp
+    // How a dragged card looks: its size, its most tilt in degrees, and the speed that gives that tilt.
+    // Our starting values, no guideline gives one. Waiting for Marco's phone.
+    const val dragLift = 1.04f
+    const val dragTilt = 3f
+    val dragTiltSpeed = 1000.dp
+    // The list scrolls while a dragged card is this close to an edge, this far each second. Our values.
+    val dragScrollEdge = linkRow
+    val dragScrollSpeed = 400.dp
+    // Messages (docs/ALERTS_AND_MESSAGES.md).
+    val messageCorner = 24.dp
+    val messageMin = 48.dp
+    // Material's long snackbar, before Android's accessibility timeout lengthens it.
+    const val messageMillis = 10_000L
     // Search (docs/PLACES_AND_SEARCH.md).
     val sheetCorner = 28.dp
     // "Theme glass at 75%", blurred as much as the toolbar.

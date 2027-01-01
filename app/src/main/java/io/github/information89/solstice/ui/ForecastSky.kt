@@ -338,10 +338,12 @@ internal fun cardGrain(sky: Sky): Pair<Color, Float> {
 }
 
 /** A card's sky, which stands still. Stars are left off, because they would sit behind the text. */
-internal fun Modifier.cardSky(sky: Sky, image: SkyImage) = drawWithCache {
+internal fun Modifier.cardSky(sky: Sky, image: SkyImage, full: () -> IntSize) = drawWithCache {
     val width = size.width.toInt()
     val height = size.height.toInt()
-    val fields = image.render(sky, width, height, Layout.readingMaxWidth.toPx())
+    // Drawn once at the card's own size and stretched to the size it has now, so shrinking to a row draws no new picture.
+    val drawn = full().takeIf { it != IntSize.Zero } ?: IntSize(width, height)
+    val fields = image.render(sky, drawn.width, drawn.height, Layout.readingMaxWidth.toPx())
     val (color, strength) = cardGrain(sky)
     val dots = if (color == Color.Black) grain.darker else grain.lighter
     onDrawBehind {

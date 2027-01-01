@@ -114,6 +114,21 @@
     <string name="area">%1$s, %2$s</string>
     <string name="saved">Guardado</string>
     <string name="save_error">No se pudo guardar este lugar. Inténtalo de nuevo.</string>
+    <string name="edit_places">Editar lugares</string>
+    <string name="move_up">Subir</string>
+    <string name="move_down">Bajar</string>
+    <string name="remove">Quitar</string>
+    <string name="done">Listo</string>
+    <string name="place_removed">Quitaste %1$s</string>
+    <string name="undo">Deshacer</string>
+    <string name="places_failed">No se pudieron guardar tus lugares</string>
+    <string name="move_place">Mover %1$s</string>
+    <string name="remove_place">Quitar %1$s</string>
+    <string name="place_position">%1$s, %2$d de %3$d</string>
+    <plurals name="places_removed">
+        <item quantity="one">Quitaste %1$d lugar</item>
+        <item quantity="other">Quitaste %1$d lugares</item>
+    </plurals>
     <string name="load_error">No se pudieron cargar tus lugares.</string>
     <string name="retry">Intentar de nuevo</string>
     <plurals name="hourly_drop">

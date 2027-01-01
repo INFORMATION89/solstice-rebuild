@@ -38,4 +38,10 @@ A card shows only the name while its weather loads. Weather over an hour old say
 
 Tap a card to show its forecast. Back returns to the forecast too. Solstice remembers your list and the last place you had open, even after you close the app or restart the phone.
 
-Removing a place from the list isn't in this build yet.
+## Edit your places
+
+To remove a place, swipe its card toward the start of the line, or tap **Edit places** under the cards and use its remove button. Tap **Undo** in the message to get it back. Home always stays, and stays first.
+
+To move a place, hold its card and drag it. In **Edit places** you can also drag its handle, or tap the handle and pick **Move up** or **Move down**. Tap **Done** or go Back when you've finished.
+
+With TalkBack, each card and row offers Move up, Move down and Remove.

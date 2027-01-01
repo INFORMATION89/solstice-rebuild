@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -25,6 +26,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.lerp
 import dev.chrisbanes.haze.HazeInput
@@ -93,13 +95,15 @@ internal fun rememberToolbarColors(sky: Sky?, plain: () -> Float = { 0f }): Tool
     return remember(sky, scheme) { ToolbarColors(sky, scheme) { position() } }
 }
 
-private fun Modifier.toolbarGlass(haze: HazeState, colors: ToolbarColors) = clip(CircleShape)
+/** The toolbar's glass, with round ends or, for a message, with corners of [corner]. */
+internal fun Modifier.toolbarGlass(haze: HazeState, colors: ToolbarColors, corner: Dp? = null) =
+    clip(if (corner == null) CircleShape else RoundedCornerShape(corner))
     .hazeBlur(HazeInput.Sources(haze), colors.glass)
     .drawBehind {
         val line = Layout.cardOutline.toPx()
         drawRoundRect(colors.outline, topLeft = androidx.compose.ui.geometry.Offset(line / 2, line / 2),
             size = androidx.compose.ui.geometry.Size(size.width - line, size.height - line),
-            cornerRadius = androidx.compose.ui.geometry.CornerRadius(size.height / 2),
+            cornerRadius = androidx.compose.ui.geometry.CornerRadius(corner?.toPx() ?: (size.height / 2)),
             style = androidx.compose.ui.graphics.drawscope.Stroke(line))
     }
 
@@ -227,6 +231,14 @@ private fun TabButton(
             picture.placeRelative(padding.roundToInt(), (constraints.minHeight - picture.height) / 2)
             text.placeRelative((padding + picture.width + beside).roundToInt(), (constraints.minHeight - text.height) / 2)
         }
+    }
+}
+
+/** What the toolbar becomes while places are edited. */
+@Composable
+internal fun DoneToolbar(haze: HazeState, colors: ToolbarColors, onDone: () -> Unit, modifier: Modifier = Modifier) {
+    Box(modifier.toolbarPlace(), Alignment.Center) {
+        PreviewButton(stringResource(R.string.done), icon = null, colors.selected, enabled = true, haze, colors, onDone)
     }
 }
 

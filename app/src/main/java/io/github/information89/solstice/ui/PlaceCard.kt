@@ -1,5 +1,10 @@
 package io.github.information89.solstice.ui
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -7,23 +12,30 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.Layout as Arrange
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.IntSize
 import io.github.information89.solstice.R
 import io.github.information89.solstice.places.countryName
 import io.github.information89.solstice.weather.*
@@ -37,6 +49,8 @@ import kotlin.math.abs
  */
 internal class CardSky {
     val image = SkyImage()
+    /** The size of the card when it isn't a row. Its sky is drawn for this size. */
+    var full by mutableStateOf(IntSize.Zero)
     private var drawnFor: List<Any?>? = null
     private var sky: Sky? = null
 
@@ -62,6 +76,7 @@ internal fun whereIs(place: Place, sameName: List<Place>): String {
 /**
  * One saved place. [under] is the line under its name. With no [weather], or while it loads, the card has only
  * those two. [now] and [phone] are the time and the phone's zone, which the place's own time is compared with.
+ * While [editing], the card shrinks to [row]. [actions] are what TalkBack can do with it besides opening it.
  */
 @Composable
 internal fun PlaceCard(
@@ -73,6 +88,9 @@ internal fun PlaceCard(
     modifier: Modifier = Modifier,
     phone: ZoneId = ZoneId.systemDefault(),
     enabled: Boolean = true,
+    editing: Boolean = false,
+    actions: List<CustomAccessibilityAction> = emptyList(),
+    row: @Composable () -> Unit = {},
     onClick: () -> Unit = {},
 ) {
     val format = formatting()
@@ -122,96 +140,114 @@ internal fun PlaceCard(
     val ink = sky?.foreground ?: LocalContentColor.current
     Box(
         modifier.fillMaxWidth().clip(shape)
-            .then(if (sky != null) Modifier.cardSky(sky, cardSky.image)
+            .then(if (sky != null) Modifier.cardSky(sky, cardSky.image) { cardSky.full }
                 else Modifier.background(MaterialTheme.colorScheme.surfaceContainerLow))
             .border(Layout.cardOutline, MaterialTheme.colorScheme.outlineVariant, shape)
-            .clickable(enabled = enabled, onClick = onClick)
-            // One item for TalkBack. The name stays as its text, so the card can be found by it.
-            .semantics {
-                contentDescription = spoken
-                text = AnnotatedString(place.name)
-            },
+            .then(
+                // A row's text and its buttons speak for themselves.
+                if (editing) Modifier.semantics(mergeDescendants = true) { customActions = actions }
+                // One item for TalkBack. The name stays as its text, so the card can be found by it.
+                else Modifier.clickable(enabled = enabled, onClick = onClick).semantics {
+                    contentDescription = spoken
+                    text = AnnotatedString(place.name)
+                    customActions = actions
+                },
+            ),
     ) {
         CompositionLocalProvider(LocalContentColor provides ink) {
-            val large = LocalDensity.current.fontScale > Layout.placeCardsFontScale
-            Column(Modifier.fillMaxWidth().clearAndSetSemantics {}.padding(Layout.cardInset)) {
-                val names = @Composable { modifier: Modifier ->
-                    Column(modifier) {
-                        PlaceName(place.name)
-                        Text(under, style = MaterialTheme.typography.bodyMedium)
-                    }
-                }
-                val reading = @Composable { temperature?.let { Text(it, style = cardTemperature) } }
-                val extremes = @Composable {
-                    range?.let {
-                        Column {
-                            Extreme(R.drawable.ic_arrow_up, it.first)
-                            Extreme(R.drawable.ic_arrow_down, it.second)
+            val size = MaterialTheme.motionScheme.defaultSpatialSpec<IntSize>()
+            val appear = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+            val leave = MaterialTheme.motionScheme.fastEffectsSpec<Float>()
+            AnimatedContent(
+                editing,
+                transitionSpec = {
+                    (fadeIn(appear) togetherWith fadeOut(leave)) using SizeTransform { _, _ -> size }
+                },
+                label = "card",
+            ) { asRow ->
+                if (asRow) row() else {
+                val large = LocalDensity.current.fontScale > Layout.placeCardsFontScale
+                Column(Modifier.fillMaxWidth().onSizeChanged { cardSky.full = it }.clearAndSetSemantics {}
+                    .padding(Layout.cardInset)) {
+                    val names = @Composable { modifier: Modifier ->
+                        Column(modifier) {
+                            PlaceName(place.name)
+                            Text(under, style = MaterialTheme.typography.bodyMedium)
                         }
                     }
-                }
-                val time: (@Composable () -> Unit)? = shownTime?.let { shown ->
-                    {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            SmallClock(now.atZone(place.zone).toLocalTime(), Layout.placeClock)
-                            Spacer(Modifier.width(Layout.space))
-                            Text(shown, style = MaterialTheme.typography.bodyMedium)
-                        }
-                    }
-                }
-                val sight: (@Composable () -> Unit)? = when {
-                    age != null -> {
-                        { Text(age, style = MaterialTheme.typography.bodyMedium) }
-                    }
-                    condition != null -> {
-                        {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Icon(painterResource(condition.icon), contentDescription = null,
-                                    Modifier.size(Layout.placeCondition))
-                                Spacer(Modifier.width(Layout.space))
-                                Text(stringResource(condition.label), style = MaterialTheme.typography.bodyMedium)
+                    val reading = @Composable { temperature?.let { Text(it, style = cardTemperature) } }
+                    val extremes = @Composable {
+                        range?.let {
+                            Column {
+                                Extreme(R.drawable.ic_arrow_up, it.first)
+                                Extreme(R.drawable.ic_arrow_down, it.second)
                             }
                         }
                     }
-                    else -> null
-                }
+                    val time: (@Composable () -> Unit)? = shownTime?.let { shown ->
+                        {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                SmallClock(now.atZone(place.zone).toLocalTime(), Layout.placeClock)
+                                Spacer(Modifier.width(Layout.space))
+                                Text(shown, style = MaterialTheme.typography.bodyMedium)
+                            }
+                        }
+                    }
+                    val sight: (@Composable () -> Unit)? = when {
+                        age != null -> {
+                            { Text(age, style = MaterialTheme.typography.bodyMedium) }
+                        }
+                        condition != null -> {
+                            {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Icon(painterResource(condition.icon), contentDescription = null,
+                                        Modifier.size(Layout.placeCondition))
+                                    Spacer(Modifier.width(Layout.space))
+                                    Text(stringResource(condition.label), style = MaterialTheme.typography.bodyMedium)
+                                }
+                            }
+                        }
+                        else -> null
+                    }
 
-                if (large) {
-                    names(Modifier.fillMaxWidth())
-                    if (temperature != null || range != null) {
-                        Spacer(Modifier.height(Layout.space))
-                        Row(
-                            horizontalArrangement = Arrangement.spacedBy(Layout.group),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            reading()
-                            extremes()
+                    if (large) {
+                        names(Modifier.fillMaxWidth())
+                        if (temperature != null || range != null) {
+                            Spacer(Modifier.height(Layout.space))
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(Layout.group),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                reading()
+                                extremes()
+                            }
+                        }
+                        for (line in listOfNotNull(time, sight)) {
+                            Spacer(Modifier.height(Layout.space))
+                            line()
+                        }
+                    } else {
+                        Row {
+                            names(Modifier.weight(1f))
+                            if (range != null) {
+                                Spacer(Modifier.width(Layout.space))
+                                extremes()
+                            }
+                            if (temperature != null) {
+                                Spacer(Modifier.width(Layout.group))
+                                reading()
+                            }
+                        }
+                        if (time != null || sight != null) {
+                            Spacer(Modifier.height(Layout.space))
+                            Ends(time, sight)
                         }
                     }
-                    for (line in listOfNotNull(time, sight)) {
+                    noForecast?.let {
                         Spacer(Modifier.height(Layout.space))
-                        line()
-                    }
-                } else {
-                    Row {
-                        names(Modifier.weight(1f))
-                        if (range != null) {
-                            Spacer(Modifier.width(Layout.space))
-                            extremes()
-                        }
-                        if (temperature != null) {
-                            Spacer(Modifier.width(Layout.group))
-                            reading()
-                        }
-                    }
-                    if (time != null || sight != null) {
-                        Spacer(Modifier.height(Layout.space))
-                        Ends(time, sight)
+                        Text(it, style = MaterialTheme.typography.bodyMedium)
                     }
                 }
-                noForecast?.let {
-                    Spacer(Modifier.height(Layout.space))
-                    Text(it, style = MaterialTheme.typography.bodyMedium)
                 }
             }
         }
