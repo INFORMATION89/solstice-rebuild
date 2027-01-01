@@ -29,7 +29,8 @@ Each branch sits on the one above it, and nothing is merged. The app is on the l
 | `claude/search-look`, [PR #46](https://github.com/INFORMATION89/solstice-rebuild/pull/46) | Search's new look, Popular, Recent and its words (step 3), and #48's sun path | All checks passed at `7dd2649`. Not seen on a real phone |
 | `claude/places-order`, [PR #51](https://github.com/INFORMATION89/solstice-rebuild/pull/51) | Places in the person's order, removing and Undo, with no buttons yet ([Slice 07](SLICE_07.md), step 1) | Checks passed. Reviewed, and its three problems are fixed. Not tried on a phone |
 | `claude/places-weather`, [PR #53](https://github.com/INFORMATION89/solstice-rebuild/pull/53) | Weather for every saved place, in turns, with no cards yet (step 2) | Reviewed three times, nothing left to fix. Not tried on a phone |
-| `claude/places-cards`, [PR #54](https://github.com/INFORMATION89/solstice-rebuild/pull/54) | The Places cards, each with its own sky (step 3) | **This is the newest build.** Nobody has seen it drawn yet |
+| `claude/places-cards`, [PR #54](https://github.com/INFORMATION89/solstice-rebuild/pull/54) | The Places cards, each with its own sky (step 3) | Checks passed. Nobody has seen it drawn yet |
+| `claude/places-editing`, [PR #56](https://github.com/INFORMATION89/solstice-rebuild/pull/56) | Edit places, Undo, swipe, drag and the TalkBack actions (step 4) | **This is the newest build.** No gesture tried on a phone |
 
 Beside that line:
 
@@ -92,7 +93,7 @@ Tasks 3 to 7 follow [Slice 07](SLICE_07.md), which he approved. He said to start
 - Limits: needs 3 and 5. Nothing needs a swipe or a drag. Back means Done. No vibration. The point where a swipe removes is set on Marco's phone.
 - Done when: it builds, and a test removes a place, undoes it and moves it with the buttons.
 - Model: standard (Sonnet)
-- State: in progress (Claude Code, since Jan 1), `claude/places-editing`
+- State: done, #56. The swipe's removal point and the tilt wait for his phone
 
 ### 7. Let a card grow into its Forecast
 - Goal: a tapped card becomes that place's page, and Back shrinks it into the same card.
@@ -100,7 +101,7 @@ Tasks 3 to 7 follow [Slice 07](SLICE_07.md), which he approved. He said to start
 - Limits: needs 5. Input is never blocked, it can reverse at any point, and Reduce Motion fades. Use the `navigation-event` skill for Back.
 - Done when: it builds and `JourneyTest` passes in CI.
 - Model: standard (Sonnet)
-- State: open
+- State: in progress (Claude Code, since Jan 1), `claude/places-opening`
 
 After 7, this is the build Marco wants on his phone. Install it only after "use my phone".
 
