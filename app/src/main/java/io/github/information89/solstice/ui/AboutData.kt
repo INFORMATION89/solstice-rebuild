@@ -21,7 +21,7 @@ import io.github.information89.solstice.R
 import io.github.information89.solstice.weather.Credit
 import io.github.information89.solstice.weather.Forecast
 import io.github.information89.solstice.weather.PlaceWeather
-import java.time.Duration
+import io.github.information89.solstice.weather.ageOf
 
 @Composable
 internal fun RetryButton(onRetry: () -> Unit) {
@@ -32,7 +32,10 @@ internal fun RetryButton(onRetry: () -> Unit) {
 @Composable
 internal fun oldForecast(forecast: Forecast, about: PlaceWeather): String {
     val zone = forecast.place.zone
-    val from = about.fetchedAt?.takeIf { about.offline && it.atZone(zone).toLocalDate() == forecast.valid?.atZone(zone)?.toLocalDate() }
+    val now = forecast.valid
+    val from = about.fetchedAt?.takeIf {
+        about.offline && now != null && ageOf(it, now) != null && it.atZone(zone).toLocalDate() == now.atZone(zone).toLocalDate()
+    }
     return if (from == null) stringResource(R.string.stale)
     else stringResource(R.string.offline_from, formatting().time(from, zone))
 }
@@ -41,7 +44,7 @@ internal fun oldForecast(forecast: Forecast, about: PlaceWeather): String {
 internal fun minutesOld(about: PlaceWeather): Long? {
     val from = about.fetchedAt ?: return null
     val at = about.readAt ?: return null
-    return Duration.between(from, at).toMinutes().coerceAtLeast(0).takeIf { it < 60 }
+    return ageOf(from, at)?.toMinutes()?.coerceAtLeast(0)?.takeIf { it < 60 }
 }
 
 /** The data's age, then who it's from with a link to them and to their licence. */

@@ -72,6 +72,18 @@ data class Forecast(
     }
 }
 
+// As long as Meridian calls saved data fresh.
+internal val freshFor: Duration = Duration.ofMinutes(15)
+
+/**
+ * How old something from [then] is at [now]. Null when [then] is more than a minute ahead: the phone's
+ * clock has changed since, so the age isn't known.
+ */
+internal fun ageOf(then: Instant, now: Instant): Duration? =
+    Duration.between(then, now).takeIf { it >= Duration.ofMinutes(-1) }
+
+internal fun isFresh(fetched: Instant, now: Instant) = ageOf(fetched, now)?.let { it < freshFor } == true
+
 /** The line a data source's licence asks for next to its data. */
 data class Credit(val text: String, val url: String, val licence: String, val licenceUrl: String)
 

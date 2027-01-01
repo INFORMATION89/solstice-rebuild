@@ -1,5 +1,6 @@
 package io.github.information89.solstice
 
+import io.github.information89.solstice.ui.minutesOld
 import io.github.information89.solstice.weather.*
 import io.meridian.WeatherCondition
 import java.time.Duration
@@ -50,6 +51,14 @@ class MeridianMappingTest {
 
     private fun map(data: MeridianForecast, now: Instant = noon, fetched: Instant = now, at: Place = place) =
         toSolstice(at, data, fetched, now)
+
+    @Test fun dataFromTheFutureIsOldAndHasNoAge() {
+        val ahead = noon.plusSeconds(3 * 3600)
+        assertEquals(Freshness.Stale, map(data(current(noon)), fetched = ahead)!!.freshness)
+        assertEquals(Freshness.Live, map(data(current(noon)), fetched = noon.plusSeconds(60))!!.freshness)
+        assertNull(minutesOld(PlaceWeather(fetchedAt = ahead, readAt = noon)))
+        assertEquals(0L, minutesOld(PlaceWeather(fetchedAt = noon.plusSeconds(60), readAt = noon)))
+    }
 
     @Test fun aRecentCurrentIsUsedAndAnOldOneGivesWayToTheHour() {
         val data = data(current(noon.minusSeconds(3600)))

@@ -7,6 +7,8 @@ import androidx.datastore.preferences.core.*
 import androidx.datastore.preferences.preferencesDataStore
 import java.time.Instant
 import java.time.LocalDate
+import java.time.ZoneId
+import java.time.ZoneOffset
 import java.time.format.DateTimeParseException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.first
@@ -40,11 +42,39 @@ internal fun keepDays(kept: List<Day>, record: Day?, today: LocalDate): List<Day
         .filter { it.date >= today.minusDays(DAYS_KEPT) && it.date <= today }
         .associateBy { it.date }.values.sortedBy { it.date }
 
-// Place ids have no colon, so this can't be one.
-private fun successKey(placeId: String) = longPreferencesKey("fetched_at:$placeId")
+// Place ids have no colon, so no day list is under a key that starts like this.
+private const val FETCHED = "fetched_at:"
+
+private fun successKey(placeId: String) = longPreferencesKey("$FETCHED$placeId")
+
+// For a place the catalog no longer has: the date furthest behind, so nothing goes too early.
+private val furthestBehind = ZoneOffset.ofHours(-12)
+// Dates can be this far apart at one moment.
+private const val DATES_APART = 2L
+
+/** Drops what is older than the days kept or still to come, by each place's own date, and whatever can't be read. */
+private fun prune(prefs: MutablePreferences, now: Instant, zoneOf: (String) -> ZoneId?) {
+    prefs.asMap().toMap().forEach { (key, value) ->
+        val zone = zoneOf(key.name.removePrefix(FETCHED))
+        val today = now.atZone(zone ?: furthestBehind).toLocalDate()
+        val oldest = today.minusDays(DAYS_KEPT)
+        val newest = if (zone == null) today.plusDays(DATES_APART) else today
+        fun kept(date: LocalDate) = date >= oldest && date <= newest
+        if (key.name.startsWith(FETCHED)) {
+            val date = (value as? Long)?.let { Instant.ofEpochMilli(it).atZone(zone ?: furthestBehind).toLocalDate() }
+            if (date == null || !kept(date)) prefs.remove(key)
+        } else {
+            val days = decodeDays(value as? String ?: "").filter { kept(it.date) }
+            if (days.isEmpty()) prefs.remove(key) else prefs[stringPreferencesKey(key.name)] = encodeDays(days)
+        }
+    }
+}
 
 /** What each place's days were like, to compare today with, and when it was last fetched. */
-class PastDays(private val data: DataStore<Preferences>) {
+class PastDays(
+    private val data: DataStore<Preferences>,
+    private val zoneOf: (String) -> ZoneId? = { id -> PlaceCatalog.places.firstOrNull { it.id == id }?.zone },
+) {
     /** When the place's forecast last came through. Null when unknown. */
     suspend fun lastSuccess(placeId: String): Instant? = try {
         (data.data.first().asMap()[successKey(placeId)] as? Long)?.let(Instant::ofEpochMilli)
@@ -54,20 +84,28 @@ class PastDays(private val data: DataStore<Preferences>) {
         null
     }
 
-    /** The kept days, after saving [record] and [fetched] when given. A failure never holds back the forecast. */
-    suspend fun days(placeId: String, today: LocalDate, record: Day?, fetched: Instant? = null): List<Day> {
+    /**
+     * The kept days, after saving [record] and [fetched] when given. A failure never holds back the forecast.
+     * [confirmed] is now, only when an answer agrees with the phone's clock. Without it no day is saved or dropped,
+     * since a wrong date would erase the history.
+     */
+    suspend fun days(
+        placeId: String, today: LocalDate, record: Day?, fetched: Instant? = null, confirmed: Instant? = null,
+    ): List<Day> {
         val key = stringPreferencesKey(placeId)
         // Even valid protobuf can contain a value of another type.
         fun read(prefs: Preferences) = decodeDays(prefs.asMap()[key] as? String ?: "")
         var kept = emptyList<Day>()
         try {
             kept = keepDays(read(data.data.first()), record = null, today)
-            if (record != null || fetched != null) {
+            val day = record.takeIf { confirmed != null }
+            if (confirmed != null || fetched != null) {
                 data.edit { prefs ->
-                    if (record != null) prefs[key] = encodeDays(keepDays(read(prefs), record, today))
+                    if (day != null) prefs[key] = encodeDays(keepDays(read(prefs), day, today))
                     if (fetched != null) prefs[successKey(placeId)] = fetched.toEpochMilli()
+                    if (confirmed != null) prune(prefs, confirmed, zoneOf)
                 }
-                if (record != null) kept = keepDays(kept, record, today)
+                if (day != null) kept = keepDays(kept, day, today)
             }
         } catch (cancelled: CancellationException) {
             throw cancelled

@@ -19,12 +19,9 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-// As long as Meridian calls saved data fresh.
-private val freshFor = Duration.ofMinutes(15)
-
 /** Saved data when the last fetch is that recent, else the network, with saved data to fall back on. */
 internal fun cacheFor(lastSuccess: Instant?, now: Instant): Cache =
-    if (lastSuccess != null && lastSuccess <= now && Duration.between(lastSuccess, now) < freshFor) Cache.PreferFresh
+    if (lastSuccess != null && isFresh(lastSuccess, now)) Cache.PreferFresh
     else Cache.AllowStale(7.days)
 
 private fun meridianIn(context: Context): suspend (LatLon, Cache) -> Outcome<MeridianForecast> {
@@ -76,8 +73,12 @@ class MeridianSource(
         fun map(at: Instant) = toSolstice(place, data, fetchedAt, at)
         val first = map(now)
         val today = now.atZone(place.zone).toLocalDate()
+        // Only a new answer with a current reading for about now shows the phone's clock is right.
+        val confirmed = now.takeIf {
+            !outcome.stale && data.current?.let { Duration.between(it.time.toJavaInstant(), now).abs() <= anHour } == true
+        }
         val record = first?.takeIf { it.freshness == Freshness.Live }?.days?.firstOrNull { it.date == today }
-        val kept = past.days(place.id, today, record, fetched = fetchedAt.takeUnless { outcome.stale })
+        val kept = past.days(place.id, today, record, fetchedAt.takeUnless { outcome.stale }, confirmed)
         fun read(at: Instant, mapped: Forecast? = map(at)) =
             mapped?.copy(past = keepDays(kept, record = null, at.atZone(place.zone).toLocalDate())
                 .filter { it.date < at.atZone(place.zone).toLocalDate() })

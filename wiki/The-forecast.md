@@ -1,12 +1,12 @@
 # The forecast
 
-The forecast comes from [Open-Meteo](https://open-meteo.com/). Solstice asks for a newer one when you open a place or come back to the app and the last one is 15 minutes old or more.
+The forecast comes from [Open-Meteo](https://open-meteo.com/). Solstice asks for a newer one when you open a place or come back to the app and the last one is 15 minutes old or more. While it stays open, the time and the age move on each minute, and it asks again by itself after the same 15 minutes.
 
 Solstice opens on the last place you used, or your home place the first time. The current weather is at the top and the next hours are below it.
 
 ## The toolbar
 
-The bar at the bottom has three pages: [**Outlook**](Outlook), **Forecast** and **Places**. Tap one, or swipe between them. The Forecast icon shows the weather. On Places, Search appears beside the bar.
+The bar at the bottom has three pages: [**Outlook**](Outlook), **Forecast** and **Places**. Tap one, or swipe between them. The Forecast icon shows the weather, or a thermometer while the weather isn’t known. On Places, Search appears beside the bar.
 
 ## The top of the screen
 
@@ -27,11 +27,11 @@ The high, the low and the hours are feels-like too, so they match the large numb
 
 While the first forecast loads, you see the place's name. If none can be had, the screen says **There's no forecast for this place** and offers **Try again**.
 
-A forecast you already have stays on screen while Solstice asks for a new one. If that fails and the forecast is more than an hour old, a line says **This forecast is out of date**. When Solstice knows the phone is offline, it says **You’re offline. This forecast is from** and the time instead.
+A forecast you already have stays on screen while Solstice asks for a new one. If that fails and the forecast is more than an hour old, a line says **This forecast is out of date**. When Solstice knows the phone is offline, it says **You’re offline. This forecast is from** and the time instead. When you open a place or come back and it asks, the line says **This forecast is out of date** until the answer. While it stays open, it tries again by itself: after 5 minutes if the phone was offline, and after 15 minutes otherwise.
 
 ## Age and source
 
-The last row says how long ago the forecast was fetched, while that's under an hour, and who it comes from. Tap the name or the licence to open its page.
+The last row says how long ago the forecast was fetched, while that's under an hour, and who it comes from. If the phone's clock has been set back since, the age isn't known, so it isn't shown and the forecast counts as out of date. Tap the name or the licence to open its page.
 
 ## The advice card
 

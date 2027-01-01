@@ -10,7 +10,7 @@ import kotlinx.datetime.toJavaLocalDate
 import io.meridian.Forecast as MeridianForecast
 import io.meridian.Hour as MeridianHour
 
-private val anHour = Duration.ofHours(1)
+internal val anHour = Duration.ofHours(1)
 
 /**
  * Meridian's data as the screens read it at [now], in the place's own zone. Null when it has nothing for this hour.
@@ -52,7 +52,8 @@ fun toSolstice(place: Place, data: MeridianForecast, fetchedAt: Instant, now: In
     if (apparentC != null) days = days.dropLastWhile { it.apparentHighC == null || it.apparentLowC == null }
 
     return Forecast(
-        place, "Meridian", if (Duration.between(fetchedAt, now) > anHour) Freshness.Stale else Freshness.Live,
+        // Data of unknown age is old.
+        place, "Meridian", if (ageOf(fetchedAt, now)?.let { it <= anHour } == true) Freshness.Live else Freshness.Stale,
         issued = fetchedAt, valid = now, currentC, apparentC, todays?.highC, todays?.lowC, condition,
         sunPath(place, data, today, now), hours.filter { it.time.atZone(zone).toLocalDate() >= today },
         uv = thisHour?.let { byTime[it.time]?.uvIndex }, moonPhase = moonPhase(now),

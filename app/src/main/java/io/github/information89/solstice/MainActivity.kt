@@ -19,10 +19,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.createSavedStateHandle
+import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.information89.solstice.places.*
 import io.github.information89.solstice.ui.*
-import io.github.information89.solstice.weather.Condition
 import io.github.information89.solstice.weather.PlaceWeather
 import io.github.information89.solstice.weather.WeatherViewModel
 import java.io.File
@@ -66,10 +66,11 @@ private fun Solstice(model: PlacesViewModel, weather: WeatherViewModel) {
     val place = source.places.first { it.id == saved.selected }
     val preview = state.preview
     val asked = preview ?: place
-    // Also on every resume, so an old hour never stays on screen.
+    // On every resume and then each minute until paused, so an old hour never stays on screen.
     LifecycleResumeEffect(asked.id) {
         weather.refresh(asked)
-        onPauseOrDispose {}
+        val ticking = lifecycleScope.launch { weather.keepCurrent(asked) }
+        onPauseOrDispose { ticking.cancel() }
     }
     val places by weather.state.collectAsStateWithLifecycle()
     // Nothing is known before the first ask.
@@ -98,10 +99,11 @@ private fun Solstice(model: PlacesViewModel, weather: WeatherViewModel) {
         SystemBarIcons(if (page == Page.Forecast && sky != null) sky.foreground else MaterialTheme.colorScheme.onSurface)
         val underToolbar = rememberHazeState()
         val position = { pages.currentPage + pages.currentPageOffsetFraction }
-        val condition = forecast?.condition ?: Condition.Sunny
+        val condition = forecast?.condition
         val tabs = listOf(
             ToolbarTab(stringResource(R.string.outlook), R.drawable.ic_calendar, R.drawable.ic_calendar_filled),
-            ToolbarTab(stringResource(R.string.forecast), condition.icon, condition.selectedIcon),
+            ToolbarTab(stringResource(R.string.forecast), condition?.icon ?: R.drawable.ic_thermometer,
+                condition?.selectedIcon ?: R.drawable.ic_thermometer_filled),
             ToolbarTab(stringResource(R.string.places), R.drawable.ic_map, R.drawable.ic_map_filled),
         )
         Box(Modifier.fillMaxSize()) {
