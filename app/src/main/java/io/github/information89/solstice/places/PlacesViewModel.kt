@@ -23,13 +23,13 @@ import kotlinx.coroutines.launch
 enum class Overlay { None, Search, Preview }
 
 /** What came of asking online about a query the list has nothing for. [Asking] includes the pause first. */
-enum class Online { NotAsked, Asking, Nothing, Offline, Failed }
+enum class Online { NotAsked, Asking, Waiting, Nothing, Offline, Failed }
 
 // Rows search shows before typing. Each recent place takes one from Popular.
 private const val SPOTS = 4
 
 // How long a query stays unchanged before it is sent.
-private const val PAUSE_MS = 600L
+internal const val PAUSE_MS = 1_000L
 
 data class PlacesState(
     val overlay: Overlay,
@@ -78,12 +78,15 @@ class PlacesViewModel(
     val state = mutable.asStateFlow()
     private val scope get() = testScope ?: viewModelScope
 
+    // Without the whole list, a city it has could be taken for one found only online.
+    @Volatile private var listUnread = false
     // Read once, when Places is first shown or search first needs it.
     private val cities by lazy {
         scope.async(Dispatchers.Default) {
             val list = try {
                 openList?.invoke()?.bufferedReader()?.useLines { CityList.of(source.places, it) }
             } catch (_: IOException) {
+                listUnread = true
                 null
             } ?: CityList.of(source.places)
             // A search for nothing folds the country names now, so the first real one is as quick as the rest.
@@ -170,7 +173,7 @@ class PlacesViewModel(
         suggest()
         val query = state.value.query
         // An ask that a preview cancelled starts over.
-        val unfinished = query != state.value.searched || state.value.online == Online.Asking
+        val unfinished = query != state.value.searched || state.value.online in listOf(Online.Asking, Online.Waiting)
         if (query.isNotBlank() && unfinished) match(query)
     }
 
@@ -181,7 +184,7 @@ class PlacesViewModel(
             val list = cities.await()
             val found = withContext(Dispatchers.Default) { list.matching(query) }
             val text = query.trim()
-            if (found.isNotEmpty() || online == null || !online.asksFor(text)) {
+            if (found.isNotEmpty() || online == null || listUnread || !online.asksFor(text)) {
                 answer(query, found)
                 return@launch
             }
@@ -190,6 +193,12 @@ class PlacesViewModel(
             val hits = online.known(text, language) ?: run {
                 answer(query, emptyList(), Online.Asking)
                 delay(pause)
+                // No question is free yet, so this one goes by itself when one is. Typing or leaving cancels it.
+                while (online.waitNanos() > 0) {
+                    answer(query, emptyList(), Online.Waiting)
+                    delay(online.waitNanos() / 1_000_000 + 1)
+                }
+                answer(query, emptyList(), Online.Asking)
                 when (val reply = online.ask(text, language)) {
                     is PlaceAnswer.Found -> reply.hits
                     is PlaceAnswer.Failed -> {

@@ -5,6 +5,8 @@ import androidx.lifecycle.SavedStateHandle
 import io.github.information89.solstice.places.*
 import io.github.information89.solstice.weather.*
 import java.io.File
+import java.io.IOException
+import java.io.InputStream
 import java.util.concurrent.Executors
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.first
@@ -42,7 +44,11 @@ class OnlineSearchTest {
 
     private val list by lazy { File("src/main/assets/cities.tsv").readBytes() }
 
-    private fun run(block: suspend (PlacesViewModel, PlaceStore) -> Unit) = runBlocking {
+    private fun run(
+        pause: Long = PAUSE,
+        open: () -> InputStream = { list.inputStream() },
+        block: suspend (PlacesViewModel, PlaceStore) -> Unit,
+    ) = runBlocking {
         val job = Job()
         val data = PreferenceDataStoreFactory.create(scope = CoroutineScope(Dispatchers.IO + job)) {
             File(folder.root, "places.preferences_pb")
@@ -51,8 +57,8 @@ class OnlineSearchTest {
         try {
             withTimeout(20_000) {
                 withContext(main) {
-                    val model = PlacesViewModel(source, store, SavedStateHandle(), search, PAUSE,
-                        CoroutineScope(main + job)) { list.inputStream() }
+                    val model = PlacesViewModel(source, store, SavedStateHandle(), search, pause,
+                        CoroutineScope(main + job), openList = open)
                     model.state.first { !it.busy }
                     model.search()
                     block(model, store)
@@ -137,18 +143,77 @@ class OnlineSearchTest {
         assertEquals(2, asked.size)
     }
 
-    @Test fun atMostFourQuestionsAMinute(): Unit = runBlocking {
-        for (query in listOf("one", "two", "three", "four")) assertTrue(search.ask(query, "en") is PlaceAnswer.Found)
+    @Test fun atMostTwoQuestionsAMinute(): Unit = runBlocking {
+        for (query in listOf("one", "two")) assertTrue(search.ask(query, "en") is PlaceAnswer.Found)
         time = 59_000_000_000
-        assertEquals(PlaceAnswer.Failed(), search.ask("five", "en"))
+        assertEquals(1_000_000_000, search.waitNanos())
+        assertEquals(PlaceAnswer.Failed(), search.ask("three", "en"))
         // A kept answer costs nothing.
         assertTrue(search.ask("one", "en") is PlaceAnswer.Found)
         connection = false
-        assertEquals(PlaceAnswer.Failed(offline = true), search.ask("five", "en"))
-        assertEquals(4, asked.size)
+        assertEquals(PlaceAnswer.Failed(offline = true), search.ask("three", "en"))
+        assertEquals(2, asked.size)
         time = 60_000_000_000
-        assertTrue(search.ask("five", "en") is PlaceAnswer.Found)
-        assertEquals(5, asked.size)
+        assertEquals(0, search.waitNanos())
+        assertTrue(search.ask("three", "en") is PlaceAnswer.Found)
+        assertEquals(3, asked.size)
+    }
+
+    @Test fun theQuestionWaitsASecondForTypingToStop() = run(PAUSE_MS) { model, _ ->
+        model.changeQuery("Tecolote")
+        delay(850)
+        assertEquals(emptyList<String>(), asked)
+        model.answered()
+        assertEquals(listOf("Tecolote"), asked)
+    }
+
+    // Two questions at 0, and the next one shortly before the minute is over.
+    private suspend fun spendBoth(model: PlacesViewModel) {
+        model.type("qqqq")
+        model.type("qqqj")
+        time = 59_900_000_000
+    }
+
+    @Test fun aQuestionPastTheLimitGoesByItselfWhenOneIsFree() = run { model, _ ->
+        spendBoth(model)
+        assertEquals(Online.Waiting, model.type("Tecolote").online)
+        delay(PAUSE * 2)
+        assertEquals(2, asked.size)
+        time = 60_000_000_000
+        val state = model.state.first { it.online !in listOf(Online.Waiting, Online.Asking) }
+        assertEquals("Tecolote", asked.last())
+        assertEquals("Tecolote", state.results.single().name)
+    }
+
+    @Test fun aWaitingQuestionIsGivenUpForNewTextAPreviewOrBack() = run { model, _ ->
+        spendBoth(model)
+        model.type("Tecolote")
+        model.type("Paris")
+        model.type("Tecolote")
+        model.preview(model.state.value.results.firstOrNull() ?: Samples.places.last())
+        time = 60_000_000_000
+        delay(PAUSE * 3)
+        assertEquals(2, asked.size)
+        // Back in search, the text is still there and now goes out.
+        model.back()
+        model.state.first { it.online == Online.NotAsked && it.results.isNotEmpty() }
+        assertEquals(3, asked.size)
+    }
+
+    @Test fun aQuestionThatFailedIsNotRepeated() = run { model, _ ->
+        reply = { PlaceAnswer.Failed() }
+        assertEquals(Online.Failed, model.type("Tecolote").online)
+        time = 60_000_000_000
+        delay(PAUSE * 3)
+        assertEquals(1, asked.size)
+    }
+
+    @Test fun withoutTheCityListNothingIsAsked() = run(open = { throw IOException() }) { model, _ ->
+        val state = model.type("Tecolote")
+        assertEquals(Online.NotAsked, state.online)
+        assertTrue(state.results.isEmpty())
+        delay(PAUSE * 2)
+        assertEquals(emptyList<String>(), asked)
     }
 
     private val cities by lazy { CityList.of(Samples.places, String(list).lineSequence()) }
@@ -166,6 +231,22 @@ class OnlineSearchTest {
         for (other in listOf(hit("Paris", "BE", 48.85, 2.35), hit("Paris", "FR", 48.95, 2.35), hit("Parigi Bis", "FR", 48.85, 2.35))) {
             assertTrue(cities.online(listOf(other)).single().id.startsWith("om:"))
         }
+    }
+
+    @Test fun aCitySpelledAnotherWayAtTheSamePointIsTheListedOne() {
+        val pompeya = PlaceHit("Pompeya", null, "IT", 40.7461, 14.4989, "Europe/Rome")
+        assertEquals("gn:3170335", cities.online(listOf(pompeya)).single().id)
+        assertEquals("gn:3170335", cities.online(listOf(pompeya.copy(latitude = 40.759))).single().id)
+        for (other in listOf(pompeya.copy(latitude = 40.77), pompeya.copy(zone = "Europe/London"), pompeya.copy(countryCode = "FR"))) {
+            assertTrue(cities.online(listOf(other)).single().id.startsWith("om:"))
+        }
+    }
+
+    @Test fun endlessNamesAreNotKept() {
+        assertEquals(emptyList<Place>(), cities.online(listOf(tecolote.copy(name = "a".repeat(201)))))
+        assertEquals(200, cities.online(listOf(tecolote.copy(name = "a".repeat(200)))).single().name.length)
+        assertEquals("", cities.online(listOf(tecolote.copy(region = "a".repeat(201)))).single().region)
+        assertEquals(200, cities.online(listOf(tecolote.copy(region = "a".repeat(200)))).single().region.length)
     }
 
     @Test fun aResultTheAppCantUseIsDropped() {

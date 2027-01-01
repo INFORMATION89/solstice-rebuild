@@ -4,12 +4,13 @@ import io.github.information89.solstice.weather.PlaceAnswer
 import io.github.information89.solstice.weather.PlaceHit
 import io.github.information89.solstice.weather.WeatherSource
 
-private const val MOST_QUESTIONS = 4
+private const val MOST_QUESTIONS = 2
 private const val MINUTE_NANOS = 60_000_000_000L
 
 /**
  * Asks online for what the list on the phone can't match. One lives as long as the process, so nothing
- * is asked twice, and questions stay few enough that the weather, which shares Meridian's limit, has room.
+ * is asked twice, and at most two questions go out in any minute, so the
+ * weather, which shares Meridian's limit, has room even when a question is sent again.
  * Used from the main thread only. The typed text is never logged.
  */
 class OnlineSearch(private val source: WeatherSource, private val nanos: () -> Long = System::nanoTime) {
@@ -22,12 +23,17 @@ class OnlineSearch(private val source: WeatherSource, private val nanos: () -> L
     /** The answer given before, if there is one. */
     fun known(query: String, language: String): List<PlaceHit>? = answers[query.folded() to language]
 
-    suspend fun ask(query: String, language: String): PlaceAnswer {
-        known(query, language)?.let { return PlaceAnswer.Found(it) }
+    /** How long until another question may be sent. Zero when one may be now. */
+    fun waitNanos(): Long {
         val now = nanos()
         while (asked.isNotEmpty() && now - asked.first() >= MINUTE_NANOS) asked.removeFirst()
-        val answer = if (asked.size >= MOST_QUESTIONS) PlaceAnswer.Failed() else {
-            asked.addLast(now)
+        return if (asked.size < MOST_QUESTIONS) 0 else MINUTE_NANOS - (now - asked.first())
+    }
+
+    suspend fun ask(query: String, language: String): PlaceAnswer {
+        known(query, language)?.let { return PlaceAnswer.Found(it) }
+        val answer = if (waitNanos() > 0) PlaceAnswer.Failed() else {
+            asked.addLast(nanos())
             source.searchPlaces(query, language)
         }
         return when (answer) {
