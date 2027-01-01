@@ -201,7 +201,7 @@ private fun Rows(state: PlacesState, model: PlacesViewModel, saved: SavedPlaces,
     }
     LazyColumn(
         modifier.fillMaxWidth()
-            .animateContentSize(MaterialTheme.motionScheme.defaultSpatialSpec()),
+            .fadingEdges(),
         state = list,
         reverseLayout = true,
         contentPadding = PaddingValues(horizontal = Layout.gutter, vertical = Layout.searchFade),
