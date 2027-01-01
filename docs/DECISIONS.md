@@ -24,6 +24,9 @@ The first answered a critique of the Dec 27 drawing, the second the new one. Eac
 Owner (Places task, 2027-01-01): "sounds like claude speak. Rest sounds fine"
 That was about "Home, always first" and "Casa, siempre primero". Home's row says only "Home", or "Casa". The other Spanish words for Places are approved and are in [Text in the app](COPY.md).
 
+Owner (Places task, 2027-01-01): "Take it off"
+"Always first" goes away under Alerts in [Forecast's editing list](FORECAST_SCREEN.md#editing-cards) too.
+
 ## D-055 (2026-12-31): How search looks before typing, and its new words
 Owner: "Build it (Recommended)"
 Before typing, search shows two big cities from the person's country and two from a list of four: Paris, New York, Tokyo and London. Recent searches replace them. He passed three texts in English and Spanish: nothing found without a connection, the credit to GeoNames under Popular, and "Updated just now" in place of "Updated 0 min ago". He was told that city names are mostly in English, so "Londres" finds London but the row says London.
