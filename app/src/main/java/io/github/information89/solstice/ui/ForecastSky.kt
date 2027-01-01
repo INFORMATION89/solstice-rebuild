@@ -8,10 +8,10 @@ import android.graphics.Shader
 import androidx.compose.ui.graphics.Paint as GraphicsPaint
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.Brush
@@ -25,6 +25,8 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.round
+import androidx.compose.ui.unit.toIntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.lerp
 import io.github.information89.solstice.weather.Condition
@@ -350,6 +352,20 @@ internal fun Modifier.cardSky(sky: Sky, image: SkyImage, full: () -> IntSize) = 
         if (fields != null) drawSkyImage(fields, IntSize(width, height))
         drawRect(dots, alpha = strength)
     }
+}
+
+/**
+ * The card's own picture over [rect], while its page grows out of it or shrinks into it. [full] is the size the
+ * card's picture was drawn at, so this draws no new one.
+ */
+internal fun DrawScope.drawCardSky(
+    sky: Sky, image: SkyImage, full: IntSize, rect: Rect, alpha: Float,
+) {
+    val fields = image.render(sky, full.width, full.height, Layout.readingMaxWidth.toPx()) ?: return
+    val (color, strength) = cardGrain(sky)
+    drawImage(fields, dstOffset = rect.topLeft.round(), dstSize = rect.size.toIntSize(), alpha = alpha,
+        filterQuality = FilterQuality.Low)
+    drawRect(if (color == Color.Black) grain.darker else grain.lighter, rect.topLeft, rect.size, strength * alpha)
 }
 
 private fun DrawScope.drawGrain(grain: SkyGrain) {

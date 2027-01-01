@@ -170,16 +170,19 @@ class JourneyTest {
                 find(field).assertTextContains("Seoul")
                 activity.preview("Seoul")
                 click(R.string.add)
+                // The added place is open over Places. ✕ and Back both return there.
                 find(hasText("Seoul")).assertIsDisplayed()
-                tab(R.string.places)
+                tab(R.string.close)
                 result("Tijuana").performClick()
                 find(hasText("Tijuana") and !hasClickAction()).assertIsDisplayed()
-                tab(R.string.places)
+                device.sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
                 result("Seoul").performClick()
                 find(hasText("Seoul") and !hasClickAction()).assertIsDisplayed()
             }
             ActivityScenario.launch(MainActivity::class.java).use {
-                find(hasText("Seoul")).assertIsDisplayed()
+                // A new start shows Home on Forecast, whatever was open last.
+                find(hasText("Tijuana") and !hasClickAction()).assertIsDisplayed()
+                ui.onNode(hasText("Seoul")).assertDoesNotExist()
                 search()
                 find(field).performTextInput("Seoul")
                 // Places lists Seoul too, under the sheet.

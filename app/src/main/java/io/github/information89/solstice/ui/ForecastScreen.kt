@@ -34,6 +34,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.Dp
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
@@ -69,10 +70,12 @@ internal fun ForecastScreen(
     /** Where the forecast stands: loading or failed, its age and its credits. */
     about: PlaceWeather = PlaceWeather(),
     onRetry: () -> Unit = {},
+    /** ✕, on an opened place. It sits at the end of the header. */
+    close: (@Composable () -> Unit)? = null,
+    skyImage: SkyImage = remember { SkyImage() },
     /** Covers the bottom of the screen. The last row scrolls clear of it. */
     toolbar: @Composable BoxScope.() -> Unit = {},
 ) {
-    val skyImage = remember { SkyImage() }
     val colors = MaterialTheme.colorScheme
     val haze = rememberHazeState()
     val background = if (sky != null) {
@@ -85,7 +88,7 @@ internal fun ForecastScreen(
                 Spacer(background.fillMaxSize())
                 key(place.id) {
                     CompositionLocalProvider(LocalSkyBackdrop provides sky?.let { SkyBackdrop(it, haze) }) {
-                        ForecastBody(place, forecast, about, onRetry, visiting, deviceZone, Modifier.windowInsetsPadding(
+                        ForecastBody(place, forecast, about, onRetry, close, visiting, deviceZone, Modifier.windowInsetsPadding(
                             WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)))
                     }
                 }
@@ -101,6 +104,7 @@ private fun ForecastBody(
     forecast: Forecast?,
     about: PlaceWeather,
     onRetry: () -> Unit,
+    close: (@Composable () -> Unit)?,
     visiting: Boolean,
     deviceZone: ZoneId,
     modifier: Modifier,
@@ -120,25 +124,32 @@ private fun ForecastBody(
                 stringResource(R.string.visit_time, format.time(instant, place.zone), offset)
             }
         }
-        FlowRow(
-            Modifier.heightIn(min = Layout.topRowMinHeight),
-            horizontalArrangement = Arrangement.spacedBy(Layout.space, Alignment.CenterHorizontally),
-            itemVerticalAlignment = Alignment.CenterVertically,
-        ) {
-            if (visiting) Text(stringResource(R.string.visiting), style = type.labelLarge)
-            if (clock != null) Row(
-                horizontalArrangement = Arrangement.spacedBy(Layout.tight), verticalAlignment = Alignment.CenterVertically,
-            ) {
-                SmallClock(time.atZone(place.zone).toLocalTime())
-                Text(clock, style = type.labelLarge, textAlign = TextAlign.Center)
+        // The header. ✕ lies over its end. Both sides leave its room, so the place stays in the middle and clear of it.
+        Box(Modifier.fillMaxWidth()) {
+            val room = if (close == null) 0.dp else Layout.linkRow - (Layout.linkRow - Layout.symbol) / 2
+            Column(Modifier.fillMaxWidth().padding(horizontal = room), horizontalAlignment = Alignment.CenterHorizontally) {
+                FlowRow(
+                    Modifier.heightIn(min = Layout.topRowMinHeight),
+                    horizontalArrangement = Arrangement.spacedBy(Layout.space, Alignment.CenterHorizontally),
+                    itemVerticalAlignment = Alignment.CenterVertically,
+                ) {
+                    if (visiting) Text(stringResource(R.string.visiting), style = type.labelLarge)
+                    if (clock != null) Row(
+                        horizontalArrangement = Arrangement.spacedBy(Layout.tight), verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        SmallClock(time.atZone(place.zone).toLocalTime())
+                        Text(clock, style = type.labelLarge, textAlign = TextAlign.Center)
+                    }
+                }
+                Spacer(Modifier.height(Layout.placeGap))
+                Text(place.name, Modifier.semantics { heading() }, style = placeName, textAlign = TextAlign.Center)
+                val region = place.region.takeUnless { it.isBlank() || it.equals(place.name, ignoreCase = true) }
+                region?.let {
+                    Spacer(Modifier.height(Layout.regionGap))
+                    Text(it, textAlign = TextAlign.Center, style = type.bodyMedium)
+                }
             }
-        }
-        Spacer(Modifier.height(Layout.placeGap))
-        Text(place.name, Modifier.semantics { heading() }, style = placeName, textAlign = TextAlign.Center)
-        val region = place.region.takeUnless { it.isBlank() || it.equals(place.name, ignoreCase = true) }
-        region?.let {
-            Spacer(Modifier.height(Layout.regionGap))
-            Text(it, textAlign = TextAlign.Center, style = type.bodyMedium)
+            if (close != null) Box(Modifier.align(Alignment.TopEnd)) { close() }
         }
         if (forecast == null || time == null) {
             // While it loads the place stands alone.

@@ -12,6 +12,9 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalResources
@@ -24,6 +27,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.toSize
 import androidx.compose.ui.zIndex
 import io.github.information89.solstice.R
 import io.github.information89.solstice.places.*
@@ -36,11 +40,9 @@ import kotlinx.coroutines.launch
 @Composable
 internal fun PlacesPage(
     state: PlacesState, model: PlacesViewModel, weather: Map<String, PlaceWeather>, list: LazyListState,
-    editing: Boolean, onEdit: () -> Unit,
+    editing: Boolean, onEdit: () -> Unit, cards: Cards, onOpen: (Place) -> Unit,
 ) {
     val saved = state.saved ?: return
-    // Kept by the page, so scrolling a card away and back doesn't draw its sky again.
-    val skies = remember { mutableMapOf<String, CardSky>() }
     val now = minuteClock()
     val reorder = remember(list) { Reorder(list) }
     val shown = reorder.shown(saved.places)
@@ -112,10 +114,13 @@ internal fun PlacesPage(
                 }
                 DisposableEffect(item.id) { onDispose { reorder.drop(item.id, cancelled = true) } }
                 PlaceCard(
-                    item, under, weather[item.id], now, skies.getOrPut(item.id) { CardSky() },
+                    item, under, weather[item.id], now, cards.skies.getOrPut(item.id) { CardSky() },
                     Modifier.animateItem(appear, if (held) null else place, leave)
                         .zIndex(if (held) 1f else 0f)
                         .padding(start = Layout.gutter, end = Layout.gutter, bottom = Layout.cardGap)
+                        // Where its page grows from and shrinks back to.
+                        .onGloballyPositioned { cards.spots[item.id] = Rect(it.positionInRoot(), it.size.toSize()) }
+                        .then(if (cards.focus == item.id) Modifier.takesFocusBack(cards) else Modifier)
                         // Before the layer, so a lifted or swiped card doesn't change how far the finger moved.
                         .then(if (home) Modifier else Modifier.holdToDrag(reorder, item.id))
                         .then(if (home || editing) Modifier else Modifier.swipeToStart(
@@ -143,7 +148,7 @@ internal fun PlacesPage(
                             handle = Modifier.dragHandle(reorder, item.id, if (still) 1f else Layout.dragLift),
                         )
                     },
-                    onClick = { model.select(item) },
+                    onClick = { onOpen(item) },
                 )
             }
             if (!editing && shown.size > 1) item {

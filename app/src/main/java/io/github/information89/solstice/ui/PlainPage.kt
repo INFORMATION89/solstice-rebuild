@@ -6,9 +6,11 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -22,9 +24,15 @@ internal val pageInk: Color
 internal val pageColor: Color
     @Composable get() = if (isSystemInDarkTheme()) Color.Black else Color.White
 
-/** A page under its big title, white or black (docs/DESIGN.md). [behind] is drawn over that color. */
+/**
+ * A page under its big title, white or black (docs/DESIGN.md). [behind] is drawn over that color, and [end] sits at
+ * the end of the title's row.
+ */
 @Composable
-internal fun PlainPage(title: String, list: LazyListState, behind: Modifier? = null, content: LazyListScope.() -> Unit) {
+internal fun PlainPage(
+    title: String, list: LazyListState, behind: Modifier? = null, end: (@Composable () -> Unit)? = null,
+    content: LazyListScope.() -> Unit,
+) {
     val page = pageColor
     val ink = pageInk
     val sides = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)
@@ -37,8 +45,13 @@ internal fun PlainPage(title: String, list: LazyListState, behind: Modifier? = n
             contentPadding = PaddingValues(bottom = bottom + Layout.barClearance),
         ) {
             item {
-                Box(Modifier.heightIn(min = Layout.titleRow).padding(horizontal = Layout.gutter), Alignment.CenterStart) {
-                    Text(title, Modifier.semantics { heading() }, color = ink, style = MaterialTheme.typography.headlineLarge)
+                Row(
+                    Modifier.fillMaxWidth().heightIn(min = Layout.titleRow).padding(horizontal = Layout.gutter),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(title, Modifier.weight(1f).semantics { heading() }, color = ink,
+                        style = MaterialTheme.typography.headlineLarge)
+                    if (end != null) CompositionLocalProvider(LocalContentColor provides ink, end)
                 }
             }
             content()

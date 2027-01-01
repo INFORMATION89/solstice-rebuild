@@ -122,7 +122,8 @@ internal fun Toolbar(
     haze: HazeState,
     colors: ToolbarColors,
     onPage: (Page) -> Unit,
-    onSearch: () -> Unit,
+    /** The button beside the tabs on Places. A row of tabs without it has no button. */
+    onSearch: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
     val style = MaterialTheme.typography.labelLarge
@@ -137,12 +138,14 @@ internal fun Toolbar(
                 val name = with(density) { measurer.measure(tab.name, style, maxLines = 1).size.width.toDp() }
                 val pill = Layout.barInset * 2 + Layout.barTab * (tabs.size - 1) + Layout.barTabGap * (tabs.size - 1) +
                     Layout.barTabPadding * 2 + Layout.symbol + Layout.barNameGap + name
-                val button = if (Page.entries[index] == Page.Places) Layout.barButtonGap + Layout.barHeight else 0.dp
+                val button = if (onSearch != null && Page.entries[index] == Page.Places) Layout.barButtonGap + Layout.barHeight else 0.dp
                 pill + button <= room
             }
         }
         fun shown(index: Int) =
             if (fits[index]) selection(position(), index) * nameShown(Page.entries[index]) else 0f
+        // How far the button is out.
+        fun out() = if (onSearch == null) 0f else selection(position(), Page.Places.ordinal)
         CustomLayout(
             content = {
                 Spacer(Modifier.toolbarGlass(haze, colors))
@@ -151,9 +154,9 @@ internal fun Toolbar(
                     TabButton(tab, selected = current.ordinal == index, share = { selection(position(), index) },
                         name = { shown(index) }, colors, onClick = { onPage(Page.entries[index]) })
                 }
-                Box(
+                if (onSearch != null) Box(
                     Modifier.graphicsLayer {
-                        val out = selection(position(), Page.Places.ordinal)
+                        val out = out()
                         scaleX = out
                         scaleY = out
                     }.toolbarGlass(haze, colors)
@@ -182,7 +185,7 @@ internal fun Toolbar(
             val (start, width) = selectedShape(position(), starts, IntArray(placed.size) { placed[it].width })
             val pill = measurables[0].measure(Constraints.fixed(pillWidth, height))
             val shape = measurables[1].measure(Constraints.fixed(width.roundToInt(), tabHeight))
-            val out = selection(position(), Page.Places.ordinal)
+            val out = out()
             val button = if (out > 0f) measurables.last().measure(Constraints.fixed(height, height)) else null
             // The button takes room only as it comes out, so the group stays centered.
             val extra = ((Layout.barButtonGap.toPx() + height) * out).roundToInt()
