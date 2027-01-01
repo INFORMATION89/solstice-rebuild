@@ -238,9 +238,9 @@ private fun Extreme(arrow: Int, degrees: String) {
 
 /** A clock whose hands show [time]. TalkBack reads the time beside it instead. */
 @Composable
-private fun SmallClock(time: LocalTime) {
+internal fun SmallClock(time: LocalTime, across: Dp = Layout.clock) {
     val ink = LocalContentColor.current
-    Canvas(Modifier.size(Layout.clock)) {
+    Canvas(Modifier.size(across)) {
         val stroke = Layout.clockStroke.toPx()
         val radius = (size.minDimension - stroke) / 2
         drawCircle(ink, radius, style = Stroke(stroke))

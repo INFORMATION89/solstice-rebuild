@@ -30,6 +30,12 @@ A preview shows the full forecast for that place. It says **Visiting** at the to
 
 ## Open a saved place
 
-Tap the map in the toolbar, or swipe from the forecast. Your home place is always first, followed by the places you added. A new one goes last. Tap one to show its forecast. Back returns to the forecast too. Solstice remembers your list and the last place you had open, even after you close the app or restart the phone.
+Tap the map in the toolbar, or swipe from the forecast. Your home place is always first, followed by the places you added. A new one goes last.
+
+Each place is a card with its own sky. It shows the name, the region or country (your home place says "Home"), the temperature as it feels, the day's high and low, and the weather. Where the clock there differs from your phone's, it also shows the time, how many hours apart you are, and "tomorrow" or "yesterday" when the date differs.
+
+A card shows only the name while its weather loads. Weather over an hour old says how old it is in place of the condition, and a place that couldn't be loaded says there's no forecast for it.
+
+Tap a card to show its forecast. Back returns to the forecast too. Solstice remembers your list and the last place you had open, even after you close the app or restart the phone.
 
 Removing a place from the list isn't in this build yet.

@@ -149,4 +149,20 @@
     <string name="path_day">Sunrise %1$s, sunset %2$s. %3$s of the day has passed.</string>
     <string name="path_night">Sunset %1$s, sunrise %2$s. %3$s of the night has passed.</string>
     <string name="path_with_note" translatable="false">%1$s %2$s.</string>
+    <string name="visit_time_tomorrow">%1$s tomorrow, %2$s h</string>
+    <string name="visit_time_yesterday">%1$s yesterday, %2$s h</string>
+    <string name="updated_hours">Updated %1$s h ago</string>
+    <!-- What TalkBack reads on a place's card. -->
+    <string name="spoken_tomorrow">%1$s tomorrow</string>
+    <string name="spoken_yesterday">%1$s yesterday</string>
+    <plurals name="spoken_hours">
+        <item quantity="one">%1$s hour</item>
+        <item quantity="other">%1$s hours</item>
+    </plurals>
+    <plurals name="spoken_minutes">
+        <item quantity="one">%1$s minute</item>
+        <item quantity="other">%1$s minutes</item>
+    </plurals>
+    <string name="spoken_ahead">%1$s ahead</string>
+    <string name="spoken_behind">%1$s behind</string>
 </resources>

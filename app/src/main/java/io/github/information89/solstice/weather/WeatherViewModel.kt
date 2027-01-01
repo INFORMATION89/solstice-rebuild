@@ -16,9 +16,9 @@ import kotlinx.coroutines.launch
 /**
  * What the screens know about one place's weather. No forecast and not loading means it failed.
  *
- * A card reads the same: with no [forecast] it has only its name, loading or not. A [Freshness.Stale] forecast
- * is over an hour old, or of unknown age, so its condition isn't shown as current; its age runs from
- * [fetchedAt] to [readAt]. After 7 days the forecast is gone.
+ * A card with no [forecast] has only its name while it loads or before it's first asked for, and says there's no
+ * forecast once an attempt failed. A [Freshness.Stale] forecast is over an hour old, or of unknown age, so its
+ * condition isn't shown as current; its age runs from [fetchedAt] to [readAt]. After 7 days the forecast is gone.
  */
 data class PlaceWeather(
     val forecast: Forecast? = null,

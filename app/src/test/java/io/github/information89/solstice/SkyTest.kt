@@ -7,6 +7,7 @@ import io.github.information89.solstice.ui.Sky
 import io.github.information89.solstice.ui.SkyChoice
 import io.github.information89.solstice.ui.SkyName
 import io.github.information89.solstice.ui.SkyName.*
+import io.github.information89.solstice.ui.cardGrain
 import io.github.information89.solstice.ui.chooseSky
 import io.github.information89.solstice.ui.composeSky
 import io.github.information89.solstice.ui.glass
@@ -118,6 +119,15 @@ class SkyTest {
             println("contrast $name %.2f page %.2f".format(worst, expected))
             assertEquals(name.name, expected, worst, .15)
             assertTrue("$name $worst", worst >= 4.45)
+            assertPlaceCardReadable(name.name, composeSky(SkyChoice(name), elevation, false, null, Instant.EPOCH))
+        }
+    }
+
+    /** A place's card, at its usual size and at a narrow one with large text, grain included. */
+    private fun assertPlaceCardReadable(name: String, sky: Sky) {
+        for ((width, height) in listOf(379f to 108f, 288f to 320f)) {
+            val worst = worstContrast(sky, width = width, height = height, grain = cardGrain(sky))
+            assertTrue("$name card $width x $height $worst", worst >= 4.5)
         }
     }
 
@@ -170,21 +180,24 @@ class SkyTest {
                 val worst = worstContrast(composeSky(choice, elevation, rising, sunPath, Instant.EPOCH))
                 println("blend ${choice.from}-${choice.to} rising=$rising %.2f".format(worst))
                 assertTrue("$choice $worst", worst >= 4.45)
+                assertPlaceCardReadable("$choice", composeSky(choice, elevation, rising, sunPath, Instant.EPOCH))
             }
         }
     }
 
     /**
-     * The lowest contrast 16 dp in from the edges of a 412 x 915 dp screen, without
-     * grain or stars. The first light (the only one, or the moon when there are two)
+     * The lowest contrast 16 dp in from the edges of a 412 x 915 dp screen, or of a
+     * card of another size, without stars. The first light (the only one, or the moon when there are two)
      * visits every position it can take. A set or unrisen sun stays on either edge.
      *
      * [tint] is how much of the glass's color lies over it, as on a card, and
-     * [textAlpha] how solid the text is.
+     * [textAlpha] how solid the text is. [grain] is a card's: its color and how far its
+     * strongest dot moves a pixel toward it. The sky with and without that dot counts.
      */
-    private fun worstContrast(sky: Sky, tint: Float = 0f, textAlpha: Float = 1f): Double {
-        val width = 412f
-        val height = 915f
+    private fun worstContrast(
+        sky: Sky, tint: Float = 0f, textAlpha: Float = 1f,
+        width: Float = 412f, height: Float = 915f, grain: Pair<Color, Float>? = null,
+    ): Double {
         val moving = sky.lights.last()
         val resting = sky.lights.dropLast(1).singleOrNull()
         val text = floatArrayOf(sky.foreground.red, sky.foreground.green, sky.foreground.blue)
@@ -218,11 +231,19 @@ class SkyTest {
                     over(pixel, moving.color, moving.strength,
                         (x - column / 20f * width) / r, (y - row / 20f * height) / r)
                     for (i in 0..2) pixel[i] += (glass[i] - pixel[i]) * tint
-                    val sample = luminance(pixel[0], pixel[1], pixel[2])
-                    fun drawn(i: Int) = pixel[i] + (text[i] - pixel[i]) * textAlpha
-                    val ink = luminance(drawn(0), drawn(1), drawn(2))
-                    val ratio = (maxOf(ink, sample) + .05) / (minOf(ink, sample) + .05)
-                    if (ratio < worst) worst = ratio
+                    fun check() {
+                        val sample = luminance(pixel[0], pixel[1], pixel[2])
+                        fun drawn(i: Int) = pixel[i] + (text[i] - pixel[i]) * textAlpha
+                        val ink = luminance(drawn(0), drawn(1), drawn(2))
+                        val ratio = (maxOf(ink, sample) + .05) / (minOf(ink, sample) + .05)
+                        if (ratio < worst) worst = ratio
+                    }
+                    check()
+                    grain?.let { (color, strength) ->
+                        val toward = floatArrayOf(color.red, color.green, color.blue)
+                        for (i in 0..2) pixel[i] += (toward[i] - pixel[i]) * strength
+                        check()
+                    }
                 }
             }
         }

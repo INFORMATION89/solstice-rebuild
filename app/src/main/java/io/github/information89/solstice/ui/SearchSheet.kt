@@ -175,12 +175,7 @@ private fun Rows(state: PlacesState, model: PlacesViewModel, saved: SavedPlaces,
     val seen = remember { mutableSetOf<String>() }
     SideEffect { seen.retainAll(ids.toSet()) }
     // The rows' clocks, moved on as each minute starts.
-    val now by produceState(Instant.now()) {
-        while (true) {
-            delay(60_000 - System.currentTimeMillis() % 60_000)
-            value = Instant.now()
-        }
-    }
+    val now = minuteClock()
     // [upward] puts the first place at the bottom of the group. [best] marks that one.
     fun LazyListScope.group(places: List<Place>, upward: Boolean = true, best: Boolean = false) {
         val ordered = if (upward) places else places.asReversed()
@@ -419,6 +414,18 @@ private fun SearchField(
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
         keyboardActions = KeyboardActions(onDone = { done() }),
     )
+}
+
+/** The time now, brought up to date on each minute. */
+@Composable
+internal fun minuteClock(): Instant {
+    val now by produceState(Instant.now()) {
+        while (true) {
+            delay(60_000 - System.currentTimeMillis() % 60_000)
+            value = Instant.now()
+        }
+    }
+    return now
 }
 
 /** Region and country, the country in the app's language. */
