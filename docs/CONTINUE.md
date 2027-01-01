@@ -1,12 +1,12 @@
 # Current handoff
 
-Updated 2026-12-31. Keep this to one page about now: replace old lines, don't add a log. Test results and history go on the pull request.
+Updated 2027-01-01. Keep this to one page about now: replace old lines, don't add a log. Test results and history go on the pull request.
 
 ## Where the work is
 
 Each branch sits on the one above it, and nothing is merged. The app is on the last one.
 
-| Branch | Holds | State on Dec 31 |
+| Branch | Holds | State on Jan 1 |
 | --- | --- | --- |
 | `main` | Plans, designs, help pages. No app code | Current |
 | `codex/forecast-hierarchy`, [PR #16](https://github.com/INFORMATION89/solstice-rebuild/pull/16) | Offline Forecast, search, preview, Places. Contains [#8](https://github.com/INFORMATION89/solstice-rebuild/pull/8) and [#9](https://github.com/INFORMATION89/solstice-rebuild/pull/9) | Draft |
@@ -26,11 +26,11 @@ Each branch sits on the one above it, and nothing is merged. The app is on the l
 | `claude/outlook-maybe-rain`, [PR #43](https://github.com/INFORMATION89/solstice-rebuild/pull/43) | The line and a sentence when there may be a little rain between two cards | Checks passed. Not tried on a phone |
 | `claude/city-list`, [PR #44](https://github.com/INFORMATION89/solstice-rebuild/pull/44) | Finding and saving any city from a list on the phone ([Slice 06](SLICE_06.md), step 1) | Checks passed. Saving reviewed, no problems |
 | `claude/online-search`, [PR #45](https://github.com/INFORMATION89/solstice-rebuild/pull/45) | Asking Open-Meteo for places the list doesn't have (step 2) | Reviewed. Its five problems are fixed |
-| `claude/search-look`, [PR #46](https://github.com/INFORMATION89/solstice-rebuild/pull/46) | Search's new look, Popular, Recent and its words (step 3). | **Don't install yet:** the simulated phone crashes in its phone tests. The results list's faded edges are the suspect. Not seen on any screen |
+| `claude/search-look`, [PR #46](https://github.com/INFORMATION89/solstice-rebuild/pull/46) | Search's new look, Popular, Recent and its words (step 3), and #48's sun path | **Don't install before its phone tests pass.** They crashed the simulated phone. The cause was how the results' edges fade, redrawn in `55df2ed`. Not seen on any screen |
 
 Beside that line:
 
-- `claude/sun-path-fade`, [PR #48](https://github.com/INFORMATION89/solstice-rebuild/pull/48): the full-width sun path with softly faded ends, on top of #45. It still has to go into the build to install. Not seen on a phone.
+- `claude/sun-path-fade`, [PR #48](https://github.com/INFORMATION89/solstice-rebuild/pull/48): the full-width sun path with softly faded ends, on top of #45. Already in #46 too. Not seen on a phone.
 - `claude/design-docs`, [PR #27](https://github.com/INFORMATION89/solstice-rebuild/pull/27): these documents. Design changes go here, not on the code branches.
 - `codex/pull-to-refresh`, [PR #17](https://github.com/INFORMATION89/solstice-rebuild/pull/17): a sample in debug builds, on top of #16. **On hold** (Marco, Dec 28). One Android test fails at `d6fd683`, and it conflicts with #16. When he brings it back, find why `previewBackCancelAddReopenAndColdActivityLaunch` in `JourneyTest` times out. The two newest commits on #16 fixed Back and keyboard timing in that same test, so merge #16 in first. Don't raise the limit or skip the test.
 - `codex/forecast-audit`: on Marco's computer only, not pushed. Its six own commits are already in #25. Its folder also has files that aren't committed. Look before you change or remove anything there.
@@ -40,7 +40,67 @@ Beside that line:
 
 In order. The session or agent that wrote the code can't do its review.
 
-### 1. Check that everything lines up on Forecast and Outlook
+### 1. Finish search for any city
+- Goal: search opens and shows results without crashing ([Slice 06](SLICE_06.md)).
+- Where: `claude/search-look`, #46, `fadingEdges` in `ui/SearchSheet.kt`
+- Limits: keep the faded edges. Don't skip or weaken `JourneyTest`.
+- Done when: all of #46's checks pass at its newest commit.
+- Model: strong (Opus), because the same test crashed twice
+- State: in progress (Claude Code, since 2027-01-01)
+
+### 2. Write the Places slice
+- Goal: one page Marco can say yes to before anyone builds Places.
+- Where: new `docs/SLICE_07.md`, shaped like [Slice 06](SLICE_06.md), from tasks 3 to 7 and [Places](PLACES_AND_SEARCH.md#places)
+- Limits: only the Places page, which he passed ([D-056](DECISIONS.md)). Leave out the preview and [travel](PLACES.md#travel-2026-11-22-confirmed-2026-12-28). List every line still marked proposed there, so he can answer them together. Leave out the Settings button until there's a Settings page to open.
+- Done when: it has scope, acceptance tests, exclusions and a stop condition, and its links work.
+- Model: strong (Opus), it decides the scope
+- State: open. Starts when Marco says the design is finished
+
+Tasks 3 to 7 need his yes to that slice. Each is its own pull request, on top of #46 and then of the one before.
+
+### 3. Keep places in order, and remove them
+- Goal: places stay in the order the person picked, and a removed one can come back to the same spot.
+- Where: `places/PlaceStore.kt`, `places/PlacesCopy.kt`, `places/PlacesViewModel.kt`. Today's file holds a set, with no order.
+- Limits: no place saved by an older version is lost. Home is always first and can't be moved or removed. Removing the place that's open needs a rule in the slice. Keep the second copy, the checksum and the refusal to write over a newer format.
+- Done when: `PlacesTest` and `PlaceRecoveryTest` pass, with a test for an old file, a removal with Undo and a damaged file, and another session has reviewed it.
+- Model: strong (Opus), it's saved data
+- State: open
+
+### 4. Get the weather for every saved place
+- Goal: each card shows its place's weather, the saved one at once and the new one when it arrives.
+- Where: `weather/WeatherViewModel.kt`, `weather/MeridianSource.kt`, [Data and privacy](DATA_AND_PRIVACY.md)
+- Limits: Meridian allows ten units a minute for everything, and a forecast takes about three. The open place and search go first, and cards take turns. Old weather is never shown as current. No new recipient, but say on the privacy page that saved places are asked for without opening them.
+- Done when: a test with six places shows that they take turns and that the open place doesn't wait, and another session has reviewed it.
+- Model: strong (Opus), a mistake here can leave Forecast without weather
+- State: open
+
+### 5. Draw the Places cards
+- Goal: each place is a card with its own sky, temperature, high and low, condition, and local time with the day.
+- Where: `ui/PlacesPage.kt`, [Places](PLACES_AND_SEARCH.md#places) and its [picture](references/places.jpg), [approved words](COPY.md)
+- Limits: skies stand still and are drawn once as a picture. All five [states](PLACES_AND_SEARCH.md#states) exist. Text keeps 4.5:1 on all 17 skies. Update the wiki.
+- Done when: it builds, the contrast test passes, and previews cover the cases under [Done when](PLACES_AND_SEARCH.md#done-when).
+- Model: standard (Sonnet)
+- State: open
+
+### 6. Edit, move and remove places
+- Goal: anyone can remove and move a place, with the **Edit places** buttons, a swipe, a drag or TalkBack.
+- Where: `ui/PlacesPage.kt`, `ui/Toolbar.kt`, [Editing places](PLACES_AND_SEARCH.md#editing-places) and its [picture](references/places-editing.jpg). Icons are in `docs/references/source/icons`.
+- Limits: needs 3 and 5. Nothing needs a swipe or a drag. Back means Done. No vibration. The point where a swipe removes is set on Marco's phone.
+- Done when: it builds, and a test removes a place, undoes it and moves it with the buttons.
+- Model: standard (Sonnet)
+- State: open
+
+### 7. Let a card grow into its Forecast
+- Goal: a tapped card becomes that place's page, and Back shrinks it into the same card.
+- Where: `ui/PlacesPage.kt`, `MainActivity.kt`, [Movement](PLACES_AND_SEARCH.md#movement)
+- Limits: needs 5. Input is never blocked, it can reverse at any point, and Reduce Motion fades. Use the `navigation-event` skill for Back.
+- Done when: it builds and `JourneyTest` passes in CI.
+- Model: standard (Sonnet)
+- State: open
+
+After 7, this is the build Marco wants on his phone. Install it only after "use my phone".
+
+### 8. Check that everything lines up on Forecast and Outlook
 - Goal: text, icons, cards, the sun path and the timeline share the same edges and centers, and nothing looks a little off.
 - Where: `ui/ForecastScreen.kt`, `ui/OutlookPage.kt`, `ui/AdviceTimeline.kt`, `ui/WeekCard.kt` and the toolbar, on the newest build (#46 or later). The right positions are in [Forecast screen](FORECAST_SCREEN.md) and [Outlook screen](OUTLOOK_SCREEN.md).
 - How: measure real positions instead of judging by eye. Cover both languages, normal and 200% text, a narrow and a wide screen, a day and a night, and weeks with and without cards. Include icons next to text, the degree signs, both pages' margins and titles, and the gaps between cards.
@@ -48,10 +108,6 @@ In order. The session or agent that wrote the code can't do its review.
 - Done when: a list gives each element's measured and expected position, every difference from a written value is fixed, and the app builds.
 - Model: standard (Sonnet)
 - State: open
-
-### 2. Build search for any city
-- [Slice 06](SLICE_06.md), three steps, each its own pull request on top of #43
-- State: built, in #44 to #46. Left: his look on the phone
 
 The rest waits for Marco, in [STATUS](STATUS.md#waiting-for-the-owner). Merge only on his word, from #16 up, and close #8 and #9 only when he says so.
 
