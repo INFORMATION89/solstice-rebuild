@@ -56,7 +56,7 @@ In order. The session or agent that wrote the code can't do its review.
 - Model: strong (Opus), it decides the scope
 - State: done. Marco said yes on Jan 1 ([D-058](DECISIONS.md))
 
-Tasks 3 to 7 follow [Slice 07](SLICE_07.md), which he approved. Start when he says so. Each is its own pull request, on top of #46 and then of the one before.
+Tasks 3 to 7 follow [Slice 07](SLICE_07.md), which he approved. He said to start on Jan 1. Each is its own pull request, on top of #46 and then of the one before.
 
 ### 3. Keep places in order, and remove them
 - Goal: places stay in the order the person picked, and a removed one can come back to the same spot.
@@ -64,7 +64,7 @@ Tasks 3 to 7 follow [Slice 07](SLICE_07.md), which he approved. Start when he sa
 - Limits: no place saved by an older version is lost. Home is always first and can't be moved or removed. Removing the place that's open needs a rule in the slice. Keep the second copy, the checksum and the refusal to write over a newer format.
 - Done when: `PlacesTest` and `PlaceRecoveryTest` pass, with a test for an old file, a removal with Undo and a damaged file, and another session has reviewed it.
 - Model: strong (Opus), it's saved data
-- State: open
+- State: in progress (Claude Code, since Jan 1), `claude/places-order`
 
 ### 4. Get the weather for every saved place
 - Goal: each card shows its place's weather, the saved one at once and the new one when it arrives.
