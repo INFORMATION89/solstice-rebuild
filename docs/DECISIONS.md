@@ -10,7 +10,7 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
-## D-056 (2027-01-01): The sun path goes back to its full width, with softly faded ends
+## D-057 (2027-01-01): The sun path goes back to its full width, with softly faded ends
 Owner: "could we go back to the old sun and moon path shape?"
 Owner: "B but without the gray line, Could you sketch a version with soft fade as well just to see?"
 Owner: "2: soft fade (Recommended)"
