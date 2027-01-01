@@ -10,6 +10,10 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-060 (2027-01-01): Places cards keep getting two forecasts a minute
+Owner (Places building chat, 2027-01-01, one of two answers offered): "Keep two cards a minute"
+He was told that a search can then wait up to a minute, when two cards, a newly opened place and a search for a town outside the phone's own list fall in the same minute. Turned down: one card a minute, which leaves room for that search but fills the cards about half as fast.
+
 ## D-059 (2027-01-01): The moon sheet passes, black with six glass cards
 Owner (software-work chat, 2027-01-01): "maybe the mooncard background could be fully black, not sure if it would have a glass material or just plain dark, I think it would be a special exception"
 Owner (software-work chat, 2027-01-01): "Black with glass, could we decide what and how the info is shown in the cards?"

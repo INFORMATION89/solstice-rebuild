@@ -20,7 +20,7 @@ Someone opens Places and sees the weather in every saved place, each on its own 
 Meridian `v0.1.0-alpha.2` allows the whole app 10 units a minute, 100 an hour and 1,000 a day. A forecast costs 3.1 and a search 1, so 3 forecasts a minute and 32 an hour.
 
 - **Order:** the open place or preview, search, then cards. Empty cards go first, starting with those on screen, then the oldest.
-- **Cards get two of every three forecasts:** 2 a minute, 21 an hour, 214 a day. Each goes out only if one more forecast still fits in that minute. If none fits, an opened place waits for the next free spot instead of failing.
+- **Cards get two of every three forecasts:** 2 a minute, 21 an hour, 214 a day. Each goes out only if one more forecast still fits in that minute. If none fits, an opened place waits for the next free spot instead of failing. In one rare case a search for a town outside the phone's list waits too, up to a minute ([D-060](DECISIONS.md)).
 - **Filling in:** Home and five new places fill in about two minutes, nine new ones in about four.
 - **Meanwhile** a card shows its last weather (2), or only its name.
 - **Cards ask** only while Places is on screen and their weather is over 15 minutes old, the app's rule today. They stop for a minute after a failed request, because Meridian's retries count too, and for 5 minutes without a connection.
