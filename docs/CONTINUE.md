@@ -23,9 +23,10 @@ Each branch sits on the one above it, and nothing is merged. The app is on the l
 | `claude/keep-places`, [PR #40](https://github.com/INFORMATION89/solstice-rebuild/pull/40) | Saved places survive a damaged file | Reviewed, nothing left to fix. Not tried on a phone |
 | `claude/weather-age`, [PR #41](https://github.com/INFORMATION89/solstice-rebuild/pull/41) | The forecast's age stays true while the app is open, and a thermometer when the weather isn't known | Reviewed, nothing left to fix. On a phone, places and the thermometer are right. Not seen there: new weather arriving by itself |
 | `claude/likely-rain-icon`, [PR #42](https://github.com/INFORMATION89/solstice-rebuild/pull/42) | A cloud on the hourly card when rain is unlikely | Checks passed. On Marco's phone, the card itself not checked |
-| `claude/outlook-maybe-rain`, [PR #43](https://github.com/INFORMATION89/solstice-rebuild/pull/43) | The line and a sentence when there may be a little rain between two cards. **This is the build to install** | Checks passed. Not tried on a phone |
-| `claude/city-list`, [PR #44](https://github.com/INFORMATION89/solstice-rebuild/pull/44) | Finding and saving any city from a list on the phone ([Slice 06](SLICE_06.md), step 1) | Saving reviewed, no problems. Its phone tests run again after a faster way to read the list |
-| `claude/online-search`, [PR #45](https://github.com/INFORMATION89/solstice-rebuild/pull/45) | Asking Open-Meteo for places the list doesn't have (step 2) | Reviewed. Five problems, being fixed |
+| `claude/outlook-maybe-rain`, [PR #43](https://github.com/INFORMATION89/solstice-rebuild/pull/43) | The line and a sentence when there may be a little rain between two cards | Checks passed. Not tried on a phone |
+| `claude/city-list`, [PR #44](https://github.com/INFORMATION89/solstice-rebuild/pull/44) | Finding and saving any city from a list on the phone ([Slice 06](SLICE_06.md), step 1) | Checks passed. Saving reviewed, no problems |
+| `claude/online-search`, [PR #45](https://github.com/INFORMATION89/solstice-rebuild/pull/45) | Asking Open-Meteo for places the list doesn't have (step 2) | Reviewed. Its five problems are fixed |
+| `claude/search-look`, [PR #46](https://github.com/INFORMATION89/solstice-rebuild/pull/46) | Search's new look, Popular, Recent and its words (step 3). **This is the build to install** | Not seen on any screen |
 
 Beside that line:
 
@@ -40,7 +41,7 @@ In order. The session or agent that wrote the code can't do its review.
 
 ### 1. Check that everything lines up on Forecast and Outlook
 - Goal: text, icons, cards, the sun path and the timeline share the same edges and centers, and nothing looks a little off.
-- Where: `ui/ForecastScreen.kt`, `ui/OutlookPage.kt`, `ui/AdviceTimeline.kt`, `ui/WeekCard.kt` and the toolbar, on the newest build (#43 or later). The right positions are in [Forecast screen](FORECAST_SCREEN.md) and [Outlook screen](OUTLOOK_SCREEN.md).
+- Where: `ui/ForecastScreen.kt`, `ui/OutlookPage.kt`, `ui/AdviceTimeline.kt`, `ui/WeekCard.kt` and the toolbar, on the newest build (#46 or later). The right positions are in [Forecast screen](FORECAST_SCREEN.md) and [Outlook screen](OUTLOOK_SCREEN.md).
 - How: measure real positions instead of judging by eye. Cover both languages, normal and 200% text, a narrow and a wide screen, a day and a night, and weeks with and without cards. Include icons next to text, the degree signs, both pages' margins and titles, and the gaps between cards.
 - Limits: fix what differs from a written value. If no value is written, or a fix would change a look Marco chose, list it for him with a picture and don't change it. His phone only after "use my phone".
 - Done when: a list gives each element's measured and expected position, every difference from a written value is fixed, and the app builds.
@@ -49,7 +50,7 @@ In order. The session or agent that wrote the code can't do its review.
 
 ### 2. Build search for any city
 - [Slice 06](SLICE_06.md), three steps, each its own pull request on top of #43
-- State: in progress (Claude Code, since 2026-12-31)
+- State: built, in #44 to #46. Left: his look on the phone
 
 The rest waits for Marco, in [STATUS](STATUS.md#waiting-for-the-owner). Merge only on his word, from #16 up, and close #8 and #9 only when he says so.
 
@@ -59,9 +60,9 @@ The rest waits for Marco, in [STATUS](STATUS.md#waiting-for-the-owner). Merge on
 
 - **Outlook:** no sheets open from a card or a day. Nothing hints that the week swipes to days 8 to 10.
 - **Toolbar:** no dragging, press squeeze or fade above it. The search button doesn't stretch.
-- **Search menu:** no glass. It gets its own batch.
+- **Search menu:** no icons beside Popular and Recent, no spoken number of results, and it doesn't grow out of the Search button.
 - **Forecast:** no sheet with more hours, no rain graph, and the moon doesn't tilt.
-- **Everywhere:** search only knows the nine places in the app, and calls them sample cities.
+- **Places:** a plain list. Places can't be removed or reordered, and there are no sky cards.
 
 ## Good to know
 
