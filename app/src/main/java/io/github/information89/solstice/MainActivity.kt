@@ -25,6 +25,7 @@ import io.github.information89.solstice.ui.*
 import io.github.information89.solstice.weather.Condition
 import io.github.information89.solstice.weather.PlaceWeather
 import io.github.information89.solstice.weather.WeatherViewModel
+import java.io.File
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
 import kotlinx.coroutines.launch
@@ -36,7 +37,8 @@ class MainActivity : ComponentActivity() {
         val source = (application as SolsticeApp).weather
         setContent {
             val model = viewModel {
-                PlacesViewModel(source, PlaceStore(applicationContext.placeData, source), createSavedStateHandle())
+                val copy = File(applicationContext.noBackupFilesDir, "places")
+                PlacesViewModel(source, PlaceStore(applicationContext.placeData, source, copy), createSavedStateHandle())
             }
             val weather = viewModel { WeatherViewModel(source) }
             SolsticeTheme { Solstice(model, weather) }
