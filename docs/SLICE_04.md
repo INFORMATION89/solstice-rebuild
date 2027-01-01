@@ -18,7 +18,7 @@ Someone opens Outlook and sees what to do about the next five days, such as taki
 
 - **Color:** the cards are white or black with an outline, like the week card, because he chose white for now ([D-034](DECISIONS.md)). The [card colors](OUTLOOK_SCREEN.md#card-colors) come later.
 - **Icons:** a house for a storm and a water bottle for dangerous heat, `home` and `water_bottle` from Material Symbols. Clothes and boots use the hanger, and rain the umbrella.
-- **First coat of the season:** "Take a coat if you go out. It feels like 5° by 10 PM." In Spanish: "Lleva abrigo si vas a salir. Se sentirá como 5° a las 10 PM." It's the approved jacket sentence with a coat.
+- **First coat of the season:** "Take a coat if you go out. It will feel like 5° by 10 PM." In Spanish: "Lleva abrigo si vas a salir. Se sentirá como 5° a las 10 PM." It's the approved jacket sentence with a coat.
 
 ## Filled in while building
 

@@ -68,7 +68,7 @@ Rewritten and **approved by Marco, 2026-12-28**. On 2026-12-30 he approved the r
 | One value missing | No data | Sin datos | In the app |
 | Places didn't load | Couldn't load your places. Button: Try again | No se pudieron cargar tus lugares. Botón: Intentar de nuevo | In the app |
 | Outlook, rain advice | Take an umbrella. Heavy rain from 2 to 7 PM, so go out before 2. 80% chance. | Lleva paraguas. Lloverá fuerte de 2 a 7 PM, así que sal antes de las 2. 80% de probabilidad. | |
-| Forecast and Outlook, cool evening with no event (Marco, 2026-12-30). The test build still says "light jacket" | Take a jacket if you go out. It feels like 11° by 10 PM. | Lleva chamarra si vas a salir. Se sentirá como 11° a las 10 PM. | |
+| Forecast and Outlook, cool evening with no event (Marco, 2026-12-30). The test build still says "light jacket" | Take a jacket if you go out. It will feel like 11° by 10 PM. | Lleva chamarra si vas a salir. Se sentirá como 11° a las 10 PM. | |
 | Outlook, above the week (Marco, 2026-12-29) | Dry again from Tuesday. Friday may be stormy, but that could still change. | Dejará de llover el martes. Puede haber tormenta el viernes, pero el pronóstico todavía puede cambiar. | |
 | Outlook, quiet week (Marco, 2026-12-30) | It will stay dry all week. | No lloverá en toda la semana. | |
 | Outlook, week with a little rain and no advice | There will be a little rain on Thursday | Lloverá un poco el jueves | |
@@ -88,7 +88,7 @@ Rewritten and **approved by Marco, 2026-12-28**. On 2026-12-30 he approved the r
 | Outlook, heavy rain | Wear boots. | Usa botas. | |
 | Outlook, dinner in the calendar | Take a jacket to dinner | Lleva chamarra a la cena | |
 | Outlook, class in the calendar | Leave for class before 8. Rain from 8 to 9 AM. Class starts at 9. | Sal a clase antes de las 8. Lloverá de 8 a 9 AM. Tu clase empieza a las 9. | |
-| Outlook, trip in the calendar | Pack a coat for London. It feels like 4° there in the afternoon. | Lleva un abrigo a Londres. Se sentirá como 4° en la tarde. | |
+| Outlook, trip in the calendar | Pack a coat for London. It will feel like 4° there in the afternoon. | Lleva un abrigo a Londres. Se sentirá como 4° en la tarde. | |
 | Outlook card, storm (Marco, 2026-12-30) | Stay indoors from 4 to 7 PM. A storm is likely. 60% chance | Quédate bajo techo de 4 a 7 PM. Es probable que haya tormenta. 60% de probabilidad | |
 | Outlook card, dangerous heat (Marco, 2026-12-30) | Avoid the sun from 1 to 5 PM. It will feel like 41°, so drink plenty of water. | Evita el sol de 1 a 5 PM. Se sentirá como 41°, así que toma mucha agua. | |
 | Outlook card, dangerous heat, several days (Marco, 2026-12-30) | Avoid the afternoon sun. It will feel like 39° or more until Friday. | Evita el sol de la tarde. Se sentirá como 39° o más hasta el viernes. | |
@@ -98,7 +98,7 @@ Rewritten and **approved by Marco, 2026-12-28**. On 2026-12-30 he approved the r
 | Outlook card, big change, colder (Marco, 2026-12-30) | Take a jacket. It will feel 9° colder than Tuesday. | Lleva chamarra. Se sentirá 9° más frío que el martes. | |
 | Outlook card, big change, warmer (Marco, 2026-12-30) | Wear something light. It will feel 9° warmer than Tuesday. | Usa ropa ligera. Se sentirá 9° más cálido que el martes. | |
 | Outlook card, snow (Marco, 2026-12-30) | Wear boots. Snow from 8 to 11 AM. 70% chance | Usa botas. Nevará de 8 a 11 AM. 70% de probabilidad | |
-| Outlook card, first coat (Marco, 2026-12-31) | Take a coat if you go out. It feels like 5° by 10 PM. | Lleva abrigo si vas a salir. Se sentirá como 5° a las 10 PM. | |
+| Outlook card, first coat (Marco, 2026-12-31) | Take a coat if you go out. It will feel like 5° by 10 PM. | Lleva abrigo si vas a salir. Se sentirá como 5° a las 10 PM. | |
 | Outlook card, joined, rain, two days (Marco, 2026-12-31) | Take an umbrella. Rain today from 7 to 9 PM and Wednesday from 2 to 7 PM. | Lleva paraguas. Lloverá hoy de 7 a 9 p.m. y el miércoles de 2 a 7 p.m. | |
 | Outlook card, joined, rain, three days or more (Marco, 2026-12-31) | Rain every day, mostly in the afternoon. | Lloverá todos los días, sobre todo en la tarde. | |
 | Outlook card, joined, the day of heavy rain, in bold (Marco, 2026-12-31) | Thursday will be the heaviest, so wear boots. | El jueves lloverá más fuerte, así que usa botas. | |

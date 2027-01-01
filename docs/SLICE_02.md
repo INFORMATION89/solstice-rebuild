@@ -13,7 +13,7 @@ It goes on top of [PR #25](https://github.com/INFORMATION89/solstice-rebuild/pul
 1. **Under the big number:** the condition with the high and low beside it, and the actual temperature on its own row. See [Top to bottom](FORECAST_SCREEN.md#top-to-bottom).
 2. **One kind of temperature:** the hours, the high and the low are feels-like, like the big number. If any hour comes without it, the whole card uses actual and says so. See [One kind of temperature](FORECAST_SCREEN.md#one-kind-of-temperature).
 3. **Advice card:** the plain sentence becomes a [card](FORECAST_SCREEN.md#advice-card) with a hanger or an umbrella.
-   - Cool evening: "Take a jacket if you go out", then "It feels like 11° by 10 PM".
+   - Cool evening: "Take a jacket if you go out", then "It will feel like 11° by 10 PM".
    - Rain in a few hours: "Take an umbrella", then "Rain will start around 6 PM".
    - These two are only the start. Marco (2026-12-30): "we should contemplate more variables, those will be added later". Choosing the advice stays apart from drawing the card, so a new kind doesn't change the card.
 4. **The hours' title** talks about temperature only. Rain shows as icons.

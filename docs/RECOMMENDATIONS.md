@@ -44,7 +44,7 @@ The rest of the data sits in the week card at the end of the page. A day with no
 
 | When | On the page | Why and when |
 | --- | --- | --- |
-| Tonight | Card: Take a jacket to dinner, or "Take a jacket if you go out" with no event | It feels like 11° by 10 PM |
+| Tonight | Card: Take a jacket to dinner, or "Take a jacket if you go out" with no event | It will feel like 11° by 10 PM |
 | Until Monday | Beside the line: Dry until Monday afternoon | |
 | Monday | Card: Take an umbrella | Wear boots. Heavy rain from 2 to 7 PM, so go out before 2 |
 | The rest | Beside the line: Dry again from Tuesday. Friday may be stormy, but that could still change | |
@@ -178,9 +178,9 @@ It answers two things: when you'll be out, and where. An event at 6 PM across to
 
 | Your calendar has | Solstice can say |
 | --- | --- |
-| Dinner at 8 PM, with an address | "Take a jacket to dinner. It feels like 14° there by 10 PM" |
+| Dinner at 8 PM, with an address | "Take a jacket to dinner. It will feel like 14° there by 10 PM" |
 | Class at 9 AM, rain from 8 to 9 AM | "Leave for class before 8. Rain from 8 to 9 AM" (Marco, 2026-12-30) |
-| A hotel in London from Friday, with its address | "Pack a coat for London. It feels like 4° there in the afternoon" (Marco, 2026-12-30) |
+| A hotel in London from Friday, with its address | "Pack a coat for London. It will feel like 4° there in the afternoon" (Marco, 2026-12-30) |
 | A video call, or an event with no place | Nothing. It never guesses a place from the title |
 
 - **Off until the person turns it on.** Only then does Android ask for calendar access. Without it, advice works from the routine as before.

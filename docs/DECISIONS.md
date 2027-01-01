@@ -10,6 +10,10 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-049 (2026-12-31): Say how it will feel later
+Owner: "I am not loving the: It feels like 13 by 10PM, could't we change that and other similar lines to: It will feel like 13 by 10PM instead?"
+Sentences about later say "It will feel like". It changes the jacket and coat advice, and the calendar sentences that aren't built yet. The other sentences about later already said "will", and Spanish already used the future.
+
 ## D-048 (2026-12-31): Solstice checks whether the phone has a connection
 Owner: "Yes, add the check"
 The app gets one more Android permission, `ACCESS_NETWORK_STATE`. It only shows whether there's a connection, and Android gives it without asking. An old forecast can then say "You're offline. This forecast is from 11:20 PM."

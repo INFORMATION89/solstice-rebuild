@@ -29,8 +29,8 @@ The wording on the mockups, checked on 2026-12-29 against the canvas pages Outlo
 | Where | What it says |
 | --- | --- |
 | Title | Outlook |
-| Tonight, with a dinner in the calendar (no longer on a mockup) | Take a jacket to dinner. It feels like 11° by 10 PM. |
-| Tonight, with no event (Marco, 2026-12-29) | Take a jacket if you go out. It feels like 11° by 10 PM. |
+| Tonight, with a dinner in the calendar (no longer on a mockup) | Take a jacket to dinner. It will feel like 11° by 10 PM. |
+| Tonight, with no event (Marco, 2026-12-29) | Take a jacket if you go out. It will feel like 11° by 10 PM. |
 | Beside the line | Dry until Monday afternoon |
 | Monday | Take an umbrella. Wear boots. Heavy rain from 2 to 7 PM, so go out before 2. 80% chance |
 | Above the week (Marco, 2026-12-29) | Dry again from Tuesday. Friday may be stormy, but that could still change. |
@@ -38,7 +38,7 @@ The wording on the mockups, checked on 2026-12-29 against the canvas pages Outlo
 | Quiet week with a little rain (Marco, 2026-12-30) | There will be a little rain on Thursday |
 | Calendar, Monday | Leave for class before 8. Rain from 8 to 9 AM. Class starts at 9. 80% chance |
 | Calendar, beside the line | Dry again after 9 AM |
-| Calendar, Friday | Pack a coat for London. It feels like 4° there in the afternoon. |
+| Calendar, Friday | Pack a coat for London. It will feel like 4° there in the afternoon. |
 | Calendar, above the week (Marco, 2026-12-30) | It will stay dry here from Tuesday. |
 
 Outlook only names hours when something is happening, inside a card or the text beside the line. It never has a row of hours (Marco, 2026-12-30).
