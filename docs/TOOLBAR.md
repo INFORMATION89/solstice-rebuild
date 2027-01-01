@@ -28,7 +28,7 @@ Picture: [the toolbar on each page](references/toolbar.jpg). Its weather is samp
 
 - Each row is data: tabs plus one button. The toolbar has no special cases in code.
 - The original had Pin in a place's window. A preview has Cancel and Add since Dec 17, so Pin goes away (proposed).
-- **Icons:** calendar for Outlook, the current condition for Forecast, map for Places. Forecast's icon changes with the weather and with day and night. Outlined normally, filled when selected. The filled icon fades in with the swipe, it never pops in (Marco, 2026-12-30).
+- **Icons:** calendar for Outlook, the current condition for Forecast, map for Places. Forecast's icon changes with the weather and with day and night. It's a thermometer when the weather isn't known (Marco, 2026-12-31). Outlined normally, filled when selected. The filled icon fades in with the swipe, it never pops in (Marco, 2026-12-30).
 - **Names:** Forecast always shows its name while selected. On Outlook and Places the page's big title is the name, so the tab is icon only until that title scrolls away. Then the name unfolds with the scroll.
 
 **Search is only on Places (Dec 27).** It grows out of the pill as you swipe there and goes back in as you leave. From Forecast, that's a swipe or a tap on Places first.

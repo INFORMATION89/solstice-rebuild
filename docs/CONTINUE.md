@@ -34,7 +34,7 @@ In order. The session or agent that wrote the code can't do its review.
 
 ### 1. Fix what the review of live weather found
 - Goal: an old forecast never looks current, "You're offline" only shows when it's true, and past days really go after 30 days.
-- Where: `claude/weather-age`, on top of `claude/keep-places`. The problems are in [the review of #39](https://github.com/INFORMATION89/solstice-rebuild/pull/39#issuecomment-8268822502). Number 5, the toolbar's icon when the weather isn't known, waits for Marco.
+- Where: `claude/weather-age`, on top of `claude/keep-places`. The problems are in [the review of #39](https://github.com/INFORMATION89/solstice-rebuild/pull/39#issuecomment-8268822502). For number 5, Marco chose a thermometer (D-050).
 - Limits: no new text or screen, and no more requests than Meridian allows.
 - Done when: tests cover each problem, and the app builds.
 - Model: standard (Sonnet)

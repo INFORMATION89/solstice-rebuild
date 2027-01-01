@@ -10,6 +10,10 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-050 (2026-12-31): A thermometer when the weather isn't known
+Owner: "A thermometer (Recommended)"
+He picked it when asked what the Forecast tab should show without a forecast, in place of a sun. It shows while the first forecast loads, when there is none, and when the condition is missing. It changes to the real icon once the forecast arrives.
+
 ## D-049 (2026-12-31): Say how it will feel later
 Owner: "I am not loving the: It feels like 13 by 10PM, could't we change that and other similar lines to: It will feel like 13 by 10PM instead?"
 Sentences about later say "It will feel like". It changes the jacket and coat advice, and the calendar sentences that aren't built yet. The other sentences about later already said "will", and Spanish already used the future.
