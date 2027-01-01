@@ -72,7 +72,7 @@ Decided direction (2026-11-26, placed in Outlook on 2026-12-17): optional, read-
 
 ## Open
 
-[Slice 09](SLICE_09.md#outlooks-open-points) proposes an answer for these. They stay open until Marco says yes to it.
+[Slice 09](SLICE_09.md#outlooks-open-points) answers these, approved by Marco on 2027-01-01 ([D-062](DECISIONS.md)). Where the list below differs, the slice wins.
 
 - Single time or time range for the onboarding question, chosen through user research.
 - Learning signals, confidence thresholds, minimum samples, adaptation speed and guards against accidental or unusual opens.

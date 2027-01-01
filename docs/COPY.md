@@ -87,8 +87,12 @@ Rewritten and **approved by Marco, 2026-12-28**. On 2026-12-30 he approved the r
 | Outlook, beside the line, second line (Marco, 2026-12-31) | Partly cloudy, up to 19° | Medio nublado, hasta 19° | |
 | Outlook, beside the line | Dry again after 9 AM | Dejará de llover a las 9 AM | |
 | Outlook, heavy rain | Wear boots. | Usa botas. | |
-| Outlook, dinner in the calendar | Take a jacket to dinner | Lleva chamarra a la cena | |
-| Outlook, class in the calendar | Leave for class before 8. Rain from 8 to 9 AM. Class starts at 9. | Sal a clase antes de las 8. Lloverá de 8 a 9 AM. Tu clase empieza a las 9. | |
+| Outlook, an event in the calendar (Marco, 2027-01-01) | Take a jacket for "{event}" at 8 PM. It will feel like 14° there by 10 PM. | Lleva chamarra para "{event}", a las 8 PM. Se sentirá como 14° a las 10 PM. | The name as written. It replaces "Take a jacket to dinner" |
+| Outlook, rain before an event (Marco, 2027-01-01) | Leave before 8. Rain from 8 to 9 AM. "{event}" starts at 9. | Sal antes de las 8. Lloverá de 8 a 9 AM. "{event}" empieza a las 9. | It replaces "Leave for class before 8" |
+| Outlook, offering the calendar (Marco, 2027-01-01) | Get advice for the places on your calendar. Buttons: Use my calendar. Not now | Recibe consejos para los lugares de tu calendario. Botones: Usar mi calendario. Ahora no | |
+| Advice you saw goes away (Marco, 2027-01-01) | It won't rain on Monday after all. | Al final no lloverá el lunes. | |
+| Rain comes later than you saw (Marco, 2027-01-01) | The rain moved to 6 PM. You can go now without an umbrella. | Lloverá más tarde, a las 6 PM. Puedes salir ahora sin paraguas. | |
+| Outlook, it learned when your day starts (Marco, 2027-01-01) | Your day seems to start around 3 PM, so advice now follows that. Buttons: Change. OK | Parece que tu día empieza cerca de las 3 PM. Los consejos ya lo toman en cuenta. Botones: Cambiar. OK | |
 | Outlook, trip in the calendar | Pack a coat for London. It will feel like 4° there in the afternoon. | Lleva un abrigo a Londres. Se sentirá como 4° en la tarde. | |
 | Outlook card, storm (Marco, 2026-12-30) | Stay indoors from 4 to 7 PM. A storm is likely. 60% chance | Quédate bajo techo de 4 a 7 PM. Es probable que haya tormenta. 60% de probabilidad | |
 | Outlook card, dangerous heat (Marco, 2026-12-30) | Avoid the sun from 1 to 5 PM. It will feel like 41°, so drink plenty of water. | Evita el sol de 1 a 5 PM. Se sentirá como 41°, así que toma mucha agua. | |
@@ -134,6 +138,8 @@ Rewritten and **approved by Marco, 2026-12-28**. On 2026-12-30 he approved the r
 | Places, a change that didn't save (Marco, 2027-01-01) | Couldn't save your places. Button: Try again | No se pudieron guardar tus lugares. Botón: Intentar de nuevo | |
 | Places, old weather on a card (Marco, 2027-01-01) | Updated {hours} h ago | Actualizado hace {hours} h | |
 | Edit places, read by TalkBack (Marco, 2027-01-01) | Move {place}. Remove {place}. {place}, {position} of {count} | Mover {place}. Quitar {place}. {place}, {position} de {count} | |
+| Places card, read by TalkBack | {hours} hours {minutes} minutes ahead. {hours} hours behind. {time} tomorrow. {time} yesterday | {hours} horas {minutes} minutos adelante. {hours} horas atrás. {time} de mañana. {time} de ayer | Proposed, in the app |
+| Opened place, ✕ read by TalkBack | Close | Cerrar | Proposed, in the app |
 | Search labels | Popular. Recent. Clear. Select | Populares. Recientes. Borrar. Elegir | |
 | Settings, sky | Moving sky | Cielo en movimiento | |
 | Sheet switch | Sun. Moon | Sol. Luna | |

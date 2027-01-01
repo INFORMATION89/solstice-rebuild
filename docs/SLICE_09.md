@@ -1,19 +1,17 @@
 # Slice 09: The advice engine
 
-Status: plan for Marco, 2027-01-01. He asked for it and hasn't approved it. Numbers in parentheses point to [his choices](#marcos-choices). Building waits for his word. [Recommendations](RECOMMENDATIONS.md) owns the limits for each piece of advice. This page says how they become one engine, what it learns and how it feels to use.
+Status: approved by Marco, 2027-01-01: "yes", with all nine choices ([D-062](DECISIONS.md)). Nothing here is built, and building starts when he says so. Numbers in parentheses point to [his choices](#marcos-choices). Building waits for his word. [Recommendations](RECOMMENDATIONS.md) owns the limits for each piece of advice. This page says how they become one engine, what it learns and how it feels to use.
 
 ## Outcome
 
 Someone opens Solstice before leaving home and reads the one or two things to do about the weather until they're back in bed. Forecast, Outlook and the evening note say the same. They never had to answer a question first.
 
-## Already decided
+## Decided before this plan
 
 - Solstice says what to take, what to wear and when to go, with the action first. It speaks ahead of time and again right before.
 - Rain counts from a 40% chance and 0.2 mm in an hour. The limits for clothes, heat, cold and storms are set, and so is which one wins.
 - Learning stays on the phone. The person can see it, correct it, pause it and erase it.
 - The calendar is in 1.0, off until someone turns it on, and only read.
-
-Everything below that isn't on this list is proposed.
 
 ## Where it stands
 
@@ -114,7 +112,7 @@ How sure it is stays as decided: the chance on rain, "may" from day 6, and nothi
 
 ## What someone notices
 
-Sentences marked with * are new and wait for Marco (9). The rest are approved.
+Sentences marked with * are new with this plan (9). The rest were approved before.
 
 | When | What happens | English | Español |
 | --- | --- | --- | --- |
@@ -208,6 +206,8 @@ Steps 1 to 4 need nothing else. Opus writes the privacy review for step 6, in [D
 
 ## Marco's choices
 
+He said yes to all nine.
+
 1. **Forecast covers the rest of your day.** You see the evening's rain before you leave. The other way is today's six hours.
 2. **No cards for rain while you sleep,** from 11 PM to 6 AM until it knows your day.
 3. **A jacket at any hour of your day.** A cold morning counts too.
@@ -218,7 +218,7 @@ Steps 1 to 4 need nothing else. Opus writes the privacy review for step 6, in [D
 8. **No "I run cold" in 1.0.** Testers tell us first if it's needed.
 9. **The new sentences,** marked * in [What someone notices](#what-someone-notices), in both languages.
 
-A yes also covers two smaller lines that were waiting: clothes go by Home's weather, with [2° more in hot places](RECOMMENDATIONS.md#what-a-wider-study-changed-2026-12-28) (in step 2), and a saved address is erased when the calendar is turned off.
+His yes also covers two smaller lines that were waiting: clothes go by Home's weather, with [2° more in hot places](RECOMMENDATIONS.md#what-a-wider-study-changed-2026-12-28) (in step 2), and a saved address is erased when the calendar is turned off.
 
 ## Sources
 
