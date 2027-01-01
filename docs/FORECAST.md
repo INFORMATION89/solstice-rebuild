@@ -10,7 +10,7 @@ Each line below says when it was decided. "Open" means it still needs a proposal
 - **Temperature.** Feels-like is the large primary reading, without a label on screen (Marco, 2026-12-31). The condition goes below it with the daily high (↑) then the daily low (↓), and the actual temperature has its own row under that (2026-12-29). The hours, the week, the high and the low are the [same kind as the big number](FORECAST_SCREEN.md#one-kind-of-temperature). If feels-like is missing, promote actual temperature, also without a label. TalkBack says which one it is.
 - **Sun and moon path.** A curve of the sun's real height (2026-12-30, before that a low bell), a soft gradient below it, a highlight for the elapsed part and a marker at the current time. Sunrise to sunset by day, sunset to sunrise by night. The center text adapts: UV, the next sunrise or sunset, or moon phase and illumination. Tapping it opens the matching sheet.
 - **Sun and moon.** They are not cards (2026-11-23). The path opens [one sheet with a Sun and Moon switch](SHEETS_AND_MOON.md#sun-and-moon-in-one-sheet) (2026-12-29). The sun sheet holds sunrise, sunset, daylight and UV through the day. The moon keeps its interactive date dial (see [Look and feel](LOOK_AND_FEEL.md#signature-interactions)).
-- **Moon dial references (2026-12-17).** A fixed center marker, a Today control and illumination that changes as the date moves. Phase presentation, grouping, the moon sheet layout and the exact transition are open. No legacy texture or renderer is cleared for reuse.
+- **Moon dial references (2026-12-17).** A fixed center marker, a Today control and illumination that changes as the date moves. The moon sheet's layout and cards [were decided on 2027-01-01](SHEETS_AND_MOON.md#moon-sheet). The exact transition is open. No legacy texture or renderer is cleared for reuse.
 - **References.** [Original daylight background](references/forecast-daylight.jpg), owner-supplied for atmosphere only. Its old temperature hierarchy and cards don't apply. Marco's Dec 17 screenshots: Azcona (light numeral, secondary locality, condition above feels-like, the low curve with elapsed progress, endpoint times, a center note) and London (the night version from sunset to sunrise, a phase marker and illumination, a trailing close control).
 - **Open.** Type scale, path geometry, rendering, card designs, spacing and shape tokens. Validate against long names, large fonts and short windows.
 
@@ -111,7 +111,7 @@ Proposed contents per card, still to confirm card by card:
 | Visibility | Distance and cause | Next hours |
 | Pollen | Main allergen and level | Each allergen, next days |
 | What to wear | Advice with reasons | Through the day: layers, umbrella, sunscreen |
-| Moon | Phase, rise and set | Next phases |
+| Moon | One height: [phase, dial and six cards](SHEETS_AND_MOON.md#moon-sheet) (2027-01-01) | |
 
 ## Freshness and refresh
 
