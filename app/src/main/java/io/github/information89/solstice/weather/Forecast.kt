@@ -11,6 +11,8 @@ data class Place(
     /** Degrees, north and east positive. Null when unknown. */
     val latitude: Double? = null,
     val longitude: Double? = null,
+    /** Set for a place outside the catalog, so its country can be named in the app's language. */
+    val countryCode: String? = null,
 )
 
 enum class Condition { Sunny, ClearNight, PartlyCloudy, Cloudy, Rain, Storm, Snow, Fog }

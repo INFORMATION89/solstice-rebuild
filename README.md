@@ -12,7 +12,7 @@ The test build has:
 - **Skies:** 17 still backgrounds that follow the time of day and the weather at that place.
 - **Search:** find a city, read its forecast, then add it or go back.
 - **Places:** a saved list that survives closing the app.
-- **Little to share:** no account or location permission. You pick from nine built-in places, your list stays on the phone, and only the coordinates of the place you look at are sent, to Open-Meteo.
+- **Little to share:** no account or location permission. You pick from a built-in list of about 32,000 cities, your list stays on the phone, and only the coordinates of the place you look at are sent, to Open-Meteo.
 
 Designed but not built: the rain card, Outlook, alerts, settings, the new toolbar and the sky's movement. The [design pages](docs/DESIGN.md) have a picture of each, and [Releases and 1.0](docs/RELEASE.md) says what the first release needs.
 

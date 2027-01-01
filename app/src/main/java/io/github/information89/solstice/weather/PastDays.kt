@@ -42,7 +42,7 @@ internal fun keepDays(kept: List<Day>, record: Day?, today: LocalDate): List<Day
         .filter { it.date >= today.minusDays(DAYS_KEPT) && it.date <= today }
         .associateBy { it.date }.values.sortedBy { it.date }
 
-// Place ids have no colon, so no day list is under a key that starts like this.
+// No place id starts like this, so no day list is under such a key.
 private const val FETCHED = "fetched_at:"
 
 private fun successKey(placeId: String) = longPreferencesKey("$FETCHED$placeId")

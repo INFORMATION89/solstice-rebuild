@@ -2,7 +2,7 @@
 
 Solstice is a weather app for Android phones. It shows how warm it will feel, what the next few hours look like and the forecast for the places you care about.
 
-**Status:** Solstice is in early testing. The current build shows real forecasts for a short list of cities. There is no public release yet.
+**Status:** Solstice is in early testing. The current build shows real forecasts for the cities in a list that comes with the app. There is no public release yet.
 
 ## Start here
 
