@@ -40,6 +40,7 @@ An hour's rain in Meridian covers the hour before its time. Solstice moves it, o
 - **A day with real rain is never called dry,** even when the chance is low.
 - **One request per refresh.** Meridian allows about three a minute and counts failed ones, so asking twice made "Try again" fail for up to a minute.
 - **Meridian doesn't say why it returns saved data,** so the app asks Android whether there's a connection (Marco, 2026-12-31, D-048).
+- **While the app is open,** the hour and the age move on each minute. It asks for new weather by itself after 15 minutes, or 5 after being offline.
 - **Old means more than an hour old.** Until then, only the "Updated" line shows the age.
 - **Today's dangerous heat card** goes away once no hour left feels like 39°.
 
