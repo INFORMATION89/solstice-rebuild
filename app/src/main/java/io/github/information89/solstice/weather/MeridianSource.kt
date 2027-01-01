@@ -3,6 +3,7 @@ package io.github.information89.solstice.weather
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
+import android.os.SystemClock
 import io.meridian.Cache
 import io.meridian.Forecast as MeridianForecast
 import io.meridian.LatLon
@@ -43,6 +44,7 @@ class MeridianSource(
     private val reachable: () -> Boolean,
     private val find: suspend (String, String) -> Outcome<List<MeridianPlace>> =
         { _, _ -> Outcome.Failed(Problem.SOURCE_ERROR, emptyList()) },
+    override val requests: RequestCount = RequestCount(),
     private val ask: suspend (LatLon, Cache) -> Outcome<MeridianForecast>,
 ) : WeatherSource {
     constructor(context: Context, past: PastDays) :
@@ -52,6 +54,8 @@ class MeridianSource(
     private constructor(context: Context, past: PastDays, meridian: Lazy<Meridian>) : this(
         past, connectionIn(context),
         { query, language -> meridian.value.searchPlaces(query, language, MOST_PLACES) },
+        // Unlike System.nanoTime, this one also runs while the phone sleeps.
+        RequestCount(SystemClock::elapsedRealtimeNanos),
         { location, cache -> meridian.value.forecast(location, cache) },
     )
 
@@ -92,7 +96,10 @@ class MeridianSource(
         // Meridian doesn't say why it fell back on stale data, so the phone is asked. A check that fails knows nothing.
         val offline = (outcome as? Outcome.Failed)?.problem == Problem.OFFLINE ||
             (outcome !is Outcome.Ok || outcome.stale) && !connected()
-        if (outcome !is Outcome.Ok) return WeatherResult(null, offline = offline)
+        if (outcome !is Outcome.Ok) {
+            val limited = (outcome as Outcome.Failed).problem == Problem.RATE_LIMITED
+            return WeatherResult(null, offline = offline, limited = limited)
+        }
 
         val data = outcome.value
         val fetchedAt = outcome.fetchedAt.toJavaInstant()

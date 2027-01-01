@@ -34,6 +34,7 @@ class OnlineSearchTest {
             return reply(query)
         }
         override fun connected() = connection
+        override var requests: RequestCount? = null
     }
     private var time = 0L
     private val search = OnlineSearch(source) { time }
@@ -183,6 +184,16 @@ class OnlineSearchTest {
         val state = model.state.first { it.online !in listOf(Online.Waiting, Online.Asking) }
         assertEquals("Tecolote", asked.last())
         assertEquals("Tecolote", state.results.single().name)
+    }
+
+    @Test fun aQuestionAlsoWaitsForRoomInTheWholeAppsCount() {
+        val requests = RequestCount { time }.also { source.requests = it }
+        repeat(2) { requests.take(FORECAST_COST) }
+        assertEquals(0L, search.waitNanos())
+        requests.take(FORECAST_COST)
+        assertTrue(search.waitNanos() > 0)
+        time = 61_000_000_000
+        assertEquals(0L, search.waitNanos())
     }
 
     @Test fun aWaitingQuestionIsGivenUpForNewTextAPreviewOrBack() = run { model, _ ->

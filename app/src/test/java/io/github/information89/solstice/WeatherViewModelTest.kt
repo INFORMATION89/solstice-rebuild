@@ -2,10 +2,15 @@ package io.github.information89.solstice
 
 import io.github.information89.solstice.ui.minutesOld
 import io.github.information89.solstice.weather.*
+import java.time.Duration
 import java.time.Instant
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.yield
 import org.junit.Assert.*
 import org.junit.Test
 
@@ -21,6 +26,7 @@ class WeatherViewModelTest {
     private val source = object : WeatherSource {
         override val places = PlaceCatalog.places
         override val home = PlaceCatalog.home
+        override var requests: RequestCount? = null
         override suspend fun forecast(place: Place, now: Instant): WeatherResult {
             asked++
             askedAt += now
@@ -41,6 +47,119 @@ class WeatherViewModelTest {
     private fun load() {
         model.refresh(place)
         answer.complete(result(time))
+    }
+
+    private val six = PlaceCatalog.places.take(6)
+
+    /** A count on the test's own clock. */
+    private fun count(): RequestCount {
+        val start = time
+        return RequestCount { Duration.between(start, time).toNanos() }.also { source.requests = it }
+    }
+
+    @Test fun cardsTakeTurnsInsideTheLimitsAndAnOpenedPlaceGoesFirst() = runBlocking {
+        count()
+        val sent = mutableListOf<Pair<Instant, String>>()
+        var failing = false
+        val cards = object : WeatherSource by source {
+            override val requests get() = source.requests
+            override suspend fun forecast(place: Place, now: Instant): WeatherResult {
+                sent += now to place.id
+                return if (failing) WeatherResult(null) else result(now)
+            }
+        }
+        val job = Job()
+        val model = WeatherViewModel(cards, { time }, CoroutineScope(coroutineContext + job), look = 1)
+        suspend fun settle() = delay(20)
+
+        model.askCard(six, setOf(six[3].id))
+        settle()
+        model.askCard(six, setOf(six[3].id))
+        settle()
+        // The one on screen first, and one more: the minute keeps room for an opened place.
+        assertEquals(listOf(six[3].id, six[0].id), sent.map { it.second })
+        val opened = PlaceCatalog.places[6]
+        model.refresh(opened)
+        settle()
+        assertEquals(opened.id, sent.last().second)
+        // Now it's full: the next one waits, shows that it does, and isn't sent once it's left.
+        val left = PlaceCatalog.places[7]
+        model.refresh(left)
+        model.leave(left)
+        assertFalse(model.state.value.getValue(left.id).loading)
+        val next = PlaceCatalog.places[8]
+        model.refresh(next)
+        model.askCard(six, emptySet())
+        settle()
+        assertEquals(3, sent.size)
+        assertTrue(model.state.value.getValue(next.id).loading)
+        time = time.plusSeconds(62)
+        settle()
+        assertEquals(next.id, sent.last().second)
+        assertNotNull(model.state.value.getValue(next.id).forecast)
+        assertEquals(4, sent.size)
+
+        // A day and a bit of Places staying open.
+        val from = sent.size
+        repeat(90_000) {
+            time = time.plusSeconds(1)
+            model.askCard(six, emptySet())
+            if (it % 5 == 0) yield()
+        }
+        settle()
+        val times = (sent.take(2) + sent.drop(from)).map { it.first.epochSecond }
+        fun most(seconds: Long) = times.maxOf { end -> times.count { it > end - seconds && it <= end } }
+        assertEquals(2, most(60))
+        assertEquals(21, most(3600))
+        assertEquals(214, most(86_400))
+        assertTrue(sent.map { it.second }.containsAll(six.map { it.id }))
+
+        // Over an hour old is marked old, and after 7 days it's gone.
+        failing = true
+        time = time.plusSeconds(2 * 3600)
+        model.askCard(six, emptySet())
+        settle()
+        val old = model.state.value.getValue(six[5].id)
+        assertEquals(Freshness.Stale, old.forecast!!.freshness)
+        assertTrue(Duration.between(old.fetchedAt, old.readAt) > Duration.ofHours(1))
+        time = time.plusSeconds(8 * 86_400)
+        model.askCard(six, emptySet())
+        settle()
+        assertTrue(six.all { model.state.value.getValue(it.id).forecast == null })
+        job.cancel()
+    }
+
+    @Test fun cardsStopForAMinuteAfterAFailureAndFiveWithoutAConnection() {
+        val requests = count()
+        reply = { WeatherResult(null) }
+        model.askCard(six, emptySet())
+        // The retries Meridian may have made count too.
+        assertTrue(requests.waitNanos(FORECAST_COST) > 0)
+        time = time.plusSeconds(59)
+        model.askCard(six, emptySet())
+        assertEquals(1, asked)
+        time = time.plusSeconds(2)
+        reply = { WeatherResult(null, offline = true) }
+        model.askCard(six, emptySet())
+        assertEquals(2, asked)
+        time = time.plusSeconds(299)
+        model.askCard(six, emptySet())
+        assertEquals(2, asked)
+        time = time.plusSeconds(1)
+        model.askCard(six, emptySet())
+        assertEquals(3, asked)
+    }
+
+    @Test fun aPlaceThatIsACardAndOpenIsAskedOnce() {
+        count()
+        model.askCard(listOf(place), emptySet())
+        model.refresh(place)
+        model.askCard(listOf(place), emptySet())
+        assertEquals(1, asked)
+        assertTrue(shown.loading)
+        answer.complete(result(time))
+        assertFalse(shown.loading)
+        assertNotNull(shown.forecast)
     }
 
     @Test fun oneRequestAtATime() {

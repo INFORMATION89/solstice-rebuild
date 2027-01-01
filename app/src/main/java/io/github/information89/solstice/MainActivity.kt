@@ -73,7 +73,10 @@ private fun Solstice(model: PlacesViewModel, weather: WeatherViewModel) {
     LifecycleResumeEffect(asked.id) {
         weather.refresh(asked)
         val ticking = lifecycleScope.launch { weather.keepCurrent(asked) }
-        onPauseOrDispose { ticking.cancel() }
+        onPauseOrDispose {
+            ticking.cancel()
+            weather.leave(asked)
+        }
     }
     val places by weather.state.collectAsStateWithLifecycle()
     // Nothing is known before the first ask.
@@ -85,6 +88,16 @@ private fun Solstice(model: PlacesViewModel, weather: WeatherViewModel) {
     val outlookList = rememberLazyListState()
     val placesList = rememberLazyListState()
     val scope = rememberCoroutineScope()
+    // The cards ask for weather only while Places is the page showing and nothing covers it.
+    val onPlaces = preview == null && page == Page.Places && state.overlay == Overlay.None
+    LifecycleResumeEffect(onPlaces) {
+        val cards = if (onPlaces) lifecycleScope.launch {
+            weather.keepCards({ model.state.value.saved?.places.orEmpty() }) {
+                placesList.layoutInfo.visibleItemsInfo.mapNotNullTo(mutableSetOf()) { it.key as? String }
+            }
+        } else null
+        onPauseOrDispose { cards?.cancel() }
+    }
     // What the toolbar and the search sheet blur.
     val underSheet = rememberHazeState()
 
