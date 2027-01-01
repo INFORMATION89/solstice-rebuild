@@ -74,20 +74,29 @@ class MeridianSource(
 
     override fun connected(): Boolean = runCatching(reachable).getOrDefault(true)
 
-    override suspend fun searchPlaces(query: String, language: String): PlaceAnswer = withContext(Dispatchers.IO) {
+    override suspend fun searchPlaces(query: String, language: String): PlaceAnswer {
+        var refused = false
+        val answer = withContext(Dispatchers.IO) { search(query, language) { refused = true } }
+        if (refused) requests.giveBackSearch()
+        return answer
+    }
+
+    private suspend fun search(query: String, language: String, refused: () -> Unit): PlaceAnswer =
         try {
             when (val outcome = find(query, language)) {
                 is Outcome.Ok -> PlaceAnswer.Found(outcome.value.map {
                     PlaceHit(it.name, it.admin1, it.countryCode, it.location.latitude, it.location.longitude, it.timeZone)
                 })
-                is Outcome.Failed -> PlaceAnswer.Failed(offline = outcome.problem == Problem.OFFLINE)
+                is Outcome.Failed -> {
+                    if (outcome.problem == Problem.RATE_LIMITED) refused()
+                    PlaceAnswer.Failed(offline = outcome.problem == Problem.OFFLINE)
+                }
             }
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (_: Exception) {
             PlaceAnswer.Failed()
         }
-    }
 
     private suspend fun fetch(place: Place, now: Instant): WeatherResult {
         val location = LatLon(place.latitude ?: return WeatherResult(null), place.longitude ?: return WeatherResult(null))

@@ -30,8 +30,9 @@ class OnlineSearch(private val source: WeatherSource, private val nanos: () -> L
         val now = nanos()
         while (asked.isNotEmpty() && now - asked.first() >= MINUTE_NANOS) asked.removeFirst()
         val own = if (asked.size < MOST_QUESTIONS) 0 else MINUTE_NANOS - (now - asked.first())
-        // The question also has to fit what the whole app may ask.
-        return maxOf(own, source.requests?.waitNanos(SEARCH_COST) ?: 0)
+        // The question also has to fit what the whole app may ask. Without a connection nothing is sent.
+        val shared = source.requests?.takeIf { source.connected() }?.waitNanos(SEARCH_COST) ?: 0
+        return maxOf(own, shared)
     }
 
     suspend fun ask(query: String, language: String): PlaceAnswer {

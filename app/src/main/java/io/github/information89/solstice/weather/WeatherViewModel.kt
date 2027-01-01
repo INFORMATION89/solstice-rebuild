@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import java.time.Duration
 import java.time.Instant
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -56,10 +57,12 @@ class WeatherViewModel(
     private val kept = mutableMapOf<String, WeatherResult>()
     /** The places asked for, or waiting to be. */
     private val running = mutableSetOf<String>()
-    /** An opened place that doesn't fit yet in what may be asked. */
+    /** An opened place that was refused and goes again when there is room. */
     private val waiting = mutableMapOf<String, Job>()
     /** Cards ask one at a time. */
     private var cardOut = false
+    /** The opened places that haven't been left. */
+    private val onScreen = mutableSetOf<String>()
     /** When the last attempt that brought nothing new ended, and how long the timer waits after it. */
     private val failed = mutableMapOf<String, Pair<Instant, Duration>>()
     private val mutable = MutableStateFlow(emptyMap<String, PlaceWeather>())
@@ -81,11 +84,16 @@ class WeatherViewModel(
 
     /** The place is no longer on screen. What was sent may finish; what still waits for its turn isn't sent. */
     fun leave(place: Place) {
-        val job = waiting.remove(place.id) ?: return
+        val id = place.id
+        onScreen -= id
+        val job = waiting.remove(id) ?: return
         job.cancel()
-        running -= place.id
-        mutable.value[place.id]?.let { mutable.value = mutable.value + (place.id to it.copy(loading = false)) }
+        running -= id
         source.requests?.openWaits = waiting.isNotEmpty()
+        val shown = mutable.value[id] ?: return
+        // With nothing to show there's no entry, which doesn't read as a failure.
+        if (shown.forecast == null) mutable.update { it - id }
+        else mutable.update { it + (id to shown.copy(loading = false)) }
     }
 
     /** For the saved places while Places is on screen, until cancelled. [visible] holds the ids on screen. */
@@ -103,8 +111,12 @@ class WeatherViewModel(
     internal fun askCard(places: List<Place>, visible: Set<String>) {
         val time = now()
         places.forEach { age(it.id, time) }
-        if (cardOut || (source.requests?.cardWaitNanos() ?: 0) > 0) return
-        val next = places.filter { it.id !in running && !holdsBack(it.id, time) && !hasCurrent(it.id, time) }
+        // Never ahead of an opened place.
+        if (cardOut || waiting.isNotEmpty() || (source.requests?.cardWaitNanos() ?: 0) > 0) return
+        val next = places.filter {
+            it.latitude != null && it.longitude != null &&
+                it.id !in running && !holdsBack(it.id, time) && !hasCurrent(it.id, time)
+        }
             .minWithOrNull(compareBy(
                 { kept[it.id] != null },
                 { kept[it.id] == null && it.id !in visible },
@@ -121,13 +133,16 @@ class WeatherViewModel(
     private fun age(id: String, time: Instant) {
         val last = kept[id] ?: return
         if (id in running) return
-        if (last.fetchedAt?.let { ageOf(it, time) }?.let { it >= keptFor } == true) {
+        if (tooOld(last, time)) {
             kept -= id
             show(id, null, null, time, loading = false)
         } else if (mutable.value[id]?.readAt?.let { it.epochSecond / 60 == time.epochSecond / 60 } != true) {
             show(id, last, last.at(time), time, loading = false)
         }
     }
+
+    private fun tooOld(result: WeatherResult, time: Instant) =
+        result.fetchedAt?.let { ageOf(it, time) }?.let { it >= keptFor } == true
 
     private fun hasCurrent(id: String, time: Instant): Boolean {
         val last = kept[id] ?: return false
@@ -142,6 +157,8 @@ class WeatherViewModel(
     private fun read(place: Place, timed: Boolean) {
         val id = place.id
         val time = now()
+        onScreen += id
+        if (kept[id]?.let { tooOld(it, time) } == true) kept -= id
         val last = kept[id]
         val forecast = last?.at?.invoke(time)
         val loading = mutable.value[id]?.loading == true
@@ -153,44 +170,72 @@ class WeatherViewModel(
         running += id
         // The timer asks quietly, so what's on screen doesn't blink every few minutes.
         show(id, last, forecast, time, loading = !timed)
-        val requests = source.requests
-        if (requests == null || requests.waitNanos(FORECAST_COST) == 0L) return send(place, time, card = false)
-        // It doesn't fit yet, so it goes by itself when it does.
-        requests.openWaits = true
-        waiting[id] = (scope ?: viewModelScope).launch {
-            while (requests.waitNanos(FORECAST_COST) > 0) {
-                delay(minOf(requests.waitNanos(FORECAST_COST) / 1_000_000 + 1, look))
-            }
-            waiting -= id
-            requests.openWaits = waiting.isNotEmpty()
-            send(place, now(), card = false)
-        }
+        // An opened place is always asked at once. Meridian decides whether there's room.
+        send(place, time, card = false)
     }
 
     private fun send(place: Place, time: Instant, card: Boolean) {
         val id = place.id
-        source.requests?.take(FORECAST_COST, card)
+        // Without coordinates nothing is sent.
+        val requests = source.requests?.takeIf { place.latitude != null && place.longitude != null }
+        val hadRoom = requests == null || requests.waitNanos(FORECAST_COST) == 0L
+        val spent = requests?.take(FORECAST_COST, card)
         (scope ?: viewModelScope).launch {
+            var again = false
             try {
                 val result = source.forecast(place, time)
-                // A failed refresh keeps what there was.
-                val next = if (result.forecast != null) result else kept[id]?.copy(offline = result.offline)
-                if (next != null) kept[id] = next
                 val done = now()
+                // A failed refresh keeps what there was.
+                val next = (if (result.forecast != null) result else kept[id]?.copy(offline = result.offline))
+                    ?.takeUnless { tooOld(it, done) }
+                if (next != null) kept[id] = next else kept -= id
                 val new = result.forecast != null && result.fetchedAt?.let { isFresh(it, done) } != false
+                // Meridian's limit, or saved weather that came back when there was no room to ask for more.
+                val refused = requests != null && !result.offline &&
+                    (result.limited || !hadRoom && result.forecast != null && !new)
+                // Answered from what Meridian had saved.
+                val stored = new && result.fetchedAt?.let { it < time } == true
+                if (refused || stored) spent?.let { requests?.giveBack(it) }
                 if (new) failed -= id
                 else failed[id] = done to when {
                     result.offline -> offlineWait
-                    result.limited -> limitedWait
+                    refused || result.limited -> limitedWait
                     else -> failureWait
                 }
-                if (!new || result.offline) source.requests?.failed(FORECAST_COST, result.offline)
-                show(id, next, if (next === result) result.forecast else next?.at?.invoke(done), done, loading = false)
+                if (refused) requests?.holdCards()
+                else if (!new || result.offline && !stored) requests?.failed(FORECAST_COST, result.offline)
+                val forecast = if (next === result) result.forecast else next?.at?.invoke(done)
+                again = refused && id in onScreen
+                when {
+                    // A refusal isn't a failure, so a place left meanwhile doesn't look like one.
+                    refused && !again && forecast == null -> mutable.update { it - id }
+                    else -> show(id, next, forecast, done, loading = again)
+                }
+                // Had there been room, Meridian's refusal gets a minute before the next try.
+                if (again) queue(place, done, hadRoom)
             } finally {
-                running -= id
+                if (!again) running -= id
                 if (card) cardOut = false
             }
         }
+    }
+
+    /** Sends an opened place again by itself when there is room. */
+    private fun queue(place: Place, since: Instant, holdBack: Boolean) {
+        val id = place.id
+        val requests = source.requests ?: return
+        requests.openWaits = true
+        // Stored before it can run, so that it can take itself out.
+        val job = (scope ?: viewModelScope).launch(start = CoroutineStart.LAZY) {
+            while (holdBack && ageOf(since, now())?.let { it < limitedWait } == true ||
+                requests.waitNanos(FORECAST_COST) > 0
+            ) delay(look)
+            waiting -= id
+            requests.openWaits = waiting.isNotEmpty()
+            send(place, now(), card = false)
+        }
+        waiting[id] = job
+        job.start()
     }
 
     private fun show(id: String, result: WeatherResult?, forecast: Forecast?, time: Instant, loading: Boolean) {

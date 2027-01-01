@@ -61,10 +61,12 @@ class WeatherViewModelTest {
         count()
         val sent = mutableListOf<Pair<Instant, String>>()
         var failing = false
+        var refusing = false
         val cards = object : WeatherSource by source {
             override val requests get() = source.requests
             override suspend fun forecast(place: Place, now: Instant): WeatherResult {
                 sent += now to place.id
+                if (refusing) return WeatherResult(null, limited = true)
                 return if (failing) WeatherResult(null) else result(now)
             }
         }
@@ -82,22 +84,27 @@ class WeatherViewModelTest {
         model.refresh(opened)
         settle()
         assertEquals(opened.id, sent.last().second)
-        // Now it's full: the next one waits, shows that it does, and isn't sent once it's left.
+        // Meridian refuses: the next one waits, shows that it does, and isn't sent again once it's left.
+        refusing = true
         val left = PlaceCatalog.places[7]
         model.refresh(left)
+        settle()
         model.leave(left)
-        assertFalse(model.state.value.getValue(left.id).loading)
+        // Nothing to show, so no entry that could read as a failure.
+        assertNull(model.state.value[left.id])
         val next = PlaceCatalog.places[8]
         model.refresh(next)
         model.askCard(six, emptySet())
         settle()
-        assertEquals(3, sent.size)
+        // Each was asked once, and no card went.
+        assertEquals(5, sent.size)
         assertTrue(model.state.value.getValue(next.id).loading)
+        refusing = false
         time = time.plusSeconds(62)
         settle()
         assertEquals(next.id, sent.last().second)
         assertNotNull(model.state.value.getValue(next.id).forecast)
-        assertEquals(4, sent.size)
+        assertEquals(6, sent.size)
 
         // A day and a bit of Places staying open.
         val from = sent.size
@@ -133,8 +140,9 @@ class WeatherViewModelTest {
         val requests = count()
         reply = { WeatherResult(null) }
         model.askCard(six, emptySet())
-        // The retries Meridian may have made count too.
-        assertTrue(requests.waitNanos(FORECAST_COST) > 0)
+        // The retries Meridian may have made hold cards back, and nothing else.
+        assertTrue(requests.cardWaitNanos() > 0)
+        assertEquals(0L, requests.waitNanos(FORECAST_COST))
         time = time.plusSeconds(59)
         model.askCard(six, emptySet())
         assertEquals(1, asked)
@@ -148,6 +156,52 @@ class WeatherViewModelTest {
         time = time.plusSeconds(1)
         model.askCard(six, emptySet())
         assertEquals(3, asked)
+    }
+
+    @Test fun anOpenedPlaceIsSentAtOnceAfterAnHourOfFailingCards() {
+        count()
+        reply = { WeatherResult(null) }
+        repeat(3600) {
+            time = time.plusSeconds(1)
+            model.askCard(six, emptySet())
+        }
+        reply = ::result
+        val before = asked
+        val opened = PlaceCatalog.places[6]
+        model.refresh(opened)
+        assertEquals(before + 1, asked)
+        assertFalse(model.state.value.getValue(opened.id).loading)
+    }
+
+    @Test fun withoutAConnectionEveryOpenedPlaceIsAnsweredAtOnce() {
+        count()
+        reply = { WeatherResult(null, offline = true) }
+        PlaceCatalog.places.take(8).forEach {
+            model.refresh(it)
+            assertFalse(model.state.value.getValue(it.id).loading)
+        }
+        assertEquals(8, asked)
+    }
+
+    @Test fun aRefusedOpenedPlaceShowsItsSavedWeatherAndThenGoesByItself() = runBlocking {
+        val requests = count()
+        repeat(3) { requests.take(FORECAST_COST) }
+        reply = { result(time.minusSeconds(4 * 3600)) }
+        val job = Job()
+        val model = WeatherViewModel(source, { time }, CoroutineScope(coroutineContext + job), look = 1)
+        model.refresh(place)
+        delay(20)
+        val waiting = model.state.value.getValue(place.id)
+        assertEquals(Freshness.Stale, waiting.forecast!!.freshness)
+        assertTrue(waiting.loading)
+        assertEquals(1, asked)
+        reply = ::result
+        time = time.plusSeconds(62)
+        delay(20)
+        assertEquals(2, asked)
+        assertFalse(model.state.value.getValue(place.id).loading)
+        assertEquals(Freshness.Live, model.state.value.getValue(place.id).forecast!!.freshness)
+        job.cancel()
     }
 
     @Test fun aPlaceThatIsACardAndOpenIsAskedOnce() {
