@@ -20,6 +20,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.geometry.toRect
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
@@ -351,16 +353,17 @@ private fun CityCredit() {
 
 /** Fades what scrolls under the handle and under the field. */
 private fun Modifier.fadingEdges() = drawWithContent {
-    val edge = (Layout.searchFade.toPx() / size.height).coerceAtMost(.5f)
-    // Masked in a canvas layer. An offscreen graphicsLayer here crashed the emulator when results appeared.
+    val edge = Layout.searchFade.toPx().coerceAtMost(size.height / 2)
+    // Nothing to fade while the list has no height yet.
+    if (edge < 1f) return@drawWithContent drawContent()
     drawIntoCanvas { canvas ->
         canvas.saveLayer(size.toRect(), Paint())
         drawContent()
-        drawRect(
-            Brush.verticalGradient(0f to Color.Transparent, edge to Color.Black, 1 - edge to Color.Black,
-                1f to Color.Transparent),
-            blendMode = BlendMode.DstIn,
-        )
+        // One mask over the whole list crashed the emulator when results appeared, so only the edges have one.
+        drawRect(Brush.verticalGradient(listOf(Color.Transparent, Color.Black), startY = 0f, endY = edge),
+            size = Size(size.width, edge), blendMode = BlendMode.DstIn)
+        drawRect(Brush.verticalGradient(listOf(Color.Black, Color.Transparent), startY = size.height - edge, endY = size.height),
+            topLeft = Offset(0f, size.height - edge), size = Size(size.width, edge), blendMode = BlendMode.DstIn)
         canvas.restore()
     }
 }
