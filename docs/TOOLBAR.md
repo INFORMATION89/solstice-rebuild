@@ -25,7 +25,7 @@ Picture: [the toolbar on each page](references/toolbar.jpg). Its weather is samp
 | Previewing a place | Cancel | Add, or Open if it's already saved |
 | Editing Forecast's cards (Marco, 2026-12-29) | None | [Done](FORECAST_SCREEN.md#editing-cards), in the center |
 | Editing places (Marco, 2027-01-01) | None | [Done](PLACES_AND_SEARCH.md#editing-places), in the center |
-| A saved place, opened from Places | Outlook, Forecast (proposed) | None. ✕ is at the end of the header |
+| A saved place, opened from Places | Outlook, Forecast (Marco, 2027-01-01) | None. ✕ is at the end of the header |
 
 - Each row is data: tabs plus one button. The toolbar has no special cases in code.
 - The original had Pin in a place's window. A preview has Cancel and Add since Dec 17, so Pin goes away (proposed).

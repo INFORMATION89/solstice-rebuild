@@ -10,6 +10,11 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-058 (2027-01-01): The plan for building Places, with its ten choices
+Owner (Places plan task, 2027-01-01): "Home stays"
+Owner (Places plan task, 2027-01-01): "Yes, with the other nine"
+This approves [Slice 07](SLICE_07.md). The first is about the Forecast tab: a place opened from its card sits on top, with its own Outlook and Forecast and a ✕, and the tab keeps showing Home. He turned down the opened place taking over the tab, as in the app now. The second accepts the [other nine choices](SLICE_07.md#marcos-choices) as picked, their new words in English and Spanish included. He was told that the second one needs a small change in Meridian, that Open-Meteo gets every saved place's rough location, and that building and merging still wait for his word.
+
 ## D-057 (2027-01-01): The sun path goes back to its full width, with softly faded ends
 Owner: "could we go back to the old sun and moon path shape?"
 Owner: "B but without the gray line, Could you sketch a version with soft fade as well just to see?"

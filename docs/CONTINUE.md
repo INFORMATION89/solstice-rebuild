@@ -54,9 +54,9 @@ In order. The session or agent that wrote the code can't do its review.
 - Limits: only the Places page, which he passed ([D-056](DECISIONS.md)). Leave out the preview and [travel](PLACES.md#travel-2026-11-22-confirmed-2026-12-28). List every line still marked proposed there, so he can answer them together. Leave out the Settings button until there's a Settings page to open.
 - Done when: it has scope, acceptance tests, exclusions and a stop condition, and its links work.
 - Model: strong (Opus), it decides the scope
-- State: open. Marco is giving it to Duet (Jan 1)
+- State: done. Marco said yes on Jan 1 ([D-058](DECISIONS.md))
 
-Tasks 3 to 7 need his yes to that slice. Each is its own pull request, on top of #46 and then of the one before.
+Tasks 3 to 7 follow [Slice 07](SLICE_07.md), which he approved. Start when he says so. Each is its own pull request, on top of #46 and then of the one before.
 
 ### 3. Keep places in order, and remove them
 - Goal: places stay in the order the person picked, and a removed one can come back to the same spot.
@@ -71,6 +71,7 @@ Tasks 3 to 7 need his yes to that slice. Each is its own pull request, on top of
 - Where: `weather/WeatherViewModel.kt`, `weather/MeridianSource.kt`, [Data and privacy](DATA_AND_PRIVACY.md)
 - Limits: Meridian allows ten units a minute for everything, and a forecast takes about three. The open place and search go first, and cards take turns. Old weather is never shown as current. No new recipient, but say on the privacy page that saved places are asked for without opening them.
 - Done when: a test with six places shows that they take turns and that the open place doesn't wait, and another session has reviewed it.
+- Also: Meridian needs a way to read saved weather without asking online ([choice 2](SLICE_07.md#marcos-choices)). This task doesn't wait for it.
 - Model: strong (Opus), a mistake here can leave Forecast without weather
 - State: open
 

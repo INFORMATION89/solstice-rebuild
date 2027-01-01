@@ -1,6 +1,6 @@
 # Places and search: design
 
-Status: **Marco passed the Places page on 2027-01-01**, its cards and how the list is edited ([D-056](DECISIONS.md)). Search and the preview still wait for him, and building waits for an approved slice. [Places](PLACES.md) owns what these screens do. This page owns how they look and move. Lines marked proposed or open wait for him. Search's look is on `claude/search-look`, and nothing else here is built.
+Status: **Marco passed the Places page on 2027-01-01**, its cards and how the list is edited ([D-056](DECISIONS.md)). Search and the preview still wait for him, and [Slice 07](SLICE_07.md) is the approved plan for building it. [Places](PLACES.md) owns what these screens do. This page owns how they look and move. Lines marked proposed or open wait for him. Search's look is on `claude/search-look`, and nothing else here is built.
 
 Places is a list of cards on a plain page. Search is a sheet that grows from the toolbar, with the field at the bottom, next to the thumb.
 
@@ -37,11 +37,11 @@ The current build lists places in a sheet, as text. The page below replaces it.
 | Edit places | Text button, 14 over 20 sp, weight 500, 48 dp touch area, centered, 8 dp under the last card | The same as [Edit cards](FORECAST_SCREEN.md#editing-cards) |
 
 - The text sets the height, about 108 dp at normal size. Nothing has a fixed height.
-- The temperature is feels-like, the same number Forecast leads with, so it doesn't change when the card opens (proposed). High and low follow it, as on [Forecast](FORECAST_SCREEN.md#one-kind-of-temperature), and are for the day it is there.
+- The temperature is feels-like, the same number Forecast leads with, so it doesn't change when the card opens (Marco, 2027-01-01). High and low follow it, as on [Forecast](FORECAST_SCREEN.md#one-kind-of-temperature), and are for the day it is there.
 - **The day** is "tomorrow" or "yesterday", right after the time, seen from the phone's own date.
-- When the time and the condition don't fit on one line, the condition goes under the time (proposed). The longest in English fits a 411 dp phone. Spanish doesn't always.
+- When the time and the condition don't fit on one line, the condition goes under the time (Marco, 2027-01-01). The longest in English fits a 411 dp phone. Spanish doesn't always.
 - Home comes first, also while you travel (Marco, 2026-12-28). It always stays first, and can't be moved or removed here (Marco, 2027-01-01). See [Travel](PLACES.md#travel-2026-11-22-confirmed-2026-12-28).
-- Long names shrink once, to 16 over 24 sp (proposed), then end in "…".
+- Long names shrink once, to 16 over 24 sp, then end in "…" (Marco, 2027-01-01).
 
 **Sky cards (2026-12-27).** Each card is that place's own sky right now, from the [17 skies](BACKGROUND.md). You see day, night and rain before you read, and the card can grow straight into Forecast. Text uses the sky's color at full strength. The skies stand still here, because moving ones cost battery and compete.
 
@@ -55,7 +55,7 @@ The clock icon before a place's time shows the real time there: at 2:33 PM its h
 
 | Action | Result | Status |
 | --- | --- | --- |
-| Tap | The card grows into that place's Forecast. Back or ✕ shrinks it into the same card | Decided for the original, adapted |
+| Tap | The card grows into that place's Forecast. Back or ✕ shrinks it into the same card. The Forecast tab stays on Home | Marco, 2027-01-01 |
 | Hold, then drag | The card lifts a little larger and tilts with your speed. The others move out of its way before it arrives, then settle | Decided, tilt and size confirmed Dec 28 |
 | Swipe toward the start | Removes the place, with Undo in the message | Decided for the original, minus the star |
 | Edit places | The cards shrink to rows, with [buttons to remove and move](#editing-places) | Passed 2027-01-01 |
@@ -80,11 +80,11 @@ Picture: [moving without a drag, after removing Tokyo, and dragging London](refe
 | Home | A `home` icon in place of remove, no handle, and "Home" under the name, as on its card | Marco, 2027-01-01. He turned down "Home, always first". The missing buttons show that it stays |
 | Done, and the message | The [toolbar](TOOLBAR.md#color) becomes Done. Back does the same | Same |
 
-- **Moving without a drag:** tapping the handle opens a menu with **Move up** and **Move down**. The first and last places that can move show only the one that works (proposed).
+- **Moving without a drag:** tapping the handle opens a menu with **Move up** and **Move down**. The first and last places that can move show only the one that works (Marco, 2027-01-01).
 - **Moving with a drag:** the handle drags at once, and holding anywhere on the row works too. It lifts and tilts like a card.
 - **Removing:** the place goes right away, with Undo in the message. Every change is already saved.
-- Several removed quickly share one message that counts, as on Forecast: "2 places removed" (proposed).
-- The button hides when Home is the only place (proposed).
+- Several removed quickly share one message that counts, as on Forecast: "2 places removed" (Marco, 2027-01-01).
+- The button hides when Home is the only place (Marco, 2027-01-01).
 - TalkBack says "Edit places" when it starts. Each row has Move up, Move down and Remove, and says the new position.
 - At 200% text a row grows, and the list scrolls. **Reduce Motion:** cards fade into rows, and nothing tilts.
 
@@ -100,7 +100,7 @@ Picture: [moving without a drag, after removing Tokyo, and dragging London](refe
 | State | What shows |
 | --- | --- |
 | Loading a place | The card with its name and no weather, on theme `surfaceContainerLow` |
-| Old data | The last weather, with its time in place of the condition |
+| Old data | The last weather, with its age in place of the condition: "Updated 3 h ago" (Marco, 2027-01-01) |
 | No data | "There's no forecast for this place" |
 | Only Home | Home's card alone. No empty message, because the Search button is right there |
 | Couldn't save | The message from the toolbar, with Try again |
