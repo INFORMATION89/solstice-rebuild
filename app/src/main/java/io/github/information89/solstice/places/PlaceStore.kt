@@ -5,6 +5,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.*
 import androidx.datastore.preferences.preferencesDataStore
+import io.github.information89.solstice.weather.Place
 import io.github.information89.solstice.weather.WeatherSource
 import java.io.File
 import java.io.IOException
@@ -70,9 +71,13 @@ class PlaceStore(
     // with a list that doesn't match its checksum. Only that last one holds ids that can't be trusted.
     private fun MutablePreferences.restore(spare: StoredPlaces?) {
         if (spare == null || newer(this) || stored(this) != null) return
-        if (mismatched(this)) save(spare.ids, spare.selected)
-        else save(ids(this) + spare.ids, chosen(this) ?: spare.selected)
+        if (mismatched(this)) return save(spare.ids, spare.selected)
+        val all = merged(spare.ids, ids(this) + listOfNotNull(chosen(this)))
+        save(all.values.toSet(), chosen(this) ?: all.getValue(shortId(spare.selected)))
     }
+
+    // Two stored strings with one short id are one place, and the later one stays.
+    private fun merged(older: Collection<String>, newer: Collection<String>) = (older + newer).associateBy(::shortId)
 
     private fun damagedNumber(prefs: Preferences) = signed(prefs) && prefs.asMap()[format] != FORMAT
 
@@ -113,15 +118,17 @@ class PlaceStore(
         }
     }
 
-    suspend fun select(id: String): SavedPlaces {
-        require(source.places.any { it.id == id })
+    suspend fun select(place: Place): SavedPlaces {
+        val next = place.stored()
+        // Nothing is saved that couldn't be shown again.
+        require(placeFrom(next, source.places) != null)
         val spare = readCopy()
         val prefs = data.edit { prefs ->
             // Thrown from in here, nothing is written, and the app says the save failed.
             if (newer(prefs)) throw IOException("The saved places are from a newer version")
             prefs.restore(spare)
             // Ids this version doesn't know stay in the file, for a version that does.
-            prefs.save(ids(prefs) + listOfNotNull(source.home.id, chosen(prefs), id), id)
+            prefs.save(merged(ids(prefs), listOfNotNull(source.home.id, chosen(prefs), next)).values.toSet(), next)
         }
         keepCopy(prefs)
         return decode(prefs)

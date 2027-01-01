@@ -38,7 +38,9 @@ class MainActivity : ComponentActivity() {
         setContent {
             val model = viewModel {
                 val copy = File(applicationContext.noBackupFilesDir, "places")
-                PlacesViewModel(source, PlaceStore(applicationContext.placeData, source, copy), createSavedStateHandle())
+                PlacesViewModel(source, PlaceStore(applicationContext.placeData, source, copy), createSavedStateHandle()) {
+                    applicationContext.assets.open("cities.tsv")
+                }
             }
             val weather = viewModel { WeatherViewModel(source) }
             SolsticeTheme { Solstice(model, weather) }
@@ -63,7 +65,7 @@ private fun Solstice(model: PlacesViewModel, weather: WeatherViewModel) {
         return
     }
     val source = model.source
-    val place = source.places.first { it.id == saved.selected }
+    val place = saved.current
     val preview = state.preview
     val asked = preview ?: place
     // On every resume and then each minute until paused, so an old hour never stays on screen.
@@ -113,7 +115,10 @@ private fun Solstice(model: PlacesViewModel, weather: WeatherViewModel) {
                         about = current, onRetry = { weather.refresh(place) }) }
                     Page.Forecast -> ForecastScreen(place, forecast, sky = sky, underToolbar = underToolbar,
                         about = current, onRetry = { weather.refresh(place) })
-                    Page.Places -> Box(Modifier.hazeSource(underToolbar)) { PlacesPage(state, model, placesList) }
+                    Page.Places -> Box(Modifier.hazeSource(underToolbar)) {
+                        LaunchedEffect(Unit) { model.readList() }
+                        PlacesPage(state, model, placesList)
+                    }
                 }
             }
             Toolbar(

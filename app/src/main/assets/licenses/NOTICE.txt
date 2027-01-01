@@ -19,3 +19,15 @@ Preferences DataStore bundles protobuf. See Protobuf-BSD.txt.
 Meridian Engine, Apache-2.0, and the libraries it uses, Ktor (JetBrains and
 contributors) and SQLDelight (Cash App), Apache-2.0. See Apache-2.0.txt.
 SLF4J API, QOS.ch, MIT. See SLF4J-MIT.txt.
+
+City names and places from GeoNames, https://www.geonames.org, licensed under
+CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Files cities15000.zip
+(SHA-256 00f26d4f0e87784054345585b8b1a181435eb43a575712e7139e4bee3efb83f5) and
+admin1CodesASCII.txt
+(SHA-256 f8f097f17c62ce2d751a235be3cae5ca5d099c5794d8eab3afb0385f08f05813),
+2027-01-01. Changed: parts of cities and places that no longer exist left out
+(PPLX, PPLQ, PPLH, PPLW), numbered districts of Paris, Marseille and Swiss
+cities and names holding a web address left out, fewer columns, region names
+added, coordinates rounded to two decimals, sorted by population, and other
+names kept only for cities of 100,000 people or more, in Latin letters,
+lowercase without accents.

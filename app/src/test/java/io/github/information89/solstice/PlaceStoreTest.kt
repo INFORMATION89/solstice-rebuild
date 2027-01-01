@@ -4,9 +4,11 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.*
 import io.github.information89.solstice.places.*
+import io.github.information89.solstice.weather.Place
 import io.github.information89.solstice.weather.Samples
 import java.io.File
 import java.io.IOException
+import java.time.ZoneId
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -48,8 +50,12 @@ class PlaceStoreTest {
     }
     private fun load() = run { store, _ -> store.load() }
     private fun cut() = main.writeBytes(main.readBytes().dropLast(5).toByteArray())
-    private val both = SavedPlaces(setOf(home, tokyo, paris), paris)
-    private val onlyHome = SavedPlaces(setOf(home), home)
+    /** What is shown: places of the catalog, in its order. */
+    private fun saved(selected: String, vararg ids: String) =
+        SavedPlaces(Samples.places.filter { it.id in ids }, selected)
+    private suspend fun PlaceStore.select(id: String) = select(Samples.places.single { it.id == id })
+    private val both = saved(paris, home, tokyo, paris)
+    private val onlyHome = saved(home, home)
 
     @Test fun anUnknownIdSurvivesOpeningAnotherPlace() {
         run { _, data ->
@@ -60,7 +66,7 @@ class PlaceStoreTest {
         }
         assertEquals(onlyHome, load())
         run { store, data ->
-            assertEquals(SavedPlaces(setOf(home, tokyo), tokyo), store.select(tokyo))
+            assertEquals(saved(tokyo, home, tokyo), store.select(tokyo))
             assertEquals(setOf(home, tokyo, "later-city"), data.data.first()[saved])
         }
         assertTrue("later-city" in copy.readText().lines())
@@ -115,8 +121,8 @@ class PlaceStoreTest {
     @Test fun aSaveAfterACutFileKeepsTheRestoredPlaces() {
         saveTwo()
         cut()
-        run { store, _ -> assertEquals(SavedPlaces(both.ids, tokyo), store.select(tokyo)) }
-        assertEquals(SavedPlaces(both.ids, tokyo), load())
+        run { store, _ -> assertEquals(both.copy(selected = tokyo), store.select(tokyo)) }
+        assertEquals(both.copy(selected = tokyo), load())
     }
 
     private val checksum = longPreferencesKey("checksum")
@@ -200,19 +206,19 @@ class PlaceStoreTest {
                 it[selected] = tokyo
             }
         }
-        assertLeftAlone(SavedPlaces(setOf(home, tokyo), tokyo))
+        assertLeftAlone(saved(tokyo, home, tokyo))
         // It keeps the list in a way this version can't read.
         run { _, data -> data.edit { it[stringPreferencesKey("saved")] = "$home,$tokyo" } }
         assertLeftAlone(both)
         copy.writeText("not a whole list")
-        assertLeftAlone(SavedPlaces(setOf(home), home))
+        assertLeftAlone(saved(home, home))
     }
 
     @Test fun twoDamagedFilesStillShowWhatCanBeRead() {
         saveTwo()
         run { _, data -> data.edit { it[saved] = setOf(home, tokyo, "damaged") } }
         copy.writeText("not a whole list")
-        assertEquals(SavedPlaces(setOf(home, tokyo), home), load())
+        assertEquals(saved(home, home, tokyo), load())
         assertEquals("not a whole list", copy.readText())
     }
 
@@ -258,5 +264,70 @@ class PlaceStoreTest {
             }
         }
         assertLeftAlone(both)
+    }
+
+    // A city of the list in the app, as search would give it.
+    private val lima = Place("gn:3936456", "Lima", "Lima Province", "Peru", ZoneId.of("America/Lima"),
+        latitude = -12.04, longitude = -77.03, countryCode = "PE")
+
+    @Test fun placesSavedByAnOlderVersionStayWhenAListedCityIsAdded() {
+        val tijuana = "mx-tij"
+        val paris = "fr-par"
+        // As the version before the list wrote it.
+        run { _, data ->
+            data.edit {
+                it[saved] = setOf(tijuana, paris)
+                it[selected] = paris
+                it[checksum] = StoredPlaces(setOf(tijuana, paris), paris).checksum(1)
+                it[format] = 1
+            }
+        }
+        assertEquals(saved(paris, tijuana, paris), load())
+        run { store, _ -> store.select(lima) }
+        val shown = load()
+        assertEquals(listOf(tijuana, paris, lima.id), shown.places.map { it.id })
+        assertEquals(lima.id, shown.selected)
+        // What an older version knows is still there for it.
+        assertTrue(inFile()!!.containsAll(setOf(tijuana, paris)))
+    }
+
+    @Test fun aListedCitySurvivesAReloadAndADamagedFileThroughTheCopy() {
+        run { store, _ -> store.select(lima) }
+        assertEquals(lima, load().current)
+        cut()
+        assertEquals(lima, load().current)
+        main.writeBytes(ByteArray(0))
+        assertEquals(lima, load().current)
+        // A changed byte in its description is found by the checksum.
+        val whole = main.readBytes()
+        val at = String(whole, Charsets.ISO_8859_1).indexOf("-12.04")
+        main.writeBytes(whole.clone().also { it[at + 1] = '3'.code.toByte() })
+        assertEquals(lima, load().current)
+    }
+
+    @Test fun choosingASavedCityAgainReplacesItsDescription() {
+        run { store, _ -> store.select(lima) }
+        val moved = lima.copy(name = "Lima Centro")
+        run { store, _ ->
+            store.select(tokyo)
+            assertEquals(listOf(home, tokyo, lima.id), store.select(moved).places.map { it.id })
+        }
+        assertEquals(moved, load().current)
+        assertEquals(setOf(home, tokyo, moved.stored()), inFile())
+        assertTrue(moved.stored() in copy.readText())
+    }
+
+    @Test fun aBrokenDescriptionStaysInTheFileAndIsNotShown() {
+        val broken = "gn:1\tTown\t\tGB\tnowhere\t2.0\tEurope/London"
+        run { _, data ->
+            data.edit {
+                it[saved] = setOf(home, broken)
+                it[selected] = broken
+            }
+        }
+        assertEquals(onlyHome, load())
+        run { store, _ -> assertEquals(listOf(home, tokyo), store.select(tokyo).places.map { it.id }) }
+        assertTrue(broken in inFile()!!)
+        assertTrue(broken in copy.readText().split("\n"))
     }
 }

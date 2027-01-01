@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.LocalWindowInfo
@@ -26,6 +27,7 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.window.DialogWindowProvider
 import io.github.information89.solstice.R
 import io.github.information89.solstice.places.*
+import io.github.information89.solstice.weather.Place
 
 // ModalBottomSheet and its state remain experimental in stable Material 3 1.5.
 @OptIn(ExperimentalMaterial3Api::class)
@@ -34,8 +36,6 @@ fun SearchSheet(state: PlacesState, model: PlacesViewModel) {
     val saved = state.saved ?: return
     // Already on Preview, only waiting for the app window to take focus. See Solstice.
     val leaving = state.overlay == Overlay.Preview
-    val catalog = model.source.places
-    val results = remember(state.query, catalog) { catalog.matching(state.query) }
     val sheet = rememberBottomSheetState(
         initialValue = SheetValue.Hidden,
         enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
@@ -71,17 +71,18 @@ fun SearchSheet(state: PlacesState, model: PlacesViewModel) {
         }
         val resultsList: @Composable (Modifier) -> Unit = { modifier ->
             LazyColumn(modifier) {
-                if (results.isEmpty()) {
+                // The last results stay while the next are found, so only an answered query says there are none.
+                if (state.results.isEmpty() && state.searched == state.query) {
                     item {
                         Text(stringResource(if (state.query.isBlank()) R.string.empty else R.string.no_results),
                             Modifier.padding(horizontal = Layout.gutter).semantics { liveRegion = LiveRegionMode.Polite })
                     }
                 }
-                items(results, key = { it.id }) { place ->
+                items(state.results, key = { it.id }) { place ->
                     val current = saved.selected == place.id
                     ListItem(
                         content = { Text(place.name) },
-                        supportingContent = { Text(stringResource(R.string.area, place.region, place.country)) },
+                        supportingContent = { Text(area(place)) },
                         trailingContent = {
                             when {
                                 place == model.source.home -> Text(stringResource(R.string.home))
@@ -165,6 +166,13 @@ private fun CloseButton(close: () -> Unit) {
     FilledTonalIconButton(onClick = close) {
         Icon(painterResource(R.drawable.ic_close), stringResource(R.string.close))
     }
+}
+
+/** Region and country, the country in the app's language. */
+@Composable
+internal fun area(place: Place): String {
+    val country = place.countryCode?.let { countryName(it, LocalConfiguration.current.locales[0]) } ?: place.country
+    return if (place.region.isBlank()) country else stringResource(R.string.area, place.region, country)
 }
 
 @Composable

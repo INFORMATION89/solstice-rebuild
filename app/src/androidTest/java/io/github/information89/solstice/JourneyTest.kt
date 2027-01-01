@@ -106,7 +106,7 @@ class JourneyTest {
                 find(field).assertTextContains("Paris")
                 ui.onNodeWithContentDescription(context.getString(R.string.clear_query)).performClick()
                 find(text(R.string.empty)).assertExists()
-                find(field).performTextInput("Atlantis")
+                find(field).performTextInput("Qqqq")
                 find(text(R.string.no_results)).assertExists()
                 find(field).performTextReplacement("Seoul")
                 activity.preview("Seoul")

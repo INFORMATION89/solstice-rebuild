@@ -2,3 +2,4 @@
 *.jar binary
 /gradlew text eol=lf
 *.bat text eol=crlf
+*.tsv text eol=lf

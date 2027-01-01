@@ -17,10 +17,10 @@ internal fun PlacesPage(state: PlacesState, model: PlacesViewModel, list: LazyLi
     val saved = state.saved ?: return
     PlainPage(stringResource(R.string.places), list) {
         if (state.failed) item { SaveError() }
-        items(model.source.places.filter { it.id in saved.ids }, key = { it.id }) { place ->
+        items(saved.places, key = { it.id }) { place ->
             ListItem(
                 content = { Text(place.name) },
-                supportingContent = { Text(stringResource(R.string.area, place.region, place.country)) },
+                supportingContent = { Text(area(place)) },
                 trailingContent = { if (place == model.source.home) Text(stringResource(R.string.home)) },
                 colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                 modifier = Modifier.fillMaxWidth(),
