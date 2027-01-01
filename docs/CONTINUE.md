@@ -121,11 +121,11 @@ The rest waits for Marco, in [STATUS](STATUS.md#waiting-for-the-owner). Merge on
 
 [DESIGN.md](DESIGN.md) wins on looks.
 
-- **Outlook:** no line between two cards with nothing to say between them, which Marco missed on his phone ([D-063](DECISIONS.md)). No sheets open from a card or a day. Nothing hints that the week swipes to days 8 to 10.
+- **Outlook:** no line between two cards with nothing to say between them, where there should always be one ([D-064](DECISIONS.md)). No sheets open from a card or a day. Nothing hints that the week swipes to days 8 to 10.
 - **Toolbar:** no dragging, press squeeze or fade above it. The search button doesn't stretch.
 - **Search menu:** no icons beside Popular and Recent, no spoken number of results, and it doesn't grow out of the Search button.
 - **Forecast:** no sheet with more hours, no rain graph, and the moon doesn't tilt.
-- **Places:** a swipe removes in one short pull, not in two stages. The main place is fixed to Tijuana, and its card opens like any other. All three wait for his answers before any code ([D-063](DECISIONS.md)). No Settings button, no warnings on cards and no fade above the toolbar. With "Remove animations" on, cards turn into rows at once instead of fading. Until Meridian can give saved weather, cards start with only the name.
+- **Places:** a swipe removes in one short pull, not in two stages. The main place is fixed to Tijuana, and its card opens like any other. Its card should go to the Forecast tab ([D-064](DECISIONS.md)). No code for any of this until he says so ([D-063](DECISIONS.md)). No Settings button, no warnings on cards and no fade above the toolbar. With "Remove animations" on, cards turn into rows at once instead of fading. Until Meridian can give saved weather, cards start with only the name.
 
 ## Good to know
 

@@ -138,7 +138,7 @@ Sunscreen, wind and the others get theirs when their rules are settled.
 - It runs in the gaps, beside the text, and lines up with the center of the icons.
 - It ends in a ring at both ends, centered on the card's edge. The ring is 12 dp across, and the card's outline curves around it with 4 dp between them (Marco, 2026-12-31).
 - 2 dp, ink at 50%, so the rings stay visible over the sky.
-- Two cards with no text between them have no line or rings, only the 8 dp gap (Marco, 2026-12-30). **Questioned on 2027-01-01** ([D-063](DECISIONS.md)): on his phone, he missed the line between those cards. It happens when there's nothing to say between them, as with rain on two days in a row, or possible snow or storms that have no sentence yet. Open: what the line looks like there with no text beside it.
+- **There is always a line between two cards**, with its rings, also when there's no text beside it (Marco, 2027-01-01, [D-064](DECISIONS.md)). It replaces the 8 dp gap without a line from 2026-12-30. How tall that gap is isn't picked. The two rings need more than 8 dp.
 - It's decoration. It never carries a meaning the text doesn't.
 
 ## Text beside the line
@@ -153,7 +153,7 @@ Marco, 2026-12-31: "the content of the timeline feels to empty".
 | Space | 16 dp above and below |
 
 - **Between two cards:** the most common weather in the dry hours from 7 AM to 7 PM, and the warmest of them. If one of those hours isn't known, or it's only dry overnight, only the first line shows.
-- **A small chance of rain between two cards:** "There may be a little rain on Sunday", with that day's weather icon and no second line (Marco, 2026-12-31). It's for days that don't meet the [rain rule](FORECAST.md#the-rain-rule-2026-11-22) but aren't dry either. Possible snow, storms or heavy rain have no sentence yet, so they show no line.
+- **A small chance of rain between two cards:** "There may be a little rain on Sunday", with that day's weather icon and no second line (Marco, 2026-12-31). It's for days that don't meet the [rain rule](FORECAST.md#the-rain-rule-2026-11-22) but aren't dry either. Possible snow, storms or heavy rain have no sentence yet, so the line has no text there.
 - **Above the week:** "Dry again from Saturday", then the usual weather of those days and the [summary](#the-summary) without what the cards say. It leaves out the warmest day on its own, because the week shows it (Marco, 2026-12-29).
 - It never repeats a card.
 

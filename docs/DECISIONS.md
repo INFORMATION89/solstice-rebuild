@@ -10,6 +10,10 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-064 (2027-01-01): The main place's card goes to Forecast, and Outlook always has its line
+Owner: "Yes to forecast and record: always a line between cards"
+Tapping the main place's card on Places goes to the Forecast tab, which already shows that place. It no longer opens a second page. On Outlook there is always a line between two cards, also when there's nothing to say between them. This replaces the gap without a line from 2026-12-30. Both settle questions from D-063. No code until he says so.
+
 ## D-063 (2027-01-01): First look at Places on his phone
 Owner: "there's cards still in outlook that don't have that timeline line"
 Owner: "way too soon, should be like a two stage spring"

@@ -55,7 +55,7 @@ The clock icon before a place's time shows the real time there: at 2:33 PM its h
 
 | Action | Result | Status |
 | --- | --- | --- |
-| Tap | The card grows into that place's Forecast. Back or ✕ shrinks it into the same card. The Forecast tab stays on Home. What Home's own card does is [open](PLACES.md#the-main-place-open) | Marco, 2027-01-01 |
+| Tap | The card grows into that place's Forecast. Back or ✕ shrinks it into the same card. The Forecast tab stays on Home. Home's own card goes to the Forecast tab instead ([D-064](DECISIONS.md)) | Marco, 2027-01-01 |
 | Hold, then drag | The card lifts a little larger and tilts with your speed. The others move out of its way before it arrives, then settle | Decided, tilt and size confirmed Dec 28 |
 | Swipe toward the start | Removes the place, in [two stages](#swiping-in-two-stages), with Undo in the message | Two stages: Marco, 2027-01-01 ([D-063](DECISIONS.md)) |
 | Edit places | The cards shrink to rows, with [buttons to remove and move](#editing-places) | Passed 2027-01-01 |
