@@ -213,7 +213,8 @@ class PlacesViewModel(
                 // No question is free yet, so this one goes by itself when one is. Typing or leaving cancels it.
                 while (online.waitNanos() > 0) {
                     answer(query, emptyList(), Online.Waiting)
-                    delay(online.waitNanos() / 1_000_000 + 1)
+                    // The whole app's count can free up sooner than it says.
+                    delay(minOf(online.waitNanos() / 1_000_000 + 1, 1_000))
                 }
                 answer(query, emptyList(), Online.Asking)
                 when (val reply = online.ask(text, language)) {

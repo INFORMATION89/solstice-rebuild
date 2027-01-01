@@ -97,6 +97,8 @@ data class WeatherResult(
     val fetchedAt: Instant? = null,
     /** The refresh failed for lack of a connection. */
     val offline: Boolean = false,
+    /** Refused because too much had been asked, by Meridian's own limit or by the service. */
+    val limited: Boolean = false,
     /** The same data read at a later time, so an old hour never shows as now. */
     val at: (Instant) -> Forecast? = { forecast },
 )
@@ -105,6 +107,9 @@ interface WeatherSource {
     val places: List<Place>
     val home: Place
     suspend fun forecast(place: Place, now: Instant): WeatherResult
+
+    /** The count that forecasts and searches must fit in. Null for a source without limits. */
+    val requests: RequestCount? get() = null
 
     /** Places found online by name. [query] has 2 to 100 characters, [language] is a BCP 47 tag. */
     suspend fun searchPlaces(query: String, language: String): PlaceAnswer = PlaceAnswer.Found(emptyList())
