@@ -125,7 +125,8 @@ fun SearchSheet(state: PlacesState, model: PlacesViewModel, behind: HazeState) {
         }
         Column(
             Modifier.fillMaxWidth()
-                .hazeBlur(HazeInput.Sources(behind), style)
+                // Invisible while leaving, when the page it blurs is already gone.
+                .then(if (leaving) Modifier else Modifier.hazeBlur(HazeInput.Sources(behind), style))
                 .windowInsetsPadding(BottomSheetDefaults.modalWindowInsets)
                 .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)),
         ) {
