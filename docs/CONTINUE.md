@@ -20,7 +20,7 @@ Each branch sits on the one above it, and nothing is merged. The app is on the l
 | `claude/outlook-glass`, [PR #37](https://github.com/INFORMATION89/solstice-rebuild/pull/37) | Outlook's soft sky, one-color cards, rings and joined days. | Checks passed at `bf8b3d1`. On Marco's phone. He has not judged the lighter cards yet |
 | `claude/no-temperature-label`, [PR #38](https://github.com/INFORMATION89/solstice-rebuild/pull/38) | No label over the big number | Not seen on a phone |
 | `claude/live-weather`, [PR #39](https://github.com/INFORMATION89/solstice-rebuild/pull/39) | Real weather ([Slice 05](SLICE_05.md)). | Reviewed. Its problems are fixed in #40 and #41. Seen on a phone, with and without a connection |
-| `claude/keep-places`, [PR #40](https://github.com/INFORMATION89/solstice-rebuild/pull/40) | Saved places survive a damaged file | In review. Not tried on a phone |
+| `claude/keep-places`, [PR #40](https://github.com/INFORMATION89/solstice-rebuild/pull/40) | Saved places survive a damaged file | Reviewed, nothing left to fix. Not tried on a phone |
 | `claude/weather-age`, [PR #41](https://github.com/INFORMATION89/solstice-rebuild/pull/41) | The forecast's age stays true while the app is open, and a thermometer when the weather isn't known. **This is the build to install** | In review. Not tried on a phone |
 
 Beside that line:
@@ -40,17 +40,9 @@ In order. The session or agent that wrote the code can't do its review.
 - Limits: no new text or screen, and no more requests than Meridian allows.
 - Done when: tests cover each problem, and the app builds.
 - Model: standard (Sonnet)
-- State: in progress (Claude Code, since 2026-12-31). The five problems are fixed. Left: [two problems with cleaning up past days](https://github.com/INFORMATION89/solstice-rebuild/pull/41#issuecomment-8269233994), then push, run the checks and have them reviewed again
+- State: written, its last fix is in review by another session (Claude Code, since 2026-12-31)
 
-### 2. Keep saved places when something goes wrong
-- Goal: a damaged file or a city the app doesn't know never costs someone their places.
-- Where: [#40](https://github.com/INFORMATION89/solstice-rebuild/pull/40), on top of #39. The problems are in [the review of #16](https://github.com/INFORMATION89/solstice-rebuild/pull/16#issuecomment-8268795907).
-- Limits: no new text or screen. After the fix, another session reviews it.
-- Done when: tests with real damaged files pass, and the review finds nothing serious.
-- Model: standard (Sonnet) to write it, strong (Opus) to review it, because it's saved data.
-- State: written, in review by another session (Claude Code, since 2026-12-31)
-
-### 3. Check that everything lines up on Forecast and Outlook
+### 2. Check that everything lines up on Forecast and Outlook
 - Goal: text, icons, cards, the sun path and the timeline share the same edges and centers, and nothing looks a little off.
 - Where: `ui/ForecastScreen.kt`, `ui/OutlookPage.kt`, `ui/AdviceTimeline.kt`, `ui/WeekCard.kt` and the toolbar, on the newest build (#41 or later). The right positions are in [Forecast screen](FORECAST_SCREEN.md) and [Outlook screen](OUTLOOK_SCREEN.md).
 - How: measure real positions instead of judging by eye. Cover both languages, normal and 200% text, a narrow and a wide screen, a day and a night, and weeks with and without cards. Include icons next to text, the degree signs, both pages' margins and titles, and the gaps between cards.
