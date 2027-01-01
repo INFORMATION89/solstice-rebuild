@@ -69,8 +69,8 @@ class WeatherViewModel(
         if (forecast != null && forecast.freshness != Freshness.Stale && fetched != null && isFresh(fetched, time)) return
         if (timed && failed[id]?.let { (at, wait) -> ageOf(at, time)?.let { it < wait } } == true) return
         running += id
-        // With nothing to show, the timer asks quietly, so the message and "Try again" don't blink.
-        show(id, last, forecast, time, loading = !timed || forecast != null)
+        // The timer asks quietly, so what's on screen doesn't blink every few minutes.
+        show(id, last, forecast, time, loading = !timed)
         (scope ?: viewModelScope).launch {
             try {
                 val result = source.forecast(place, time)

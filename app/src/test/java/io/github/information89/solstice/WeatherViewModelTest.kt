@@ -186,6 +186,35 @@ class WeatherViewModelTest {
         assertEquals(Freshness.Live, shown.forecast!!.freshness)
     }
 
+    @Test fun theTimerLeavesTheOfflineSentenceUpWhileItAsks() {
+        time = at("15:00")
+        load()
+        time = at("17:00")
+        reply = { WeatherResult(null, offline = true) }
+        model.refresh(place)
+        reply = null
+        answer = CompletableDeferred()
+        stayOpenUntil(at("17:10"))
+        assertEquals(3, asked)
+        assertTrue(shown.offline)
+        assertFalse(shown.loading)
+        // The person asking during it hides the sentence until the answer, through later ticks too.
+        model.refresh(place)
+        stayOpenUntil(at("17:11"))
+        assertTrue(shown.loading)
+        assertFalse(shown.offline)
+        answer.complete(WeatherResult(null, offline = true))
+        assertTrue(shown.offline)
+        // The connection is back: the next quiet attempt's answer clears it.
+        answer = CompletableDeferred()
+        stayOpenUntil(at("17:16"))
+        assertEquals(4, asked)
+        assertTrue(shown.offline)
+        answer.complete(result(time))
+        assertFalse(shown.offline)
+        assertEquals(Freshness.Live, shown.forecast!!.freshness)
+    }
+
     @Test fun theTimerAsksQuietlyWithNothingToShow() {
         model.refresh(place)
         answer.complete(WeatherResult(null))

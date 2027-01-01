@@ -27,7 +27,7 @@ The high, the low and the hours are feels-like too, so they match the large numb
 
 While the first forecast loads, you see the place's name. If none can be had, the screen says **There's no forecast for this place** and offers **Try again**.
 
-A forecast you already have stays on screen while Solstice asks for a new one. If that fails and the forecast is more than an hour old, a line says **This forecast is out of date**. When Solstice knows the phone is offline, it says **You’re offline. This forecast is from** and the time instead, once it has stopped asking. While it stays open, it tries again by itself: after 5 minutes if the phone was offline, and after 15 minutes otherwise.
+A forecast you already have stays on screen while Solstice asks for a new one. If that fails and the forecast is more than an hour old, a line says **This forecast is out of date**. When Solstice knows the phone is offline, it says **You’re offline. This forecast is from** and the time instead. When you open a place or come back and it asks, the line says **This forecast is out of date** until the answer. While it stays open, it tries again by itself: after 5 minutes if the phone was offline, and after 15 minutes otherwise.
 
 ## Age and source
 
