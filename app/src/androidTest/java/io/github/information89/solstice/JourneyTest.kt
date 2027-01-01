@@ -13,6 +13,7 @@ import kotlinx.coroutines.flow.first
 import androidx.test.core.app.ActivityScenario
 import androidx.test.platform.app.InstrumentationRegistry
 import io.github.information89.solstice.places.placeData
+import io.github.information89.solstice.places.recentData
 import io.github.information89.solstice.ui.Formatting
 import io.github.information89.solstice.weather.Samples
 import java.io.File
@@ -40,7 +41,10 @@ class JourneyTest {
         find(hasContentDescription(context.getString(R.string.search)) and hasClickAction() and isEnabled() and !field)
             .performClick()
     }
-    private fun result(name: String) = find(hasText(name) and hasClickAction() and !field)
+    // The best match of a search says "Select" after its name.
+    private fun row(name: String) =
+        (hasText(name) or hasText("$name · ${context.getString(R.string.select)}")) and hasClickAction() and !field
+    private fun result(name: String) = find(row(name))
 
     private fun ActivityScenario<MainActivity>.keyboardVisible(): Boolean {
         var visible = true
@@ -94,6 +98,9 @@ class JourneyTest {
         val originalCopy = copy.takeIf { it.exists() }?.readBytes()
         runBlocking { data.edit { it.clear() } }
         copy.delete()
+        val recents = context.recentData
+        val originalRecents = runBlocking { recents.data.first() }
+        runBlocking { recents.edit { it.clear() } }
         try {
             ActivityScenario.launch(MainActivity::class.java).use { activity ->
                 find(hasText("Tijuana")).assertIsDisplayed()
@@ -105,9 +112,13 @@ class JourneyTest {
                 device.sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
                 find(field).assertTextContains("Paris")
                 ui.onNodeWithContentDescription(context.getString(R.string.clear_query)).performClick()
-                find(text(R.string.empty)).assertExists()
+                // Before typing, the place just previewed is offered as recent.
+                find(text(R.string.recent) and SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading)).assertExists()
+                find(hasText("Texas, United States")).assertExists()
                 find(field).performTextInput("Qqqq")
-                find(text(R.string.no_results)).assertExists()
+                // Each of the three empty messages starts this way, whatever the network answers.
+                val none = context.getString(R.string.no_results_online, "Qqqq").substringBefore('.')
+                find(hasText(none, substring = true)).assertExists()
                 find(field).performTextReplacement("Seoul")
                 activity.preview("Seoul")
                 click(R.string.cancel)
@@ -129,13 +140,17 @@ class JourneyTest {
                 search()
                 find(field).performTextInput("Seoul")
                 // Places lists Seoul too, under the sheet.
-                find(text(R.string.saved) and hasText("Seoul") and hasClickAction()).performClick()
-                find(text(R.string.open)).assertIsDisplayed()
+                // A saved place opens at once, with no preview on the way.
+                find(text(R.string.saved) and row("Seoul")).performClick()
+                ui.waitUntil(10_000) { ui.onAllNodes(field).fetchSemanticsNodes().isEmpty() }
+                find(hasText("Seoul") and !hasClickAction()).assertIsDisplayed()
+                ui.onNode(text(R.string.open)).assertDoesNotExist()
                 ui.onNode(text(R.string.visiting)).assertDoesNotExist()
                 ui.onNode(text(R.string.add)).assertDoesNotExist()
             }
         } finally {
             runBlocking { data.updateData { original } }
+            runBlocking { recents.updateData { originalRecents } }
             if (originalCopy == null) copy.delete() else copy.writeBytes(originalCopy)
         }
     }

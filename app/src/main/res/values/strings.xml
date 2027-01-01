@@ -3,6 +3,7 @@
     <string name="stale">This forecast is out of date</string>
     <string name="offline_from">You’re offline. This forecast is from %1$s.</string>
     <string name="updated">Updated %1$s min ago</string>
+    <string name="updated_now">Updated just now</string>
     <string name="unavailable">There’s no forecast for this place</string>
     <string name="missing">No data</string>
     <string name="temperature">%1$s°</string>
@@ -97,10 +98,16 @@
     <string name="forecast">Forecast</string>
     <string name="places">Places</string>
     <string name="clear_query">Clear search</string>
-    <string name="empty">Search for a sample city, such as Seoul or Paris.</string>
-    <string name="no_results">No places match your search</string>
+    <string name="popular">Popular</string>
+    <string name="recent">Recent</string>
+    <string name="clear_recent">Clear</string>
+    <string name="select">Select</string>
+    <string name="no_results">No places called “%1$s” on your phone.</string>
+    <string name="no_results_online">No places called “%1$s”. Try a nearby city.</string>
+    <string name="no_results_offline">No places called “%1$s” on your phone. Connect to the internet to search for more.</string>
+    <string name="city_credit">Cities from GeoNames, CC BY 4.0</string>
+    <string name="hours_apart" translatable="false">%1$s h</string>
     <string name="cancel">Cancel</string>
-    <string name="close">Close</string>
     <string name="add">Add</string>
     <string name="open">Open</string>
     <string name="home">Home</string>

@@ -39,9 +39,9 @@ class MainActivity : ComponentActivity() {
         setContent {
             val model = viewModel {
                 val copy = File(applicationContext.noBackupFilesDir, "places")
-                PlacesViewModel(source, PlaceStore(applicationContext.placeData, source, copy), createSavedStateHandle(), app.placeSearch) {
-                    applicationContext.assets.open("cities.tsv")
-                }
+                PlacesViewModel(source, PlaceStore(applicationContext.placeData, source, copy), createSavedStateHandle(), app.placeSearch,
+                    openList = { applicationContext.assets.open("cities.tsv") },
+                    recents = RecentStore(applicationContext.recentData, source.places))
             }
             val weather = viewModel { WeatherViewModel(source) }
             SolsticeTheme { Solstice(model, weather) }
@@ -85,6 +85,8 @@ private fun Solstice(model: PlacesViewModel, weather: WeatherViewModel) {
     val outlookList = rememberLazyListState()
     val placesList = rememberLazyListState()
     val scope = rememberCoroutineScope()
+    // What the toolbar and the search sheet blur.
+    val underSheet = rememberHazeState()
 
     // Opening a place shows it on Forecast.
     var opened by rememberSaveable { mutableIntStateOf(state.opened) }
@@ -100,7 +102,7 @@ private fun Solstice(model: PlacesViewModel, weather: WeatherViewModel) {
 
     if (preview == null) {
         SystemBarIcons(if (page == Page.Forecast && sky != null) sky.foreground else MaterialTheme.colorScheme.onSurface)
-        val underToolbar = rememberHazeState()
+        val underToolbar = underSheet
         val position = { pages.currentPage + pages.currentPageOffsetFraction }
         val condition = forecast?.condition
         val tabs = listOf(
@@ -163,6 +165,6 @@ private fun Solstice(model: PlacesViewModel, weather: WeatherViewModel) {
     val leaving = state.overlay == Overlay.Preview && fromSearch && !LocalWindowInfo.current.isWindowFocused
     SideEffect { fromSearch = state.overlay == Overlay.Search || leaving }
     if (state.overlay == Overlay.Search || leaving) {
-        SearchSheet(state, model)
+        SearchSheet(state, model, underSheet)
     }
 }

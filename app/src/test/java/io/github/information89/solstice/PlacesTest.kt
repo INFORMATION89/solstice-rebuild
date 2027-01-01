@@ -111,6 +111,29 @@ class PlacesTest {
         assertEquals(20, cities.matching("san").size)
     }
 
+    @Test fun popularIsTwoBigCitiesOfTheCountryApartThenTwoOfTheWorld() {
+        fun popular(country: String, day: Long, taken: Set<String> = emptySet()) =
+            cities.popular(country, day, taken)
+        val mexico = popular("MX", 0)
+        assertEquals(listOf("México", "México"), mexico.take(2).map { it.country })
+        assertEquals("Ciudad de México", mexico.first().name)
+        // Not a neighbor of the first, which the second biggest line of Mexico's would be.
+        assertTrue(mexico[1].latitude!! - mexico[0].latitude!! > 1 || mexico[0].longitude!! - mexico[1].longitude!! > 1)
+        assertEquals(listOf("Paris", "New York City"), mexico.drop(2).map { it.name })
+        // The world's two change with the date, and come round again.
+        assertEquals(listOf("New York City", "Tokyo"), popular("MX", 1).drop(2).map { it.name })
+        assertEquals(mexico, popular("MX", 4))
+        // None from the person's own country.
+        assertEquals(listOf("New York City", "Tokyo"), popular("FR", 0).drop(2).map { it.name })
+        // A saved or recent one gives its spot to the next.
+        val taken = popular("MX", 0, setOf(mexico[0].id, mexico[2].id))
+        assertEquals(4, taken.size)
+        assertTrue(taken.none { it.id == mexico[0].id || it.id == mexico[2].id })
+        assertEquals(mexico[1], taken.first())
+        // A phone with no region set still has the world's.
+        assertEquals(listOf("Paris", "New York City"), popular("", 0).map { it.name })
+    }
+
     @Test fun twoCitiesWithOneNameStayApart() {
         val paris = cities.matching("paris")
         assertEquals("fr-par", paris.first().id)
