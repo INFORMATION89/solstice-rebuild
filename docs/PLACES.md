@@ -20,7 +20,11 @@ Marco, 2027-01-01 ([D-063](DECISIONS.md)): "we haven't seen how we are gonna set
 - **Written down, but never drawn for him:** the first place found or picked becomes Home, and Settings › Places changes it. That needs the [first screen](SETTINGS_AND_ONBOARDING.md#onboarding) and [Settings](SETTINGS_SCREENS.md), and neither is built.
 - **Tapping its card on Places goes to the Forecast tab,** which already shows it (Marco, 2027-01-01, [D-064](DECISIONS.md)). The build still opens a second page, as for any other place.
 - **It can be changed on Places too,** not only in Settings (Marco, 2027-01-01, [D-065](DECISIONS.md)).
-- **Open:** where on Places and with what words, and what happens to the old main place. Proposed: a choice in [Edit places](PLACES_AND_SEARCH.md#editing-places), in the menu that has Move up and Move down. The new one goes first, and the old one stays in the list right under it, so no place is lost.
+- **Left open for a design session** (Marco, 2027-01-01): "Leave open for design session on how current location and main place behave in the places tab". Don't decide or build these before it:
+  - What happens to the old main place when you pick a new one. An idea to bring: it stays in the list, right under the new one, so no place is lost.
+  - Where the choice sits on Places, and its words. An idea to bring: the menu in [Edit places](PLACES_AND_SEARCH.md#editing-places).
+  - How the place you're in shows on Places, at home, [away](#travel-2026-11-22-confirmed-2026-12-28), and with Forecast set to always Home.
+  - What tapping the main place's card does while you're away, because Forecast then shows where you are. At home it goes to the Forecast tab ([D-064](DECISIONS.md)).
 
 ## Places list
 

@@ -6,7 +6,7 @@ One page about now. Replace old lines, don't add a log. Branches, next steps and
 
 One line each, most important first. Ask the top one, and delete it once it's answered.
 
-1. What happens to the old main place when you pick a new one on Places? [Proposed](PLACES.md#the-main-place-open): it stays in the list, right under the new one. Then where the choice sits and its words. The first screen and Settings aren't drawn for it either.
+1. A design session with him on [how the current location and the main place behave on Places](PLACES.md#the-main-place-open). He asked to leave it open until then. The first screen and Settings aren't drawn for it either.
 2. The details of [the swipe in two stages](PLACES_AND_SEARCH.md#swiping-in-two-stages).
 3. Still to judge on his phone: how a card grows, the lift and tilt of a dragged card, and Outlook's lighter cards.
 4. Merge the app so far, from #16 up to #57. The reviews of saved data and weather are done and their problems fixed.
