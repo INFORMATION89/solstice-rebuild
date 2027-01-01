@@ -72,7 +72,7 @@ TalkBack reads a card as one button: title, reading, detail.
 
 Places and Settings have no sky. Outlook has [a soft one](OUTLOOK_SCREEN.md#the-sky) since 2026-12-31. **The page is white in light mode and black in dark mode, and only glass gets a tint (Marco, 2026-12-28).** The values are in [Design docs](DESIGN.md#shared-by-every-page).
 
-Cards keep the same shape, padding and 1 dp outline. They are filled with `surfaceContainer` and outlined with `outlineVariant`, in Settings. Outlook's week card is the white material with a thin outline, see [The week card](OUTLOOK_SCREEN.md#the-week-card) (Marco, 2026-12-30). Outlook's advice cards take three quiet colors from the weather instead, see [Outlook screen](OUTLOOK_SCREEN.md). A place's card is its sky.
+Cards keep the same shape, padding and 1 dp outline. They are filled with `surfaceContainer` and outlined with `outlineVariant`, in Settings. Outlook's week card is the white material with a thin outline, see [The week card](OUTLOOK_SCREEN.md#the-week-card) (Marco, 2026-12-30). Outlook's advice cards take three quiet colors from the weather instead, see [Outlook screen](OUTLOOK_SCREEN.md). A place's card is its sky, with the same `outlineVariant` outline.
 
 The [toolbar](TOOLBAR.md), sheets and messages are glass too, but content moves under them, so they need real blur. Their docs own those values.
 

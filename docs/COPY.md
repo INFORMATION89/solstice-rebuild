@@ -127,6 +127,8 @@ Rewritten and **approved by Marco, 2026-12-28**. On 2026-12-30 he approved the r
 | First screen, place preview button | Use this place | Usar este lugar | |
 | First screen, location denied | Solstice can't see your location. Choose a place instead. | Solstice no puede ver tu ubicación. Elige un lugar. | |
 | Edit cards | Edit cards. More cards. Shows when it matters. Always first. Done | Editar tarjetas. Más tarjetas. Aparece cuando importa. Siempre primero. Listo | |
+| Edit places (English: Marco, 2027-01-01. Spanish proposed) | Edit places. Home, always first. Move up. Move down. Done | Editar lugares. Casa, siempre primero. Subir. Bajar. Listo | |
+| A place's time on another day (English: Marco, 2027-01-01. Spanish proposed) | {time} tomorrow, {difference}. {time} yesterday, {difference} | {time} de mañana, {difference}. {time} de ayer, {difference} | "8:00 a.m. mañana" could be read as the morning |
 | Cards removed | {card} removed. {count} cards removed | Quitaste {card}. Quitaste {count} tarjetas | |
 | Search labels | Popular. Recent. Clear. Select | Populares. Recientes. Borrar. Elegir | |
 | Settings, sky | Moving sky | Cielo en movimiento | |

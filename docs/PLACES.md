@@ -17,7 +17,9 @@
 - A plain saved list the person can reorder. No star (2026-11-22).
 - A place's local time shows wherever it differs from the phone's, saved or previewed, from one shared place-time component. The top line of a window combines Visiting, local time and the signed offset from the phone. Keep fractional offsets (2026-12-17).
 - Places opens at the top every time you come back to it (Marco, 2026-12-28).
-- Reorder works by drag with an accessible alternative (move up, move down). Floating Places motion is in [Look and feel](LOOK_AND_FEEL.md#signature-interactions).
+- Each place shows its high and low, and says "tomorrow" or "yesterday" when its date isn't the phone's (Marco, 2027-01-01).
+- Home always stays first and can't be moved or removed from the list (Marco, 2027-01-01).
+- **Edit places** lets anyone remove and move places without a swipe or a drag ([how](PLACES_AND_SEARCH.md#editing-places), Marco, 2027-01-01). Swiping to remove and holding to drag stay. Floating Places motion is in [Look and feel](LOOK_AND_FEEL.md#signature-interactions).
 
 ## Travel (2026-11-22, confirmed 2026-12-28)
 

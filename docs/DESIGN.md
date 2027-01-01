@@ -9,7 +9,7 @@ One page for each part of the app: how it looks and moves, with every value and 
 | [Forecast screen](FORECAST_SCREEN.md) | Order, sizes, gaps, the sun and moon path | [Forecast](references/forecast-screen.jpg), [editing cards](references/forecast-editing.jpg) |
 | [Rain card](RAIN_CARD.md) | Its three sizes and its graph | [Sizes](references/rain-card.jpg), [graph](references/rain-card-data.jpg) |
 | [Toolbar](TOOLBAR.md) | The pill, Search, moving between pages | [Toolbar](references/toolbar.jpg) |
-| [Places and search](PLACES_AND_SEARCH.md) | Place cards, the search sheet, previews | [Places](references/places-and-search.jpg) |
+| [Places and search](PLACES_AND_SEARCH.md) | Place cards, the search sheet, previews | [Places](references/places.jpg), [editing places](references/places-editing.jpg), [search](references/search.jpg) |
 | [Sheets and the moon](SHEETS_AND_MOON.md) | Every sheet, the sun sheet, the moon and its dial | [Sheets](references/sheets-and-moon.jpg) |
 | [Outlook screen](OUTLOOK_SCREEN.md) | Advice on the line, then the week | [Outlook](references/outlook.jpg), [quiet week and calendar](references/outlook-states.jpg), [card colors](references/outlook-card-colors.jpg) |
 | [Alerts and messages](ALERTS_AND_MESSAGES.md) | Official warnings, very high UV, messages from the toolbar | [Alerts](references/alerts.jpg) |
@@ -51,7 +51,7 @@ Design and behavior work from the original app that may come back is listed in [
 
 ## What Marco has passed
 
-| Design | State on 2026-12-29 |
+| Design | State on 2027-01-01 |
 | --- | --- |
 | [Forecast screen](FORECAST_SCREEN.md), second pass | Passed. He called it the final design, then changed parts of it on Dec 29. The new pictures, editing cards included, wait for his check, and building waits for his word |
 | White and black pages, tint only on glass | [Decided](#shared-by-every-page) |
@@ -59,7 +59,9 @@ Design and behavior work from the original app that may come back is listed in [
 | UV: the button, the card and the [sun sheet](SHEETS_AND_MOON.md#sun-sheet) | Pending |
 | [Moon](SHEETS_AND_MOON.md#moon-sheet) | Pending. Only the idea of the real moon and the dial stay |
 | [Toolbar](TOOLBAR.md) | Passed on Dec 30. Lines marked proposed or open still wait. Building waits for an approved slice |
-| Background, glass and cards, rain card, places and search, alerts and messages, settings and first screens | Pending |
+| [Places](PLACES_AND_SEARCH.md#places): the page, its cards and editing | Passed on Jan 1. Lines marked proposed still wait. Building waits for an approved slice |
+| [Search](PLACES_AND_SEARCH.md#search) and the preview | Pending |
+| Background, glass and cards, rain card, alerts and messages, settings and first screens | Pending |
 
 ## Shared by every page
 

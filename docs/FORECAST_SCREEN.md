@@ -168,7 +168,7 @@ Also proposed:
 ## Open
 
 - The setting that makes the actual temperature the big number. Marco wants it as an option, with feels-like as the default (2026-12-28). Its name and place in Settings aren't designed.
-- How to move a card without dragging or TalkBack.
+- How to move a card without dragging or TalkBack. On [Places](PLACES_AND_SEARCH.md#editing-places), tapping the handle opens a menu.
 - How much slower the sky scrolls than the page.
 
 ## Build

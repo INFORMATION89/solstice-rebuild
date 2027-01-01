@@ -19,7 +19,7 @@ Picture: [the first screens and Settings](references/settings-and-first-screens.
 
 | Part | Value | Where it comes from |
 | --- | --- | --- |
-| Way in | A `settings` button at the end of the Places title | The original app, Nov 22. Proposed for the rebuild |
+| Way in | A `settings` button at the end of the Places title | The original app, Nov 22. Marco, 2027-01-01 |
 | Page | White, or black in dark mode | [Marco, 2026-12-28](DESIGN.md#shared-by-every-page) |
 | Title | "Settings", `headlineLarge`, 72 dp row. It shrinks into the bar on scroll | Same as [Places](PLACES_AND_SEARCH.md). Shrinking decided Nov 22 |
 | Close | ✕ at the end, 48 dp | [Look and feel](LOOK_AND_FEEL.md), Nov 22 |

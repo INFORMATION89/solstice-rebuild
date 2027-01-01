@@ -1,16 +1,18 @@
 # Places and search: design
 
-Status: draft for Marco, 2026-12-27. Sky cards and Search only on Places were decided that day. [Places](PLACES.md) owns what these screens do. This page owns how they look and move. Lines marked proposed or open wait for him. Nothing here is built.
+Status: **Marco passed the Places page on 2027-01-01**, its cards and how the list is edited ([D-056](DECISIONS.md)). Search and the preview still wait for him, and building waits for an approved slice. [Places](PLACES.md) owns what these screens do. This page owns how they look and move. Lines marked proposed or open wait for him. Search's look is on `claude/search-look`, and nothing else here is built.
 
 Places is a list of cards on a plain page. Search is a sheet that grows from the toolbar, with the field at the bottom, next to the thumb.
 
-Picture: [Places and search](references/places-and-search.jpg). Its weather is sample data.
+Pictures: [Places](references/places.jpg), [editing places](references/places-editing.jpg) and [search](references/search.jpg). Their weather is sample data. [A script](references/source/places.py) draws the first two.
 
 ## Don't regress
 
 - The search field is at the bottom, above the keyboard. The best match sits right above it.
 - Search and the preview grow out of what was tapped. They don't just appear.
-- A clock shows only when the place's time differs from the phone's, always with the difference.
+- A clock shows only when the place's time differs from the phone's, always with the difference, and with the day when it's already tomorrow or still yesterday there.
+- High and low are on every card, beside the temperature.
+- Removing and moving a place never needs a swipe or a drag.
 - No star. No postcards, stamps or paper.
 - Picking a result previews it. It never saves on its own and never changes Home.
 
@@ -22,21 +24,28 @@ The current build lists places in a sheet, as text. The page below replaces it.
 | --- | --- | --- |
 | Page | White, or black in dark mode | [Marco, 2026-12-28](DESIGN.md#shared-by-every-page) |
 | Title | "Places", 32 over 40 sp, weight 700, 72 dp row | [The same on every page](DESIGN.md#shared-by-every-page) |
-| Settings | A `settings` button at the end of the title, 48 dp (proposed) | The original app. [Settings](SETTINGS_SCREENS.md) |
+| Settings | A `settings` button at the end of the title, 48 dp, its 24 dp icon in line with the cards' edge | The original app, passed 2027-01-01. [Settings](SETTINGS_SCREENS.md) |
 | Card | Full width, 16 dp at the sides, 8 dp apart, 28 dp corners | Same as [glass cards](GLASS_AND_CARDS.md) |
+| Outline | 1 dp, inside the edge, `outlineVariant`, on every card | [Glass on a plain page](DESIGN.md#shared-by-every-page). Without it, snow fades into the white page and a night storm into the black one |
 | Inside | 16 dp on every side | Same |
 | Name | 20 over 28 sp, weight 500 | [Shared sizes](DESIGN.md#shared-by-every-page) |
 | Region or country, or "Home" | `bodyMedium`, under the name | Material |
-| Clock and difference | `bodyMedium`, bottom left: "5:00 PM, +2 h". The [small clock](#the-small-clock) before it isn't in the picture yet | PLACES.md, Dec 17 |
-| Condition | 20 dp icon, 8 dp, and `bodyMedium`, bottom right | Material |
+| Clock, day and difference | 20 dp [small clock](#the-small-clock), 8 dp, and `bodyMedium`, bottom left: "5:00 PM, +2 h", or "8:00 AM tomorrow, +17 h" | PLACES.md, Dec 17. The icon and gap match the condition |
+| Condition | 20 dp icon, 8 dp, and `bodyMedium`, bottom right. Fog has its own icon, `foggy` | Material |
 | Temperature | 32 over 40 sp, top right | [Shared sizes](DESIGN.md#shared-by-every-page) |
+| High and low | `bodyMedium`, high over low, 16 dp before the temperature, each after a 16 dp arrow | Two lines of 20 sp are as tall as the temperature. Arrows and the 16 dp as on [Forecast](FORECAST_SCREEN.md#top-to-bottom) |
+| Edit places | Text button, 14 over 20 sp, weight 500, 48 dp touch area, centered, 8 dp under the last card | The same as [Edit cards](FORECAST_SCREEN.md#editing-cards) |
 
 - The text sets the height, about 108 dp at normal size. Nothing has a fixed height.
-- The temperature is feels-like, the same number Forecast leads with, so it doesn't change when the card opens (proposed).
-- Home comes first, also while you travel (Marco, 2026-12-28). It can't be moved or removed here (proposed). See [Travel](PLACES.md#travel-2026-11-22-confirmed-2026-12-28).
-- Long names shrink to fit once, then end in "…".
+- The temperature is feels-like, the same number Forecast leads with, so it doesn't change when the card opens (proposed). High and low follow it, as on [Forecast](FORECAST_SCREEN.md#one-kind-of-temperature), and are for the day it is there.
+- **The day** is "tomorrow" or "yesterday", right after the time, seen from the phone's own date.
+- When the time and the condition don't fit on one line, the condition goes under the time (proposed). The longest in English fits a 411 dp phone. Spanish doesn't always.
+- Home comes first, also while you travel (Marco, 2026-12-28). It always stays first, and can't be moved or removed here (Marco, 2027-01-01). See [Travel](PLACES.md#travel-2026-11-22-confirmed-2026-12-28).
+- Long names shrink once, to 16 over 24 sp (proposed), then end in "…".
 
-**Sky cards (2026-12-27).** Each card is that place's own sky right now, from the [17 skies](BACKGROUND.md). You see day, night and rain before you read, and the card can grow straight into Forecast. Text uses the sky's color at full strength, and every sky passes 4.5:1 inside a card. The skies stand still here, because moving ones cost battery and compete.
+**Sky cards (2026-12-27).** Each card is that place's own sky right now, from the [17 skies](BACKGROUND.md). You see day, night and rain before you read, and the card can grow straight into Forecast. Text uses the sky's color at full strength. The skies stand still here, because moving ones cost battery and compete.
+
+**Grain on a card only moves away from the text color.** It's darker than the sky under light text and lighter under dark text, in the same amount as [the sky's](BACKGROUND.md#layers-bottom-to-top). Small text then keeps at least 4.7:1 on all 17 skies, grain included. Grain in both directions left specks as low as 2.5:1 on a clear night.
 
 ### The small clock
 
@@ -49,10 +58,42 @@ The clock icon before a place's time shows the real time there: at 2:33 PM its h
 | Tap | The card grows into that place's Forecast. Back or ✕ shrinks it into the same card | Decided for the original, adapted |
 | Hold, then drag | The card lifts a little larger and tilts with your speed. The others move out of its way before it arrives, then settle | Decided, tilt and size confirmed Dec 28 |
 | Swipe toward the start | Removes the place, with Undo in the message | Decided for the original, minus the star |
+| Edit places | The cards shrink to rows, with [buttons to remove and move](#editing-places) | Passed 2027-01-01 |
 | Move up, Move down, Remove | The same actions for TalkBack | Decided for reorder, added for remove |
 
 - A swipe follows the finger and springs back if you let go early. The point where it removes is set on Marco's phone.
 - Undo puts the place back in the same spot.
+
+### Editing places
+
+For anyone who doesn't find the swipe or can't drag. It works like [editing Forecast's cards](FORECAST_SCREEN.md#editing-cards), and the **Edit places** button starts it.
+
+Picture: [moving without a drag, after removing Tokyo, and dragging London](references/places-editing.jpg).
+
+| Part | Value | Where it comes from |
+| --- | --- | --- |
+| Title | Stays, so Home's card shrinks where it is. The Settings button fades out | The page is already plain, unlike Forecast's |
+| Row | At least 56 dp tall, 8 dp apart, 28 dp corners, with the card's own sky and outline | Forecast's rows. The sky shows which place it is |
+| In a row | Remove, the name over its region, the handle. Icons 24 dp, 16 dp apart, 16 dp from the edge, each button with a 48 dp touch area | Same |
+| Name, region | 16 over 24 sp, weight 500, and 14 over 20 sp, both at full strength | Same sizes. Only text on glass may fade |
+| Icons | `do_not_disturb_on` to remove, `drag_handle` to move | Same |
+| Home | A `home` icon in place of remove, no handle, and "Home, always first" under the name | Like Alerts on Forecast |
+| Done, and the message | The [toolbar](TOOLBAR.md#color) becomes Done. Back does the same | Same |
+
+- **Moving without a drag:** tapping the handle opens a menu with **Move up** and **Move down**. The first and last places that can move show only the one that works (proposed).
+- **Moving with a drag:** the handle drags at once, and holding anywhere on the row works too. It lifts and tilts like a card.
+- **Removing:** the place goes right away, with Undo in the message. Every change is already saved.
+- Several removed quickly share one message that counts, as on Forecast: "2 places removed" (proposed).
+- The button hides when Home is the only place (proposed).
+- TalkBack says "Edit places" when it starts. Each row has Move up, Move down and Remove, and says the new position.
+- At 200% text a row grows, and the list scrolls. **Reduce Motion:** cards fade into rows, and nothing tilts.
+
+| Menu | Value | Where it comes from |
+| --- | --- | --- |
+| Place | 4 dp under the row, its end in line with the handle | The app's spacing |
+| Shape and color | 16 dp corners, `surfaceContainerHigh`, 1 dp `outlineVariant`, no shadow | Material's [menu](https://github.com/androidx/androidx/blob/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/SegmentedMenuTokens.kt) corners, the toolbar's color |
+| Item | 48 dp tall, 16 dp inside, 8 dp above the first and under the last | Android touch size, Material's menu |
+| Text | 14 over 20 sp, weight 500, no icons | [Shared sizes](DESIGN.md#shared-by-every-page) for buttons. Arrows already mean high and low |
 
 ### States
 
@@ -132,16 +173,16 @@ The clock icon before a place's time shows the real time there: at 2:33 PM its h
 
 ## Accessibility
 
-- A card reads as one item: "Tokyo, Japan, 8:00 AM, 17 hours ahead, 9 degrees, rain".
+- A card reads as one item: "Tokyo, Japan, 8:00 AM tomorrow, 17 hours ahead, 6 degrees, high 9, low 4, rain".
 - Focus goes to the field when search opens, and back to the Search button when it closes.
 - The number of results is announced once typing stops.
-- At 200% text the temperature moves under the name, and rows put the clock on its own line.
+- At 200% text the temperature moves under the name with the high and low beside it, the time and the condition get their own lines, and rows put the clock on its own line.
 
 ## Build
 
 1. The Places page with its cards, tap to open, and the pill's third tab.
 2. Each place's sky on its card.
-3. Reorder, remove and Undo, with the TalkBack actions.
+3. Reorder, remove and Undo, with the TalkBack actions and Edit places.
 4. Search's new look and best match. Recents if approved.
 5. Growing from the button, the card and the result.
 
@@ -150,11 +191,11 @@ Drawing five or more skies at once is the risk. Draw each one once as a picture 
 ## Done when
 
 - It matches the pictures on the Pixel 7, in light and dark mode.
-- Fixtures cover same time, a half-hour difference, next day, a long name, two places with one name, old data and no data.
+- Fixtures cover same time, a half-hour difference, next day, the day before, a long name, two places with one name, old data and no data.
 - Cancel keeps the typed words. Add never makes a duplicate and never changes Home.
-- TalkBack can reorder and remove without a drag.
+- Anyone can reorder and remove without a swipe or a drag, with TalkBack on or off.
 - It works at 200% text, right to left, and with Reduce Motion.
 
 ## Sources
 
-Decisions of Nov 18, 22 and 25 and Dec 17 and 26 in [Places](PLACES.md) and the original's docs (docs only). Marco's old search screenshots. Sizes from Material 3.
+Marco's answers of Jan 1, 2027 on the second drawing. Decisions of Nov 18, 22 and 25 and Dec 17 and 26 in [Places](PLACES.md) and the original's docs (docs only). Marco's old search screenshots. Sizes from Material 3.
