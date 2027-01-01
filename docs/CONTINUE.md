@@ -31,7 +31,7 @@ Each branch sits on the one above it, and nothing is merged. The app is on the l
 | `claude/places-weather`, [PR #53](https://github.com/INFORMATION89/solstice-rebuild/pull/53) | Weather for every saved place, in turns, with no cards yet (step 2) | Reviewed three times, nothing left to fix. Not tried on a phone |
 | `claude/places-cards`, [PR #54](https://github.com/INFORMATION89/solstice-rebuild/pull/54) | The Places cards, each with its own sky (step 3) | Checks passed. Nobody has seen it drawn yet |
 | `claude/places-editing`, [PR #56](https://github.com/INFORMATION89/solstice-rebuild/pull/56) | Edit places, Undo, swipe, drag and the TalkBack actions (step 4) | Checks passed. No gesture tried on a phone |
-| `claude/places-opening`, [PR #57](https://github.com/INFORMATION89/solstice-rebuild/pull/57) | A card grows into its own page and shrinks back. The Forecast tab and the app's start stay on Home (step 5) | **This is the newest build.** Not seen on a phone |
+| `claude/places-opening`, [PR #57](https://github.com/INFORMATION89/solstice-rebuild/pull/57) | A card grows into its own page and shrinks back. The Forecast tab and the app's start stay on Home (step 5) | **This is the newest build,** on Marco's phone since Jan 1. He has not judged it yet |
 
 Beside that line:
 

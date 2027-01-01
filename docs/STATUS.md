@@ -6,7 +6,7 @@ One page about now. Replace old lines, don't add a log. Branches, next steps and
 
 One line each, most important first. Ask the top one, and delete it once it's answered.
 
-1. Put the build with Places on his phone, once he says "use my phone". Things to judge: the cards and how one grows, how far a swipe goes before it removes, and the lift and tilt of a dragged card. Outlook's lighter cards and the icons on the line too.
+1. The build with Places is on his phone. Things to judge: the cards and how one grows, how far a swipe goes before it removes, and the lift and tilt of a dragged card. Outlook's lighter cards and the icons on the line too.
 2. Should the jacket advice show at any time of day, not only in the evening? A 10° morning in Paris shows none.
 3. Merge the app so far, from #16 up to #57. The reviews of saved data and weather are done and their problems fixed.
 4. Bring pull to refresh back? It's on hold since Dec 28.
