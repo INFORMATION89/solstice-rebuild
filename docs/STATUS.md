@@ -9,5 +9,5 @@ One line each, most important first. Ask the top one, and delete it once it's an
 1. Look at Outlook on his phone: the lighter cards and the icons on the line.
 2. Should the jacket advice show at any time of day, not only in the evening? A 10° morning in Paris shows none.
 3. The search menu's own batch: its design, Haze on it, and its words, which still say "a sample city". With it, "Updated just now" in place of "Updated 0 min ago".
-4. Merge the app so far, from #16 up to #41. The reviews are done, and what they found is fixed in #40 and #41.
+4. Merge the app so far, from #16 up to #42. The reviews are done, and what they found is fixed in #40 and #41.
 5. Bring pull to refresh back? It's on hold since Dec 28.

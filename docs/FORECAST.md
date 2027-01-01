@@ -57,7 +57,7 @@ Cards are optional and reorderable, [on Forecast itself](FORECAST_SCREEN.md#edit
 | --- | --- | --- | --- |
 | Alerts | Official warning title and severity | Always, while one is active | On, can't be turned off |
 | Rain and snow | Start or stop time, chance, amount | It meets the rain rule within 2 hours | Appears when it matters |
-| Hourly | Next 6 hours: temperature and icon | Never (the anchor card) | On |
+| Hourly | Next 6 hours: temperature and icon. Unlikely rain shows a cloud ([D-052](DECISIONS.md)) | Never (the anchor card) | On |
 | What to wear | Advice for now, or tomorrow morning after the evening switch | Always shows | On |
 | UV | Index and "high until 4 PM" | Index 6 or above (WHO "high") | Appears when it matters |
 | Air quality | Index and level | Anything worse than "good" | Appears when it matters |

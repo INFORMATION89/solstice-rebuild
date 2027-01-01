@@ -10,9 +10,13 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-052 (2026-12-31): A cloud on the hourly card when rain is unlikely
+Owner: "Yes!"
+He said it when asked whether the hourly card should show a cloud when rain is unlikely. A rain icon there now means the [rain rule](FORECAST.md#the-rain-rule-2026-11-22) is met. He was told that a small chance of rain no longer shows on the card. When the chance isn't known, the rain icon stays. Storms and snow weren't part of the question, so they stay as they were.
+
 ## D-051 (2026-12-31): Rain advice only when rain is likely
 Owner: "yeah, advice should only show up when it's likely"
-The umbrella advice keeps following the [rain rule](FORECAST.md#the-rain-rule-2026-11-22), even when the hourly card shows a rain icon for an earlier hour that is less likely. What the hourly card shows for such an hour isn't decided.
+The umbrella advice keeps following the [rain rule](FORECAST.md#the-rain-rule-2026-11-22), so it never appears for a small chance of rain.
 
 ## D-050 (2026-12-31): A thermometer when the weather isn't known
 Owner: "A thermometer (Recommended)"
