@@ -47,7 +47,19 @@ Marco approved this recipient for [Slice 05](SLICE_05.md). The facts come from M
 | Terms | Free for non-commercial use, under 10,000 calls a day. Apps with subscriptions or ads don't count as non-commercial. Donations are fine |
 | Credit | A link next to the data and a link to the CC BY 4.0 license |
 
-Put this in the public privacy notice before release. Never say that nothing leaves the phone.
+### Open-Meteo's place search, reviewed 2026-12-31
+
+Marco approved this for [Slice 06](SLICE_06.md) (D-054). The facts come from Meridian `v0.1.0-alpha.2`'s code. Open-Meteo's terms above cover it too.
+
+| | |
+| --- | --- |
+| Why | Finding a place that isn't in the city list on the phone, such as a small town |
+| Where it goes | `geocoding-api.open-meteo.com`, over HTTPS, straight from the phone |
+| What is sent | The text typed in search and the app's language. No location, name, account or identifier |
+| When | Only when the list has no match, from three letters on and after a pause in typing. At most four times a minute |
+| Kept on the phone | Nothing on disk, unless the person opens or saves the place. Answers stay in memory until the app closes |
+
+Put both tables in the public privacy notice before release. Never say that nothing leaves the phone.
 
 ## Data contribution and transparency (2026-11-25)
 

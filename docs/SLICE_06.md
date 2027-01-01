@@ -8,7 +8,7 @@ Someone types the name of any city in the world, sees it at once, looks at its w
 
 ## What changes
 
-1. **The list:** cities over 15,000 people and capitals, from [GeoNames](https://download.geonames.org/export/dump/readme.txt), trimmed to name, other names in Latin letters for cities over 100,000, region, country, time zone and a position rounded to two decimals. Neighborhoods are left out. It adds about 1 MB.
+1. **The list:** cities over 15,000 people and capitals, from [GeoNames](https://download.geonames.org/export/dump/readme.txt), trimmed to name, other names in Latin letters for cities over 100,000, region, country, time zone and a position rounded to two decimals. Neighborhoods and the numbered districts of Paris and Marseille are left out. It adds about 1 MB.
 2. **Matching** starts with the first letter, ignores accents and puts the biggest city first when several fit equally well. Country names follow the phone's language.
 3. **Open-Meteo's search** is asked only when the list has no match, after a pause in typing and from three letters on.
 4. **Any city can be saved.** The app keeps what it needs to show it again without the list. Places saved by older versions stay.
