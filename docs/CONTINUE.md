@@ -54,7 +54,7 @@ In order. The session or agent that wrote the code can't do its review.
 - Limits: only the Places page, which he passed ([D-056](DECISIONS.md)). Leave out the preview and [travel](PLACES.md#travel-2026-11-22-confirmed-2026-12-28). List every line still marked proposed there, so he can answer them together. Leave out the Settings button until there's a Settings page to open.
 - Done when: it has scope, acceptance tests, exclusions and a stop condition, and its links work.
 - Model: strong (Opus), it decides the scope
-- State: open. Marco is giving it to Duet (Jan 1)
+- State: [written](SLICE_07.md), waiting for his yes and his ten choices
 
 Tasks 3 to 7 need his yes to that slice. Each is its own pull request, on top of #46 and then of the one before.
 
