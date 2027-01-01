@@ -4,7 +4,9 @@
     python3 -I scripts/cities.py cities15000.txt admin1CodesASCII.txt app/src/main/assets/cities.tsv
 
 A line per city, biggest first: id, name, region, country code, latitude, longitude, time zone,
-other names joined by "|". The same input always gives the same bytes.
+then the text search looks in, folded here so the app doesn't have to do it for every city:
+the name and then the other names, "| " before each, and the region. The folded name and region are
+left empty when they are only the name or region in small letters. The same input always gives the same bytes.
 """
 import re
 import sys
@@ -34,6 +36,32 @@ def folded(text):
     return "".join(c for c in parts if not unicodedata.category(c).startswith("M"))
 
 
+def plain(text):
+    """The same as String.folded() in Places.kt: lowercase words without accents, one space apart."""
+    text = text.lower()
+    if not text.isascii():
+        parts = unicodedata.normalize("NFD", text)
+        text = "".join(c for c in parts if not unicodedata.category(c).startswith("M"))
+        text = text.translate(str.maketrans("\u00f8\u0142\u0111\u0131", "oldi"))
+    text = re.sub("['\u2019\u2018\u02bc`]", "", text)
+    return " ".join("".join(c if unicodedata.category(c)[0] in "LN" else " " for c in text).split())
+
+
+def unless_lowercase(text):
+    """The folded text, or nothing when lowercasing the text as written gives it."""
+    return "" if plain(text) == text.lower() else plain(text)
+
+
+def searched(name, others):
+    seen = {"", plain(name)}
+    kept = [unless_lowercase(name)]
+    for other in map(plain, others):
+        if other not in seen:
+            seen.add(other)
+            kept.append(other)
+    return "| ".join(kept)
+
+
 def other_names(name, names):
     seen = {folded(name)}
     kept = []
@@ -61,7 +89,9 @@ def main(cities, regions, output):
                 row[17],
             ]
             others = other_names(row[1], row[3]) if int(row[14]) >= BIG else []
-            file.write("\t".join([*map(clean, fields), "|".join(others)]) + "\n")
+            name, region = clean(row[1]), clean(fields[2])
+            written = [*map(clean, fields), searched(name, others), unless_lowercase(region)]
+            file.write("\t".join(written) + "\n")
     print(len(found), "cities")
 
 

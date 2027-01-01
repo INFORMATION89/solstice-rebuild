@@ -58,6 +58,27 @@ class PlacesTest {
         places.forEach { assertEquals(it, placeFrom(it.stored(), catalog)) }
     }
 
+    @Test fun theFoldedTextInTheListIsWhatTheAppWouldFold() {
+        for (line in list) {
+            val fields = line.split('\t')
+            assertEquals(line, 9, fields.size)
+            val (name, region) = fields.subList(1, 3)
+            val names = fields[7].split("| ")
+            assertEquals(line, name.folded(), names.first().ifEmpty { name.lowercase(Locale.ROOT) })
+            for (other in names.drop(1)) {
+                assertTrue(line, other.isNotEmpty() && other != name.folded())
+                assertEquals(line, other.folded(), other)
+            }
+            assertEquals(line, region.folded(), fields[8].ifEmpty { region.lowercase(Locale.ROOT) })
+        }
+    }
+
+    // The journey on a phone looks for one of each, by these exact texts.
+    @Test fun theJourneysSearchesFindOneCityEach() {
+        assertEquals(1, cities.matching("Sao Paulo").count { it.name == "São Paulo" })
+        assertEquals(1, cities.matching("Paris").count { it.region == "Texas" && it.country == "United States" })
+    }
+
     @Test fun findsACityByAStartOfItsWordsInAnotherLanguageToo() {
         assertEquals("London", first("londres").name)
         assertEquals("New York City", first("nueva york").name)
@@ -97,13 +118,13 @@ class PlacesTest {
     }
 
     @Test fun namesThatStartWithWhatWasTypedComeBeforeOtherNamesAndLaterWords() {
-        fun line(id: Int, name: String, others: String = "") = "$id\t$name\t\tGB\t1.00\t2.00\tEurope/London\t$others"
-        val lines = sequenceOf(line(1, "Upper Tamar"), line(2, "Other", "tamarind"), line(3, "Tamar"), line(4, "Else", "old tamar"))
+        fun line(id: Int, name: String, others: String = "") = "$id\t$name\t\tGB\t1.00\t2.00\tEurope/London\t$others\t"
+        val lines = sequenceOf(line(1, "Upper Tamar"), line(2, "Other", "| tamarind"), line(3, "Tamar"), line(4, "Else", "| old tamar"))
         assertEquals(listOf("gn:3", "gn:2", "gn:1", "gn:4"), CityList.of(catalog, lines).matching("tamar").map { it.id })
     }
 
     @Test fun aLineThatCannotBeReadIsLeftOutAndTheCatalogIsAlwaysThere() {
-        val lines = sequenceOf("", "nonsense", "9\tNowhere\t\tGB\t99.00\t2.00\tEurope/London\t")
+        val lines = sequenceOf("", "nonsense", "9\tNowhere\t\tGB\t99.00\t2.00\tEurope/London\t\t")
         assertEquals(catalog, CityList.of(catalog, lines).places)
     }
 
