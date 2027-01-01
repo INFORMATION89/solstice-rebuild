@@ -40,7 +40,7 @@ In order. The session or agent that wrote the code can't do its review.
 - Limits: no new text or screen, and no more requests than Meridian allows.
 - Done when: tests cover each problem, and the app builds.
 - Model: standard (Sonnet)
-- State: written, in review by another session (Claude Code, since 2026-12-31)
+- State: in progress (Claude Code, since 2026-12-31). The five problems are fixed. Left: [two problems with cleaning up past days](https://github.com/INFORMATION89/solstice-rebuild/pull/41#issuecomment-8269233994), then push, run the checks and have them reviewed again
 
 ### 2. Keep saved places when something goes wrong
 - Goal: a damaged file or a city the app doesn't know never costs someone their places.
