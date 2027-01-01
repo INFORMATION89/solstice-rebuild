@@ -75,7 +75,14 @@ class PlacesTest {
     @Test fun twoCitiesWithOneNameStayApart() {
         val paris = cities.matching("paris")
         assertEquals("fr-par", paris.first().id)
-        assertTrue(paris.any { it.id == "us-prx" })
+        assertTrue(paris.take(5).any { it.id == "us-prx" })
+    }
+
+    @Test fun districtsFiledAsTownsAreNotInTheList() {
+        val district = Regex("""^(Paris|Marseille) \d\d\b|\(Kreis \d+\)|http""")
+        assertTrue(cities.places.none { district.containsMatchIn(it.name) })
+        // Real places with digits in their names stay.
+        for (name in listOf("6th of October City", "Mile 91", "Seremban 2")) assertTrue(name, cities.places.any { it.name == name })
     }
 
     @Test fun aCatalogCityIsNeverFoundTwice() {

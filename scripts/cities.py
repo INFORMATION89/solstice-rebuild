@@ -6,11 +6,14 @@
 A line per city, biggest first: id, name, region, country code, latitude, longitude, time zone,
 other names joined by "|". The same input always gives the same bytes.
 """
+import re
 import sys
 import unicodedata
 
 # Parts of another city, and places that were destroyed, abandoned or no longer exist.
 LEFT_OUT = {"PPLX", "PPLQ", "PPLH", "PPLW"}
+# City districts filed as towns ("Paris 15 Vaugirard", "Zürich (Kreis 11)"), and names holding a web address.
+BROKEN = re.compile(r"^(Paris|Marseille) \d\d\b|\(Kreis \d+\)|http")
 # Other names are what make the list big, so only the larger cities keep them.
 BIG = 100_000
 
@@ -44,7 +47,7 @@ def other_names(name, names):
 
 def main(cities, regions, output):
     region_names = {row[0]: row[1] for row in rows(regions)}
-    found = [row for row in rows(cities) if row[7] not in LEFT_OUT]
+    found = [row for row in rows(cities) if row[7] not in LEFT_OUT and not BROKEN.search(row[1])]
     found.sort(key=lambda row: (-int(row[14]), int(row[0])))
     with open(output, "w", encoding="utf-8", newline="\n") as file:
         for row in found:

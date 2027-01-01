@@ -98,13 +98,12 @@ class JourneyTest {
             ActivityScenario.launch(MainActivity::class.java).use { activity ->
                 find(hasText("Tijuana")).assertIsDisplayed()
                 search()
-                // The parts of Paris, France push the one in Texas far down the list for "Paris" alone.
-                find(field).assertIsFocused().performTextInput("Paris Texas")
+                find(field).assertIsFocused().performTextInput("Paris")
                 find(hasText("Texas, United States")).assertExists()
                 activity.preview("Texas, United States")
                 find(text(R.string.visiting)).assertIsDisplayed()
                 device.sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
-                find(field).assertTextContains("Paris Texas")
+                find(field).assertTextContains("Paris")
                 ui.onNodeWithContentDescription(context.getString(R.string.clear_query)).performClick()
                 find(text(R.string.empty)).assertExists()
                 find(field).performTextInput("Qqqq")

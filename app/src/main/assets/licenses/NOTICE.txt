@@ -26,6 +26,8 @@ CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Files cities15000.zip
 admin1CodesASCII.txt
 (SHA-256 f8f097f17c62ce2d751a235be3cae5ca5d099c5794d8eab3afb0385f08f05813),
 2027-01-01. Changed: parts of cities and places that no longer exist left out
-(PPLX, PPLQ, PPLH, PPLW), fewer columns, region names added, coordinates
-rounded to two decimals, sorted by population, and other names kept only for
-cities of 100,000 people or more, in Latin letters, lowercase without accents.
+(PPLX, PPLQ, PPLH, PPLW), numbered districts of Paris, Marseille and Swiss
+cities and names holding a web address left out, fewer columns, region names
+added, coordinates rounded to two decimals, sorted by population, and other
+names kept only for cities of 100,000 people or more, in Latin letters,
+lowercase without accents.

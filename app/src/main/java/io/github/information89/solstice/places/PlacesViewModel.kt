@@ -22,7 +22,7 @@ data class PlacesState(
     val query: String,
     val preview: Place?,
     val saved: SavedPlaces? = null,
-    /** What [results] were found for. While it isn't [query], they aren't ready. */
+    /** What [results] were found for. While it isn't [query], they are the last ones, still shown. */
     val searched: String = "",
     val results: List<Place> = emptyList(),
     val busy: Boolean = false,

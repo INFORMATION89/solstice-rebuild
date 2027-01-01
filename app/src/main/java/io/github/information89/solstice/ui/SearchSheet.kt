@@ -13,7 +13,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
@@ -37,8 +36,6 @@ fun SearchSheet(state: PlacesState, model: PlacesViewModel) {
     val saved = state.saved ?: return
     // Already on Preview, only waiting for the app window to take focus. See Solstice.
     val leaving = state.overlay == Overlay.Preview
-    // Null until the results for what is typed now are ready.
-    val results = state.results.takeIf { state.searched == state.query }
     val sheet = rememberBottomSheetState(
         initialValue = SheetValue.Hidden,
         enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
@@ -72,19 +69,16 @@ fun SearchSheet(state: PlacesState, model: PlacesViewModel) {
         LaunchedEffect(leaving, focused) {
             if (left && !leaving && focused) keyboard?.show()
         }
-        // While the next results are being found, the list keeps its height, so the sheet doesn't jump.
-        var listHeight by remember { mutableIntStateOf(0) }
         val resultsList: @Composable (Modifier) -> Unit = { modifier ->
-            val sized = if (results == null) Modifier.height(with(density) { listHeight.toDp() })
-                else Modifier.onSizeChanged { listHeight = it.height }
-            LazyColumn(modifier.then(sized)) {
-                if (results != null && results.isEmpty()) {
+            LazyColumn(modifier) {
+                // The last results stay while the next are found, so only an answered query says there are none.
+                if (state.results.isEmpty() && state.searched == state.query) {
                     item {
                         Text(stringResource(if (state.query.isBlank()) R.string.empty else R.string.no_results),
                             Modifier.padding(horizontal = Layout.gutter).semantics { liveRegion = LiveRegionMode.Polite })
                     }
                 }
-                items(results.orEmpty(), key = { it.id }) { place ->
+                items(state.results, key = { it.id }) { place ->
                     val current = saved.selected == place.id
                     ListItem(
                         content = { Text(place.name) },
