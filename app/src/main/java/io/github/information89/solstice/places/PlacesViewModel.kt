@@ -52,14 +52,16 @@ class PlacesViewModel(
     )
     val state = mutable.asStateFlow()
 
-    // Read once, when search first needs it.
+    // Read once, when Places is first shown or search first needs it.
     private val cities by lazy {
         viewModelScope.async(Dispatchers.Default) {
-            try {
+            val list = try {
                 openList?.invoke()?.bufferedReader()?.useLines { CityList.of(source.places, it) }
             } catch (_: IOException) {
                 null
             } ?: CityList.of(source.places)
+            // A search for nothing folds the country names now, so the first real one is as quick as the rest.
+            list.also { it.matching("qqqq") }
         }
     }
     private var matching: Job? = null
@@ -70,6 +72,11 @@ class PlacesViewModel(
     }
 
     fun load() = transact { store.load() }
+
+    /** Starts reading the city list, so it is there by the time someone searches. */
+    fun readList() {
+        cities.start()
+    }
 
     fun search() = show(Overlay.Search)
     fun preview(place: Place) = show(Overlay.Preview, place)

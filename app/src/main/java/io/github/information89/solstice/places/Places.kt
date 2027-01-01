@@ -42,7 +42,7 @@ private val apostrophes = Regex("['\u2019\u2018\u02BC`]")
 private val between = Regex("[^\\p{L}\\p{N}]+")
 
 /** Lowercase words without accents, one space apart. */
-private fun String.folded(): String {
+internal fun String.folded(): String {
     var text = lowercase(Locale.ROOT)
     if (text.any { it > '\u007F' }) {
         text = Normalizer.normalize(text, Normalizer.Form.NFD).replace(marks, "")
@@ -61,47 +61,93 @@ private val catalogNumbers = mapOf(
 
 private const val MOST_RESULTS = 20
 
-/** A place with its names folded: " name", "|other|other", and " every word" to look in. */
-private class City(val place: Place, val code: String?, val name: String, val others: String, val words: String)
+/**
+ * A city as search reads it: folded text, " name| other| other| region", and the [line] of the list it
+ * comes from, or the catalog's place [known]. A Place, with its zone, is made only when one is asked for.
+ */
+private class City(
+    val code: String?,
+    val key: String,
+    private val nameEnd: Int,
+    private val regionAt: Int,
+    private val line: String?,
+    val known: Place? = null,
+) {
+    /** Null when this phone can't use the line. */
+    fun place(catalog: List<Place>): Place? = known ?: line?.let { placeFrom("gn:$it", catalog) }
+
+    fun rank(typed: String): Int {
+        if (key.startsWith(typed)) return 0
+        val other = key.indexOf("|$typed")
+        if (other in 0 until regionAt) return 1
+        return if (key.indexOf(typed) in 0 until nameEnd) 2 else 3
+    }
+}
+
+/** [others] is "| other| other", or nothing. */
+private fun city(code: String?, name: String, others: String, region: String, line: String?, known: Place? = null): City {
+    val named = " $name$others"
+    return City(code, "$named| $region", name.length + 1, named.length, line, known)
+}
 
 private fun city(place: Place, others: List<String>, regions: List<String>, code: String?): City {
     val name = place.name.folded()
     val more = others.map { it.folded() }.filter { it.isNotEmpty() && it != name }.distinct()
-    val words = (listOf(name) + more + regions.map { it.folded() }.distinct()).joinToString(" ")
-    return City(place, code, " $name", more.joinToString("") { "|$it" }, " $words")
+    val region = regions.map { it.folded() }.distinct().joinToString(" ")
+    return city(code, name, more.joinToString("") { "| $it" }, region, null, place)
 }
 
 private fun city(place: Place) = city(place, place.aliases, listOf(place.region), place.countryCode)
 
 /** The places search can find, biggest first. */
-class CityList private constructor(private val cities: List<City>) {
-    val places get() = cities.map { it.place }
+class CityList private constructor(private val catalog: List<Place>, private val cities: List<City>) {
+    val places get() = cities.mapNotNull { it.place(catalog) }
+
+    // Each country's names, folded once a language.
+    private val countries = HashMap<Locale, HashMap<String, String>>()
+
+    // A country also answers to what its first city calls it, as the catalog's "Brasil".
+    private val calledByCode by lazy {
+        cities.filter { it.known != null && it.code != null }.associate { it.code to it.known?.country }
+    }
+
+    private fun country(city: City, locale: Locale): String {
+        val code = city.code
+        val known = countries.getOrPut(locale) { HashMap() }
+        return known.getOrPut(code ?: city.known?.country.orEmpty()) {
+            if (code == null) return@getOrPut " " + city.known?.country.orEmpty().folded()
+            val english = countryName(code, Locale.ENGLISH)
+            val names = listOf(english, countryName(code, locale), calledByCode[code] ?: english)
+            " " + names.joinToString(" ") { it.folded() }
+        }
+    }
 
     /**
      * Every word typed has to start a word of a name, the region or the country, in [locale] or English.
      * First the names that start with what was typed, then other names, then later words of the name.
      */
+    @Synchronized
     fun matching(query: String, locale: Locale = Locale.getDefault()): List<Place> {
         val typed = query.folded()
         if (typed.isEmpty()) return emptyList()
-        val words = typed.split(' ').map { " $it" }
-        val countries = HashMap<String, String>()
+        val words = typed.split(' ').map { " $it" }.toTypedArray()
+        val spaced = " $typed"
         val found = List(4) { mutableListOf<Place>() }
         for (city in cities) {
-            val place = city.place
-            // Each country's names are folded once a search, in the language of that moment.
-            val country = countries.getOrPut(city.code ?: place.country) {
-                val names = city.code?.let { listOf(countryName(it, Locale.ENGLISH), countryName(it, locale)) }.orEmpty()
-                " " + (names + place.country).joinToString(" ") { it.folded() }
+            var country: String? = null
+            var all = true
+            for (word in words) {
+                if (city.key.contains(word)) continue
+                if (country == null) country = country(city, locale)
+                if (!country.contains(word)) {
+                    all = false
+                    break
+                }
             }
-            if (!words.all { it in city.words || it in country }) continue
-            val rank = when {
-                city.name.startsWith(" $typed") -> 0
-                "|$typed" in city.others -> 1
-                " $typed" in city.name -> 2
-                else -> 3
-            }
-            if (found[rank].size < MOST_RESULTS) found[rank] += place
+            if (!all) continue
+            val rank = city.rank(spaced)
+            if (found[rank].size < MOST_RESULTS) found[rank] += city.place(catalog) ?: continue
+            if (found[0].size == MOST_RESULTS) break
         }
         return found.flatten().take(MOST_RESULTS)
     }
@@ -110,21 +156,42 @@ class CityList private constructor(private val cities: List<City>) {
         /** [lines] of the city list (scripts/cities.py), joined with the [catalog]. A line that can't be read is left out. */
         fun of(catalog: List<Place>, lines: Sequence<String> = emptySequence()): CityList {
             val missing = catalog.associateBy { it.id }.toMutableMap()
-            val cities = lines.mapNotNull { line ->
-                val fields = line.split(SEPARATOR)
-                if (fields.size != 8) return@mapNotNull null
-                val others = fields[7].split('|')
-                val known = catalogNumbers[fields[0]]?.let(missing::remove)
-                if (known != null) {
-                    city(known, known.aliases + fields[1] + others, listOf(known.region, fields[2]), fields[3])
-                } else {
-                    // A catalog number that isn't in this catalog, or is listed twice, is left out.
-                    if (fields[0] in catalogNumbers) return@mapNotNull null
-                    placeFrom("gn:" + line.substringBeforeLast(SEPARATOR), catalog)
-                        ?.let { city(it, others, listOf(it.region), it.countryCode) }
+            val cities = ArrayList<City>(32_000)
+            val tabs = IntArray(8)
+            for (line in lines) {
+                // Nine fields: the seven of a stored place, then the names and the region to look in.
+                var at = -1
+                var count = 0
+                while (count < tabs.size) {
+                    at = line.indexOf(SEPARATOR, at + 1)
+                    if (at < 0) break
+                    tabs[count++] = at
                 }
-            }.toList()
-            return CityList(cities + missing.values.map(::city))
+                if (count < tabs.size || line.indexOf(SEPARATOR, at + 1) >= 0) continue
+                val name = line.substring(tabs[0] + 1, tabs[1])
+                val region = line.substring(tabs[1] + 1, tabs[2])
+                val code = line.substring(tabs[2] + 1, tabs[3])
+                val names = line.substring(tabs[6] + 1, tabs[7])
+                val bar = names.indexOf('|').let { if (it < 0) names.length else it }
+                val number = line.substring(0, tabs[0])
+                val catalogId = catalogNumbers[number]
+                if (catalogId != null) {
+                    // A catalog number that isn't in this catalog, or is listed twice, is left out.
+                    val known = missing.remove(catalogId) ?: continue
+                    val others = known.aliases + name + names.substring(bar).split('|')
+                    cities += city(known, others, listOf(known.region, region), code)
+                } else {
+                    cities += city(
+                        code,
+                        if (bar == 0) name.lowercase(Locale.ROOT) else names.substring(0, bar),
+                        names.substring(bar),
+                        line.substring(tabs[7] + 1).ifEmpty { region.lowercase(Locale.ROOT) },
+                        line.substring(0, tabs[6]),
+                    )
+                }
+            }
+            cities.addAll(missing.values.map(::city))
+            return CityList(catalog, cities)
         }
     }
 }

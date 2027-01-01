@@ -115,7 +115,10 @@ private fun Solstice(model: PlacesViewModel, weather: WeatherViewModel) {
                         about = current, onRetry = { weather.refresh(place) }) }
                     Page.Forecast -> ForecastScreen(place, forecast, sky = sky, underToolbar = underToolbar,
                         about = current, onRetry = { weather.refresh(place) })
-                    Page.Places -> Box(Modifier.hazeSource(underToolbar)) { PlacesPage(state, model, placesList) }
+                    Page.Places -> Box(Modifier.hazeSource(underToolbar)) {
+                        LaunchedEffect(Unit) { model.readList() }
+                        PlacesPage(state, model, placesList)
+                    }
                 }
             }
             Toolbar(
