@@ -25,7 +25,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.util.lerp
@@ -179,50 +178,38 @@ private fun Curve(heights: List<Float>, progress: Float, moonPhase: Double?, sou
             // The marker's radius is left free above the top and below the horizon.
             val base = size.height - radius
             fun y(x: Float) = base - heightAt(heights, x) * (base - radius)
-            val inset = Layout.pathInset.toPx()
-            val span = size.width - 2 * inset
-            fun x(share: Float) = inset + share * span
-            val bend = Layout.pathBend.toPx()
             val curve = Path().apply {
-                moveTo(inset - bend, base)
-                val share = bend / span
-                quadraticTo(inset, base, x(share), y(share))
-                for (step in 1..<curveSteps) {
-                    val at = step.toFloat() / curveSteps
-                    if (at > share && at < 1 - share) lineTo(x(at), y(at))
+                moveTo(0f, base)
+                for (step in 1..curveSteps) {
+                    val x = step.toFloat() / curveSteps
+                    lineTo(x * size.width, y(x))
                 }
-                lineTo(x(1 - share), y(1 - share))
-                quadraticTo(x(1f), base, x(1f) + bend, base)
             }
             val area = Path().apply { addPath(curve); close() }
             val fill = Brush.verticalGradient(
                 listOf(gone.copy(alpha = Layout.pathFillAlpha), gone.copy(alpha = 0f)),
                 startY = radius, endY = base,
             )
-            val marker = Offset(x(progress), y(progress))
-            // The line fades out toward the marker on both sides.
+            val marker = Offset(progress * size.width, y(progress))
+            // The line fades out toward the marker on both sides, and into sunrise and sunset. One gradient
+            // holds both fades, sampled along the width, so it needs no offscreen layer.
+            val fadeStart = Layout.pathFadeStart.toPx()
             val fadeEnd = Layout.pathFadeEnd.toPx()
-            fun faded(color: Color) = Brush.radialGradient(
-                Layout.pathFadeStart / Layout.pathFadeEnd to color.copy(alpha = 0f), 1f to color,
-                center = marker, radius = fadeEnd,
+            val shares = (List(curveSteps + 1) { it.toFloat() / curveSteps } +
+                listOf(-fadeEnd, -fadeStart, fadeStart, fadeEnd).map { ((marker.x + it) / size.width).coerceIn(0f, 1f) })
+                .sorted()
+            fun faded(color: Color) = Brush.horizontalGradient(
+                *shares.map { share ->
+                    val ends = (minOf(share, 1 - share) / Layout.pathEndFade).coerceAtMost(1f)
+                    val clear = ((abs(share * size.width - marker.x) - fadeStart) / (fadeEnd - fadeStart)).coerceIn(0f, 1f)
+                    share to color.copy(alpha = color.alpha * ends * clear)
+                }.toTypedArray(),
+                startX = 0f, endX = size.width,
             )
             val aheadLine = faded(ink.copy(alpha = Layout.pathAheadAlpha))
             val goneLine = faded(gone)
-            // From the curve to the screen's edge, past this column's own.
-            val out = Layout.gutter.toPx()
-            val fadeStart = Layout.pathFadeStart.toPx()
-            fun DrawScope.tail(from: Float, to: Float, color: Color, stroke: Dp) {
-                val clear = ((abs(from - marker.x) - fadeStart) / (fadeEnd - fadeStart)).coerceIn(0f, 1f)
-                drawLine(
-                    Brush.horizontalGradient(0f to color.copy(alpha = color.alpha * clear), 1f to color.copy(alpha = 0f),
-                        startX = from, endX = to),
-                    Offset(from, base), Offset(to, base), stroke.toPx(),
-                )
-            }
             onDrawBehind {
                 drawPath(area, fill)
-                tail(inset - bend, -out, gone, Layout.pathGoneStroke)
-                tail(x(1f) + bend, size.width + out, ink.copy(alpha = Layout.pathAheadAlpha), Layout.pathAheadStroke)
                 clipRect(left = marker.x) {
                     drawPath(curve, aheadLine,
                         style = Stroke(Layout.pathAheadStroke.toPx()))
