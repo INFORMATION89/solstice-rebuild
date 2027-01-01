@@ -27,7 +27,8 @@ Each branch sits on the one above it, and nothing is merged. The app is on the l
 | `claude/city-list`, [PR #44](https://github.com/INFORMATION89/solstice-rebuild/pull/44) | Finding and saving any city from a list on the phone ([Slice 06](SLICE_06.md), step 1) | Checks passed. Saving reviewed, no problems |
 | `claude/online-search`, [PR #45](https://github.com/INFORMATION89/solstice-rebuild/pull/45) | Asking Open-Meteo for places the list doesn't have (step 2) | Reviewed. Its five problems are fixed |
 | `claude/search-look`, [PR #46](https://github.com/INFORMATION89/solstice-rebuild/pull/46) | Search's new look, Popular, Recent and its words (step 3), and #48's sun path | All checks passed at `7dd2649`. Not seen on a real phone |
-| `claude/places-order`, [PR #51](https://github.com/INFORMATION89/solstice-rebuild/pull/51) | Places in the person's order, removing and Undo, with no buttons yet ([Slice 07](SLICE_07.md), step 1) | **This is the newest build.** Reviewed, and its three problems are fixed. Not tried on a phone |
+| `claude/places-order`, [PR #51](https://github.com/INFORMATION89/solstice-rebuild/pull/51) | Places in the person's order, removing and Undo, with no buttons yet ([Slice 07](SLICE_07.md), step 1) | Checks passed. Reviewed, and its three problems are fixed. Not tried on a phone |
+| `claude/places-weather`, [PR #53](https://github.com/INFORMATION89/solstice-rebuild/pull/53) | Weather for every saved place, in turns, with no cards yet (step 2) | **This is the newest build.** Reviewed three times, nothing left to fix. Not tried on a phone |
 
 Beside that line:
 
@@ -74,7 +75,7 @@ Tasks 3 to 7 follow [Slice 07](SLICE_07.md), which he approved. He said to start
 - Done when: a test with six places shows that they take turns and that the open place doesn't wait, and another session has reviewed it.
 - Also: Meridian needs a way to read saved weather without asking online ([choice 2](SLICE_07.md#marcos-choices)). This task doesn't wait for it.
 - Model: standard (Sonnet) writes it, as Marco asked on Jan 1. Strong (Opus) reviews it, because a mistake here can leave Forecast without weather
-- State: in progress (Claude Code, since Jan 1), `claude/places-weather`
+- State: done, #53. A card reads `weather.state`, explained at `PlaceWeather`
 
 ### 5. Draw the Places cards
 - Goal: each place is a card with its own sky, temperature, high and low, condition, and local time with the day.
@@ -82,7 +83,7 @@ Tasks 3 to 7 follow [Slice 07](SLICE_07.md), which he approved. He said to start
 - Limits: skies stand still and are drawn once as a picture. All five [states](PLACES_AND_SEARCH.md#states) exist. Text keeps 4.5:1 on all 17 skies. Update the wiki.
 - Done when: it builds, the contrast test passes, and previews cover the cases under [Done when](PLACES_AND_SEARCH.md#done-when).
 - Model: standard (Sonnet)
-- State: open
+- State: in progress (Claude Code, since Jan 1), `claude/places-cards`
 
 ### 6. Edit, move and remove places
 - Goal: anyone can remove and move a place, with the **Edit places** buttons, a swipe, a drag or TalkBack.
