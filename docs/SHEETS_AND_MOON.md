@@ -1,10 +1,10 @@
 # Sheets and the moon
 
-Status: **Marco passed the moon sheet on 2027-01-01** ([D-059](DECISIONS.md)), and its other nights the same day ([D-066](DECISIONS.md)). Everything else here is pending since 2026-12-28, and **UV isn't designed yet**. What sheets do comes from [Forecast](FORECAST.md#sheets-2026-11-22-refined-2026-11-23). This page owns how they look and move. Lines marked proposed or open wait for him, on the moon sheet too. Nothing here is built.
+Status: **Marco passed the moon sheet on 2027-01-01** ([D-059](DECISIONS.md)), and its other nights the same day ([D-066](DECISIONS.md)). **He passed the [hourly sheet](#hourly-sheet) that day too** ([D-070](DECISIONS.md)). Everything else here is pending since 2026-12-28, and **UV isn't designed yet**. What sheets do comes from [Forecast](FORECAST.md#sheets-2026-11-22-refined-2026-11-23). This page owns how they look and move. Lines marked proposed or open wait for him, on those two sheets as well. Nothing here is built.
 
 A sheet is what a card says next. It grows out of the card, answers first and explains if you pull it up. The moon has its own sheet, black, with a dial for the date.
 
-Pictures: [the moon sheet](references/moon.jpg), [all of it, scrolled](references/moon-scrolled.jpg), [a growing moon and a full one behind clouds](references/moon-growing-and-full.jpg), [a moon that isn't up, and another date](references/moon-not-up-and-dates.jpg), [200% text](references/moon-large-text.jpg), [the cards in Spanish](references/moon-spanish.jpg), and [the sun sheet at both heights](references/sheets.jpg), still a proposal. The moon's light, tilt, times and dates are real for Tijuana in January 2027. Its surface is a drawing, and the clouds and the sun sheet's weather are samples.
+Pictures: [the moon sheet](references/moon.jpg), [all of it, scrolled](references/moon-scrolled.jpg), [a growing moon and a full one behind clouds](references/moon-growing-and-full.jpg), [a moon that isn't up, and another date](references/moon-not-up-and-dates.jpg), [200% text](references/moon-large-text.jpg), [the cards in Spanish](references/moon-spanish.jpg), [the hourly sheet](references/hourly.jpg), [the same pulled up](references/hourly-pulled-up.jpg), and [the sun sheet at both heights](references/sheets.jpg), still a proposal. The moon's light, tilt, times and dates are real for Tijuana in January 2027. Its surface is a drawing, and the clouds and the sun sheet's weather are samples. The hourly sheet shows a real forecast for Mexico City, from November 29, 2026.
 
 ## Don't regress
 
@@ -40,6 +40,58 @@ The moon sheet is the exception to the glass and the page's sky: [it's black](#m
 On Places and Outlook, sheets use the theme glass from [Toolbar](TOOLBAR.md).
 
 [Forecast's table](FORECAST.md#sheets-2026-11-22-refined-2026-11-23) lists what each sheet holds. This layout fits all of them, so each one still needs only its words and data confirmed.
+
+## Hourly sheet
+
+**Passed (Marco, 2027-01-01).** It opens from the Hourly card. The next 12 hours are a strip of Solstice's own skies, one blending into the next, and the temperature is a line across them. He chose it from [three](references/options/hourly-ideas.jpg) [ideas](references/options/hourly-ideas-pulled-up.jpg). The first drawing had the temperatures in a row above, and he couldn't tell what the line meant. Now each number sits on the line, at its hour.
+
+| Part | Medium | Large adds |
+| --- | --- | --- |
+| Header | Where the temperature is going, and by when: "It will drop to 6° by 3 AM" | |
+| Line under it | The sky, and rain if there is any: "Rain from 3 to 8 AM, then sunny." | |
+| Strips | The next 12 hours, with a number every 3 | One per day, from midnight to midnight, with only the day's low and high. The title is a sentence: "Tomorrow will be sunny, up to 19°" |
+| Rain | | When, then the chance and the amount |
+| Wind | | How strong and when it peaks, then the speed and gusts |
+
+- **Temperatures are feels-like,** the same as the big number, or actual if the person [picked that](FORECAST_SCREEN.md#one-kind-of-temperature).
+- **No scale and no graph to read.** Rain and wind are two sentences each. Every strip on the sheet shares one temperature scale, so a line that's higher is warmer.
+- **Days:** tomorrow is always there. The day after shows when the sheet opens after noon, since 48 hours then reach past its own noon (proposed).
+- **No humidity.** Meridian gives it for now only, not for each hour.
+- Chance, amount and icons follow the [rain rule](FORECAST.md#the-rain-rule-2026-11-22), so an hour with unlikely rain shows a cloud.
+- **Heavy rain and warnings** use the same rule and words as the advice on Forecast, from [Slice 10](SLICE_10.md). While a warning changes that advice, the line under the header ends with its sentence (proposed).
+
+### The strip
+
+| Part | Value | Where it comes from |
+| --- | --- | --- |
+| Place | In a glass card, 16 dp from its edges | [Glass and cards](GLASS_AND_CARDS.md#layout) |
+| Height | 132 dp: 42 above the line for a number, 42 between the coldest and the warmest, 48 below for the icons | As drawn. To check on the Pixel 7 |
+| Corners | 18 dp | The strip in the moon's Clouds card |
+| Skies | The [17 skies](BACKGROUND.md), by each hour's weather and the sun's height, blended across the change of hour | Background |
+| Line | 2.5 dp, in the text color of the sky behind it | As drawn. Between the 2 and 3 dp of Forecast's path |
+| Dots | 8 dp, one under each number | As drawn |
+| Numbers | 16 sp, weight 500 | [Hourly temperatures](DESIGN.md#shared-by-every-page) |
+| Icons | 20 dp, one for each stretch of the same weather, 12 dp from the bottom. The highest chance goes beside the rain icon | Hourly card. Icons under Material's 24 dp, so the line stays first |
+| Hours | 12 sp, under the strip. AM or PM on the first one, at noon and at midnight | The card's times |
+
+- **Contrast:** a number beside a change of sky moves sideways until it has 4.5:1, and no more than it needs. In the pictures the lowest is 4.8:1.
+- A stretch too short for its icon goes without one. Sliding a finger still names it.
+
+### Sliding a finger
+
+- The header becomes that hour, "11° at 7 PM", and the line under it gives the rest: "Cloudy. Wind 12 km/h, 4% chance of rain." Nothing else moves.
+- A thin line marks the hour, and the dot on it grows to 16 dp.
+- It moves hour by hour. Lifting the finger brings the first header back (proposed).
+- An hour with likely rain says "Rain likely", as on [the page](SLICE_10.md#one-story-on-the-screen) (proposed).
+- Vibration on each hour isn't decided. He only asked for it on the moon's dial.
+
+### If the skies don't work on a phone
+
+Marco likes this idea and isn't sure it will work in practice. He also liked [the third idea, One line](references/options/hourly-ideas.jpg): the same line from warm orange to cool blue on the plain glass card, with the icons and hours under it. **That's the backup.** The header, the numbers, the sliding, the days and the sentences stay the same, so only the line's color and what's behind it change. He decides after seeing the skies on his Pixel 7. Look at these first:
+
+- a day with many changes, like showers on and off
+- the numbers on every pair of skies, outdoors
+- whether it's clear at a glance that the colors are the sky and not the temperature
 
 ## Sun sheet
 
@@ -180,6 +232,7 @@ Nothing from the original can be reused. Use NASA's CGI Moon Kit, a map of the m
 - The dial is one control. Swiping up or down with TalkBack moves a day, and it reads the date, phase and light.
 - A timeline is read as one sentence, with its peak and when.
 - At 200% text, Light and Moonlight stack, and every other day on the dial loses its name. The ring goes above its dates, and Rises and Sets go to the sides of the path (passed with D-066). On other sheets, medium grows past half if it has to (proposed).
+- The hourly strip is one control (proposed). Swiping up or down with TalkBack moves an hour, and it reads what sliding shows. Its 200% text isn't drawn yet.
 - Each moon card is read as one sentence: its title and its values. The drawings aren't read on their own.
 
 ## Build
@@ -209,4 +262,4 @@ Start from Material's bottom sheet and check that its two heights, its drag and 
 
 ## Sources
 
-Decisions of Nov 21, 22 and 23 and Dec 17 in FORECAST.md, LOOK_AND_FEEL.md and the original's docs (docs only). Sizes from Material 3. NASA's [CGI Moon Kit](https://svs.gsfc.nasa.gov/4720) and [media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/). UV levels from the WHO, as in COPY.md. The moon's times in the picture come from the ephem library, and [the script that draws them](references/source/moon/states.py) is here too. Moonlight: K. Krisciunas and B. E. Schaefer, "A model of the brightness of moonlight", PASP 103, 1033 (1991). How other apps show the moon, seen in screenshots only: Apple Weather, Samsung Weather, Moonlitt and MOON.
+Decisions of Nov 21, 22 and 23 and Dec 17 in FORECAST.md, LOOK_AND_FEEL.md and the original's docs (docs only). Sizes from Material 3. NASA's [CGI Moon Kit](https://svs.gsfc.nasa.gov/4720) and [media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/). UV levels from the WHO, as in COPY.md. The moon's times in the picture come from the ephem library, and [the script that draws them](references/source/moon/states.py) is here too, like [the hourly sheet's](references/source/hourly/sheet.py). Its forecast is Open-Meteo's, as recorded for Meridian's tests. Moonlight: K. Krisciunas and B. E. Schaefer, "A model of the brightness of moonlight", PASP 103, 1033 (1991). How other apps show the moon, seen in screenshots only: Apple Weather, Samsung Weather, Moonlitt and MOON.
