@@ -1,8 +1,7 @@
-"""Draws the moon sheet: references/moon.jpg and references/moon-scrolled.jpg.
+"""Draws the moon card ideas in references/options, and holds the drawing tools that states.py uses for the sheet itself.
 
-    python3 docs/references/source/moon/moon.py <folder of app/src/main/res>
+    python3 docs/references/source/moon/moon.py <folder of app/src/main/res> options
 
-Add "options" at the end to draw the card ideas in references/options instead.
 The font and the close icon come from the app, which isn't on every branch, so give the folder that has them.
 Needs Pillow, NumPy, fontTools and ephem. sky.py works out the real moon for Tijuana on Jan 1 2027, 4 AM.
 surface.py draws the moon's face. The app uses NASA's map instead. The clouds are a sample.
@@ -274,5 +273,3 @@ def framed(im,w=1100):
 def save(im,name,scale=1): im.resize((round(im.width*scale),round(im.height*scale)),Image.LANCZOS).save(os.path.join(DOCS,'references',name),quality=88,optimize=True)
 if __name__=='__main__':
     if 'options' in sys.argv: save(one(),'options/moon-cards-1.jpg',.6);save(two(),'options/moon-cards-2.jpg',.6)
-    else:
-        im=whole(1704);save(im,'moon-scrolled.jpg',.6);f=im.crop((0,0,im.width,px(915)));rrect(f,(WD/2-54,903,WD/2+54,907),2,W);save(framed(f),'moon.jpg')

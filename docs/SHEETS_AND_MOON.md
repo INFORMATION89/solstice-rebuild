@@ -1,10 +1,10 @@
 # Sheets and the moon
 
-Status: **Marco passed the moon sheet on 2027-01-01** ([D-059](DECISIONS.md)). Everything else here is pending since 2026-12-28, and **UV isn't designed yet**. What sheets do comes from [Forecast](FORECAST.md#sheets-2026-11-22-refined-2026-11-23). This page owns how they look and move. Lines marked proposed or open wait for him, on the moon sheet too. Nothing here is built.
+Status: **Marco passed the moon sheet on 2027-01-01** ([D-059](DECISIONS.md)), and its other nights the same day ([D-066](DECISIONS.md)). Everything else here is pending since 2026-12-28, and **UV isn't designed yet**. What sheets do comes from [Forecast](FORECAST.md#sheets-2026-11-22-refined-2026-11-23). This page owns how they look and move. Lines marked proposed or open wait for him, on the moon sheet too. Nothing here is built.
 
 A sheet is what a card says next. It grows out of the card, answers first and explains if you pull it up. The moon has its own sheet, black, with a dial for the date.
 
-Pictures: [the moon sheet](references/moon.jpg), [all of it, scrolled](references/moon-scrolled.jpg), and [the sun sheet at both heights](references/sheets.jpg), still a proposal. The moon's light, tilt, times and dates are real for Tijuana on Jan 1, 2027, at 4 AM. Its surface is a drawing, and the clouds and the sun sheet's weather are samples.
+Pictures: [the moon sheet](references/moon.jpg), [all of it, scrolled](references/moon-scrolled.jpg), [a growing moon and a full one behind clouds](references/moon-growing-and-full.jpg), [a moon that isn't up, and another date](references/moon-not-up-and-dates.jpg), [200% text](references/moon-large-text.jpg), [the cards in Spanish](references/moon-spanish.jpg), and [the sun sheet at both heights](references/sheets.jpg), still a proposal. The moon's light, tilt, times and dates are real for Tijuana in January 2027. Its surface is a drawing, and the clouds and the sun sheet's weather are samples.
 
 ## Don't regress
 
@@ -79,12 +79,12 @@ He compared [plain black and black with glass](references/options/moon-black-or-
 ### Dial
 
 - Seven days fit the width, so a day is a seventh of it. Each day has a tall tick, 2 by 16 dp, and every 6 hours a small one, 1 by 8 dp.
-- Day names above the tall ticks, `labelLarge`, and "Today" for today. The phase's icon, 16 dp like [Forecast's marker](FORECAST_SCREEN.md#sun-and-moon-path), goes over days when a main phase begins.
+- Day names above the tall ticks, `labelLarge`, and "Today" for today. The phase's icon, 16 dp like [Forecast's marker](FORECAST_SCREEN.md#sun-and-moon-path), goes over the [date of a main phase](#which-date-a-phase-belongs-to).
 - **The center mark is white and stays put, 4 by 32 dp,** the size of Material's grabber. The days move under it.
 - **"Today" is pale blue** (Pale King's Blue `#A7D4E4`, the night color of Forecast's path). On the cards, that blue marks today or now as well. Nothing else uses it.
 - Names fade toward the edges: 100, 85, 70 and 55%. The faintest is 6.2:1 on black.
 - Marco's reference is Apple's timer dial. Apple Weather's moon page also has a week ruler with a blue mark, so never make the center mark blue.
-- Once today is out of view, an arrow at the edge points to it. Tapping the arrow comes back to today ([D-061](DECISIONS.md)).
+- Once today is out of view, an arrow at the edge points to it. Tapping the arrow comes back to today ([D-061](DECISIONS.md)). It's pale blue, on a 40 dp glass circle with a 48 dp touch area (size proposed).
 - It goes one month each way (D-061), which covers a full round of phases. The ends stretch and spring back.
 - It rests on days. Phase and light follow it live. Other dates keep today's tilt, and the cards go straight to the day where a flick lands (D-061).
 - It vibrates (Marco, 2027-01-01): one light tick per day, never a buzz. [The details](SLICE_08.md#what-you-feel) are tuned on his phone. The original ticked every 6 hours and bumped every day.
@@ -95,9 +95,9 @@ Six [glass cards](GLASS_AND_CARDS.md#the-glass), chosen by Marco from [eleven](r
 
 | Card | Shows | Drawn as |
 | --- | --- | --- |
-| Clouds | When the moon is easiest to see | A strip from moonrise to sunrise, 36 dp tall. Clouds cover it hour by hour, and the moon sits in the clearest part |
-| Path | Where to look, and when the moon rises and sets | The moon's real height and direction, both to the same scale, over a horizon from east to west. The part already gone is pale blue and 3 dp, the rest white at 70% and 2 dp, as on Forecast's path |
-| Light | How much is lit, and how fast that changes | A flat moon, tilted like the big one. Each shade is the part that goes dark by the next day, in four steps |
+| Clouds | When the moon is easiest to see | A strip of the hours when it's dark and the moon is up, 36 dp tall. Clouds cover it hour by hour, and the moon sits in the clearest part |
+| Path | Where to look, and when the moon rises and sets | The moon's arc over a horizon from east to west, 88 dp tall like Forecast's path. [Straight up is the top edge](#the-path). The part already gone is pale blue and 3 dp, the rest white at 70% and 2 dp, as on Forecast's path |
+| Light | How much is lit, and how fast that changes | A flat moon, tilted like the big one. Each shade is the part that goes dark, or lights up, by the next day, in four steps |
 | Moonlight | How bright the night will be | 100 dots. The lit ones are the share of a full moon's light |
 | 30 nights | The next phases | A ring of small moons, one per night, clockwise from today at the top. The next main phase is in the middle and the three after it are beside the ring |
 | Light per night | How the light grows and fades over the month | One bar per night, 4 dp wide. Today is pale blue and the full moon is white |
@@ -106,8 +106,36 @@ Six [glass cards](GLASS_AND_CARDS.md#the-glass), chosen by Marco from [eleven](r
 - The strip and the path need a place. Without coordinates, those two cards aren't there.
 - The app has hourly clouds for 10 days. On a date past that, or with no weather, the Clouds card isn't there.
 - The forecast only has the sky's total cloud. Thin, high clouds may not hide the moon, so the title says "easiest to see" and never promises.
-- Moonlight isn't the lit share: at 33% lit, the moon gives 4% of a full moon's light. The card leaves out clouds and how high the moon is.
-- Open, with no words or drawing yet: the path of a moon that isn't up, a cloudy night, a growing moon and a night with a lot of moonlight.
+- Moonlight isn't the lit share: at 33% lit, the moon gives 5% of a full moon's light. The card leaves out clouds and how high the moon is.
+
+### Which date a phase belongs to
+
+New moon, first quarter, full moon and last quarter belong to the calendar date when they're exact, in the place's time zone. The sheet's title, the dial, the ring and the bars all use that date. The full moon of January 22, 2027 is exact at 4:17 AM in Tijuana, so the whole of January 22 says "Full moon", also in the evening.
+
+- Each bar in Light per night is the most of the moon that's lit on that date.
+- Moonlight is the brightest the moon gets while it's dark that night. 100% is the night of the full moon's date.
+
+### The path
+
+- **Height:** the sine of the moon's height above the horizon, with straight up at the top edge, as on [Forecast's path](FORECAST_SCREEN.md#sun-and-moon-path). **Sideways:** how far east or west the moon is. Until January 1 both had one scale, and a high moon ran off the card. The full moon climbs to 79° in Tijuana in January, and it passes almost overhead in Mexico City.
+- The title names the closest of eight directions. Higher than 67.5°, which is half of one of those steps from straight up, a direction doesn't help. The title says to look almost straight up (proposed).
+- In the south, the moon crosses the north side of the sky. The middle label says North, and east is on the right (proposed).
+
+### Other nights
+
+| Night | What changes |
+| --- | --- |
+| Growing moon | The Light card says so, and its shades go the other way |
+| Full or new moon | Light says "The moon is full" or "The moon is new". On the full moon's date, Light per night says "tonight", and its white bar is today's |
+| A lot of moonlight | Little is less than half the moon lit. Some is half or more. Bright is at least half of a full moon's light |
+| Clear all night | Clouds says until when: moonset or sunrise, whichever comes first |
+| Cloudy all night | Clouds says they'll hide the moon, and it shows faintly behind them. Path names the direction and the clouds. Moonlight says it's above the clouds |
+| The moon isn't up | Path says when and where it rises. The whole arc is white, and half of the moon shows at the horizon where it will come up. The big moon leans as it will at its highest |
+| The moon isn't up while it's dark | The Clouds card isn't there (proposed) |
+| Another date on the dial | The path is the one that starts on that date, all white, with the moon at its highest point and that time as the title. Light and Moonlight follow the dial. 30 nights and Light per night stay on today |
+| New moon | You can't see it, so Path says that (proposed) |
+
+On a date when the moon doesn't rise before midnight, Path shows the arc that's already under way.
 
 ### Where the data comes from
 
@@ -144,14 +172,14 @@ Nothing from the original can be reused. Use NASA's CGI Moon Kit, a map of the m
 | No data for the timeline | The answer and one line saying the rest is missing. No empty graph |
 | Old data | The time of the data, under the header |
 | Moon with no weather | Everything but the Clouds card. The moon is worked out on the phone |
-| The moon doesn't rise or set that day | The path's card says so, instead of a time (words open) |
+| The moon doesn't rise at all, far north or south | The path's card says so, with no arc (proposed) |
 
 ## Accessibility
 
 - Focus goes to the header, and back to the card that opened it.
 - The dial is one control. Swiping up or down with TalkBack moves a day, and it reads the date, phase and light.
 - A timeline is read as one sentence, with its peak and when.
-- At 200% text, Light and Moonlight stack, every other day on the dial loses its name, and medium grows past half if it has to (proposed).
+- At 200% text, Light and Moonlight stack, and every other day on the dial loses its name. The ring goes above its dates, and Rises and Sets go to the sides of the path (passed with D-066). On other sheets, medium grows past half if it has to (proposed).
 - Each moon card is read as one sentence: its title and its values. The drawings aren't read on their own.
 
 ## Build
@@ -181,4 +209,4 @@ Start from Material's bottom sheet and check that its two heights, its drag and 
 
 ## Sources
 
-Decisions of Nov 21, 22 and 23 and Dec 17 in FORECAST.md, LOOK_AND_FEEL.md and the original's docs (docs only). Sizes from Material 3. NASA's [CGI Moon Kit](https://svs.gsfc.nasa.gov/4720) and [media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/). UV levels from the WHO, as in COPY.md. The moon's times in the picture come from the ephem library, and [the script that draws it](references/source/moon/moon.py) is here too. Moonlight: K. Krisciunas and B. E. Schaefer, "A model of the brightness of moonlight", PASP 103, 1033 (1991). How other apps show the moon, seen in screenshots only: Apple Weather, Samsung Weather, Moonlitt and MOON.
+Decisions of Nov 21, 22 and 23 and Dec 17 in FORECAST.md, LOOK_AND_FEEL.md and the original's docs (docs only). Sizes from Material 3. NASA's [CGI Moon Kit](https://svs.gsfc.nasa.gov/4720) and [media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/). UV levels from the WHO, as in COPY.md. The moon's times in the picture come from the ephem library, and [the script that draws them](references/source/moon/states.py) is here too. Moonlight: K. Krisciunas and B. E. Schaefer, "A model of the brightness of moonlight", PASP 103, 1033 (1991). How other apps show the moon, seen in screenshots only: Apple Weather, Samsung Weather, Moonlitt and MOON.

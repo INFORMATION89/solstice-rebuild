@@ -10,7 +10,7 @@ One page for each part of the app: how it looks and moves, with every value and 
 | [Rain card](RAIN_CARD.md) | Its three sizes and its graph | [Sizes](references/rain-card.jpg), [graph](references/rain-card-data.jpg) |
 | [Toolbar](TOOLBAR.md) | The pill, Search, moving between pages | [Toolbar](references/toolbar.jpg) |
 | [Places and search](PLACES_AND_SEARCH.md) | Place cards, the search sheet, previews | [Places](references/places.jpg), [editing places](references/places-editing.jpg), [search](references/search.jpg) |
-| [Sheets and the moon](SHEETS_AND_MOON.md) | Every sheet, the sun sheet, the moon and its dial | [The moon](references/moon.jpg), [scrolled](references/moon-scrolled.jpg), [the sun sheet](references/sheets.jpg) |
+| [Sheets and the moon](SHEETS_AND_MOON.md) | Every sheet, the sun sheet, the moon and its dial | [The moon](references/moon.jpg), [scrolled](references/moon-scrolled.jpg), [other](references/moon-growing-and-full.jpg) [nights](references/moon-not-up-and-dates.jpg), [the sun sheet](references/sheets.jpg) |
 | [Outlook screen](OUTLOOK_SCREEN.md) | Advice on the line, then the week | [Outlook](references/outlook.jpg), [quiet week and calendar](references/outlook-states.jpg), [card colors](references/outlook-card-colors.jpg) |
 | [Alerts and messages](ALERTS_AND_MESSAGES.md) | Official warnings, very high UV, messages from the toolbar | [Alerts](references/alerts.jpg) |
 | [Settings and first screens](SETTINGS_SCREENS.md) | Settings, its sections, the first screen, the rain heads-up | [Settings](references/settings-and-first-screens.jpg) |
@@ -57,7 +57,7 @@ Design and behavior work from the original app that may come back is listed in [
 | White and black pages, tint only on glass | [Decided](#shared-by-every-page) |
 | [Outlook screen](OUTLOOK_SCREEN.md) | Light and dark passed on Dec 29, the quiet week, the calendar and the choices marked proposed on Dec 30. Building waits for an approved slice |
 | UV: the button, the card and the [sun sheet](SHEETS_AND_MOON.md#sun-sheet) | Pending |
-| [Moon sheet](SHEETS_AND_MOON.md#moon-sheet) | Passed on Jan 1. Lines marked proposed or open still wait. [Slice 08](SLICE_08.md) is the approved plan. Building starts on his word |
+| [Moon sheet](SHEETS_AND_MOON.md#moon-sheet) | Passed on Jan 1, other nights and 200% text included. Lines marked proposed or open still wait. [Slice 08](SLICE_08.md) is the approved plan. Building starts on his word |
 | [Toolbar](TOOLBAR.md) | Passed on Dec 30. Lines marked proposed or open still wait. Building waits for an approved slice |
 | [Places](PLACES_AND_SEARCH.md#places): the page, its cards and editing | Passed on Jan 1. [Slice 07](SLICE_07.md) is the approved plan. Building starts on his word |
 | [Search](PLACES_AND_SEARCH.md#search) and the preview | Pending |

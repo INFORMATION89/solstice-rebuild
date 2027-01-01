@@ -101,18 +101,16 @@ Each step is its own pull request, on top of the newest app branch at that time.
 | 3 | NASA's maps, cut to size, with the credit. The report says how much bigger the app gets | Yes, Opus. Files and license | His word to build. He said yes to the download (9) |
 | 4 | The shaded moon, and the flat one for Android 10 to 12 | Yes, Opus. The shading | 2, 3 |
 | 5 | The moon follows the dial: top speed, catching, ends, Reduce Motion | No. Marco tries it | 4 |
-| 6 | Path, Light, Moonlight, 30 nights and Light per night | No | The missing designs below |
+| 6 | Path, Light, Moonlight, 30 nights and Light per night | No | 5 |
 | 7 | Clouds, once Solstice keeps Meridian's hourly clouds | Yes, Opus. Weather data | 6 |
 | 8 | The button grows into the sheet, and back | No | 5 |
 
 Steps 1 to 5 need nothing else from the design.
 
-**Still to design, and what it blocks**
+**Designed on Jan 1** ([D-066](DECISIONS.md)): a growing moon, a lot of moonlight, a moon that isn't up, the path on another date, a cloudy night and 200% text. Steps 6 and 7 no longer wait for a drawing.
 
-- Step 6: a growing moon, a night with a lot of moonlight, a moon that isn't up, and the path on another date. Half of every month is a growing moon, so this step can't start without it.
-- Step 6: the Spanish for Moonlight, Light per night and the directions, still proposed in [Text in the app](COPY.md#moon-sheet).
-- Step 7: a cloudy night.
-- The dial and cards at 200% text, still proposed in the design.
+- The sheet's title uses [the calendar date of a phase](SHEETS_AND_MOON.md#which-date-a-phase-belongs-to). `moonName()` in `SkyPath.kt` uses half a day on each side of the exact time, so it has to change with step 2, or the title and the dial can disagree.
+- A few words for rarer nights are still proposed in [Text in the app](COPY.md#moon-sheet).
 
 ## Limits
 

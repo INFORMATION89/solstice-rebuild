@@ -10,6 +10,10 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-066 (2027-01-01): The moon sheet on other nights
+Owner (moon and cards task, 2027-01-01): "Yes, idea 1 and the moon"
+He said it to six moon states, with the cards' Spanish: a growing moon, a full moon behind clouds, a moon that isn't up, another date, and 200% text. He was told that the path of a card he had passed changed, so that straight up is the top edge. "Idea 1" is the hourly sheet. In the chat he added that he didn't understand its graph, so it isn't here until he passes a clearer drawing.
+
 ## D-065 (2027-01-01): The main place can be changed on Places too
 Owner: "On Places too"
 He was asked whether people can change their main place on Places too, or only in Settings. Turned down: only in Settings. Where on Places, and the words, aren't picked. "Make this my main place" in Edit places was only an example. No code until he says so.
