@@ -77,7 +77,7 @@ Picture: [moving without a drag, after removing Tokyo, and dragging London](refe
 | In a row | Remove, the name over its region, the handle. Icons 24 dp, 16 dp apart, 16 dp from the edge, each button with a 48 dp touch area | Same |
 | Name, region | 16 over 24 sp, weight 500, and 14 over 20 sp, both at full strength | Same sizes. Only text on glass may fade |
 | Icons | `do_not_disturb_on` to remove, `drag_handle` to move | Same |
-| Home | A `home` icon in place of remove, no handle, and "Home, always first" under the name | Like Alerts on Forecast |
+| Home | A `home` icon in place of remove, no handle, and "Home" under the name, as on its card | Marco, 2027-01-01. He turned down "Home, always first". The missing buttons show that it stays |
 | Done, and the message | The [toolbar](TOOLBAR.md#color) becomes Done. Back does the same | Same |
 
 - **Moving without a drag:** tapping the handle opens a menu with **Move up** and **Move down**. The first and last places that can move show only the one that works (proposed).

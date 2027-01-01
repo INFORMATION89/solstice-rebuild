@@ -158,7 +158,7 @@ def places(th):
 # ---- editing
 def row(im,c,y,th,x0=X0,w=CW,home=False,press=False):
     ink=SK[c[2]]['ink'];panel(im,c,y,56,th,x0=x0,w=w);L=x0+16
-    icon(im,'home' if home else 'do_not_disturb_on',L,y+16,24,ink);text(im,L+40,y+6+12,c[0],16,500,ink);text(im,L+40,y+6+24+10,'Home, always first' if home else c[1],14,400,ink)
+    icon(im,'home' if home else 'do_not_disturb_on',L,y+16,24,ink);text(im,L+40,y+6+12,c[0],16,500,ink);text(im,L+40,y+6+24+10,c[1],14,400,ink)
     if not home:
         if press:
             o=Image.new('L',im.size,0);ImageDraw.Draw(o).ellipse([px(v) for v in(x0+w-28-20,y+8,x0+w-28+20,y+48)],fill=int(255*.1));im.paste(Image.new('RGB',im.size,ink),(0,0),o)
