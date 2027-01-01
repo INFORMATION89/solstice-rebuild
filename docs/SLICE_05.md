@@ -1,6 +1,6 @@
 # Slice 05: Live weather
 
-Status: approved by Marco, 2026-12-31 ([D-047](DECISIONS.md)). Built on `claude/live-weather`. It ran on Marco's phone on 2026-12-31, before the change to one request per refresh.
+Status: approved by Marco, 2026-12-31 ([D-047](DECISIONS.md)). Built on `claude/live-weather`. It ran on Marco's phone on 2026-12-31, with and without a connection.
 
 ## Outcome
 
