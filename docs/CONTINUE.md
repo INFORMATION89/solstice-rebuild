@@ -26,7 +26,7 @@ Each branch sits on the one above it, and nothing is merged. The app is on the l
 | `claude/outlook-maybe-rain`, [PR #43](https://github.com/INFORMATION89/solstice-rebuild/pull/43) | The line and a sentence when there may be a little rain between two cards | Checks passed. Not tried on a phone |
 | `claude/city-list`, [PR #44](https://github.com/INFORMATION89/solstice-rebuild/pull/44) | Finding and saving any city from a list on the phone ([Slice 06](SLICE_06.md), step 1) | Checks passed. Saving reviewed, no problems |
 | `claude/online-search`, [PR #45](https://github.com/INFORMATION89/solstice-rebuild/pull/45) | Asking Open-Meteo for places the list doesn't have (step 2) | Reviewed. Its five problems are fixed |
-| `claude/search-look`, [PR #46](https://github.com/INFORMATION89/solstice-rebuild/pull/46) | Search's new look, Popular, Recent and its words (step 3), and #48's sun path | **Don't install before its phone tests pass.** They crashed the simulated phone. The cause was how the results' edges fade, redrawn in `55df2ed`. Not seen on any screen |
+| `claude/search-look`, [PR #46](https://github.com/INFORMATION89/solstice-rebuild/pull/46) | Search's new look, Popular, Recent and its words (step 3), and #48's sun path | **This is the newest build.** All checks passed at `7dd2649`. Not seen on a real phone |
 
 Beside that line:
 
@@ -46,7 +46,7 @@ In order. The session or agent that wrote the code can't do its review.
 - Limits: keep the faded edges. Don't skip or weaken `JourneyTest`.
 - Done when: all of #46's checks pass at its newest commit.
 - Model: strong (Opus), because the same test crashed twice
-- State: in progress (Claude Code, since 2027-01-01)
+- State: done at `7dd2649`. Left: his look on the phone, with Places
 
 ### 2. Write the Places slice
 - Goal: one page Marco can say yes to before anyone builds Places.
@@ -54,7 +54,7 @@ In order. The session or agent that wrote the code can't do its review.
 - Limits: only the Places page, which he passed ([D-056](DECISIONS.md)). Leave out the preview and [travel](PLACES.md#travel-2026-11-22-confirmed-2026-12-28). List every line still marked proposed there, so he can answer them together. Leave out the Settings button until there's a Settings page to open.
 - Done when: it has scope, acceptance tests, exclusions and a stop condition, and its links work.
 - Model: strong (Opus), it decides the scope
-- State: open. Starts when Marco says the design is finished
+- State: open. Marco is giving it to Duet (Jan 1)
 
 Tasks 3 to 7 need his yes to that slice. Each is its own pull request, on top of #46 and then of the one before.
 
