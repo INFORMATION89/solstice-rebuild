@@ -2,6 +2,9 @@ package io.github.information89.solstice
 
 import io.github.information89.solstice.places.*
 import io.github.information89.solstice.weather.Samples
+import java.time.ZoneId
+import java.time.Instant
+import java.time.Duration
 import java.io.File
 import java.util.Locale
 import org.junit.Assert.*
@@ -71,6 +74,21 @@ class PlacesTest {
             }
             assertEquals(line, region.folded(), fields[8].ifEmpty { region.lowercase(Locale.ROOT) })
         }
+    }
+
+    @Test fun aZoneThePhoneDoesNotKnowIsReadAsAnOlderOneWithTheSameClock() {
+        val oldPhone = { name: String -> ZoneId.of(name.also { require(it !in olderZones) }) }
+        val end = Instant.parse("2028-01-01T00:00:00Z")
+        for ((newer, older) in olderZones) {
+            assertEquals(ZoneId.of(older), zoneOf(newer, oldPhone))
+            assertEquals(ZoneId.of(newer), zoneOf(newer))
+            var at = Instant.parse("2026-01-01T00:00:00Z")
+            while (at < end) {
+                assertEquals("$newer $at", ZoneId.of(newer).rules.getOffset(at), ZoneId.of(older).rules.getOffset(at))
+                at = at.plus(Duration.ofMinutes(15))
+            }
+        }
+        assertNull(zoneOf("Europe/Atlantis", oldPhone))
     }
 
     // The journey on a phone looks for one of each, by these exact texts.

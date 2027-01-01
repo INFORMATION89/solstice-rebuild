@@ -22,6 +22,21 @@ fun Place.stored(): String {
 /** The part of a stored string that says which place it is. */
 internal fun shortId(stored: String) = stored.substringBefore(SEPARATOR)
 
+// Zones added or renamed after some phones' time data (Android 10 to 12), each with an older one that has
+// the same clock today. America/Nuuk has none: the older name for it still runs an hour behind on those phones.
+internal val olderZones = mapOf(
+    "America/Ciudad_Juarez" to "America/Denver",
+    "America/Coyhaique" to "America/Punta_Arenas",
+    "Europe/Kyiv" to "Europe/Kiev",
+    "Pacific/Kanton" to "Pacific/Enderbury",
+)
+
+/** The zone called [name], or its older one on a phone that doesn't know it. Null when [read] knows neither. */
+internal fun zoneOf(name: String, read: (String) -> ZoneId = ZoneId::of): ZoneId? {
+    fun found(id: String) = runCatching { read(id) }.getOrNull()
+    return found(name) ?: olderZones[name]?.let(::found)
+}
+
 /** The place a stored string means. Null when this version can't tell. */
 fun placeFrom(stored: String, catalog: List<Place>): Place? {
     if (SEPARATOR !in stored) return catalog.find { it.id == stored }
@@ -32,7 +47,7 @@ fun placeFrom(stored: String, catalog: List<Place>): Place? {
     if (id.isBlank() || name.isBlank() || catalog.any { it.id == id }) return null
     val latitude = fields[4].toDoubleOrNull()?.takeIf { it in -90.0..90.0 } ?: return null
     val longitude = fields[5].toDoubleOrNull()?.takeIf { it in -180.0..180.0 } ?: return null
-    val zone = runCatching { ZoneId.of(fields[6]) }.getOrNull() ?: return null
+    val zone = zoneOf(fields[6]) ?: return null
     return Place(id, name, region, countryName(code, Locale.ENGLISH), zone,
         latitude = latitude, longitude = longitude, countryCode = code)
 }
@@ -177,7 +192,7 @@ class CityList private constructor(private val catalog: List<Place>, private val
         val name = clean(hit.name).ifEmpty { return null }
         val code = hit.countryCode?.uppercase(Locale.ROOT)?.takeIf { it.length == 2 && it.all(Char::isLetter) }
             ?: return null
-        val zone = runCatching { ZoneId.of(hit.zone!!) }.getOrNull() ?: return null
+        val zone = hit.zone?.let { zoneOf(it) } ?: return null
         val folded = name.folded()
         cities.firstOrNull { it.code == code && it.isNamed(folded) && it.isAt(hit.latitude, hit.longitude) }
             ?.place(catalog)?.let { return it }
