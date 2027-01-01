@@ -30,6 +30,6 @@ A preview shows the full forecast for that place. It says **Visiting** at the to
 
 ## Open a saved place
 
-Tap the map in the toolbar, or swipe from the forecast. Your home place is always first, followed by the places you added, most of them in order of their names. Tap one to show its forecast. Back returns to the forecast too. Solstice remembers your list and the last place you had open, even after you close the app or restart the phone.
+Tap the map in the toolbar, or swipe from the forecast. Your home place is always first, followed by the places you added. A new one goes last. Tap one to show its forecast. Back returns to the forecast too. Solstice remembers your list and the last place you had open, even after you close the app or restart the phone.
 
 Removing a place from the list isn't in this build yet.

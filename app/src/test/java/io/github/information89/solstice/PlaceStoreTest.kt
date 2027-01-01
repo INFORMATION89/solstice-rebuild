@@ -3,18 +3,23 @@ package io.github.information89.solstice
 import androidx.datastore.core.DataStore
 import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.*
+import androidx.lifecycle.SavedStateHandle
 import io.github.information89.solstice.places.*
 import io.github.information89.solstice.weather.Place
 import io.github.information89.solstice.weather.Samples
 import java.io.File
 import java.io.IOException
 import java.time.ZoneId
+import java.util.concurrent.Executors
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeout
 import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
@@ -191,7 +196,10 @@ class PlaceStoreTest {
         val file = main.readBytes()
         val spare = copy.readBytes()
         assertEquals(shown, load())
-        run { store, _ -> assertThrows(IOException::class.java) { runBlocking { store.select(tokyo) } } }
+        val removed = Removed(Samples.places.single { it.id == paris }, listOf(paris), 1, null)
+        for (change in listOf<suspend (PlaceStore) -> Unit>(
+            { it.select(tokyo) }, { it.remove(place(tokyo)) }, { it.undo(listOf(removed)) }, { it.move(place(tokyo)) { 0 } },
+        )) run { store, _ -> assertThrows(IOException::class.java) { runBlocking { change(store) } } }
         assertArrayEquals(file, main.readBytes())
         assertArrayEquals(spare, copy.readBytes())
     }
@@ -310,7 +318,8 @@ class PlaceStoreTest {
         val moved = lima.copy(name = "Lima Centro")
         run { store, _ ->
             store.select(tokyo)
-            assertEquals(listOf(home, tokyo, lima.id), store.select(moved).places.map { it.id })
+            // It keeps its spot, and the place added after it goes last.
+            assertEquals(listOf(home, lima.id, tokyo), store.select(moved).places.map { it.id })
         }
         assertEquals(moved, load().current)
         assertEquals(setOf(home, tokyo, moved.stored()), inFile())
@@ -329,5 +338,206 @@ class PlaceStoreTest {
         run { store, _ -> assertEquals(listOf(home, tokyo), store.select(tokyo).places.map { it.id }) }
         assertTrue(broken in inFile()!!)
         assertTrue(broken in copy.readText().split("\n"))
+    }
+
+    private val order = stringPreferencesKey("order")
+    private val seoul = Samples.places.single { it.name == "Seoul" }.id
+    private fun place(id: String) = Samples.places.single { it.id == id }
+    private val SavedPlaces.order get() = places.map { it.id }
+    private fun shown() = load().order
+
+    /** Saved in an order that no sorting gives: Paris, Lima, Tokyo, Seoul. Seoul is open. */
+    private fun saveFour() = run { store, _ ->
+        store.select(paris)
+        store.select(lima)
+        store.select(tokyo)
+        store.select(seoul)
+    }
+    private val four = listOf(home, paris, lima.id, tokyo, seoul)
+
+    @Test fun anOldFileKeepsTodaysOrderAndNewPlacesGoLast() {
+        val ids = linkedSetOf(seoul, lima.stored(), "later-city", paris, home)
+        val old = StoredPlaces(ids, paris)
+        val today = SavedPlaces.restore(Samples.home, Samples.places, ids, paris).order
+        // As the version before the order wrote both files. Its copy has no order that means anything.
+        fun update() {
+            main.delete()
+            run { _, data ->
+                data.edit {
+                    it[saved] = ids
+                    it[selected] = paris
+                    it[checksum] = old.checksum(1)
+                    it[format] = 1
+                }
+            }
+            copy.writeText((listOf(old.checksum().toString(), paris) + ids).joinToString("") { "$it\n" })
+        }
+        update()
+        cut()
+        assertEquals(today, shown())
+        update()
+        assertEquals(today, shown())
+        assertEquals(today, shown())
+        run { store, _ -> assertEquals(today + tokyo, store.select(tokyo).order) }
+        assertEquals(today + tokyo, shown())
+        // The list is still signed the way an older version checks it, and that version keeps the order line.
+        run { _, data ->
+            val prefs = data.data.first()
+            assertEquals(StoredPlaces(ids + tokyo, tokyo).checksum(1), prefs[checksum])
+            assertEquals(1, prefs[format])
+        }
+    }
+
+    @Test fun aDamagedOrderLineTakesTheOrderOfTheCopyThenTodays() {
+        saveFour()
+        val spare = copy.readBytes()
+        val line = run { _, data -> data.data.first()[order]!! }
+        val damage = listOf<(MutablePreferences) -> Unit>(
+            { it.remove(order) },
+            { it[intPreferencesKey("order")] = 3 },
+            { it[order] = "" },
+            { it[order] = line.replace(tokyo, "x") },
+            { it[order] = line.lines().let { lines -> lines.take(1) + lines.drop(1).reversed() }.joinToString("\n") },
+        )
+        for (change in damage) {
+            run { _, data -> data.edit { change(it) } }
+            assertEquals(four, shown())
+            assertArrayEquals(spare, copy.readBytes())
+            // It is whole again, without the copy.
+            assertEquals(line, run { _, data -> data.data.first()[order] })
+        }
+        for (change in damage) {
+            run { _, data -> data.edit { change(it) } }
+            copy.writeText("not a whole list")
+            val places = load()
+            assertEquals(SavedPlaces.restore(Samples.home, Samples.places, inFile()!!, seoul), places)
+            assertEquals(four.toSet(), places.ids)
+        }
+    }
+
+    @Test fun anOrderAloneReachesTheCopyAndOutlivesADamagedFile() {
+        saveFour()
+        val moved = listOf(home, seoul, paris, lima.id, tokyo)
+        run { store, _ -> assertEquals(moved, store.move(place(seoul)) { 0 }.order) }
+        assertEquals(moved, copy.readPlaces()!!.order)
+        cut()
+        assertEquals(moved, shown())
+        // Past either end, a place stays at that end, and Home can't be moved.
+        run { store, _ ->
+            assertEquals(moved, store.move(place(seoul)) { it - 1 }.order)
+            assertEquals(moved, store.move(place(tokyo)) { it + 1 }.order)
+            assertEquals(moved, store.move(Samples.home) { 2 }.order)
+        }
+    }
+
+    @Test fun aRemovedPlaceStaysAwayAfterDamageAndTheRestStay() {
+        saveFour()
+        val left = four - tokyo
+        // The file is damaged when the place is removed, and again after it.
+        cut()
+        run { store, _ -> assertEquals(left, store.remove(place(tokyo)).first.order) }
+        assertEquals(left, shown())
+        cut()
+        assertEquals(left, shown())
+        run { store, _ -> assertEquals(left, store.select(paris).order) }
+    }
+
+    @Test fun undoPutsEveryRemovedPlaceBackInItsSpot() {
+        // One id is from a later version, and Tokyo has two strings.
+        val twice = "$tokyo\tTokyo"
+        saveFour()
+        run { _, data ->
+            data.edit {
+                val line = listOf(home, paris, "later-city", lima.id, tokyo, seoul)
+                it[saved] = it[saved]!! + "later-city" + twice
+                it[checksum] = StoredPlaces(it[saved]!!, seoul).checksum(1)
+                it[order] = (listOf(checksumOf(line).toString()) + line).joinToString("\n")
+            }
+        }
+        val file = inFile()
+        val line = run { _, data -> data.data.first()[order] }
+        run { store, data ->
+            val removed = listOf(tokyo, paris).map { store.remove(place(it)).second!! }
+            assertEquals(setOf(home, "later-city", lima.stored(), seoul), data.data.first()[saved])
+            // Removing it again finds nothing to remove.
+            assertNull(store.remove(place(paris)).second)
+            // Moving a place leaves the unknown id in its spot.
+            store.move(place(seoul)) { 0 }
+            assertEquals(listOf(home, "later-city", seoul, lima.id), data.data.first()[order]!!.lines().drop(1))
+            store.move(place(seoul)) { 1 }
+            assertEquals(four, store.undo(removed).order)
+        }
+        assertEquals(file, inFile())
+        assertEquals(line, run { _, data -> data.data.first()[order] })
+        assertEquals(four, shown())
+    }
+
+    @Test fun removingTheOpenPlaceOpensHomeAndUndoOpensItAgain() {
+        saveFour()
+        run { store, _ ->
+            val (left, removed) = store.remove(place(seoul))
+            assertEquals(home, left.selected)
+            assertEquals(four - seoul, left.order)
+            assertEquals(four - seoul, store.select(paris).order)
+            store.select(home)
+            val back = store.undo(listOf(removed!!))
+            assertEquals(seoul, back.selected)
+            assertEquals(four, back.order)
+        }
+        run { store, _ -> store.remove(place(seoul)) }
+        assertEquals(home, load().selected)
+        assertEquals(four - seoul, shown())
+    }
+
+    @Test fun quickRemovalsAllWaitTheirTurnEvenWhenASaveFails() {
+        saveFour()
+        run { _, data ->
+            // Saving fails while this is true.
+            var full = false
+            val disk = object : DataStore<Preferences> by data {
+                override suspend fun updateData(transform: suspend (Preferences) -> Preferences) =
+                    if (full) throw IOException() else data.updateData(transform)
+            }
+            // Stands in for the main thread.
+            val thread = Executors.newSingleThreadExecutor().asCoroutineDispatcher()
+            val job = Job()
+            withTimeout(20_000) {
+                withContext(thread) {
+                    val model = PlacesViewModel(Samples, PlaceStore(disk, Samples, copy), SavedStateHandle(),
+                        testScope = CoroutineScope(thread + job))
+                    suspend fun until(done: (PlacesState) -> Boolean) = model.state.first(done)
+                    until { it.saved != null }
+
+                    for (id in listOf(seoul, paris, home, tokyo)) model.remove(place(id))
+                    var now = until { it.removed.size == 3 && it.saved!!.places.size == 2 }
+                    assertEquals(listOf(home, lima.id), now.saved!!.order)
+                    assertEquals(home, now.saved.selected)
+                    model.undo()
+                    // The message going away doesn't take the Undo with it.
+                    model.forgetRemoved()
+                    now = until { it.saved!!.places.size == 5 }
+                    assertEquals(four, now.saved!!.order)
+                    assertEquals(seoul, now.saved.selected)
+                    assertEquals(emptyList<Removed>(), now.removed)
+
+                    full = true
+                    model.remove(place(tokyo))
+                    model.moveDown(place(paris))
+                    now = until { it.failed }
+                    assertEquals(four, now.saved!!.order)
+                    assertEquals(emptyList<Removed>(), now.removed)
+                    full = false
+                    model.retry()
+                    now = until { it.saved!!.order == listOf(home, lima.id, paris, seoul) }
+                    assertEquals(tokyo, now.removed.single().place.id)
+                    assertFalse(now.failed)
+                    // None of this sends the app to Forecast.
+                    assertEquals(0, now.opened)
+                }
+            }
+            job.cancelAndJoin()
+            thread.close()
+        }
+        assertEquals(listOf(home, lima.id, paris, seoul), shown())
     }
 }
