@@ -6,7 +6,7 @@ Solstice opens on the last place you used, or your home place the first time. Th
 
 ## The toolbar
 
-The bar at the bottom has three pages: [**Outlook**](Outlook), **Forecast** and **Places**. Tap one, or swipe between them. The Forecast icon shows the weather. On Places, Search appears beside the bar.
+The bar at the bottom has three pages: [**Outlook**](Outlook), **Forecast** and **Places**. Tap one, or swipe between them. The Forecast icon shows the weather, or a thermometer while the weather isn’t known. On Places, Search appears beside the bar.
 
 ## The top of the screen
 
