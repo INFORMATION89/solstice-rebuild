@@ -10,6 +10,10 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-062 (2027-01-01): The plan for the advice engine, with its nine choices
+Owner (software-work chat, 2027-01-01, second of three answers): "yes, yes, 1 and the moon"
+The second "yes" answers "Should I merge it with its nine picks?". It approves [Slice 09](SLICE_09.md) and [its nine choices](SLICE_09.md#marcos-choices) as picked. He was told that a yes covers the new sentences in English and Spanish, now in [Text in the app](COPY.md). This settles the jacket at any hour of the day, and replaces "Take a jacket to dinner" and "Leave for class before 8" with the event's own name. Building still waits for his word, and the calendar also for its written privacy review.
+
 ## D-061 (2027-01-01): The plan for building the moon sheet, with vibration on the dial
 Owner (software-work chat, 2027-01-01): "Yes to all but I want haptic feedback"
 This approves [Slice 08](SLICE_08.md) and [its other eight choices](SLICE_08.md#marcos-choices) as picked. He was told that a yes covers all nine, that one of them was no vibration for now, and that it includes downloading about 91 MB of NASA's moon maps. He turned down the dial without vibration. He didn't say what kind, so [the details](SLICE_08.md#what-you-feel) are the plan's starting point, to tune on his phone. Building still waits for his word.

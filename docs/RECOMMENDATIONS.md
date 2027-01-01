@@ -1,6 +1,6 @@
 # Recommendations and how Outlook uses them
 
-Status: draft for Marco, 2026-12-27. Only lines marked decided are in force. The rest is proposed. Nothing here is built.
+Status: 2027-01-01. Lines marked decided, or with Marco's name and a date, are in force. The rest is proposed. [Outlook's first cards](#outlooks-first-cards) and Forecast's jacket and umbrella are built and not merged. The calendar, learning, the evening note and changes in the forecast aren't built. [Slice 09](SLICE_09.md) is the approved plan for turning it all into one engine. Building it waits for his word.
 
 ## Decided
 
@@ -21,12 +21,12 @@ Status: draft for Marco, 2026-12-27. Only lines marked decided are in force. The
 | How it's worded | Action, then reason, then time (decided Nov 25) | [COPY](COPY.md) |
 | When it shows | Around the person's own routine, learned on the phone (decided) | [OUTLOOK](OUTLOOK.md) |
 | When rain counts | 40% chance and 0.2 mm in an hour (decided Nov 22) | [FORECAST](FORECAST.md) |
-| Which clothes at which temperature | Not written | |
-| Which advice wins | "The most relevant", with no order given | [OUTLOOK](OUTLOOK.md) |
-| How far ahead advice goes | Not decided | |
+| Which clothes at which temperature | Short sleeves from 24°, a jacket under 18°, a coat under 8° (decided Dec 28) | [Starting rules](#starting-rules) |
+| Which advice wins | The order of Outlook's first cards (decided Dec 30) | [Below](#outlooks-first-cards) |
+| How far ahead advice goes | Cards for five days, today included. After that only text, with "may" (decided Dec 30) | [Below](#outlooks-first-cards) |
 | Calendar | Optional and read-only, filtered on the phone (decided Nov 26) | [OUTLOOK](OUTLOOK.md) |
 
-There is no code for it in the rebuild yet.
+Forecast and Outlook pick their advice separately in the code, so they can disagree. [Slice 09](SLICE_09.md#where-it-stands) lists where.
 
 ## Outlook in one line
 
@@ -58,7 +58,7 @@ The rest of the data sits in the week card at the end of the page. A day with no
 4. **Combine.** Things that go together become one sentence: "Take a jacket and an umbrella". One card for each day, two actions at most.
 5. **Soften or stay quiet.** If the forecast is unsure or far away, say less. If nothing fires, say nothing.
 
-The same rules feed What to wear on Forecast and the evening note, so the three never disagree.
+The same rules will feed What to wear on Forecast and the evening note, so the three never disagree. Today they don't yet ([Slice 09](SLICE_09.md#where-it-stands)).
 
 ## Starting rules
 
@@ -98,10 +98,10 @@ Marco asked to check more places and climates, then adjust. The biggest new sour
 - **Jacket under 18° stays.** Five of the six places land within 2° of it.
 - **Winter coat under 8° stays, with less certainty.** Half of the people wore clothes clearly warmer than a jacket (1.3 or more) below 5° in the United Kingdom, 8° in Greece, 10° in Germany and 15° in Italy.
 - **No different advice for men and women.** At the same temperature they wore almost the same amount. This corrects the reason given in the [first review](DESIGN_REVIEW.md).
-- **Hot places get 2° more (proposed).** In Mérida, people were comfortable outdoors from 21.8°. In Ensenada, it was from 19.4° ([Mexican study, 2022](https://www.redalyc.org/journal/404/40475446006/)). So where Home has averaged 25° or more for the last 30 days, the jacket starts under 20° and long sleeves under 26°. The 25° is a starting value.
-- **It goes by Home, not by where you are (proposed).** What someone is used to travels with them.
+- **Hot places get 2° more (Marco, 2027-01-01).** In Mérida, people were comfortable outdoors from 21.8°. In Ensenada, it was from 19.4° ([Mexican study, 2022](https://www.redalyc.org/journal/404/40475446006/)). So where Home has averaged 25° or more for the last 30 days, the jacket starts under 20° and long sleeves under 26°. The 25° is a starting value.
+- **It goes by Home, not by where you are (Marco, 2027-01-01).** What someone is used to travels with them.
 - **Season matters too.** Between 15° and 21°, people wore more in autumn than in summer in the three countries with both. No rule for it yet, because the size of the change isn't clear.
-- **A "feel the cold more" setting stays out of 1.0 (proposed).** Testers will show if it's needed.
+- **A "feel the cold more" setting stays out of 1.0 (Marco, 2027-01-01).** Testers will show if it's needed.
 - **Limits:** the clothing numbers use air temperature, and Solstice uses feels-like. They're from Europe and Japan, and the European ones are 25 years old. No count of what people wear turned up for Mexico or the United States.
 
 ## Outlook's first cards
@@ -187,7 +187,7 @@ It answers two things: when you'll be out, and where. An event at 6 PM across to
 - **No event, or the calendar is off:** a cool evening says "Take a jacket if you go out" (Marco, 2026-12-29). It never names a plan that isn't in the calendar.
 - It reads only times, all-day status, time zone, place, and the title when a card shows it. Never guests, notes or attachments.
 - Only the place leaves the phone, to find it on the map and get its weather. Titles stay on the phone. [Finding the address](#finding-the-address) says how.
-- A title can show on an Outlook card. A notification on a locked screen says "your 8 PM event" instead (proposed).
+- A title can show on an Outlook card. Notifications never name an event (Marco, 2027-01-01). Event names show as written, in quotes: [the sentences](SLICE_09.md#what-someone-notices).
 - The rest of the privacy rules are in [OUTLOOK](OUTLOOK.md), under Calendar weather.
 - "Leave for class before 8" uses the event's start time. Travel time needs a route service, so it isn't promised here.
 
@@ -200,7 +200,7 @@ Decided by Marco, 2026-12-28: Solstice uses the phone's own address lookup, Andr
 - **Results are guesses.** Android says so itself. With one clear match, use it and show the place's name on the card. With several matches or a vague one, ask which. With none, say nothing about that event.
 - Skip video links and room names such as "Room 204". Never add the title or the current location to help the search.
 - **Some phones have no address service.** Check with `isPresent()`. There, let the person pick the city by hand.
-- Turning the calendar off deletes the saved results (proposed).
+- Turning the calendar off deletes the saved results (Marco, 2027-01-01).
 - Not used: OpenStreetMap's public search. Its [rules](https://operations.osmfoundation.org/policies/nominatim/) allow one request a second for all of an app's users together, and no personal data.
 
 ## How far ahead
