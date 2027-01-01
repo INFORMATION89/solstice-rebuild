@@ -143,7 +143,12 @@ jobs:
           done
           test "$boot_completed" = 1
           adb shell input keyevent 82
-          ./gradlew --no-daemon :app:connectedDebugAndroidTest
+          adb logcat -c || true
+          adb logcat -v time > "$RUNNER_TEMP/logcat.txt" 2>&1 &
+          ./gradlew --no-daemon :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=io.github.information89.solstice.JourneyTest || failed=1
+          echo "== steps"; grep "JOURNEY" "$RUNNER_TEMP/logcat.txt" | tail -40 || true
+          echo "== last lines"; tail -60 "$RUNNER_TEMP/logcat.txt"
+          test -z "${failed:-}"
 
   release:
     name: Lint and release build

@@ -29,6 +29,7 @@ class JourneyTest {
     private val field = hasSetTextAction()
 
     private fun find(matcher: SemanticsMatcher): SemanticsNodeInteraction {
+        android.util.Log.i("JOURNEY", matcher.description)
         ui.waitUntil(10_000) { ui.onAllNodes(matcher).fetchSemanticsNodes().size == 1 }
         return ui.onNode(matcher)
     }
