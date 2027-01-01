@@ -64,7 +64,7 @@ The sun's real height above the horizon (Marco, 2026-12-30: "refine the curve us
 | --- | --- |
 | Shape | The sine of the sun's angle above the horizon at the place, from sunrise to sunset, as for the [sky's light](BACKGROUND.md#light). At night, how far the sun is below it. Not where the moon is |
 | Height | The top of the space is the sun straight overhead, so winter days are lower (Marco, 2026-12-30: "Change with the season"). Apple's [chart guidance](https://developer.apple.com/design/human-interface-guidelines/charts) suggests a fixed range when the limits have a meaning |
-| Ends | No baseline. The curve bends into a flat line over 8 dp and fades out at the screen's edge (Marco, 2026-12-31). Sunrise and sunset sit 16 dp in from the column's edges, over their times |
+| Ends | No baseline. The curve is as wide as the column. Its line fades in over the first 16% of the width and out over the last 16% (Marco, 2027-01-01). The marker never fades |
 | Part still to come | 2 dp, text color at 70%, for the 3:1 that [Android](https://developer.android.com/design/ui/mobile/guides/foundations/accessibility) asks of lines and icons |
 | Part already gone | 3 dp, full strength |
 | Fill under the curve | 25% at the top, fading to nothing at the horizon |

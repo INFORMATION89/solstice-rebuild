@@ -10,6 +10,12 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-056 (2027-01-01): The sun path goes back to its full width, with softly faded ends
+Owner: "could we go back to the old sun and moon path shape?"
+Owner: "B but without the gray line, Could you sketch a version with soft fade as well just to see?"
+Owner: "2: soft fade (Recommended)"
+B was the shape of Dec 30, before D-039: the sun's real height, as wide as the column. The [path](FORECAST_SCREEN.md#sun-and-moon-path) no longer goes flat or runs to the screen's edges. Turned down: the soft bell from before D-029, and solid ends.
+
 ## D-055 (2026-12-31): How search looks before typing, and its new words
 Owner: "Build it (Recommended)"
 Before typing, search shows two big cities from the person's country and two from a list of four: Paris, New York, Tokyo and London. Recent searches replace them. He passed three texts in English and Spanish: nothing found without a connection, the credit to GeoNames under Popular, and "Updated just now" in place of "Updated 0 min ago". He was told that city names are mostly in English, so "Londres" finds London but the row says London.
