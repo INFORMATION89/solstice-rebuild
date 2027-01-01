@@ -1,6 +1,6 @@
 # Slice 07: The Places page
 
-Status: waiting for Marco's yes. Numbers in parentheses point to [his open choices](#waiting-for-marco), written here with the pick.
+Status: approved by Marco, 2027-01-01: "Yes, with the other nine" ([D-058](DECISIONS.md)). Building starts when he says so. Numbers in parentheses point to [his choices](#marcos-choices).
 
 ## Outcome
 
@@ -64,10 +64,10 @@ Each step is its own pull request on the one before, starting from [#46](https:/
 - something needs words, a button or motion that isn't in the design
 - scrolling isn't smooth, or the same problem survives two tries
 
-## Waiting for Marco
+## Marco's choices
 
 1. **The Forecast tab after opening another place:** it stays on Home.
-2. **Last weather right after the app starts:** a small addition to Meridian, which can't give saved weather without asking online too. Until then, cards start with only the name.
+2. **Last weather right after the app starts:** a small addition to Meridian, which can't give saved weather without asking online too. Merging and tagging it there wait for his word. Until then, cards start with only the name.
 3. **An old card:** "Updated 3 h ago", "Actualizado hace 3 h".
 4. **Temperature:** feels-like, as on Forecast.
 5. **Time and condition don't fit on one line:** the condition goes under.
@@ -77,4 +77,4 @@ Each step is its own pull request on the one before, starting from [#46](https:/
 9. **Only Home saved:** no Edit places button.
 10. **New words:** "Couldn't save your places", "No se pudieron guardar tus lugares". For TalkBack: "Move Tokyo", "Remove Tokyo", "Tokyo, 2 of 5", and "Mover Tokyo", "Quitar Tokyo", "Tokyo, 2 de 5".
 
-Two other proposed lines are already in the app and stay: Back from Places goes to Forecast, and the toolbar's glass is 75% solid over cards.
+Two lines still marked proposed are already in the app, and this slice doesn't change them: Back from Places goes to Forecast, and the toolbar's glass is 75% solid over cards.

@@ -59,7 +59,7 @@ Design and behavior work from the original app that may come back is listed in [
 | UV: the button, the card and the [sun sheet](SHEETS_AND_MOON.md#sun-sheet) | Pending |
 | [Moon](SHEETS_AND_MOON.md#moon-sheet) | Pending. Only the idea of the real moon and the dial stay |
 | [Toolbar](TOOLBAR.md) | Passed on Dec 30. Lines marked proposed or open still wait. Building waits for an approved slice |
-| [Places](PLACES_AND_SEARCH.md#places): the page, its cards and editing | Passed on Jan 1. Lines marked proposed still wait. Building waits for an approved slice |
+| [Places](PLACES_AND_SEARCH.md#places): the page, its cards and editing | Passed on Jan 1. [Slice 07](SLICE_07.md) is the approved plan. Building starts on his word |
 | [Search](PLACES_AND_SEARCH.md#search) and the preview | Pending |
 | Background, glass and cards, rain card, alerts and messages, settings and first screens | Pending |
 

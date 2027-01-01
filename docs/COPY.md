@@ -130,6 +130,10 @@ Rewritten and **approved by Marco, 2026-12-28**. On 2026-12-30 he approved the r
 | Edit places (Marco, 2027-01-01) | Edit places. Move up. Move down. Done | Editar lugares. Subir. Bajar. Listo | Home's row says only "Home" or "Casa" |
 | A place's time on another day (Marco, 2027-01-01) | {time} tomorrow, {difference}. {time} yesterday, {difference} | {time} de mañana, {difference}. {time} de ayer, {difference} | "8:00 a.m. mañana" could be read as the morning |
 | Cards removed | {card} removed. {count} cards removed | Quitaste {card}. Quitaste {count} tarjetas | |
+| Places removed (Marco, 2027-01-01) | {count} places removed | Quitaste {count} lugares | |
+| Places, a change that didn't save (Marco, 2027-01-01) | Couldn't save your places. Button: Try again | No se pudieron guardar tus lugares. Botón: Intentar de nuevo | |
+| Places, old weather on a card (Marco, 2027-01-01) | Updated {hours} h ago | Actualizado hace {hours} h | |
+| Edit places, read by TalkBack (Marco, 2027-01-01) | Move {place}. Remove {place}. {place}, {position} of {count} | Mover {place}. Quitar {place}. {place}, {position} de {count} | |
 | Search labels | Popular. Recent. Clear. Select | Populares. Recientes. Borrar. Elegir | |
 | Settings, sky | Moving sky | Cielo en movimiento | |
 | Sheet switch | Sun. Moon | Sol. Luna | |

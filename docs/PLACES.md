@@ -16,6 +16,7 @@
 
 - A plain saved list the person can reorder. No star (2026-11-22).
 - A place's local time shows wherever it differs from the phone's, saved or previewed, from one shared place-time component. The top line of a window combines Visiting, local time and the signed offset from the phone. Keep fractional offsets (2026-12-17).
+- Opening a place from its card doesn't change the Forecast tab, which stays on Home (Marco, 2027-01-01).
 - Places opens at the top every time you come back to it (Marco, 2026-12-28).
 - Each place shows its high and low, and says "tomorrow" or "yesterday" when its date isn't the phone's (Marco, 2027-01-01).
 - Home always stays first and can't be moved or removed from the list (Marco, 2027-01-01).
