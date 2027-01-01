@@ -17,21 +17,24 @@ import org.junit.Assert.*
 import org.junit.Test
 import io.meridian.Forecast as MeridianForecast
 
+/** A DataStore kept in memory. */
+internal class Memory : DataStore<Preferences> {
+    override val data = MutableStateFlow(emptyPreferences())
+    override suspend fun updateData(transform: suspend (t: Preferences) -> Preferences) =
+        transform(data.value).also { data.value = it }
+}
+
 class MeridianSourceTest {
     private val now = Instant.parse("2026-09-15T19:00:00Z")
     private val stale = Cache.AllowStale(7.days)
-
-    private class Memory : DataStore<Preferences> {
-        override val data = MutableStateFlow(emptyPreferences())
-        override suspend fun updateData(transform: suspend (t: Preferences) -> Preferences) =
-            transform(data.value).also { data.value = it }
-    }
 
     @Test fun savedDataIsPreferredOnlyRightAfterAFetch() {
         assertEquals(stale, cacheFor(null, now))
         assertEquals(Cache.PreferFresh, cacheFor(now.minusSeconds(14 * 60), now))
         assertEquals(stale, cacheFor(now.minusSeconds(15 * 60), now))
-        assertEquals(stale, cacheFor(now.plusSeconds(1), now))
+        // A minute ahead is allowed. More means the clock changed.
+        assertEquals(Cache.PreferFresh, cacheFor(now.plusSeconds(60), now))
+        assertEquals(stale, cacheFor(now.plusSeconds(61), now))
     }
 
     @Test fun aRefreshAsksOnceAndRemembersOnlyAFreshAnswer() = runBlocking {

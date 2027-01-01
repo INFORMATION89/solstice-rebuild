@@ -11,7 +11,6 @@ import io.meridian.Outcome
 import io.meridian.Problem
 import io.meridian.Storage
 import io.meridian.storage.sqlite.sqlite
-import java.time.Duration
 import java.time.Instant
 import kotlin.time.Duration.Companion.days
 import kotlin.time.toJavaInstant
@@ -19,12 +18,9 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-// As long as Meridian calls saved data fresh.
-private val freshFor = Duration.ofMinutes(15)
-
 /** Saved data when the last fetch is that recent, else the network, with saved data to fall back on. */
 internal fun cacheFor(lastSuccess: Instant?, now: Instant): Cache =
-    if (lastSuccess != null && lastSuccess <= now && Duration.between(lastSuccess, now) < freshFor) Cache.PreferFresh
+    if (lastSuccess != null && isFresh(lastSuccess, now)) Cache.PreferFresh
     else Cache.AllowStale(7.days)
 
 private fun meridianIn(context: Context): suspend (LatLon, Cache) -> Outcome<MeridianForecast> {

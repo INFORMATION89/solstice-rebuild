@@ -7,6 +7,7 @@ import androidx.datastore.preferences.core.*
 import androidx.datastore.preferences.preferencesDataStore
 import java.time.Instant
 import java.time.LocalDate
+import java.time.ZoneOffset
 import java.time.format.DateTimeParseException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.first
@@ -40,8 +41,27 @@ internal fun keepDays(kept: List<Day>, record: Day?, today: LocalDate): List<Day
         .filter { it.date >= today.minusDays(DAYS_KEPT) && it.date <= today }
         .associateBy { it.date }.values.sortedBy { it.date }
 
-// Place ids have no colon, so this can't be one.
-private fun successKey(placeId: String) = longPreferencesKey("fetched_at:$placeId")
+// Place ids have no colon, so no day list is under a key that starts like this.
+private const val FETCHED = "fetched_at:"
+
+private fun successKey(placeId: String) = longPreferencesKey("$FETCHED$placeId")
+
+/** Drops what is older than the days kept, for every place, and whatever can't be read. */
+private fun prune(prefs: MutablePreferences, today: LocalDate) {
+    val oldest = today.minusDays(DAYS_KEPT)
+    // Each place has its own time zone, so another one can be up to two dates ahead.
+    val newest = today.plusDays(2)
+    fun kept(date: LocalDate) = date >= oldest && date <= newest
+    prefs.asMap().toMap().forEach { (key, value) ->
+        if (key.name.startsWith(FETCHED)) {
+            val date = (value as? Long)?.let { Instant.ofEpochMilli(it).atZone(ZoneOffset.UTC).toLocalDate() }
+            if (date == null || !kept(date)) prefs.remove(key)
+        } else {
+            val days = decodeDays(value as? String ?: "").filter { kept(it.date) }
+            if (days.isEmpty()) prefs.remove(key) else prefs[stringPreferencesKey(key.name)] = encodeDays(days)
+        }
+    }
+}
 
 /** What each place's days were like, to compare today with, and when it was last fetched. */
 class PastDays(private val data: DataStore<Preferences>) {
@@ -66,6 +86,7 @@ class PastDays(private val data: DataStore<Preferences>) {
                 data.edit { prefs ->
                     if (record != null) prefs[key] = encodeDays(keepDays(read(prefs), record, today))
                     if (fetched != null) prefs[successKey(placeId)] = fetched.toEpochMilli()
+                    prune(prefs, today)
                 }
                 if (record != null) kept = keepDays(kept, record, today)
             }

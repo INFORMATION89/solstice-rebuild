@@ -19,6 +19,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.createSavedStateHandle
+import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.information89.solstice.places.*
 import io.github.information89.solstice.ui.*
@@ -66,10 +67,11 @@ private fun Solstice(model: PlacesViewModel, weather: WeatherViewModel) {
     val place = source.places.first { it.id == saved.selected }
     val preview = state.preview
     val asked = preview ?: place
-    // Also on every resume, so an old hour never stays on screen.
+    // On every resume and then each minute until paused, so an old hour never stays on screen.
     LifecycleResumeEffect(asked.id) {
         weather.refresh(asked)
-        onPauseOrDispose {}
+        val ticking = lifecycleScope.launch { weather.keepCurrent(asked) }
+        onPauseOrDispose { ticking.cancel() }
     }
     val places by weather.state.collectAsStateWithLifecycle()
     // Nothing is known before the first ask.

@@ -1,7 +1,11 @@
 package io.github.information89.solstice
 
+import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
 import io.github.information89.solstice.weather.*
 import java.time.LocalDate
+import java.time.ZoneOffset
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -27,4 +31,29 @@ class PastDaysTest {
             keepDays(kept, day(today, high = 30.0), today),
         )
     }
+
+    @Test fun aSaveDropsOldDaysOfEveryPlace() = runBlocking {
+        val data = Memory()
+        val past = PastDays(data)
+        val tokyoDay = today.plusDays(1)
+        past.days("tokyo", tokyoDay, day(tokyoDay), fetched = noon(tokyoDay))
+        data.updateData {
+            it.toMutablePreferences().apply {
+                this[intPreferencesKey("wrong-type")] = 1
+                this[stringPreferencesKey("damaged")] = "nonsense"
+                this[stringPreferencesKey("fetched_at:damaged")] = "nonsense"
+            }
+        }
+        // Another place a date ahead keeps its day.
+        past.days("tijuana", today, day(today), fetched = noon(today))
+        assertEquals(
+            setOf("tokyo", "fetched_at:tokyo", "tijuana", "fetched_at:tijuana"),
+            data.data.value.asMap().keys.map { it.name }.toSet(),
+        )
+        val later = today.plusDays(32)
+        past.days("tijuana", later, day(later), fetched = noon(later))
+        assertEquals(setOf("tijuana", "fetched_at:tijuana"), data.data.value.asMap().keys.map { it.name }.toSet())
+    }
+
+    private fun noon(date: LocalDate) = date.atTime(12, 0).toInstant(ZoneOffset.UTC)
 }
