@@ -6,6 +6,7 @@ import java.text.Normalizer
 import java.time.ZoneId
 import java.util.Locale
 import kotlin.math.abs
+import kotlin.math.roundToInt
 
 // A saved place outside the catalog describes itself in one string, its fields joined by tabs:
 // id, name, region, country code, latitude, longitude, time zone. The files keep it where an id goes,
@@ -81,6 +82,11 @@ private const val MOST_RESULTS = 20
 // How far apart, in degrees each way, two positions of one city can be.
 private const val SAME_PLACE = 0.05
 
+// How far apart, in hundredths of a degree each way, two spellings of one GeoNames position can be.
+private const val SAME_SPOT = 1
+
+private const val LONGEST_NAME = 200
+
 /**
  * A city as search reads it: folded text, " name| other| other| region", and the [line] of the list it
  * comes from, or the catalog's place [known]. A Place, with its zone, is made only when one is asked for.
@@ -106,6 +112,15 @@ private class City(
         if (near(known?.latitude, known?.longitude)) return true
         val fields = line?.split(SEPARATOR) ?: return false
         return near(fields[4].toDoubleOrNull(), fields[5].toDoubleOrNull())
+    }
+
+    /** At the same point in the same time zone, so the same city however it is spelled. */
+    fun isSpot(latitude: Double, longitude: Double, zone: ZoneId): Boolean {
+        fun near(a: Double?, b: Double) = a != null && abs((a * 100).roundToInt() - (b * 100).roundToInt()) <= SAME_SPOT
+        known?.let { if (it.zone == zone && near(it.latitude, latitude) && near(it.longitude, longitude)) return true }
+        val fields = line?.split(SEPARATOR) ?: return false
+        return near(fields[4].toDoubleOrNull(), latitude) && near(fields[5].toDoubleOrNull(), longitude) &&
+            zoneOf(fields[6]) == zone
     }
 
     fun rank(typed: String): Int {
@@ -189,17 +204,19 @@ class CityList private constructor(private val catalog: List<Place>, private val
 
     private fun online(hit: PlaceHit): Place? {
         fun clean(text: String) = text.filterNot { it.isISOControl() }.trim()
-        val name = clean(hit.name).ifEmpty { return null }
+        // A broken answer's endless name would overfill what Android and saved places can keep.
+        val name = clean(hit.name).takeIf { it.length in 1..LONGEST_NAME } ?: return null
         val code = hit.countryCode?.uppercase(Locale.ROOT)?.takeIf { it.length == 2 && it.all(Char::isLetter) }
             ?: return null
         val zone = hit.zone?.let { zoneOf(it) } ?: return null
         val folded = name.folded()
-        cities.firstOrNull { it.code == code && it.isNamed(folded) && it.isAt(hit.latitude, hit.longitude) }
-            ?.place(catalog)?.let { return it }
+        val listed = cities.firstOrNull { it.code == code && it.isNamed(folded) && it.isAt(hit.latitude, hit.longitude) }
+            ?: cities.firstOrNull { it.code == code && it.isSpot(hit.latitude, hit.longitude, zone) }
+        listed?.place(catalog)?.let { return it }
         val latitude = "%.2f".format(Locale.ROOT, hit.latitude)
         val longitude = "%.2f".format(Locale.ROOT, hit.longitude)
-        return Place("om:$latitude,$longitude:$folded", name, clean(hit.region.orEmpty()), countryName(code, Locale.ENGLISH),
-            zone, latitude = latitude.toDouble(), longitude = longitude.toDouble(), countryCode = code)
+        val region = clean(hit.region.orEmpty()).takeIf { it.length <= LONGEST_NAME }.orEmpty()
+        return Place("om:$latitude,$longitude:$folded", name, region, countryName(code, Locale.ENGLISH), zone, latitude = latitude.toDouble(), longitude = longitude.toDouble(), countryCode = code)
     }
 
     companion object {
