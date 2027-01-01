@@ -63,6 +63,8 @@ class WeatherViewModel(
     private var cardOut = false
     /** The opened places that haven't been left. */
     private val onScreen = mutableSetOf<String>()
+    /** The opened places that have had their one more try after a refusal when there was room. */
+    private val retried = mutableSetOf<String>()
     /** When the last attempt that brought nothing new ended, and how long the timer waits after it. */
     private val failed = mutableMapOf<String, Pair<Instant, Duration>>()
     private val mutable = MutableStateFlow(emptyMap<String, PlaceWeather>())
@@ -167,6 +169,8 @@ class WeatherViewModel(
         val fetched = last?.fetchedAt
         if (forecast != null && forecast.freshness != Freshness.Stale && fetched != null && isFresh(fetched, time)) return
         if (timed && holdsBack(id, time)) return
+        // Opening the place or "Try again" allows one more try after a refusal.
+        if (!timed) retried -= id
         running += id
         // The timer asks quietly, so what's on screen doesn't blink every few minutes.
         show(id, last, forecast, time, loading = !timed)
@@ -178,7 +182,6 @@ class WeatherViewModel(
         val id = place.id
         // Without coordinates nothing is sent.
         val requests = source.requests?.takeIf { place.latitude != null && place.longitude != null }
-        val hadRoom = requests == null || requests.waitNanos(FORECAST_COST) == 0L
         val spent = requests?.take(FORECAST_COST, card)
         (scope ?: viewModelScope).launch {
             var again = false
@@ -190,29 +193,36 @@ class WeatherViewModel(
                     ?.takeUnless { tooOld(it, done) }
                 if (next != null) kept[id] = next else kept -= id
                 val new = result.forecast != null && result.fetchedAt?.let { isFresh(it, done) } != false
-                // Meridian's limit, or saved weather that came back when there was no room to ask for more.
+                // A limit was reached, or saved weather came back when there was no room to ask for more.
+                val noRoom = spent?.hadRoom == false
                 val refused = requests != null && !result.offline &&
-                    (result.limited || !hadRoom && result.forecast != null && !new)
+                    (result.limited || noRoom && result.forecast != null && !new)
+                // Without room nothing was sent. With room the service may have refused real requests.
+                val unsent = refused && noRoom
                 // Answered from what Meridian had saved.
                 val stored = new && result.fetchedAt?.let { it < time } == true
-                if (refused || stored) spent?.let { requests?.giveBack(it) }
-                if (new) failed -= id
-                else failed[id] = done to when {
+                if (unsent || stored) spent?.let { requests?.giveBack(it) }
+                if (new) {
+                    failed -= id
+                    retried -= id
+                }
+                // A refused opened place goes again by itself: as often as there's no room, else once.
+                again = refused && id in onScreen && (unsent || retried.add(id))
+                if (!new) failed[id] = done to when {
                     result.offline -> offlineWait
-                    refused || result.limited -> limitedWait
+                    unsent || again -> limitedWait
                     else -> failureWait
                 }
-                if (refused) requests?.holdCards()
+                if (unsent) requests?.holdCards()
                 else if (!new || result.offline && !stored) requests?.failed(FORECAST_COST, result.offline)
                 val forecast = if (next === result) result.forecast else next?.at?.invoke(done)
-                again = refused && id in onScreen
                 when {
                     // A refusal isn't a failure, so a place left meanwhile doesn't look like one.
-                    refused && !again && forecast == null -> mutable.update { it - id }
+                    refused && id !in onScreen && forecast == null -> mutable.update { it - id }
                     else -> show(id, next, forecast, done, loading = again)
                 }
-                // Had there been room, Meridian's refusal gets a minute before the next try.
-                if (again) queue(place, done, hadRoom)
+                // Had there been room, a refusal gets a minute before the next try.
+                if (again) queue(place, done, !unsent)
             } finally {
                 if (!again) running -= id
                 if (card) cardOut = false

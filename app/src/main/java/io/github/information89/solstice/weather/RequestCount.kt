@@ -23,8 +23,8 @@ private const val LATE = SECOND
  * [nanos] mustn't jump. Used from the main thread only.
  */
 class RequestCount(private val nanos: () -> Long = System::nanoTime) {
-    /** [cost] was certainly sent. [guess] may have been too, in retries. */
-    class Spent(val at: Long, val cost: Int, val card: Boolean, val guess: Int = 0)
+    /** [cost] is taken as sent. [guess] may have been too, in retries. [hadRoom] says whether it fitted. */
+    class Spent(val at: Long, val cost: Int, val card: Boolean, val guess: Int = 0, val hadRoom: Boolean = true)
 
     private val spent = ArrayDeque<Spent>()
     private var cardsHeldUntil: Long? = null
@@ -46,7 +46,7 @@ class RequestCount(private val nanos: () -> Long = System::nanoTime) {
 
     /**
      * How long until a card may ask. One more forecast has to fit after it, for the open place. Only here do
-     * the guessed retries count, and only in the minute.
+     * the guessed retries count, in the minute and the hour.
      */
     fun cardWaitNanos(): Long {
         val now = nanos()
@@ -54,6 +54,8 @@ class RequestCount(private val nanos: () -> Long = System::nanoTime) {
         return maxOf(
             waitNanos(2 * FORECAST_COST), (cardsHeldUntil ?: now) - now,
             over(now, MINUTE, MINUTE_MOST - 2 * FORECAST_COST) { it.cost + it.guess },
+            // A card that fails counts three times its cost, and all of that has to stay inside the hour.
+            over(now, HOUR, HOUR_MOST - 3 * FORECAST_COST) { it.cost + it.guess },
             cards(MINUTE, CARDS_A_MINUTE), cards(HOUR, CARDS_AN_HOUR), cards(DAY, CARDS_A_DAY),
         )
     }
@@ -71,17 +73,21 @@ class RequestCount(private val nanos: () -> Long = System::nanoTime) {
         return wait
     }
 
-    fun take(cost: Int, card: Boolean = false) = Spent(nanos(), cost, card).also { spent.addLast(it) }
+    fun take(cost: Int, card: Boolean = false) =
+        Spent(nanos(), cost, card, hadRoom = waitNanos(cost) == 0L).also { spent.addLast(it) }
 
-    /** Nothing was sent after all: Meridian refused, or answered from what it had saved. */
+    /**
+     * Nothing was sent after all: Meridian answered from what it had saved, or refused at its own limit.
+     * A refusal when there was room may come from the service after real requests, so that one stays.
+     */
     fun giveBack(one: Spent) {
         spent.remove(one)
     }
 
-    /** As [giveBack], for the last search. */
+    /** For the last search, which was refused. */
     fun giveBackSearch() {
         val last = spent.indexOfLast { it.cost == SEARCH_COST }
-        if (last >= 0) spent.removeAt(last)
+        if (last >= 0 && !spent[last].hadRoom) spent.removeAt(last)
     }
 
     fun holdCards(length: Long = MINUTE) {

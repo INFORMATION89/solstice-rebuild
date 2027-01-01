@@ -161,10 +161,13 @@ class WeatherViewModelTest {
     @Test fun anOpenedPlaceIsSentAtOnceAfterAnHourOfFailingCards() {
         count()
         reply = { WeatherResult(null) }
-        repeat(3600) {
+        repeat(2 * 3600) {
             time = time.plusSeconds(1)
             model.askCard(six, emptySet())
         }
+        // Each failed card counts as 9.3 units, its send and the guess, and no hour holds over 100.
+        val most = askedAt.maxOf { end -> askedAt.count { it > end.minusSeconds(3600) && it <= end } }
+        assertTrue(most * 93 <= 1000)
         reply = ::result
         val before = asked
         val opened = PlaceCatalog.places[6]
@@ -201,6 +204,30 @@ class WeatherViewModelTest {
         assertEquals(2, asked)
         assertFalse(model.state.value.getValue(place.id).loading)
         assertEquals(Freshness.Live, model.state.value.getValue(place.id).forecast!!.freshness)
+        job.cancel()
+    }
+
+    @Test fun aPlaceThatIsAlwaysRefusedStopsAfterOneMoreTry() = runBlocking {
+        count()
+        reply = { WeatherResult(null, limited = true) }
+        val job = Job()
+        val model = WeatherViewModel(source, { time }, CoroutineScope(coroutineContext + job), look = 1)
+        val opened = PlaceCatalog.places[6]
+        model.refresh(opened)
+        delay(20)
+        assertTrue(model.state.value.getValue(opened.id).loading)
+        time = time.plusSeconds(62)
+        delay(20)
+        assertFalse(model.state.value.getValue(opened.id).loading)
+        assertEquals(2, asked)
+        // Each card asks once, and not again for 15 minutes.
+        repeat(800) {
+            time = time.plusSeconds(1)
+            model.askCard(six, emptySet())
+            yield()
+        }
+        delay(20)
+        assertEquals(2 + six.size, asked)
         job.cancel()
     }
 

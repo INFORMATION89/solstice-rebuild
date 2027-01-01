@@ -97,7 +97,7 @@ data class WeatherResult(
     val fetchedAt: Instant? = null,
     /** The refresh failed for lack of a connection. */
     val offline: Boolean = false,
-    /** Meridian refused because too much had been asked. */
+    /** Refused because too much had been asked, by Meridian's own limit or by the service. */
     val limited: Boolean = false,
     /** The same data read at a later time, so an old hour never shows as now. */
     val at: (Instant) -> Forecast? = { forecast },
