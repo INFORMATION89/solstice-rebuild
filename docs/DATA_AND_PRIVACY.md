@@ -40,7 +40,7 @@ Marco approved this recipient for [Slice 05](SLICE_05.md). The facts come from M
 | Where it goes | `api.open-meteo.com`, over HTTPS, straight from the phone. OpenMeteo GmbH, under Swiss law |
 | What is sent | The place's coordinates, rounded to two decimals (about 1 km), and which weather values are wanted. No name, account or identifier |
 | What it also sees | The phone's internet address, as with any website. Its page says it may collect addresses for maintenance and misuse |
-| When | When a place opens or the app comes back, at most every 15 minutes for each place |
+| When | When a place opens or the app comes back, and while it stays open. After an answer, not again for 15 minutes for that place. After a failure it may ask again sooner, up to about three times a minute |
 | Kept by Open-Meteo | Server logs that can include coordinates, for troubleshooting. Its page says it deletes them after 90 days and doesn't share them |
 | Kept on the phone | The last forecast, 7 days at most, and each day's high and low for 30 days. Neither goes into phone backups |
 | Connection check | After a refresh fails or gives saved data, the app asks Android whether the phone has a connection, to say "You're offline" (D-048). Nothing about it is kept or sent |
