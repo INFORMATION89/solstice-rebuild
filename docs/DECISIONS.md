@@ -10,6 +10,10 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-066 (2027-01-01): The plan for official warnings and heavy rain, with its eight choices
+Owner (software-work chat, 2027-01-01): "Merge the plan"
+This approves [Slice 10](SLICE_10.md) and [its eight choices](SLICE_10.md#marcos-choices) as picked. He was told that a yes covers all eight, that the phone would contact the weather services of Mexico and the US, and that only the US one gets a rough location. It passes the warning card and its sheet, and the new sentences in both languages. Messages, UV and the rest of that page stay pending. Building waits for his word.
+
 ## D-065 (2027-01-01): The main place can be changed on Places too
 Owner: "On Places too"
 He was asked whether people can change their main place on Places too, or only in Settings. Turned down: only in Settings. Where on Places, and the words, aren't picked. "Make this my main place" in Edit places was only an example. No code until he says so.

@@ -115,6 +115,10 @@ Rewritten and **approved by Marco, 2026-12-28**. On 2026-12-30 he approved the r
 | Rain card, one line | Rain will start around 6 PM | Lloverá cerca de las 6 PM | |
 | Rain card, raining but the forecast is dry | It's raining now | Está lloviendo | |
 | Rain alert switch | Tell me before it rains | Avísame antes de que llueva | |
+| Forecast, raining and it will be heavy (Marco, 2027-01-01) | Heavy rain until 7 PM | Lloverá fuerte hasta las 7 PM | |
+| Official warning, level (Marco, 2027-01-01) | Extreme. Severe. Moderate. Minor. Level not given | Extremo. Severo. Moderado. Menor. Sin nivel | |
+| Official warning, in another language (Marco, 2027-01-01) | The agency wrote this in Spanish | La agencia escribió esto en inglés | |
+| Forecast, no answer from the agency (Marco, 2027-01-01) | Couldn't check for official warnings | No se pudo revisar si hay avisos oficiales | |
 | Several warnings | 2 more warnings | 2 avisos más | |
 | Offline | You're offline. This forecast is from {time}. | No tienes conexión. Este pronóstico es de las {time}. | |
 | Place removed | {place} removed. Button: Undo | Quitaste {place}. Botón: Deshacer | Spanish changed Dec 29. Marco found "Se quitó" weird |

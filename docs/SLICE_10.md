@@ -1,6 +1,6 @@
 # Slice 10: Official warnings and heavy rain
 
-Status: proposed, 2027-01-01. Marco asked for a plan for "those two things" after a downpour in Tijuana that Solstice called Cloudy, with "Take an umbrella". Nothing here is built, and building waits for his word. Numbers in parentheses point to [his choices](#marcos-choices).
+Status: approved by Marco, 2027-01-01: "Merge the plan", with all eight choices ([D-066](DECISIONS.md)). He asked for it after a downpour in Tijuana that Solstice called Cloudy, with "Take an umbrella". Nothing here is built, and building starts when he says so. Numbers in parentheses point to [his choices](#marcos-choices).
 
 ## Outcome
 
@@ -29,7 +29,7 @@ On a morning like Jan 1, someone opens Solstice and reads the official warning f
 | --- | --- | --- |
 | Heavy rain later today | Take an umbrella. Wear boots. Heavy rain from 2 to 7 PM, so go out before 2. 80% chance | Approved |
 | The same, with an official warning showing (4) | Take an umbrella. Wear boots. Heavy rain from 2 to 7 PM. 80% chance | Approved, without "so go out before 2" |
-| Raining, and it will be heavy (5) | Take an umbrella. Wear boots. Heavy rain until 7 PM | **Proposed** |
+| Raining, and it will be heavy (5) | Take an umbrella. Wear boots. Heavy rain until 7 PM | Approved with this plan |
 | Lighter rain later today | Take an umbrella. Rain from 2 to 7 PM. 60% chance | Approved |
 | A storm | Stay indoors from 4 to 7 PM. A storm is likely. 60% chance | Approved |
 
@@ -98,8 +98,10 @@ Step 2 is the smallest useful one and doesn't depend on the check.
 
 ## Marco's choices
 
-1. **Pass the warning card and its sheet** as drawn on [Dec 27](references/alerts.jpg). That page is still pending. Messages and UV on it stay pending.
-2. **Two new places the phone connects to:** SMN, and NWS for the US and the border. As with any website, they see the phone's internet address. He approved both for Meridian, not yet for Solstice.
+He said yes to all eight.
+
+1. **The warning card and its sheet pass,** as drawn on [Dec 27](references/alerts.jpg). Messages and UV on that page stay pending.
+2. **Two new places the phone connects to:** SMN, and NWS for the US and the border. As with any website, they see the phone's internet address. He had approved both for Meridian, and now for Solstice.
 3. **Rain for the whole day on Forecast now,** without waiting for the rest of Slice 09.
 4. **No "so go out before 2" while an official warning shows.** Telling someone to hurry out could go against the warning.
 5. **New sentence:** "Heavy rain until 7 PM", "Lloverá fuerte hasta las 7 PM".

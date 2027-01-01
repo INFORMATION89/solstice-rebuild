@@ -61,7 +61,8 @@ Design and behavior work from the original app that may come back is listed in [
 | [Toolbar](TOOLBAR.md) | Passed on Dec 30. Lines marked proposed or open still wait. Building waits for an approved slice |
 | [Places](PLACES_AND_SEARCH.md#places): the page, its cards and editing | Passed on Jan 1. [Slice 07](SLICE_07.md) is the approved plan. Building starts on his word |
 | [Search](PLACES_AND_SEARCH.md#search) and the preview | Pending |
-| Background, glass and cards, rain card, alerts and messages, settings and first screens | Pending |
+| The [warning card](ALERTS_AND_MESSAGES.md#the-warning-card) and its sheet | Passed on Jan 1. [Slice 10](SLICE_10.md) is the approved plan. Building starts on his word |
+| Background, glass and cards, rain card, the rest of alerts and messages, settings and first screens | Pending |
 
 ## Shared by every page
 

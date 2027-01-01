@@ -39,7 +39,7 @@ Solstice owns scheduling. The phone's scheduled refresh checks minute data more 
 
 ## Coverage (2026-12-21)
 
-Official warnings come through Meridian. For 1.0: all of Mexico from SMN (rain alerts only, as SMN publishes today) and the United States from the National Weather Service, which Meridian has since `v0.1.0-alpha.2`. Elsewhere, Solstice says official warnings aren't available for that place yet instead of showing nothing. The plan for showing them in the app is [Slice 10](SLICE_10.md), proposed on 2027-01-01.
+Official warnings come through Meridian. For 1.0: all of Mexico from SMN (rain alerts only, as SMN publishes today) and the United States from the National Weather Service, which Meridian has since `v0.1.0-alpha.2`. Elsewhere, Solstice says official warnings aren't available for that place yet instead of showing nothing. The plan for showing them in the app is [Slice 10](SLICE_10.md), approved on 2027-01-01 and not built.
 
 ## Open
 
