@@ -1,6 +1,6 @@
 # Slice 08: The moon sheet
 
-Status: proposed, 2027-01-01. Marco hasn't approved it, and nothing here is built. Numbers in parentheses point to [his choices](#marcos-choices). The look is in [Moon sheet](SHEETS_AND_MOON.md#moon-sheet), which he passed in [D-059](DECISIONS.md). This page only says how it works.
+Status: approved by Marco, 2027-01-01: "Yes to all but I want haptic feedback" ([D-061](DECISIONS.md)). Nothing here is built, and building starts when he says so. Numbers in parentheses point to [his choices](#marcos-choices). The look is in [Moon sheet](SHEETS_AND_MOON.md#moon-sheet), which he passed in [D-059](DECISIONS.md). This page only says how it works.
 
 ## Outcome
 
@@ -66,13 +66,27 @@ Each frame only hands the graphics chip a few numbers. No card or layout is rebu
 
 **Reduce Motion:** the moon steps a day at a time, with no catching up.
 
+## What you feel
+
+Marco wants vibration on the dial. He hasn't seen these details, so they're a starting point to tune on his phone (8).
+
+| Moment | What you feel | Where it comes from |
+| --- | --- | --- |
+| A day's tall tick reaches the mark | One light tick, the one Android has for points on a slider (`SEGMENT_TICK`) | [Android's list](https://developer.android.com/reference/android/view/HapticFeedbackConstants). Android 10 to 13 don't have it and use their closest one |
+| A fast drag or flick | Days that pass within 150 ms of the last tick are silent, so it never buzzes | The limit in [Pull to refresh](PULL_TO_REFRESH.md). Android's [haptics principles](https://developer.android.com/develop/ui/views/haptics/haptics-principles) prefer nothing over a buzz |
+| Landing, also after the arrow to today | The landing day's own tick, always, and no second one | One effect per event, as in Pull to refresh |
+| The ends | The last day's tick, always. The stretch is silent | The same |
+| Touch feedback off on the phone | Nothing | [Motion rules](LOOK_AND_FEEL.md#motion-rules). Everything still shows on screen |
+
+The small ticks between days, the cards and the moon are silent. Reduce Motion keeps the vibration.
+
 ## From Motion's dial
 
 | | What |
 | --- | --- |
 | **Keep** | The dial stays under the finger, a touch catches it, it lands without a bounce, and its ends are visible. An arrow points to today. TalkBack moves it and reads it |
-| **Change** | The landing, so it only slows down. It rests on days, not every 6 hours (1). Seven flat days across, as drawn, with names that fade |
-| **Leave** | The curved look and the blurred edges, which aren't in the design. Vibration (8). The library itself |
+| **Change** | The landing, so it only slows down. It rests on days, not every 6 hours (1). Seven flat days across, as drawn, with names that fade. One kind of tick, where Motion has four |
+| **Leave** | The curved look and the blurred edges, which aren't in the design. The library itself |
 
 We take how it behaves, not its code. Its history shows it was written on Nov 21 inside the original Solstice project and moved to its own repository later that day. The [clean-room rule](../AGENTS.md#engineering) bars that code, even though it's Marco's. The toolbar was different, because it was written after the move. Nothing is lost: Android's scrolling already does the drag, the catch and the stretch, and we write the landing and the ticks.
 
@@ -83,8 +97,8 @@ Each step is its own pull request, on top of the newest app branch at that time.
 | Step | What | Review by another session | Waits for |
 | --- | --- | --- | --- |
 | 1 | The moon's maths, tested against published tables | Yes, Opus. New code from outside | |
-| 2 | The black sheet and the dial, with a flat moon. Opens from the night button with a fade | No | 1 |
-| 3 | NASA's maps, cut to size, with the credit. The report says how much bigger the app gets | Yes, Opus. Files and license | His yes to the download (9) |
+| 2 | The black sheet and the dial with its ticks, and a flat moon. Opens from the night button with a fade | No | 1 |
+| 3 | NASA's maps, cut to size, with the credit. The report says how much bigger the app gets | Yes, Opus. Files and license | His word to build. He said yes to the download (9) |
 | 4 | The shaded moon, and the flat one for Android 10 to 12 | Yes, Opus. The shading | 2, 3 |
 | 5 | The moon follows the dial: top speed, catching, ends, Reduce Motion | No. Marco tries it | 4 |
 | 6 | Path, Light, Moonlight, 30 nights and Light per night | No | The missing designs below |
@@ -102,16 +116,16 @@ Steps 1 to 5 need nothing else from the design.
 
 ## Limits
 
-- Only what D-059 passed. No other button, text, motion or vibration.
+- Only what D-059 passed. No other button, text or motion, and no vibration outside [What you feel](#what-you-feel).
 - The sheet has no Sun and Moon switch, and opens only at night, until the sun sheet is designed.
 - Nothing goes on Marco's phone before "use my phone".
 
 ## Done when
 
 1. The maths passes the [tests in the design](SHEETS_AND_MOON.md#done-when): phases, both hemispheres, a day with no moonrise, and a place far north.
-2. Tests with a made-up clock show that the dial never speeds up after a flick, that it always lands on a day, and that the moon never passes its top speed.
+2. Tests with a made-up clock show that the dial never speeds up after a flick, that it always lands on a day, that the moon never passes its top speed, and that ticks keep their distance.
 3. TalkBack moves the dial a day at a time and reads the date, phase and light.
-4. **Marco tries three things on the Pixel 7:** turn slowly through a week, flick hard and catch it, and flick into an end. Nothing should jump, flicker or trail.
+4. **Marco tries three things on the Pixel 7:** turn slowly through a week, flick hard and catch it, and flick into an end. Nothing should jump, flicker, trail or buzz. The strength and spacing of the ticks are set then.
 5. Only if something feels off, we record the phone's own frame times for those moves. The Pixel 7 shows 90 frames a second, so each one has 11 milliseconds.
 
 ## Stop and ask Marco when
@@ -122,6 +136,8 @@ Steps 1 to 5 need nothing else from the design.
 
 ## Marco's choices
 
+He said yes to all of them, and changed 8.
+
 1. **Where the dial stops:** on a day, at the same time as when you opened it. Motion's stops every 6 hours, so one date could give four different answers.
 2. **The moon's lean on other dates:** it keeps today's. The other way is the real lean for each hour, which swings a lot.
 3. **The moon's slow rocking:** yes. It's real, and it's what makes it look like a globe.
@@ -129,13 +145,13 @@ Steps 1 to 5 need nothing else from the design.
 5. **30 nights and Light per night:** they stay on today.
 6. **Back to today:** the arrow at the edge. No double tap, because nothing shows that it's there. TalkBack says "Back to today", "Volver a hoy".
 7. **How far it goes:** one month each way.
-8. **Vibration:** none in this plan. My idea is one light tick per day, decided with the rest of the app's vibration.
+8. **Vibration:** yes, he asked for it. The plan had none. Now it's one light tick per day, with the details tuned on his phone.
 9. **NASA's files:** download the color map (59 MB) and the height map (32 MB) once. The app gets small cut versions.
 
 ## Sources
 
 - Motion UI at `63fcc51`, read only: `Dial.kt`, `MotionValue.kt`, `MotionPhysics.kt`, `Motion.kt` and its history (`a1107fd`, `f849e26`).
-- Android: [snapping after a flick](https://developer.android.com/reference/kotlin/androidx/compose/foundation/gestures/snapping/package-summary), its source in androidx, and [RuntimeShader](https://developer.android.com/reference/android/graphics/RuntimeShader).
+- Android: [snapping after a flick](https://developer.android.com/reference/kotlin/androidx/compose/foundation/gestures/snapping/package-summary), its source in androidx, the source of its vibration types, and [RuntimeShader](https://developer.android.com/reference/android/graphics/RuntimeShader).
 - NASA's [CGI Moon Kit](https://svs.gsfc.nasa.gov/4720): `lroc_color_16bit_srgb_4k.tif` and `ldem_16_uint.tif`. Credit: NASA's Scientific Visualization Studio.
 - The moon's brightness: V. Toth, [on the full moon's rim](https://www.vttoth.com/CMS/physics-notes/336), and a [University of Colorado paper](https://www.colorado.edu/ness/sites/default/files/attached-files/efficient_photometric_models_of_the_lunar_regolith_for_virtual_reality_simulation.pdf) on drawing it live.
 - Flashes: [WCAG 2.3.1](https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html).

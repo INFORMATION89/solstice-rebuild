@@ -84,10 +84,10 @@ He compared [plain black and black with glass](references/options/moon-black-or-
 - **"Today" is pale blue** (Pale King's Blue `#A7D4E4`, the night color of Forecast's path). On the cards, that blue marks today or now as well. Nothing else uses it.
 - Names fade toward the edges: 100, 85, 70 and 55%. The faintest is 6.2:1 on black.
 - Marco's reference is Apple's timer dial. Apple Weather's moon page also has a week ruler with a blue mark, so never make the center mark blue.
-- Once today is out of view, an arrow at the edge points to it. Tapping the arrow comes back (proposed as the Today control).
-- It goes one month each way (proposed), which covers a full round of phases. The ends stretch and spring back.
-- Phase, light, tilt and the cards follow the dial live (proposed for the cards).
-- The original ticked every 6 hours and bumped every day. Those vibrations need Marco's yes here.
+- Once today is out of view, an arrow at the edge points to it. Tapping the arrow comes back to today ([D-061](DECISIONS.md)).
+- It goes one month each way (D-061), which covers a full round of phases. The ends stretch and spring back.
+- It rests on days. Phase and light follow it live. Other dates keep today's tilt, and the cards go straight to the day where a flick lands (D-061).
+- It vibrates (Marco, 2027-01-01): one light tick per day, never a buzz. [The details](SLICE_08.md#what-you-feel) are tuned on his phone. The original ticked every 6 hours and bumped every day.
 
 ### Cards
 
@@ -163,7 +163,7 @@ Nothing from the original can be reused. Use NASA's CGI Moon Kit, a map of the m
 5. The dial, then the shaded moon.
 6. The Clouds card, once Solstice keeps Meridian's hourly clouds.
 
-How the moon sheet works and its own steps, in place of 4 to 6, are proposed in [Slice 08](SLICE_08.md). Marco hasn't approved it.
+How the moon sheet works and its own steps, in place of 4 to 6, are in [Slice 08](SLICE_08.md), which Marco approved on 2027-01-01. Building waits for his word.
 
 Start from Material's bottom sheet and check that its two heights, its drag and the growing out of a card can work together. Write our own only for the part that can't.
 
