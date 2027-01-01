@@ -10,6 +10,10 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-070 (2027-01-01): The hourly sheet is a strip of skies, with one line as the backup
+Owner (moon and cards task, 2027-01-01): "Yes to merging both but I also liked the one line idea for temperature graph, this on is more creative and interesting but not sure how it will work out in practice"
+Earlier that day he picked idea 1 of three and said "I don't understand axis / graph", so each temperature is now on the line. This passes the [hourly sheet](SHEETS_AND_MOON.md#hourly-sheet) as drawn, except the lines marked proposed. If the skies don't work on his phone, the line goes on plain glass and the rest stays. It replaces the 48 hours with wind, feels-like and humidity planned on December 30: days have their own strip, and Meridian has no hourly humidity. Turned down: idea 2, a list of the hours with a bar for each. Building waits for his word.
+
 ## D-069 (2027-01-01): How warnings change the forecast, and "Rain likely"
 Owner (software-work chat, 2027-01-01): "Merge the change"
 He said it after the plan was checked against each source's terms. This approves choices 9, 10 and 12 of [Slice 10](SLICE_10.md#marcos-choices) with their sentences in both languages. Choice 11, the level where "It could rain hard" and the boots start, stays open until the slice's first step reads SMN's own notices. Turned down: keeping "Cloudy" above a card about rain this hour. Building waits for his word.

@@ -188,6 +188,27 @@ Marco passed these on 2027-01-01 ([D-059](DECISIONS.md) and [D-066](DECISIONS.md
 | Light per night | The moon will give the most light on {date} | La noche con más luz de luna será el {date} | |
 | Light per night, on that night | The moon gives the most light tonight | Esta es la noche con más luz de luna | Spanish proposed |
 
+## Hourly sheet
+
+Marco passed the English on 2027-01-01 ([D-070](DECISIONS.md)), except the lines marked proposed. He hasn't seen the Spanish, so all of it is proposed.
+
+| Where | English | Español (México) | |
+| --- | --- | --- | --- |
+| Header | It will drop to {temp} by {time} | Bajará a {temp} a las {time} | |
+| Header | It will rise to {temp} by {time} | Subirá a {temp} a las {time} | |
+| Header, under 2° of change | It will stay around {temp} | Se mantendrá cerca de {temp} | Proposed |
+| Line under it | Mostly clear. There may be a little rain before {time}. | Casi todo despejado. Puede que llueva un poco antes de las {time}. | |
+| Line under it, likely rain | Rain from {time} to {time}, then sunny. | Lloverá de {time} a {time} y luego saldrá el sol. | |
+| While sliding | {temp} at {time} | {temp} a las {time} | |
+| While sliding, the line | Cloudy. Wind {speed}, {percent} chance of rain. | Nublado. Viento de {speed}, {percent} de probabilidad de lluvia. | |
+| A day | Tomorrow will be sunny, up to {temp} | Mañana hará sol, con hasta {temp} | |
+| A day that changes | {day} will start with fog and reach {temp} | El {day} empezará con niebla y llegará a {temp} | |
+| Rain | Rain from {time} to {time}. Up to {percent} chance, about {amount} in all | Lloverá de {time} a {time}. Hasta {percent} de probabilidad, unos {amount} en total | Two lines |
+| Rain, unlikely | There may be a little rain before {time}. {percent} chance now, under {percent} from {time} | Puede que llueva un poco antes de las {time}. {percent} de probabilidad ahora, menos de {percent} desde las {time} | Two lines |
+| Wind | Light wind, strongest at {time}. {speed}, with gusts of {speed} | Viento ligero, más fuerte a las {time}. {speed}, con ráfagas de {speed} | Two lines. The words for stronger wind come with the wind sheet |
+
+One o'clock takes "a la" and "de la" in Spanish.
+
 ## Conditional texts (reference)
 
 The original app picked these texts by checking conditions top to bottom. The conditions are useful; the old wording was never approved and needs Marco's review before reuse.
