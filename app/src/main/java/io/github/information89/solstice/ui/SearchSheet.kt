@@ -20,10 +20,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.geometry.toRect
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.Paint
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
@@ -348,16 +350,20 @@ private fun CityCredit() {
 }
 
 /** Fades what scrolls under the handle and under the field. */
-private fun Modifier.fadingEdges() = graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
-    .drawWithContent {
+private fun Modifier.fadingEdges() = drawWithContent {
+    val edge = (Layout.searchFade.toPx() / size.height).coerceAtMost(.5f)
+    // Masked in a canvas layer. An offscreen graphicsLayer here crashed the emulator when results appeared.
+    drawIntoCanvas { canvas ->
+        canvas.saveLayer(size.toRect(), Paint())
         drawContent()
-        val edge = (Layout.searchFade.toPx() / size.height).coerceAtMost(.5f)
         drawRect(
             Brush.verticalGradient(0f to Color.Transparent, edge to Color.Black, 1 - edge to Color.Black,
                 1f to Color.Transparent),
             blendMode = BlendMode.DstIn,
         )
+        canvas.restore()
     }
+}
 
 @Composable
 private fun SearchField(
