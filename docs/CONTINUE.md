@@ -28,7 +28,8 @@ Each branch sits on the one above it, and nothing is merged. The app is on the l
 | `claude/online-search`, [PR #45](https://github.com/INFORMATION89/solstice-rebuild/pull/45) | Asking Open-Meteo for places the list doesn't have (step 2) | Reviewed. Its five problems are fixed |
 | `claude/search-look`, [PR #46](https://github.com/INFORMATION89/solstice-rebuild/pull/46) | Search's new look, Popular, Recent and its words (step 3), and #48's sun path | All checks passed at `7dd2649`. Not seen on a real phone |
 | `claude/places-order`, [PR #51](https://github.com/INFORMATION89/solstice-rebuild/pull/51) | Places in the person's order, removing and Undo, with no buttons yet ([Slice 07](SLICE_07.md), step 1) | Checks passed. Reviewed, and its three problems are fixed. Not tried on a phone |
-| `claude/places-weather`, [PR #53](https://github.com/INFORMATION89/solstice-rebuild/pull/53) | Weather for every saved place, in turns, with no cards yet (step 2) | **This is the newest build.** Reviewed three times, nothing left to fix. Not tried on a phone |
+| `claude/places-weather`, [PR #53](https://github.com/INFORMATION89/solstice-rebuild/pull/53) | Weather for every saved place, in turns, with no cards yet (step 2) | Reviewed three times, nothing left to fix. Not tried on a phone |
+| `claude/places-cards`, [PR #54](https://github.com/INFORMATION89/solstice-rebuild/pull/54) | The Places cards, each with its own sky (step 3) | **This is the newest build.** Nobody has seen it drawn yet |
 
 Beside that line:
 
@@ -83,7 +84,7 @@ Tasks 3 to 7 follow [Slice 07](SLICE_07.md), which he approved. He said to start
 - Limits: skies stand still and are drawn once as a picture. All five [states](PLACES_AND_SEARCH.md#states) exist. Text keeps 4.5:1 on all 17 skies. Update the wiki.
 - Done when: it builds, the contrast test passes, and previews cover the cases under [Done when](PLACES_AND_SEARCH.md#done-when).
 - Model: standard (Sonnet)
-- State: in progress (Claude Code, since Jan 1), `claude/places-cards`
+- State: done, #54. The card is `ui/PlaceCard.kt`
 
 ### 6. Edit, move and remove places
 - Goal: anyone can remove and move a place, with the **Edit places** buttons, a swipe, a drag or TalkBack.
@@ -91,7 +92,7 @@ Tasks 3 to 7 follow [Slice 07](SLICE_07.md), which he approved. He said to start
 - Limits: needs 3 and 5. Nothing needs a swipe or a drag. Back means Done. No vibration. The point where a swipe removes is set on Marco's phone.
 - Done when: it builds, and a test removes a place, undoes it and moves it with the buttons.
 - Model: standard (Sonnet)
-- State: open
+- State: in progress (Claude Code, since Jan 1), `claude/places-editing`
 
 ### 7. Let a card grow into its Forecast
 - Goal: a tapped card becomes that place's page, and Back shrinks it into the same card.
