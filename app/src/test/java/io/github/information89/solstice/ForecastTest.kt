@@ -108,6 +108,15 @@ class ForecastTest {
         assertNull(Samples.forecast(Samples.places.single { it.id == "fr-par" })!!.advice())
     }
 
+    @Test fun unlikelyRainShowsAsACloud() {
+        fun shown(condition: Condition, chance: Double?, mm: Double? = .2) =
+            Hour(Instant.EPOCH, 20.0, condition, 20.0, chance, mm).likelyCondition
+        assertEquals(Condition.Cloudy, shown(Condition.Rain, .39))
+        assertEquals(Condition.Rain, shown(Condition.Rain, .4))
+        assertEquals(Condition.Rain, shown(Condition.Rain, null))
+        assertEquals(Condition.Storm, shown(Condition.Storm, .1))
+    }
+
     @Test fun spokenHourFollowsTheClock() {
         val one = Instant.parse("2026-01-01T13:00:00Z")
         val utc = java.time.ZoneOffset.UTC
