@@ -127,7 +127,7 @@ Decided (Marco, 2026-12-29):
 Also proposed:
 
 - TalkBack says "Edit cards" when editing starts, since the page has no heading.
-- **Alerts** stays first with no buttons, and says "Always first". It can't be moved or turned off.
+- **Alerts** stays first, with no buttons and nothing under its name (Marco, 2027-01-01). It can't be moved or turned off.
 - **Moving:** the handle drags at once, and holding anywhere on the row works too. It lifts and tilts like [a card on Places](PLACES_AND_SEARCH.md), and the others make room.
 - **Starting by holding a card:** it shrinks under your finger, so you can drag it without letting go.
 - Cards don't move to the top by themselves while you edit.
@@ -168,7 +168,7 @@ Also proposed:
 ## Open
 
 - The setting that makes the actual temperature the big number. Marco wants it as an option, with feels-like as the default (2026-12-28). Its name and place in Settings aren't designed.
-- How to move a card without dragging or TalkBack.
+- How to move a card without dragging or TalkBack. On [Places](PLACES_AND_SEARCH.md#editing-places), tapping the handle opens a menu.
 - How much slower the sky scrolls than the page.
 
 ## Build

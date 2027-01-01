@@ -159,7 +159,7 @@ The switch, Reduce Motion and battery saver show the same sky, still. The light 
 
 ## Where it shows
 
-Forecast, the first onboarding screen and a place preview use the full sky. Outlook and Settings keep a plain Material page. Whether saved places show their own small sky, as the original postcards did, is open.
+Forecast, the first onboarding screen and a place preview use the full sky. Outlook and Settings keep a plain Material page. A saved place shows its own still sky on [its card](PLACES_AND_SEARCH.md#places) (Marco, 2027-01-01).
 
 ## Build
 

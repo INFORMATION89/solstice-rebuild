@@ -126,7 +126,9 @@ Rewritten and **approved by Marco, 2026-12-28**. On 2026-12-30 he approved the r
 | First screen, small line | Your approximate location is enough. | Basta con tu ubicación aproximada. | |
 | First screen, place preview button | Use this place | Usar este lugar | |
 | First screen, location denied | Solstice can't see your location. Choose a place instead. | Solstice no puede ver tu ubicación. Elige un lugar. | |
-| Edit cards | Edit cards. More cards. Shows when it matters. Always first. Done | Editar tarjetas. Más tarjetas. Aparece cuando importa. Siempre primero. Listo | |
+| Edit cards | Edit cards. More cards. Shows when it matters. Done | Editar tarjetas. Más tarjetas. Aparece cuando importa. Listo | "Always first" taken out (Marco, 2027-01-01) |
+| Edit places (Marco, 2027-01-01) | Edit places. Move up. Move down. Done | Editar lugares. Subir. Bajar. Listo | Home's row says only "Home" or "Casa" |
+| A place's time on another day (Marco, 2027-01-01) | {time} tomorrow, {difference}. {time} yesterday, {difference} | {time} de mañana, {difference}. {time} de ayer, {difference} | "8:00 a.m. mañana" could be read as the morning |
 | Cards removed | {card} removed. {count} cards removed | Quitaste {card}. Quitaste {count} tarjetas | |
 | Search labels | Popular. Recent. Clear. Select | Populares. Recientes. Borrar. Elegir | |
 | Settings, sky | Moving sky | Cielo en movimiento | |

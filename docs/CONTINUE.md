@@ -63,7 +63,7 @@ The rest waits for Marco, in [STATUS](STATUS.md#waiting-for-the-owner). Merge on
 - **Toolbar:** no dragging, press squeeze or fade above it. The search button doesn't stretch.
 - **Search menu:** no icons beside Popular and Recent, no spoken number of results, and it doesn't grow out of the Search button.
 - **Forecast:** no sheet with more hours, no rain graph, and the moon doesn't tilt.
-- **Places:** a plain list. Places can't be removed or reordered, and there are no sky cards.
+- **Places:** a plain list. Places can't be removed or reordered, and there are no sky cards, high and low, Edit places or Settings button.
 
 ## Good to know
 
