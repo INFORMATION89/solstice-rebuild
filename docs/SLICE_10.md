@@ -46,23 +46,27 @@ On a morning like Jan 1, someone opens Solstice and reads the official warning f
 
 Marco: "official warnings should also reflect on the forecast we show, since those come from a source that has access to data we might not have" ([D-068](DECISIONS.md)). The details below are proposed.
 
-**The stronger of the two sets the advice, and the sentence names the agency (9).** Forecast and Outlook get it from the same rule, and so will the evening note.
+**The stronger of the two sets the advice, in Solstice's own words, and points to the warning (9).** The sentence never says what an agency said: the warning card has the agency's name and its exact title. Forecast and Outlook get it from the same rule, and so will the evening note.
 
 | Our forecast for today | Warning | The advice says |
 | --- | --- | --- |
-| No likely rain | Rain, severe or extreme | Take an umbrella. Wear boots. SMN warns of heavy rain in this area |
-| No likely rain | Rain, any other level | Take an umbrella. SMN warns of rain in this area |
-| Rain from 2 to 7 PM | Rain, severe or extreme | Take an umbrella. Wear boots. Rain from 2 to 7 PM. 60% chance. SMN warns that it could be heavy |
-| Rain from 2 to 7 PM | Flooding | Take an umbrella. Wear boots. Rain from 2 to 7 PM. 60% chance. NWS warns of flooding in this area |
+| No likely rain | Rain, below the limit (11) | Take an umbrella. An official rain warning covers this area |
+| No likely rain | Rain, from the limit up | Take an umbrella. Wear boots. It could rain hard. An official rain warning covers this area |
+| Rain from 2 to 7 PM | Rain, from the limit up | Take an umbrella. Wear boots. Rain from 2 to 7 PM. 60% chance. It could rain hard. An official rain warning covers this area |
+| Rain from 2 to 7 PM | Flooding | Take an umbrella. Wear boots. Rain from 2 to 7 PM. 60% chance. An official flood alert covers this area |
 | No likely rain | Flooding | Nothing new. The warning card says it |
-| Anything | Severe thunderstorm | Stay indoors during the storms. NWS warns of a severe storm in this area |
-| Heavy rain or a storm already | Rain of any level | What it says today. Nothing to add |
+| Anything | Severe thunderstorm | Stay indoors during the storms. An official thunderstorm warning covers this area |
+| Any rain | Rain, below the limit | What it says today. Nothing to add |
+| Heavy rain or a storm already | Rain of any level | The same |
+
+"Flood alert" covers NWS's watches as well as its warnings, which aren't the same thing. "It could rain hard" is our own reading of the warning's level, so it says "could".
 
 - **Which warnings count (10).** They go by the agency's own name for them. From SMN, "Aviso de Lluvias". From NWS, "Flood Watch", "Flood Warning" and "Flash Flood Warning" as flooding, and "Severe Thunderstorm Warning" as a storm, because [NWS uses it](https://www.weather.gov/lwx/warningsdefined) when the storm is there or about to be. Any other warning shows on its card and changes no advice.
-- **Heavy starts at severe (11),** the level from which a warning already [counts as advice](RECOMMENDATIONS.md). A level that isn't given never says heavy.
+- **Where "rain hard" starts is open (11).** Severe is the level from which a warning already [counts as advice](RECOMMENDATIONS.md). But SMN marked its Dec 2 notice moderate, with 50 to 75 mm, so severe could miss a day like Jan 1. Step 1 settles it with SMN's own notices. A level that isn't given never says it.
 - **Nothing is made up.** SMN gives no hours for the rain, and its amounts are for the wettest spots in the area. So the sentence has no hours, amount or chance from a warning. The temperature, the hours and the week's icons stay as our forecast has them.
 - **A warning can cover a whole state.** The sentence says "in this area", never "here". Meridian only passes on the ones whose area includes the place.
 - **Which day:** SMN's count for today, for as long as they're active. NWS's count for the days between the start and end it gives.
+- **Credits:** Outlook has no warning card yet, so its credits line names the agency whenever its advice comes from a warning.
 - **It only adds.** A weaker warning, an expired one or none at all never lowers our own forecast.
 - **Nothing says "dry" against it.** While one of these warnings is active, Outlook's "It will stay dry all week" and "Dry until Monday" don't show for the days it covers.
 
@@ -91,13 +95,27 @@ Read in Meridian's code on Jan 1, not run.
 - **Tijuana will always look half answered.** It's 0.7 km from the border, so Meridian asks both agencies, and NWS refuses points in Mexico. That's normal there and the app doesn't mention it. The credits show which agency answered.
 - **Languages:** the official text stays in the agency's language. SMN writes in Spanish and NWS in English.
 
+## Terms
+
+Read on 2027-01-01, except SMN's. The plan fits them while Solstice stays [free, with no ads or subscriptions](PRODUCT.md).
+
+| Source | What Solstice may do | Credit it shows |
+| --- | --- | --- |
+| [NWS](https://www.weather.gov/disclaimer) | Use its warnings freely, they're public domain. Its name goes only beside its unchanged text or a link. No logo, no changed text shown as official, and nothing that looks like an endorsement | "Alerts: US National Weather Service, public domain" |
+| SMN. Its page couldn't be opened that day, so this comes from [Meridian's spec](https://github.com/INFORMATION89/Meridian-Engine/blob/v0.1.0-alpha.2/docs/specs/M3_ALERTS.md), read on 2026-12-06 | Use its notices under CC BY 4.0, always with credit. Never pose as an official channel, and no needless automatic requests | "Avisos: Servicio Meteorológico Nacional (SMN), CC BY 4.0" |
+| [Open-Meteo](https://open-meteo.com/en/terms) | Already in [Data and privacy](DATA_AND_PRIVACY.md#open-meteo-reviewed-2026-12-31) | The same as today |
+| [AccuWeather](https://developer.accuweather.com/documentation/terms-of-use) | Nothing in this plan. Section 7 forbids mixing its data with other weather data, rating it, or using it to improve any AI | None |
+
+- **AccuWeather's data is never mixed in,** used as a yardstick or used to tune our forecast. Step 1 compares only free models with each other and with SMN's notices.
+- **To ask Open-Meteo before release:** its limit of under 10,000 calls a day counts by internet address and by application. The page doesn't say if all of an app's phones count together.
+
 ## Build
 
 Each step is its own pull request, on top of the newest app branch at that time. Sonnet writes steps 2 to 6. Stopping after any of them leaves a working app.
 
 | Step | What | Review by another session | Waits for |
 | --- | --- | --- | --- |
-| 1 | The check, with no app code: SMN's notices for Tijuana from Dec 31 to Jan 2, their level and size, how many the list holds in 7 days, and the rain Open-Meteo forecast that morning for that afternoon | No | |
+| 1 | The check, with no app code: SMN's notices for Tijuana from Dec 31 to Jan 2, their level and size, how many the list holds in 7 days, and the rain that Open-Meteo, and each free model behind it, forecast that morning for that afternoon. It shows if another model saw the heavy rain ours missed. Nothing goes into Meridian without passing a test and Marco's yes | No | |
 | 2 | Heavy rain on Forecast, in `weather/` and the advice card, and one story on the screen. Update the wiki | No | |
 | 3 | Getting the warnings, in `weather/`, with nothing on screen. The privacy page gets a table for each agency (2) | Yes, Opus. New recipients | 1 |
 | 4 | The warning card. Update the wiki | No | 3 |
@@ -138,7 +156,8 @@ Step 2 is the smallest useful one and doesn't depend on the check.
 - the check finds no warning for Tijuana on Jan 1, or a level that would have shown as plain glass
 - that morning's forecast was under 7.6 mm, because then the heavy rain card would have missed it too
 - something needs words, a color or a button that isn't here
-- SMN marked a day like Jan 1 below severe, because then the advice wouldn't say heavy
+- step 1 is done, to pick the level where "It could rain hard" starts (11)
+- a source changes its terms, or the plan needs something they don't allow
 
 ## Marco's choices
 
@@ -152,18 +171,17 @@ He said yes to the first eight. 9 to 12 wait for him.
 6. **No end time on SMN's warnings.** The card says only the level and the agency.
 7. **New line:** "Couldn't check for official warnings", "No se pudo revisar si hay avisos oficiales".
 8. **Words for the level:** "Extreme", "Severe", "Moderate", "Minor", "Level not given", and "Extremo", "Severo", "Moderado", "Menor", "Sin nivel". In the sheet, when the language isn't the app's: "The agency wrote this in Spanish", "La agencia escribió esto en inglés".
-9. **A warning changes the advice,** and the sentence names the agency. New sentences, all proposed:
+9. **A warning changes the advice,** in Solstice's own words. New sentences, all proposed:
 
    | English | Español |
    | --- | --- |
-   | SMN warns of heavy rain in this area | El SMN advierte de lluvia fuerte en esta zona |
-   | SMN warns of rain in this area | El SMN advierte de lluvia en esta zona |
-   | SMN warns that it could be heavy | El SMN advierte que puede llover fuerte |
-   | NWS warns of flooding in this area | El NWS advierte de inundaciones en esta zona |
-   | NWS warns of a severe storm in this area | El NWS advierte de una tormenta fuerte en esta zona |
+   | An official rain warning covers this area | Hay un aviso oficial de lluvia en esta zona |
+   | It could rain hard | Podría llover fuerte |
+   | An official flood alert covers this area | Hay una alerta oficial de inundación en esta zona |
+   | An official thunderstorm warning covers this area | Hay un aviso oficial de tormenta eléctrica en esta zona |
 
 10. **Only rain, flood and storm warnings change it.** Wind, cold, heat and the rest show on their card.
-11. **Heavy rain and boots from severe up.** Below that, only the umbrella.
+11. **The level where "It could rain hard" and the boots start stays open** until step 1 shows how SMN marks days like Jan 1. Below it, only the umbrella.
 12. **"Rain likely" under the temperature** when the current reading is dry and this hour's rain is likely: "Rain likely", "Lluvia probable", "Storm likely", "Tormenta probable". On the card: "Heavy rain is likely until 7 PM", "Es probable que llueva fuerte hasta las 7 PM", "Rain is likely until 7 PM", "Es probable que llueva hasta las 7 PM", and "Rain until 7 PM", "Lloverá hasta las 7 PM". The other way is to keep "Cloudy" above that same card.
 
 "2 more warnings", "2 avisos más" is already approved.
@@ -172,5 +190,5 @@ He said yes to the first eight. 9 to 12 wait for him.
 
 - The app at `115d835`: `Advice.kt`, `DayAdvice.kt`, `Forecast.kt`, `MeridianSource.kt`, `MeridianMapping.kt`, `ForecastScreen.kt`, `AdviceTimeline.kt`.
 - Meridian `v0.1.0-alpha.2`: its alert code, [alerts spec](https://github.com/INFORMATION89/Meridian-Engine/blob/v0.1.0-alpha.2/docs/specs/M3_ALERTS.md) and recorded SMN notice, from Dec 2. That one forecast 50 to 75 mm and was marked moderate.
-- Marco's screenshots from Jan 1, 2:52 AM and 1:11 PM.
+- Marco's screenshots of Solstice and Gradient from Jan 1, 2:53 AM and 1:11 PM.
 - NWS: [what each watch and warning means](https://www.weather.gov/lwx/warningsdefined).
