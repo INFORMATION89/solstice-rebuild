@@ -78,6 +78,7 @@ Thresholds are tokens, tuned with real use (2026-11-23). Every card has a descri
 One "precipitation is likely" rule drives the rain card, notifications and the countdown:
 
 - Hourly data: at least 40% chance and at least 0.2 mm.
+- Umbrella advice appears only when this rule is met, or when it's already raining (Dec 31, [D-051](DECISIONS.md)).
 - Minute data: at least 0.1 mm/h for two steps in a row.
 - Snow counts. The same rain alerts at most once every 3 hours.
 - Show timing, chance and amount only at the precision the data supports.

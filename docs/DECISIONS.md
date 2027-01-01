@@ -10,6 +10,10 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-051 (2026-12-31): Rain advice only when rain is likely
+Owner: "yeah, advice should only show up when it's likely"
+The umbrella advice keeps following the [rain rule](FORECAST.md#the-rain-rule-2026-11-22), even when the hourly card shows a rain icon for an earlier hour that is less likely. What the hourly card shows for such an hour isn't decided.
+
 ## D-050 (2026-12-31): A thermometer when the weather isn't known
 Owner: "A thermometer (Recommended)"
 He picked it when asked what the Forecast tab should show without a forecast, in place of a sun. It shows while the first forecast loads, when there is none, and when the condition is missing. It changes to the real icon once the forecast arrives.
