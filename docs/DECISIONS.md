@@ -10,6 +10,10 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-061 (2027-01-01): The plan for building the moon sheet, with vibration on the dial
+Owner (software-work chat, 2027-01-01): "Yes to all but I want haptic feedback"
+This approves [Slice 08](SLICE_08.md) and [its other eight choices](SLICE_08.md#marcos-choices) as picked. He was told that a yes covers all nine, that one of them was no vibration for now, and that it includes downloading about 91 MB of NASA's moon maps. He turned down the dial without vibration. He didn't say what kind, so [the details](SLICE_08.md#what-you-feel) are the plan's starting point, to tune on his phone. Building still waits for his word.
+
 ## D-060 (2027-01-01): Places cards keep getting two forecasts a minute
 Owner (Places building chat, 2027-01-01, one of two answers offered): "Keep two cards a minute"
 He was told that a search can then wait up to a minute, when two cards, a newly opened place and a search for a town outside the phone's own list fall in the same minute. Turned down: one card a minute, which leaves room for that search but fills the cards about half as fast.

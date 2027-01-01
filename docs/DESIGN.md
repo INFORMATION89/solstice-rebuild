@@ -57,7 +57,7 @@ Design and behavior work from the original app that may come back is listed in [
 | White and black pages, tint only on glass | [Decided](#shared-by-every-page) |
 | [Outlook screen](OUTLOOK_SCREEN.md) | Light and dark passed on Dec 29, the quiet week, the calendar and the choices marked proposed on Dec 30. Building waits for an approved slice |
 | UV: the button, the card and the [sun sheet](SHEETS_AND_MOON.md#sun-sheet) | Pending |
-| [Moon sheet](SHEETS_AND_MOON.md#moon-sheet) | Passed on Jan 1. Lines marked proposed or open still wait. Building waits for an approved slice |
+| [Moon sheet](SHEETS_AND_MOON.md#moon-sheet) | Passed on Jan 1. Lines marked proposed or open still wait. [Slice 08](SLICE_08.md) is the approved plan. Building starts on his word |
 | [Toolbar](TOOLBAR.md) | Passed on Dec 30. Lines marked proposed or open still wait. Building waits for an approved slice |
 | [Places](PLACES_AND_SEARCH.md#places): the page, its cards and editing | Passed on Jan 1. [Slice 07](SLICE_07.md) is the approved plan. Building starts on his word |
 | [Search](PLACES_AND_SEARCH.md#search) and the preview | Pending |

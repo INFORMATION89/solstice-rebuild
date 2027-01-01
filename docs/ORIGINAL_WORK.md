@@ -95,13 +95,13 @@ Turned down since: bold and underlined numbers in sentences.
 
 ## 7. Vibration
 
-The rebuild has one vibration, when [pull to refresh](PULL_TO_REFRESH.md) is ready. Everything else needs Marco's yes.
+The rebuild's docs have two: when [pull to refresh](PULL_TO_REFRESH.md) is ready, and on the [moon dial](SLICE_08.md#what-you-feel). Everything else needs Marco's yes.
 
 | Where the original vibrated | Marco's answer |
 | --- | --- |
 | Lifting a place, and each spot it passes | |
 | Swiping a place far enough to remove it | |
-| The moon dial: light every 6 hours, stronger each day | |
+| The moon dial: light every 6 hours, stronger each day | He wants vibration there (Jan 1). It starts as one light tick per day, tuned on his phone |
 | Going back to today on the dial | |
 
 ## 8. Widgets, after 1.0
