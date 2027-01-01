@@ -313,12 +313,17 @@ data class SavedPlaces(val places: List<Place>, val selected: String) {
     fun select(place: Place) = SavedPlaces(if (place.id in ids) places else places + place, place.id)
 
     companion object {
-        /** [saved] and [selected] are stored strings. Home is always there, and first. */
-        fun restore(home: Place, catalog: List<Place>, saved: Set<String>, selected: String?): SavedPlaces {
+        /**
+         * [saved] and [selected] are stored strings, and [order] has short ids. Home is always there, and first.
+         * Places that [order] lacks go last: the catalog's in its order, then the rest by name.
+         */
+        fun restore(
+            home: Place, catalog: List<Place>, saved: Set<String>, selected: String?, order: List<String> = emptyList(),
+        ): SavedPlaces {
             val read = saved.mapNotNull { placeFrom(it, catalog) }.associateBy { it.id } + (home.id to home)
             val known = catalog.mapNotNull { read[it.id] }
             val others = (read.values - known.toSet()).sortedWith(compareBy({ it.name.folded() }, { it.id }))
-            val places = listOf(home) + (known - home) + others
+            val places = (listOf(home) + order.mapNotNull { read[it] } + known + others).distinctBy { it.id }
             val open = selected?.let(::shortId)?.takeIf { id -> places.any { it.id == id } }
             return SavedPlaces(places, open ?: home.id)
         }

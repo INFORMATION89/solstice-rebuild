@@ -14,6 +14,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.async
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -44,8 +45,12 @@ data class PlacesState(
     /** Shown before typing: the places last opened from search, newest first, and some to fill the spots left. */
     val recents: List<Place> = emptyList(),
     val popular: List<Place> = emptyList(),
+    /** The places are being read, or one is being opened. Removing, moving and Undo don't count. */
     val busy: Boolean = false,
+    /** A change couldn't be saved. It and those after it wait for [PlacesViewModel.retry]. */
     val failed: Boolean = false,
+    /** What Undo would put back, in the order it was removed. */
+    val removed: List<Removed> = emptyList(),
     /** Goes up each time a place is opened, so the app can return to Forecast. */
     val opened: Int = 0,
 )
@@ -98,12 +103,23 @@ class PlacesViewModel(
     private var suggesting: Job? = null
     private var remembering: Job? = null
 
+    private class Change(
+        val blocks: Boolean,
+        val opens: Boolean,
+        /** For an Undo, what it puts back. Removals still waiting when it was tapped add theirs. */
+        val undoes: MutableList<Removed>?,
+        val save: suspend () -> SavedPlaces,
+    )
+    // Changes to the saved places, oldest first. One leaves when it is saved, so a failed one is still here.
+    private val waiting = ArrayDeque<Change>()
+    private var saving = false
+
     init {
         load()
         if (state.value.overlay == Overlay.Search) openSearch()
     }
 
-    fun load() = transact { store.load() }
+    fun load() = transact(blocks = true) { store.load() }
 
     /** Starts reading the city list, so it is there by the time someone searches. */
     fun readList() {
@@ -219,29 +235,90 @@ class PlacesViewModel(
 
     private fun show(overlay: Overlay, preview: Place? = null) {
         if (state.value.busy) return
+        // The message about the failed changes goes away here, and they go with it. The list shows what is saved.
+        // An Undo stays, or its places would be gone for good. A removal it waited for never happened.
+        if (state.value.failed) waiting.retainAll { it.undoes != null }
         handle["search"] = overlay == Overlay.Search
         handle["preview"] = preview?.stored()
         if (overlay != Overlay.Search) matching?.cancel()
         if (overlay == Overlay.None) changeQuery("")
         mutable.value = state.value.copy(overlay = overlay, preview = preview, failed = false)
         if (overlay == Overlay.Search) openSearch()
+        // Tries an Undo that stayed again. If that fails too, the message is back.
+        if (waiting.isNotEmpty()) retry()
     }
 
-    fun select(place: Place) = transact(closeOnSuccess = true) { store.select(place) }
+    fun select(place: Place) = transact(blocks = true, opens = true) { store.select(place) }
 
-    private fun transact(closeOnSuccess: Boolean = false, action: suspend () -> SavedPlaces) {
-        if (state.value.busy) return
-        mutable.value = state.value.copy(busy = true, failed = false)
+    /** Home can't be removed. */
+    fun remove(place: Place) {
+        if (place.id == source.home.id) return
+        transact {
+            val (saved, gone) = store.remove(place)
+            if (gone != null) {
+                // An Undo tapped while this waited puts it back too, so there is no message to show for it.
+                val undo = waiting.firstNotNullOfOrNull { it.undoes }
+                if (undo != null) undo += gone
+                else mutable.value = state.value.copy(removed = state.value.removed + gone)
+            }
+            saved
+        }
+    }
+
+    /** Puts back every place in [PlacesState.removed], and any whose removal is still waiting. */
+    fun undo() {
+        val gone = state.value.removed.toMutableList()
+        transact(undoes = gone) {
+            val saved = store.undo(gone)
+            mutable.value = state.value.copy(removed = state.value.removed - gone.toSet())
+            saved
+        }
+    }
+
+    /** The message with Undo went away. The next removal starts a new one. */
+    fun forgetRemoved() {
+        mutable.value = state.value.copy(removed = emptyList())
+    }
+
+    fun moveUp(place: Place) = transact { store.move(place) { it - 1 } }
+    fun moveDown(place: Place) = transact { store.move(place) { it + 1 } }
+    /** [position] counts from 0, after Home. */
+    fun moveTo(place: Place, position: Int) = transact { store.move(place) { position } }
+
+    private fun transact(
+        blocks: Boolean = false, opens: Boolean = false, undoes: MutableList<Removed>? = null, save: suspend () -> SavedPlaces,
+    ) {
+        // A second tap while a place opens is the same tap, so it is the one thing that doesn't wait.
+        if (blocks && state.value.busy) return
+        // Only Try again opens a place that failed to open. Any other change would send the person to Forecast.
+        if (state.value.failed) waiting.removeAll { it.blocks }
+        waiting += Change(blocks, opens, undoes, save)
+        retry()
+    }
+
+    /** Saves what is waiting, in order. After a failure, this is Try again. */
+    fun retry() {
+        mutable.value = state.value.copy(busy = waiting.any { it.blocks }, failed = false)
+        if (saving || waiting.isEmpty()) return
+        saving = true
         scope.launch {
-            try {
-                val saved = action()
-                val opened = state.value.opened + if (closeOnSuccess) 1 else 0
-                mutable.value = state.value.copy(saved = saved, busy = false, opened = opened)
-                if (closeOnSuccess) show(Overlay.None)
-                // Search restored before the places were read doesn't know yet which are saved.
-                else if (state.value.overlay == Overlay.Search) suggest()
-            } catch (_: IOException) {
-                mutable.value = state.value.copy(busy = false, failed = true)
+            // Leaving the app doesn't drop the changes that haven't had their turn.
+            withContext(NonCancellable) {
+                try {
+                    while (waiting.isNotEmpty()) {
+                        val change = waiting.first()
+                        val saved = change.save()
+                        waiting.removeFirst()
+                        val opened = state.value.opened + if (change.opens) 1 else 0
+                        mutable.value = state.value.copy(saved = saved, busy = waiting.any { it.blocks }, opened = opened)
+                        if (change.opens) show(Overlay.None)
+                        // Search restored before the places were read doesn't know yet which are saved.
+                        else if (state.value.overlay == Overlay.Search) suggest()
+                    }
+                } catch (_: IOException) {
+                    mutable.value = state.value.copy(busy = false, failed = true)
+                }
+                saving = false
             }
         }
     }
