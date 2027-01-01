@@ -50,6 +50,7 @@
     <string name="dry_until_morning">No lloverá hasta el %1$s en la mañana</string>
     <string name="dry_until_afternoon">No lloverá hasta el %1$s en la tarde</string>
     <string name="dry_until_evening">No lloverá hasta el %1$s en la noche</string>
+    <string name="may_rain">Puede que llueva un poco %1$s</string>
     <string name="dry_again">Dejará de llover el %1$s</string>
     <string name="card_storm">Quédate bajo techo de %1$s a %2$s</string>
     <string name="card_storm_reason">Es probable que haya tormenta.</string>

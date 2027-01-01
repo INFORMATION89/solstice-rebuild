@@ -192,6 +192,21 @@ class DayAdviceTest {
         assertNull(rainy.copy(days = rainy.days.take(6)).outlook().dryAgain)
     }
 
+    @Test fun aLittleRainBetweenCardsIsNamedOnlyWhenTheRestIsDry() {
+        // Friday and Saturday bring likely rain, Sunday a small chance, Monday likely rain again.
+        val rainy = highs(*mild).wet(0, Rain, 16..17).wet(1, Rain, 14..18).wet(3, Rain, 14..18)
+        fun sunday(sky: Condition, chance: Double? = .2) = rainy.copy(days = rainy.days.mapIndexed { i, day ->
+            if (i == 2) day.copy(condition = sky, rainChance = chance) else day
+        }).outlook().cards.last()
+        assertEquals(listOf(today.plusDays(2)), sunday(Rain).mayRain.map { it.date })
+        assertNull(sunday(Rain).before)
+        for (sky in listOf(Snow, Storm)) assertTrue(sunday(sky).mayRain.isEmpty())
+        assertTrue(sunday(Rain, chance = null).mayRain.isEmpty())
+        val dry = rainy.outlook().cards.last()
+        assertTrue(dry.mayRain.isEmpty())
+        assertNotNull(dry.before)
+    }
+
     @Test fun theSummaryLeavesOutWhatACardSays() {
         val forecast = highs(*mild).wet(1, Rain, 14..18).wet(6, Rain, 14..18)
         val summary = weekSummary(forecast.week()).without(forecast.outlook().cards)

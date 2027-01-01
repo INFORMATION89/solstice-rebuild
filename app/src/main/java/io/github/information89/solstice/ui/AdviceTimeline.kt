@@ -81,6 +81,8 @@ internal fun AdviceTimeline(
             val detail = if (it.sky == null || it.highC == null) null
                 else stringResource(R.string.dry_weather, stringResource(it.sky.label), format.degrees(it.highC))
             Gap(stringResource(part, dayName(time.toLocalDate(), locale)), detail, it.sky)
+        } ?: card.mayRain.takeIf { it.isNotEmpty() }?.let {
+            Gap(stringResource(R.string.may_rain, onDays(it, today, locale)), null, it.first().condition)
         }
     } + if (cards.isEmpty()) null else {
         val dry = outlook.dryAgain?.let { stringResource(R.string.dry_again, dayName(it, locale)) }

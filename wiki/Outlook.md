@@ -17,6 +17,7 @@ A day that needs something gets a card, up to five days ahead. The card says wha
 - Once today has no hour left that feels dangerously hot, today loses its heat card. Tomorrow gets one if it will be that hot too.
 - Each card has one color, from that weather's own sky: blue for rain, violet for a storm, yellow for heat.
 - Between two cards, an icon and a text say how long it stays dry, what the weather is like and how warm it gets.
+- If a day between two cards has only a small chance of rain and the rest are dry, the text says there may be a little rain and names the day.
 
 ## The week
 
