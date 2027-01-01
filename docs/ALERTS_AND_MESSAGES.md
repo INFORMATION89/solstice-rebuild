@@ -1,6 +1,6 @@
 # Alerts and messages
 
-Status: draft for Marco, 2026-12-27. [Alerts](ALERTS.md) owns what alerts exist and when they fire. [Text in the app](COPY.md) owns their words. This page owns how alerts and messages look. **Marco passed the warning card and the warning sheet on 2027-01-01** ([D-066](DECISIONS.md)), and [Slice 10](SLICE_10.md) is the plan for building them. Everything else here is pending. Lines marked proposed or open wait for him. Nothing here is built.
+Status: draft for Marco, 2026-12-27. [Alerts](ALERTS.md) owns what alerts exist and when they fire. [Text in the app](COPY.md) owns their words. This page owns how alerts and messages look. **Marco passed the warning card and the warning sheet on 2027-01-01** ([D-067](DECISIONS.md)), and [Slice 10](SLICE_10.md) is the plan for building them. Everything else here is pending. Lines marked proposed or open wait for him. Nothing here is built.
 
 An alert is about the weather and stays while it matters. A message is about something the app just did, and leaves.
 

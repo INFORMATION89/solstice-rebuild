@@ -1,6 +1,6 @@
 # Slice 10: Official warnings and heavy rain
 
-Status: approved by Marco, 2027-01-01: "Merge the plan", with all eight choices ([D-066](DECISIONS.md)). He asked for it after a downpour in Tijuana that Solstice called Cloudy, with "Take an umbrella". Nothing here is built, and building starts when he says so. Numbers in parentheses point to [his choices](#marcos-choices).
+Status: approved by Marco, 2027-01-01: "Merge the plan", with all eight choices ([D-067](DECISIONS.md)). He asked for it after a downpour in Tijuana that Solstice called Cloudy, with "Take an umbrella". Nothing here is built, and building starts when he says so. Numbers in parentheses point to [his choices](#marcos-choices).
 
 ## Outcome
 
