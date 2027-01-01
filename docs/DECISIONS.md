@@ -22,6 +22,10 @@ Until now a warning only had its own card. How it changes the advice, which warn
 Owner (software-work chat, 2027-01-01): "Merge the plan"
 This approves [Slice 10](SLICE_10.md) and [its eight choices](SLICE_10.md#marcos-choices) as picked. He was told that a yes covers all eight, that the phone would contact the weather services of Mexico and the US, and that only the US one gets a rough location. It passes the warning card and its sheet, and the new sentences in both languages. Messages, UV and the rest of that page stay pending. Building waits for his word.
 
+## D-066 (2027-01-01): The moon sheet on other nights
+Owner (moon and cards task, 2027-01-01): "Yes, idea 1 and the moon"
+He said it to six moon states, with the cards' Spanish: a growing moon, a full moon behind clouds, a moon that isn't up, another date, and 200% text. He was told that the path of a card he had passed changed, so that straight up is the top edge. "Idea 1" is the hourly sheet. In the chat he added that he didn't understand its graph, so it isn't here until he passes a clearer drawing.
+
 ## D-065 (2027-01-01): The main place can be changed on Places too
 Owner: "On Places too"
 He was asked whether people can change their main place on Places too, or only in Settings. Turned down: only in Settings. Where on Places, and the words, aren't picked. "Make this my main place" in Edit places was only an example. No code until he says so.

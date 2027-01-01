@@ -14,7 +14,7 @@ def noise(f,seed):
             for c in(0,1):o=o+g[I[...,0]+a,I[...,1]+b,I[...,2]+c]*(F[...,0] if a else 1-F[...,0])*(F[...,1] if b else 1-F[...,1])*(F[...,2] if c else 1-F[...,2])
     return o*2-1
 def fbm(f,n,seed,g=.5):
-    import os;p=fCACHE+'/{f}_{n}_{seed}_{g}.npy'
+    import os;p=CACHE+f'/{f}_{n}_{seed}_{g}.npy'
     if os.path.exists(p):return np.load(p)
     o=sum(noise(f*2**i,seed+i)*g**i for i in range(n)).astype('float32');os.makedirs(CACHE,exist_ok=True);np.save(p,o);return o
 # seas: lon, lat, half-width, half-height in degrees, darkness

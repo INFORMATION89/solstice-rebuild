@@ -157,20 +157,36 @@ Rewritten and **approved by Marco, 2026-12-28**. On 2026-12-30 he approved the r
 
 ## Moon sheet
 
-Marco passed these on 2027-01-01 ([D-059](DECISIONS.md)), except the Spanish marked proposed. The phase names are the ones already in the app.
+Marco passed these on 2027-01-01 ([D-059](DECISIONS.md) and [D-066](DECISIONS.md)), except the lines marked proposed. The phase names are the ones already in the app.
 
 | Where | English | Español (México) | |
 | --- | --- | --- | --- |
-| Clouds | The moon will be easiest to see after {time}. The sky will be clear by then. | La luna se verá mejor después de las {time}. Ya estará despejado a esa hora. | |
+| Clouds, clear later | The moon will be easiest to see after {time}. The sky will be clear by then. | La luna se verá mejor después de las {time}. Ya estará despejado a esa hora. | |
+| Clouds, clear until moonset | The moon will be easy to see until {time}. The sky will stay clear. | La luna se verá bien hasta las {time}. El cielo seguirá despejado. | |
+| Clouds, clear until sunrise | The moon will be easy to see until sunrise. The sky will be clear. | La luna se verá bien hasta el amanecer. Estará despejado. | Spanish proposed |
+| Clouds, cloudy all night | Clouds will hide the moon tonight. The sky will stay cloudy until morning. | Las nubes taparán la luna esta noche. Estará nublado hasta la mañana. | |
+| Clouds, clear only at first | The moon will be easiest to see before {time}. Clouds will cover it after that. | La luna se verá mejor antes de las {time}. Después la taparán las nubes. | Proposed |
+| Clouds, clear in the middle | The moon will be easiest to see from {time} to {time}. The clouds will clear for a while. | La luna se verá mejor de {time} a {time}. Se despejará por un rato. | Proposed |
 | Path | Look {direction} to find the moon | Mira hacia el {direction} para ver la luna | |
-| Path, labels | Rises. Sets. East. South. West | Sale. Se mete. Este. Sur. Oeste | The three directions in Spanish are proposed |
-| Light | The moon is shrinking. {percent} lit, {percent} on {day} | La luna está menguando. {percent} iluminada, {percent} el {day} | |
-| Moonlight | Little moonlight. {percent} of a full moon's | Poca luz de luna. {percent} de la que da una luna llena | Spanish proposed |
+| Path, cloudy | The moon is in the {direction}, behind the clouds | La luna está al {direction}, detrás de las nubes | |
+| Path, not up yet | The moon will rise in the {direction} at {time} | La luna saldrá por el {direction} a las {time} | |
+| Path, another date | The moon will be highest at {time} | La luna estará en lo más alto a las {time} | |
+| Path, almost overhead | Look almost straight up to find the moon | Mira casi directo hacia arriba para ver la luna | Proposed |
+| Path, new moon | You can't see a new moon | La luna nueva no se ve | Proposed |
+| Path, no moonrise | The moon won't rise today | Hoy no saldrá la luna | Proposed |
+| Path, labels | Rises. Sets. East. South. West | Sale. Se mete. Este. Sur. Oeste | |
+| Light, shrinking | The moon is shrinking. {percent} lit, {percent} on {day} | La luna está menguando. {percent} iluminada, {percent} el {day} | |
+| Light, growing | The moon is growing | La luna está creciendo | |
+| Light, full | The moon is full | Hay luna llena | |
+| Light, new | The moon is new | Hay luna nueva | Proposed |
+| Moonlight | Little moonlight. {percent} of a full moon's | Poca luz de luna. {percent} de la que da una luna llena | |
+| Moonlight, half the moon or more | Some moonlight | Algo de luz de luna | Spanish proposed |
+| Moonlight, near full | Bright moonlight | Mucha luz de luna | |
+| Moonlight, cloudy | Bright moonlight above the clouds | Mucha luz de luna sobre las nubes | |
 | 30 nights, in the ring | New moon on {day} | Luna nueva el {day} | |
 | 30 nights, beside the ring | First quarter. Full moon. Last quarter, each with its date | Cuarto creciente. Luna llena. Cuarto menguante | The names already in the app |
-| Light per night | The moon will give the most light on {date} | La luna dará más luz el {date} | Spanish proposed |
-
-Still to write: a cloudy night, a moon that isn't up, a growing moon, and a night with a lot of moonlight.
+| Light per night | The moon will give the most light on {date} | La noche con más luz de luna será el {date} | |
+| Light per night, on that night | The moon gives the most light tonight | Esta es la noche con más luz de luna | Spanish proposed |
 
 ## Conditional texts (reference)
 
