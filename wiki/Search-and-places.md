@@ -9,7 +9,8 @@
 
 The backspace symbol in the search field clears what you typed, and the x beside the field closes search.
 
-The list of about 32,000 cities comes with the app, so searching it needs no connection. It holds cities from [GeoNames](https://www.geonames.org) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) with about 15,000 people or more, and shows up to 20 at a time. Smaller places can't be found yet.
+The list of about 32,000 cities comes with the app, so searching it needs no connection. It holds cities from [GeoNames](https://www.geonames.org) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) with about 15,000 people or more, and shows up to 20 at a time.
+When nothing in that list matches what you typed, Solstice looks online, which is how smaller places are found. Once you have typed three characters or more and paused for a second, that text and the app's language go to [Open-Meteo](https://open-meteo.com/). Text the list can match is never sent. Looking online needs a connection. Solstice asks at most two questions a minute, and one that fails may be sent again before it gives up. If you type a third within a minute, Solstice asks it by itself as soon as it can, as long as you stay in search and don't change the text.
 
 ## Preview a place
 

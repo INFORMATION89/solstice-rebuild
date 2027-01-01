@@ -9,6 +9,8 @@ import io.meridian.Cache
 import io.meridian.Current
 import io.meridian.Day as MeridianDay
 import io.meridian.Outcome
+import io.meridian.LatLon
+import io.meridian.Place as MeridianPlace
 import io.meridian.Problem
 import java.time.Duration
 import java.time.Instant
@@ -40,6 +42,20 @@ class MeridianSourceTest {
         // A minute ahead is allowed. More means the clock changed.
         assertEquals(Cache.PreferFresh, cacheFor(now.plusSeconds(60), now))
         assertEquals(stale, cacheFor(now.plusSeconds(61), now))
+    }
+
+    @Test fun aSearchGivesThePlacesOrSaysWhetherThePhoneWasOffline() = runBlocking {
+        fun source(find: suspend () -> Outcome<List<MeridianPlace>>) =
+            MeridianSource(PastDays(Memory()), { true }, { _, _ -> find() }) { _, _ -> error("No forecast asked") }
+        val hit = MeridianPlace("Tecolote", "Baja California", "México", "MX", LatLon(32.1, -116.9), "America/Tijuana", null)
+        assertEquals(
+            PlaceAnswer.Found(listOf(PlaceHit("Tecolote", "Baja California", "MX", 32.1, -116.9, "America/Tijuana"))),
+            source { Outcome.Ok(listOf(hit), now.toKotlinInstant(), false, emptyList()) }.searchPlaces("tecolote", "en"),
+        )
+        assertEquals(PlaceAnswer.Failed(offline = true),
+            source { Outcome.Failed(Problem.OFFLINE, emptyList()) }.searchPlaces("tecolote", "en"))
+        assertEquals(PlaceAnswer.Failed(), source { Outcome.Failed(Problem.RATE_LIMITED, emptyList()) }.searchPlaces("tecolote", "en"))
+        assertEquals(PlaceAnswer.Failed(), source { error("broken") }.searchPlaces("tecolote", "en"))
     }
 
     @Test fun aRefreshAsksOnceAndRemembersOnlyAFreshAnswer() = runBlocking {

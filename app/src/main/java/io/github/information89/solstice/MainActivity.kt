@@ -34,11 +34,12 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        val source = (application as SolsticeApp).weather
+        val app = application as SolsticeApp
+        val source = app.weather
         setContent {
             val model = viewModel {
                 val copy = File(applicationContext.noBackupFilesDir, "places")
-                PlacesViewModel(source, PlaceStore(applicationContext.placeData, source, copy), createSavedStateHandle()) {
+                PlacesViewModel(source, PlaceStore(applicationContext.placeData, source, copy), createSavedStateHandle(), app.placeSearch) {
                     applicationContext.assets.open("cities.tsv")
                 }
             }

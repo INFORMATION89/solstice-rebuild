@@ -49,7 +49,7 @@ Pick by the files changed. If two rows fit, do both.
 | Text, icons, colors, sizes, layout, motion | `assembleDebug` once, look once. No new tests |
 | Sky colors, glass, text on them | The same, plus the contrast test if it exists |
 | `weather/`, `Formatting.kt` | Only the matching class: `ForecastTest` or `VisitTimeTest` |
-| Search or place matching (`Places.kt`), the city list (`assets/cities.tsv`, `scripts/cities.py`) | `PlacesTest` |
+| Search or place matching (`Places.kt`), the city list (`assets/cities.tsv`, `scripts/cities.py`), online search | `PlacesTest` and `OnlineSearchTest` |
 | Saved places (`PlaceStore.kt`, `PlacesViewModel.kt`) | `PlacesTest` and `PlaceRecoveryTest`, one test for the exact risk, one independent review |
 | Navigation, Back, app start | `JourneyTest` only |
 | Permissions, network, manifest, backup rules, dependencies, Gradle | `assembleRelease` and `lintDebug`, one independent review |

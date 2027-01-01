@@ -105,4 +105,25 @@ interface WeatherSource {
     val places: List<Place>
     val home: Place
     suspend fun forecast(place: Place, now: Instant): WeatherResult
+
+    /** Places found online by name. [query] has 2 to 100 characters, [language] is a BCP 47 tag. */
+    suspend fun searchPlaces(query: String, language: String): PlaceAnswer = PlaceAnswer.Found(emptyList())
+
+    /** False when the phone knows it has no connection. */
+    fun connected(): Boolean = true
+}
+
+/** A place as an online search gives it, before the app has checked it. */
+data class PlaceHit(
+    val name: String,
+    val region: String?,
+    val countryCode: String?,
+    val latitude: Double,
+    val longitude: Double,
+    val zone: String?,
+)
+
+sealed interface PlaceAnswer {
+    data class Found(val hits: List<PlaceHit>) : PlaceAnswer
+    data class Failed(val offline: Boolean = false) : PlaceAnswer
 }

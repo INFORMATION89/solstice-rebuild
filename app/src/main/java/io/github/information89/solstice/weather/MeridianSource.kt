@@ -8,6 +8,7 @@ import io.meridian.Forecast as MeridianForecast
 import io.meridian.LatLon
 import io.meridian.Meridian
 import io.meridian.Outcome
+import io.meridian.Place as MeridianPlace
 import io.meridian.Problem
 import io.meridian.Storage
 import io.meridian.storage.sqlite.sqlite
@@ -24,10 +25,8 @@ internal fun cacheFor(lastSuccess: Instant?, now: Instant): Cache =
     if (lastSuccess != null && isFresh(lastSuccess, now)) Cache.PreferFresh
     else Cache.AllowStale(7.days)
 
-private fun meridianIn(context: Context): suspend (LatLon, Cache) -> Outcome<MeridianForecast> {
-    val meridian by lazy { Meridian.create(Storage.sqlite(context)) }
-    return { location, cache -> meridian.forecast(location, cache) }
-}
+// The most one search returns.
+private const val MOST_PLACES = 10
 
 // Validated too, because a network behind a sign-in page is set up for the internet but doesn't reach it.
 // Android gives no active network when there is none, or when this app is blocked from it.
@@ -41,10 +40,20 @@ private fun connectionIn(context: Context): () -> Boolean = {
 /** Real weather, through Meridian. It saves what it fetches for up to 7 days. */
 class MeridianSource(
     private val past: PastDays,
-    private val connected: () -> Boolean,
+    private val reachable: () -> Boolean,
+    private val find: suspend (String, String) -> Outcome<List<MeridianPlace>> =
+        { _, _ -> Outcome.Failed(Problem.SOURCE_ERROR, emptyList()) },
     private val ask: suspend (LatLon, Cache) -> Outcome<MeridianForecast>,
 ) : WeatherSource {
-    constructor(context: Context, past: PastDays) : this(past, connectionIn(context), meridianIn(context))
+    constructor(context: Context, past: PastDays) :
+        this(context, past, lazy { Meridian.create(Storage.sqlite(context)) })
+
+    // Forecasts and searches share one engine, because its limit of requests a minute is kept per engine.
+    private constructor(context: Context, past: PastDays, meridian: Lazy<Meridian>) : this(
+        past, connectionIn(context),
+        { query, language -> meridian.value.searchPlaces(query, language, MOST_PLACES) },
+        { location, cache -> meridian.value.forecast(location, cache) },
+    )
 
     override val home = PlaceCatalog.home
     override val places = PlaceCatalog.places
@@ -59,13 +68,30 @@ class MeridianSource(
         }
     }
 
+    override fun connected(): Boolean = runCatching(reachable).getOrDefault(true)
+
+    override suspend fun searchPlaces(query: String, language: String): PlaceAnswer = withContext(Dispatchers.IO) {
+        try {
+            when (val outcome = find(query, language)) {
+                is Outcome.Ok -> PlaceAnswer.Found(outcome.value.map {
+                    PlaceHit(it.name, it.admin1, it.countryCode, it.location.latitude, it.location.longitude, it.timeZone)
+                })
+                is Outcome.Failed -> PlaceAnswer.Failed(offline = outcome.problem == Problem.OFFLINE)
+            }
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            PlaceAnswer.Failed()
+        }
+    }
+
     private suspend fun fetch(place: Place, now: Instant): WeatherResult {
         val location = LatLon(place.latitude ?: return WeatherResult(null), place.longitude ?: return WeatherResult(null))
         // One call only: failed attempts count against Meridian's few requests a minute too.
         val outcome = ask(location, cacheFor(past.lastSuccess(place.id), now))
         // Meridian doesn't say why it fell back on stale data, so the phone is asked. A check that fails knows nothing.
         val offline = (outcome as? Outcome.Failed)?.problem == Problem.OFFLINE ||
-            (outcome !is Outcome.Ok || outcome.stale) && !runCatching(connected).getOrDefault(true)
+            (outcome !is Outcome.Ok || outcome.stale) && !connected()
         if (outcome !is Outcome.Ok) return WeatherResult(null, offline = offline)
 
         val data = outcome.value

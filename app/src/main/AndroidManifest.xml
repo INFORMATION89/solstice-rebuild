@@ -1,7 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Only for the forecasts Meridian asks Open-Meteo for. -->
+    <!-- Only for what Meridian asks Open-Meteo: forecasts, and places the list on the phone can't match. -->
     <uses-permission android:name="android.permission.INTERNET" />
-    <!-- Only to see whether there's a connection, to say "You're offline" when a forecast can't be fetched. -->
+    <!-- Only to see whether there's a connection, to say "You're offline" when a forecast or a search fails. -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <application
         android:name=".SolsticeApp"

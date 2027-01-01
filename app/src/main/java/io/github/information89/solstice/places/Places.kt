@@ -1,9 +1,12 @@
 package io.github.information89.solstice.places
 
 import io.github.information89.solstice.weather.Place
+import io.github.information89.solstice.weather.PlaceHit
 import java.text.Normalizer
 import java.time.ZoneId
 import java.util.Locale
+import kotlin.math.abs
+import kotlin.math.roundToInt
 
 // A saved place outside the catalog describes itself in one string, its fields joined by tabs:
 // id, name, region, country code, latitude, longitude, time zone. The files keep it where an id goes,
@@ -20,6 +23,21 @@ fun Place.stored(): String {
 /** The part of a stored string that says which place it is. */
 internal fun shortId(stored: String) = stored.substringBefore(SEPARATOR)
 
+// Zones added or renamed after some phones' time data (Android 10 to 12), each with an older one that has
+// the same clock today. America/Nuuk has none: the older name for it still runs an hour behind on those phones.
+internal val olderZones = mapOf(
+    "America/Ciudad_Juarez" to "America/Denver",
+    "America/Coyhaique" to "America/Punta_Arenas",
+    "Europe/Kyiv" to "Europe/Kiev",
+    "Pacific/Kanton" to "Pacific/Enderbury",
+)
+
+/** The zone called [name], or its older one on a phone that doesn't know it. Null when [read] knows neither. */
+internal fun zoneOf(name: String, read: (String) -> ZoneId = ZoneId::of): ZoneId? {
+    fun found(id: String) = runCatching { read(id) }.getOrNull()
+    return found(name) ?: olderZones[name]?.let(::found)
+}
+
 /** The place a stored string means. Null when this version can't tell. */
 fun placeFrom(stored: String, catalog: List<Place>): Place? {
     if (SEPARATOR !in stored) return catalog.find { it.id == stored }
@@ -30,7 +48,7 @@ fun placeFrom(stored: String, catalog: List<Place>): Place? {
     if (id.isBlank() || name.isBlank() || catalog.any { it.id == id }) return null
     val latitude = fields[4].toDoubleOrNull()?.takeIf { it in -90.0..90.0 } ?: return null
     val longitude = fields[5].toDoubleOrNull()?.takeIf { it in -180.0..180.0 } ?: return null
-    val zone = runCatching { ZoneId.of(fields[6]) }.getOrNull() ?: return null
+    val zone = zoneOf(fields[6]) ?: return null
     return Place(id, name, region, countryName(code, Locale.ENGLISH), zone,
         latitude = latitude, longitude = longitude, countryCode = code)
 }
@@ -61,6 +79,14 @@ private val catalogNumbers = mapOf(
 
 private const val MOST_RESULTS = 20
 
+// How far apart, in degrees each way, two positions of one city can be.
+private const val SAME_PLACE = 0.05
+
+// How far apart, in hundredths of a degree each way, two spellings of one GeoNames position can be.
+private const val SAME_SPOT = 1
+
+private const val LONGEST_NAME = 200
+
 /**
  * A city as search reads it: folded text, " name| other| other| region", and the [line] of the list it
  * comes from, or the catalog's place [known]. A Place, with its zone, is made only when one is asked for.
@@ -76,6 +102,27 @@ private class City(
     /** Null when this phone can't use the line. */
     fun place(catalog: List<Place>): Place? = known ?: line?.let { placeFrom("gn:$it", catalog) }
 
+    /** [folded] is its name or one of its other names. */
+    fun isNamed(folded: String) = key.startsWith(" $folded|") || key.indexOf("| $folded|") in 0 until regionAt
+
+    /** By where the list puts it, or the catalog, which can differ a little. */
+    fun isAt(latitude: Double, longitude: Double): Boolean {
+        fun near(a: Double?, b: Double?) =
+            a != null && b != null && abs(a - latitude) <= SAME_PLACE && abs(b - longitude) <= SAME_PLACE
+        if (near(known?.latitude, known?.longitude)) return true
+        val fields = line?.split(SEPARATOR) ?: return false
+        return near(fields[4].toDoubleOrNull(), fields[5].toDoubleOrNull())
+    }
+
+    /** At the same point in the same time zone, so the same city however it is spelled. */
+    fun isSpot(latitude: Double, longitude: Double, zone: ZoneId): Boolean {
+        fun near(a: Double?, b: Double) = a != null && abs((a * 100).roundToInt() - (b * 100).roundToInt()) <= SAME_SPOT
+        known?.let { if (it.zone == zone && near(it.latitude, latitude) && near(it.longitude, longitude)) return true }
+        val fields = line?.split(SEPARATOR) ?: return false
+        return near(fields[4].toDoubleOrNull(), latitude) && near(fields[5].toDoubleOrNull(), longitude) &&
+            zoneOf(fields[6]) == zone
+    }
+
     fun rank(typed: String): Int {
         if (key.startsWith(typed)) return 0
         val other = key.indexOf("|$typed")
@@ -90,11 +137,11 @@ private fun city(code: String?, name: String, others: String, region: String, li
     return City(code, "$named| $region", name.length + 1, named.length, line, known)
 }
 
-private fun city(place: Place, others: List<String>, regions: List<String>, code: String?): City {
+private fun city(place: Place, others: List<String>, regions: List<String>, code: String?, line: String? = null): City {
     val name = place.name.folded()
     val more = others.map { it.folded() }.filter { it.isNotEmpty() && it != name }.distinct()
     val region = regions.map { it.folded() }.distinct().joinToString(" ")
-    return city(code, name, more.joinToString("") { "| $it" }, region, null, place)
+    return city(code, name, more.joinToString("") { "| $it" }, region, line, place)
 }
 
 private fun city(place: Place) = city(place, place.aliases, listOf(place.region), place.countryCode)
@@ -152,6 +199,26 @@ class CityList private constructor(private val catalog: List<Place>, private val
         return found.flatten().take(MOST_RESULTS)
     }
 
+    /** The places an online answer means. One that is also in this list is the list's place, with its id. */
+    fun online(hits: List<PlaceHit>): List<Place> = hits.mapNotNull(::online).distinctBy { it.id }
+
+    private fun online(hit: PlaceHit): Place? {
+        fun clean(text: String) = text.filterNot { it.isISOControl() }.trim()
+        // A broken answer's endless name would overfill what Android and saved places can keep.
+        val name = clean(hit.name).takeIf { it.length in 1..LONGEST_NAME } ?: return null
+        val code = hit.countryCode?.uppercase(Locale.ROOT)?.takeIf { it.length == 2 && it.all(Char::isLetter) }
+            ?: return null
+        val zone = hit.zone?.let { zoneOf(it) } ?: return null
+        val folded = name.folded()
+        val listed = cities.firstOrNull { it.code == code && it.isNamed(folded) && it.isAt(hit.latitude, hit.longitude) }
+            ?: cities.firstOrNull { it.code == code && it.isSpot(hit.latitude, hit.longitude, zone) }
+        listed?.place(catalog)?.let { return it }
+        val latitude = "%.2f".format(Locale.ROOT, hit.latitude)
+        val longitude = "%.2f".format(Locale.ROOT, hit.longitude)
+        val region = clean(hit.region.orEmpty()).takeIf { it.length <= LONGEST_NAME }.orEmpty()
+        return Place("om:$latitude,$longitude:$folded", name, region, countryName(code, Locale.ENGLISH), zone, latitude = latitude.toDouble(), longitude = longitude.toDouble(), countryCode = code)
+    }
+
     companion object {
         /** [lines] of the city list (scripts/cities.py), joined with the [catalog]. A line that can't be read is left out. */
         fun of(catalog: List<Place>, lines: Sequence<String> = emptySequence()): CityList {
@@ -179,7 +246,7 @@ class CityList private constructor(private val catalog: List<Place>, private val
                     // A catalog number that isn't in this catalog, or is listed twice, is left out.
                     val known = missing.remove(catalogId) ?: continue
                     val others = known.aliases + name + names.substring(bar).split('|')
-                    cities += city(known, others, listOf(known.region, region), code)
+                    cities += city(known, others, listOf(known.region, region), code, line.substring(0, tabs[6]))
                 } else {
                     cities += city(
                         code,
@@ -190,7 +257,7 @@ class CityList private constructor(private val catalog: List<Place>, private val
                     )
                 }
             }
-            cities.addAll(missing.values.map(::city))
+            cities.addAll(missing.values.map { city(it) })
             return CityList(catalog, cities)
         }
     }
