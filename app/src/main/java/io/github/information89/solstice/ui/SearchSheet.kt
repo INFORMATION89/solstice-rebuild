@@ -3,6 +3,7 @@ package io.github.information89.solstice.ui
 import android.view.WindowManager.LayoutParams
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.Animatable
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -125,7 +126,7 @@ fun SearchSheet(state: PlacesState, model: PlacesViewModel, behind: HazeState) {
         }
         Column(
             Modifier.fillMaxWidth()
-                .hazeBlur(HazeInput.Sources(behind), style)
+                .background(glass)
                 .windowInsetsPadding(BottomSheetDefaults.modalWindowInsets)
                 .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)),
         ) {
