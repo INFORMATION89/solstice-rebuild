@@ -20,12 +20,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.geometry.toRect
-import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Paint
-import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
@@ -204,7 +202,7 @@ private fun Rows(state: PlacesState, model: PlacesViewModel, saved: SavedPlaces,
     LazyColumn(
         modifier.fillMaxWidth()
             .animateContentSize(MaterialTheme.motionScheme.defaultSpatialSpec())
-            .fadingEdges(),
+            .fadingEdges(list, MaterialTheme.colorScheme.surface),
         state = list,
         reverseLayout = true,
         contentPadding = PaddingValues(horizontal = Layout.gutter, vertical = Layout.searchFade),
@@ -349,20 +347,18 @@ private fun CityCredit() {
     }
 }
 
-/** Fades what scrolls under the handle and under the field. */
-private fun Modifier.fadingEdges() = drawWithContent {
-    val edge = (Layout.searchFade.toPx() / size.height).coerceAtMost(.5f)
-    // Masked in a canvas layer. An offscreen graphicsLayer here crashed the emulator when results appeared.
-    drawIntoCanvas { canvas ->
-        canvas.saveLayer(size.toRect(), Paint())
-        drawContent()
-        drawRect(
-            Brush.verticalGradient(0f to Color.Transparent, edge to Color.Black, 1 - edge to Color.Black,
-                1f to Color.Transparent),
-            blendMode = BlendMode.DstIn,
-        )
-        canvas.restore()
-    }
+/** Fades what scrolls under the handle and under the field into [color], with no layer to mask. */
+private fun Modifier.fadingEdges(list: LazyListState, color: Color) = drawWithContent {
+    drawContent()
+    val edge = Layout.searchFade.toPx().coerceAtMost(size.height / 2)
+    if (edge < 1f) return@drawWithContent
+    val clear = color.copy(alpha = 0f)
+    // The list runs upward, so forward is the top.
+    if (list.canScrollForward) drawRect(Brush.verticalGradient(listOf(color, clear), startY = 0f, endY = edge),
+        size = Size(size.width, edge))
+    if (list.canScrollBackward) drawRect(
+        Brush.verticalGradient(listOf(clear, color), startY = size.height - edge, endY = size.height),
+        topLeft = Offset(0f, size.height - edge), size = Size(size.width, edge))
 }
 
 @Composable
