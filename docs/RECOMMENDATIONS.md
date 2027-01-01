@@ -1,6 +1,6 @@
 # Recommendations and how Outlook uses them
 
-Status: draft for Marco, 2026-12-27. Only lines marked decided are in force. The rest is proposed. Nothing here is built.
+Status: 2027-01-01. Lines marked decided, or with Marco's name and a date, are in force. The rest is proposed. [Outlook's first cards](#outlooks-first-cards) and Forecast's jacket and umbrella are built and not merged. The calendar, learning, the evening note and changes in the forecast aren't built. [Slice 09](SLICE_09.md) is the plan for turning it all into one engine, and waits for him.
 
 ## Decided
 
@@ -21,12 +21,12 @@ Status: draft for Marco, 2026-12-27. Only lines marked decided are in force. The
 | How it's worded | Action, then reason, then time (decided Nov 25) | [COPY](COPY.md) |
 | When it shows | Around the person's own routine, learned on the phone (decided) | [OUTLOOK](OUTLOOK.md) |
 | When rain counts | 40% chance and 0.2 mm in an hour (decided Nov 22) | [FORECAST](FORECAST.md) |
-| Which clothes at which temperature | Not written | |
-| Which advice wins | "The most relevant", with no order given | [OUTLOOK](OUTLOOK.md) |
-| How far ahead advice goes | Not decided | |
+| Which clothes at which temperature | Short sleeves from 24°, a jacket under 18°, a coat under 8° (decided Dec 28) | [Starting rules](#starting-rules) |
+| Which advice wins | The order of Outlook's first cards (decided Dec 30) | [Below](#outlooks-first-cards) |
+| How far ahead advice goes | Cards for five days, today included. After that only text, with "may" (decided Dec 30) | [Below](#outlooks-first-cards) |
 | Calendar | Optional and read-only, filtered on the phone (decided Nov 26) | [OUTLOOK](OUTLOOK.md) |
 
-There is no code for it in the rebuild yet.
+Forecast and Outlook pick their advice separately in the code, so they can disagree. [Slice 09](SLICE_09.md#where-it-stands) lists where.
 
 ## Outlook in one line
 
@@ -58,7 +58,7 @@ The rest of the data sits in the week card at the end of the page. A day with no
 4. **Combine.** Things that go together become one sentence: "Take a jacket and an umbrella". One card for each day, two actions at most.
 5. **Soften or stay quiet.** If the forecast is unsure or far away, say less. If nothing fires, say nothing.
 
-The same rules feed What to wear on Forecast and the evening note, so the three never disagree.
+The same rules will feed What to wear on Forecast and the evening note, so the three never disagree. Today they don't yet ([Slice 09](SLICE_09.md#where-it-stands)).
 
 ## Starting rules
 

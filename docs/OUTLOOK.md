@@ -19,7 +19,7 @@ The earlier Nov 23 ideas (Up next, Best time to be outside, a 10-day list with p
 
 ## Context and recommendations
 
-How advice is chosen, ordered and timed is drafted in [Recommendations](RECOMMENDATIONS.md). Marco decided on 2026-12-27 that Outlook leads with what to do and the weather data comes second, and that advice comes both in advance and right before.
+How advice is chosen, ordered and timed is in [Recommendations](RECOMMENDATIONS.md), and the plan for building it in [Slice 09](SLICE_09.md). Marco decided on 2026-12-27 that Outlook leads with what to do and the weather data comes second, and that advice comes both in advance and right before.
 
 - Outlook may explain what a change means when that helps someone decide.
 - Recommendations show up at useful preparation moments, not all the time.
@@ -71,6 +71,8 @@ Decided direction (2026-11-26, placed in Outlook on 2026-12-17): optional, read-
 - Timing: in 1.0 (Marco, 2026-12-27). It replaces the old release plan, which had it as a 1.1 candidate. How advice uses it is in [Recommendations](RECOMMENDATIONS.md#the-calendar).
 
 ## Open
+
+[Slice 09](SLICE_09.md#outlooks-open-points) proposes an answer for these. They stay open until Marco says yes to it.
 
 - Single time or time range for the onboarding question, chosen through user research.
 - Learning signals, confidence thresholds, minimum samples, adaptation speed and guards against accidental or unusual opens.
