@@ -18,7 +18,7 @@
     <string name="snow">Snow</string>
     <string name="fog">Fog</string>
     <string name="advice_jacket">Take a jacket if you go out</string>
-    <string name="advice_jacket_reason">It feels like %1$s° by %2$s</string>
+    <string name="advice_jacket_reason">It will feel like %1$s° by %2$s</string>
     <string name="advice_umbrella">Take an umbrella</string>
     <plurals name="advice_umbrella_reason">
         <item quantity="one">Rain will start around %1$s</item>
