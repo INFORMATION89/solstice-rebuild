@@ -120,7 +120,7 @@ Rewritten and **approved by Marco, 2026-12-28**. On 2026-12-30 he approved the r
 | Official warning, in another language (Marco, 2027-01-01) | The agency wrote this in Spanish | La agencia escribió esto en inglés | |
 | Forecast, no answer from the agency (Marco, 2027-01-01) | Couldn't check for official warnings | No se pudo revisar si hay avisos oficiales | |
 | Advice, a rain warning (Marco, 2027-01-01) | An official rain warning covers this area | Hay un aviso oficial de lluvia en esta zona | |
-| Advice, a serious rain warning. From which level is open ([Slice 10](SLICE_10.md)) | It could rain hard | Podría llover fuerte | |
+| Advice, a warning of 50 mm or more, or severe and up ([Slice 10](SLICE_10.md#where-it-could-rain-hard-starts)) (Marco, 2027-01-01) | It could rain hard | Podría llover fuerte | |
 | Advice, a flood watch or warning (Marco, 2027-01-01) | An official flood alert covers this area | Hay una alerta oficial de inundación en esta zona | |
 | Advice, a severe thunderstorm warning (Marco, 2027-01-01) | An official thunderstorm warning covers this area | Hay un aviso oficial de tormenta eléctrica en esta zona | |
 | Forecast, under the temperature, likely this hour (Marco, 2027-01-01) | Rain likely. Storm likely | Lluvia probable. Tormenta probable | |
