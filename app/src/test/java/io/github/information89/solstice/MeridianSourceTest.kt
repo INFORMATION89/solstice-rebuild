@@ -3,15 +3,20 @@ package io.github.information89.solstice
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.emptyPreferences
+import androidx.datastore.preferences.core.stringPreferencesKey
 import io.github.information89.solstice.weather.*
 import io.meridian.Cache
 import io.meridian.Current
+import io.meridian.Day as MeridianDay
 import io.meridian.Outcome
 import io.meridian.Problem
+import java.time.Duration
 import java.time.Instant
+import java.time.LocalDate
 import kotlin.time.Duration.Companion.days
 import kotlin.time.toKotlinInstant
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.datetime.toKotlinLocalDate
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.*
 import org.junit.Test
@@ -89,5 +94,70 @@ class MeridianSourceTest {
 
         assertEquals(Freshness.Live, freshness(6 * 60))
         assertEquals(Freshness.Stale, freshness(3601))
+    }
+
+    private fun day(date: LocalDate) = Day(date, 25.0, 15.0, null, null, null)
+
+    /** What Meridian says at [at], asked by a phone whose clock reads [clock]. */
+    private suspend fun open(past: PastDays, place: Place, at: Instant, clock: Instant = at, withCurrent: Boolean = true) {
+        val date = at.atZone(place.zone).toLocalDate().toKotlinLocalDate()
+        val current = Current(at.toKotlinInstant(), 20.0, null, null, null, null, null, null, null, null, true)
+        val data = MeridianForecast(
+            place.zone.id, current.takeIf { withCurrent }, emptyList(),
+            listOf(MeridianDay(date, 25.0, 15.0, null, null, null, null, null, null, null, null)),
+        )
+        MeridianSource(past, { true }) { _, _ -> Outcome.Ok(data, clock.toKotlinInstant(), false, emptyList()) }
+            .forecast(place, clock)
+    }
+
+    private fun Memory.saved(place: Place) =
+        decodeDays(data.value[stringPreferencesKey(place.id)] ?: "").map { it.date }
+
+    /** A month already kept for home, and a day saved by a clock that ran ahead. */
+    private suspend fun history(data: Memory, today: LocalDate) {
+        val days = (-30L..-1L).map { day(today.plusDays(it)) } + day(today.plusDays(40))
+        data.updateData {
+            it.toMutablePreferences().apply { this[stringPreferencesKey(PlaceCatalog.home.id)] = encodeDays(days) }
+        }
+    }
+
+    @Test fun aWrongPhoneDateSavesAndDropsNothing() = runBlocking {
+        val home = PlaceCatalog.home
+        val today = now.atZone(home.zone).toLocalDate()
+        for (ahead in listOf(40L, 5L)) {
+            val data = Memory()
+            history(data, today)
+            val before = data.saved(home)
+            val past = PastDays(data)
+            open(past, home, now, clock = now.plus(Duration.ofDays(ahead)))
+            open(past, PlaceCatalog.tokyo, now, clock = now.plus(Duration.ofDays(ahead)))
+            assertEquals(before, data.saved(home))
+            assertEquals(emptyList<LocalDate>(), data.saved(PlaceCatalog.tokyo))
+
+            // Once the clock is right, today is saved and the day still to come goes.
+            open(past, home, now)
+            assertEquals((-30L..0L).map { today.plusDays(it) }, data.saved(home))
+        }
+    }
+
+    @Test fun withoutACurrentReadingNothingIsSavedOrDropped() = runBlocking {
+        val home = PlaceCatalog.home
+        val data = Memory()
+        history(data, now.atZone(home.zone).toLocalDate())
+        val before = data.saved(home)
+        val later = now.plus(Duration.ofDays(10))
+        open(PastDays(data), home, later, withCurrent = false)
+        assertEquals(before, data.saved(home))
+    }
+
+    @Test fun aPlaceLookedAtOnceIsGoneAfter31Days() = runBlocking {
+        val tokyo = PlaceCatalog.tokyo
+        val data = Memory()
+        val past = PastDays(data)
+        open(past, tokyo, now)
+        assertEquals(1, data.saved(tokyo).size)
+        for (day in 1L..31L) open(past, PlaceCatalog.home, now.plus(Duration.ofDays(day)))
+        assertTrue(data.data.value.asMap().keys.none { tokyo.id in it.name })
+        assertEquals(31, data.saved(PlaceCatalog.home).size)
     }
 }

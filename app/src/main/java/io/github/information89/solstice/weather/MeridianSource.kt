@@ -11,6 +11,7 @@ import io.meridian.Outcome
 import io.meridian.Problem
 import io.meridian.Storage
 import io.meridian.storage.sqlite.sqlite
+import java.time.Duration
 import java.time.Instant
 import kotlin.time.Duration.Companion.days
 import kotlin.time.toJavaInstant
@@ -72,8 +73,12 @@ class MeridianSource(
         fun map(at: Instant) = toSolstice(place, data, fetchedAt, at)
         val first = map(now)
         val today = now.atZone(place.zone).toLocalDate()
+        // Only a new answer with a current reading for about now shows the phone's clock is right.
+        val confirmed = now.takeIf {
+            !outcome.stale && data.current?.let { Duration.between(it.time.toJavaInstant(), now).abs() <= anHour } == true
+        }
         val record = first?.takeIf { it.freshness == Freshness.Live }?.days?.firstOrNull { it.date == today }
-        val kept = past.days(place.id, today, record, fetched = fetchedAt.takeUnless { outcome.stale })
+        val kept = past.days(place.id, today, record, fetchedAt.takeUnless { outcome.stale }, confirmed)
         fun read(at: Instant, mapped: Forecast? = map(at)) =
             mapped?.copy(past = keepDays(kept, record = null, at.atZone(place.zone).toLocalDate())
                 .filter { it.date < at.atZone(place.zone).toLocalDate() })

@@ -10,7 +10,7 @@ import kotlinx.datetime.toJavaLocalDate
 import io.meridian.Forecast as MeridianForecast
 import io.meridian.Hour as MeridianHour
 
-private val anHour = Duration.ofHours(1)
+internal val anHour = Duration.ofHours(1)
 
 /**
  * Meridian's data as the screens read it at [now], in the place's own zone. Null when it has nothing for this hour.
