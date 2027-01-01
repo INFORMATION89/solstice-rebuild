@@ -163,6 +163,8 @@ Nothing from the original can be reused. Use NASA's CGI Moon Kit, a map of the m
 5. The dial, then the shaded moon.
 6. The Clouds card, once Solstice keeps Meridian's hourly clouds.
 
+How the moon sheet works and its own steps, in place of 4 to 6, are proposed in [Slice 08](SLICE_08.md). Marco hasn't approved it.
+
 Start from Material's bottom sheet and check that its two heights, its drag and the growing out of a card can work together. Write our own only for the part that can't.
 
 ## Other docs to change with this
