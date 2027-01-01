@@ -10,6 +10,13 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-059 (2027-01-01): The moon sheet passes, black with six glass cards
+Owner (software-work chat, 2027-01-01): "maybe the mooncard background could be fully black, not sure if it would have a glass material or just plain dark, I think it would be a special exception"
+Owner (software-work chat, 2027-01-01): "Black with glass, could we decide what and how the info is shown in the cards?"
+Owner (moon task, 2027-01-01): "Keep 9 as well"
+Owner (moon task, 2027-01-01): "Add it"
+This passes the [moon sheet](SHEETS_AND_MOON.md#moon-sheet) and the text he was shown. He saw black with and without glass, and eleven ideas for the cards. He kept clouds, path, light, moonlight, 30 nights and light per night. Turned down: plain black with no cards, and the other five ideas. He was told that the stars are gone, that the moon is bigger, and that a cloudy night and large text aren't drawn yet. Some Spanish on two cards and the next phases was never shown to him, so it's marked as proposed in [Text in the app](COPY.md#moon-sheet). Building it waits for an approved slice.
+
 ## D-058 (2027-01-01): The plan for building Places, with its ten choices
 Owner (Places plan task, 2027-01-01): "Home stays"
 Owner (Places plan task, 2027-01-01): "Yes, with the other nine"

@@ -10,7 +10,7 @@ One page for each part of the app: how it looks and moves, with every value and 
 | [Rain card](RAIN_CARD.md) | Its three sizes and its graph | [Sizes](references/rain-card.jpg), [graph](references/rain-card-data.jpg) |
 | [Toolbar](TOOLBAR.md) | The pill, Search, moving between pages | [Toolbar](references/toolbar.jpg) |
 | [Places and search](PLACES_AND_SEARCH.md) | Place cards, the search sheet, previews | [Places](references/places.jpg), [editing places](references/places-editing.jpg), [search](references/search.jpg) |
-| [Sheets and the moon](SHEETS_AND_MOON.md) | Every sheet, the sun sheet, the moon and its dial | [Sheets](references/sheets-and-moon.jpg) |
+| [Sheets and the moon](SHEETS_AND_MOON.md) | Every sheet, the sun sheet, the moon and its dial | [The moon](references/moon.jpg), [scrolled](references/moon-scrolled.jpg), [the sun sheet](references/sheets.jpg) |
 | [Outlook screen](OUTLOOK_SCREEN.md) | Advice on the line, then the week | [Outlook](references/outlook.jpg), [quiet week and calendar](references/outlook-states.jpg), [card colors](references/outlook-card-colors.jpg) |
 | [Alerts and messages](ALERTS_AND_MESSAGES.md) | Official warnings, very high UV, messages from the toolbar | [Alerts](references/alerts.jpg) |
 | [Settings and first screens](SETTINGS_SCREENS.md) | Settings, its sections, the first screen, the rain heads-up | [Settings](references/settings-and-first-screens.jpg) |
@@ -57,7 +57,7 @@ Design and behavior work from the original app that may come back is listed in [
 | White and black pages, tint only on glass | [Decided](#shared-by-every-page) |
 | [Outlook screen](OUTLOOK_SCREEN.md) | Light and dark passed on Dec 29, the quiet week, the calendar and the choices marked proposed on Dec 30. Building waits for an approved slice |
 | UV: the button, the card and the [sun sheet](SHEETS_AND_MOON.md#sun-sheet) | Pending |
-| [Moon](SHEETS_AND_MOON.md#moon-sheet) | Pending. Only the idea of the real moon and the dial stay |
+| [Moon sheet](SHEETS_AND_MOON.md#moon-sheet) | Passed on Jan 1. Lines marked proposed or open still wait. Building waits for an approved slice |
 | [Toolbar](TOOLBAR.md) | Passed on Dec 30. Lines marked proposed or open still wait. Building waits for an approved slice |
 | [Places](PLACES_AND_SEARCH.md#places): the page, its cards and editing | Passed on Jan 1. [Slice 07](SLICE_07.md) is the approved plan. Building starts on his word |
 | [Search](PLACES_AND_SEARCH.md#search) and the preview | Pending |
@@ -65,7 +65,7 @@ Design and behavior work from the original app that may come back is listed in [
 
 ## Shared by every page
 
-**Plain pages are white in light mode and black in dark mode (Marco, 2026-12-28).** That's `#FFFFFF` and `#000000`, on Places and Settings. Outlook had it too until 2026-12-31, and now shows [a soft sky](OUTLOOK_SCREEN.md#the-sky). Only things made of glass get a tint: cards, the toolbar, sheets and messages. The wallpaper's color never tints a page. Pages with a sky keep their sky, except while you [edit Forecast's cards](FORECAST_SCREEN.md#editing-cards) (2026-12-29).
+**Plain pages are white in light mode and black in dark mode (Marco, 2026-12-28).** That's `#FFFFFF` and `#000000`, on Places and Settings. Outlook had it too until 2026-12-31, and now shows [a soft sky](OUTLOOK_SCREEN.md#the-sky). Only things made of glass get a tint: cards, the toolbar, sheets and messages. The wallpaper's color never tints a page. The [moon sheet](SHEETS_AND_MOON.md#moon-sheet) is black in both modes (2027-01-01). Pages with a sky keep their sky, except while you [edit Forecast's cards](FORECAST_SCREEN.md#editing-cards) (2026-12-29).
 
 | Glass on a plain page | Light sample | Dark sample | From the theme |
 | --- | --- | --- | --- |

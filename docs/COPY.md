@@ -138,6 +138,23 @@ Rewritten and **approved by Marco, 2026-12-28**. On 2026-12-30 he approved the r
 | Settings, sky | Moving sky | Cielo en movimiento | |
 | Sheet switch | Sun. Moon | Sol. Luna | |
 
+## Moon sheet
+
+Marco passed these on 2027-01-01 ([D-059](DECISIONS.md)), except the Spanish marked proposed. The phase names are the ones already in the app.
+
+| Where | English | Español (México) | |
+| --- | --- | --- | --- |
+| Clouds | The moon will be easiest to see after {time}. The sky will be clear by then. | La luna se verá mejor después de las {time}. Ya estará despejado a esa hora. | |
+| Path | Look {direction} to find the moon | Mira hacia el {direction} para ver la luna | |
+| Path, labels | Rises. Sets. East. South. West | Sale. Se mete. Este. Sur. Oeste | The three directions in Spanish are proposed |
+| Light | The moon is shrinking. {percent} lit, {percent} on {day} | La luna está menguando. {percent} iluminada, {percent} el {day} | |
+| Moonlight | Little moonlight. {percent} of a full moon's | Poca luz de luna. {percent} de la que da una luna llena | Spanish proposed |
+| 30 nights, in the ring | New moon on {day} | Luna nueva el {day} | |
+| 30 nights, beside the ring | First quarter. Full moon. Last quarter, each with its date | Cuarto creciente. Luna llena. Cuarto menguante | The names already in the app |
+| Light per night | The moon will give the most light on {date} | La luna dará más luz el {date} | Spanish proposed |
+
+Still to write: a cloudy night, a moon that isn't up, a growing moon, and a night with a lot of moonlight.
+
 ## Conditional texts (reference)
 
 The original app picked these texts by checking conditions top to bottom. The conditions are useful; the old wording was never approved and needs Marco's review before reuse.

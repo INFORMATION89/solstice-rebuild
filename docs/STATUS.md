@@ -10,3 +10,4 @@ One line each, most important first. Ask the top one, and delete it once it's an
 2. Should the jacket advice show at any time of day, not only in the evening? A 10° morning in Paris shows none.
 3. Merge the app so far, from #16 up to #46. The reviews are done and their problems fixed.
 4. Bring pull to refresh back? It's on hold since Dec 28.
+5. The Spanish for two cards and three directions on the [moon sheet](SHEETS_AND_MOON.md#moon-sheet). It's marked as proposed in [Text in the app](COPY.md#moon-sheet).

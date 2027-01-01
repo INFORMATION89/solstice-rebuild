@@ -70,12 +70,12 @@ Turned down since: bold and underlined numbers in sentences.
 
 | Original work | In the rebuild | Marco's answer |
 | --- | --- | --- |
-| The real moon and the dial | [Kept as ideas](SHEETS_AND_MOON.md#what-stays-from-the-original-moon-card) | Keep both, they need work (Dec 28) |
+| The real moon and the dial | [Kept as ideas](SHEETS_AND_MOON.md#moon-sheet), redrawn | Keep both, they need work (Dec 28). The new drawing passed (Jan 1) |
 | Three sentences and the colors | | Turned down (Dec 28) |
 | The moon turns smoothly while you move the dial, and ignores part of a fast flick (built) | Partly. The tilt follows the dial | |
 | Flick the dial and it keeps turning, then settles. Double tap goes back to today (built) | Partly. It has a Today control | |
 | The moon button itself becomes the card, and you can catch it halfway (built) | Here | |
-| "Will I see it tonight?", from the moon's times and the clouds (built) | Here, pending | |
+| "Will I see it tonight?", from the moon's times and the clouds (built) | Here, as the [Clouds card](SHEETS_AND_MOON.md#cards) | Passed (Jan 1) |
 | UV and the sun sheet | Pending. Never built in the original | |
 
 ## 6. How the app moves
