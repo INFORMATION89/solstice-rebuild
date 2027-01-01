@@ -15,6 +15,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import io.github.information89.solstice.places.placeData
 import io.github.information89.solstice.ui.Formatting
 import io.github.information89.solstice.weather.Samples
+import java.io.File
 import kotlinx.coroutines.runBlocking
 import org.junit.Rule
 import org.junit.Test
@@ -88,7 +89,11 @@ class JourneyTest {
     @Test fun previewBackCancelAddReopenAndColdActivityLaunch() {
         val data = context.placeData
         val original = runBlocking { data.data.first() }
+        // The app fills an empty file from its second copy, so that is set aside too.
+        val copy = File(context.noBackupFilesDir, "places")
+        val originalCopy = copy.takeIf { it.exists() }?.readBytes()
         runBlocking { data.edit { it.clear() } }
+        copy.delete()
         try {
             ActivityScenario.launch(MainActivity::class.java).use { activity ->
                 find(hasText("Tijuana")).assertIsDisplayed()
@@ -131,6 +136,7 @@ class JourneyTest {
             }
         } finally {
             runBlocking { data.updateData { original } }
+            if (originalCopy == null) copy.delete() else copy.writeBytes(originalCopy)
         }
     }
 }
