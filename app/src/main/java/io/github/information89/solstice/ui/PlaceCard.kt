@@ -137,7 +137,7 @@ internal fun PlaceCard(
 
     val sky = forecast?.let(cardSky::of)
     val shape = MaterialTheme.shapes.extraLarge
-    val ink = sky?.foreground ?: LocalContentColor.current
+    val ink = sky?.foreground ?: MaterialTheme.colorScheme.onSurface
     Box(
         modifier.fillMaxWidth().clip(shape)
             .then(if (sky != null) Modifier.cardSky(sky, cardSky.image) { cardSky.full }

@@ -153,7 +153,7 @@ internal fun PlacesPage(
             }
             if (!editing && shown.size > 1) item {
                 Box(Modifier.fillMaxWidth(), Alignment.Center) {
-                    TextButton(onClick = onEdit) { Text(editPlaces) }
+                    TextButton(onClick = onEdit) { Text(editPlaces, color = pageInk) }
                 }
             }
         }
