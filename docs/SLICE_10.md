@@ -1,6 +1,6 @@
 # Slice 10: Official warnings and heavy rain
 
-Status: approved by Marco, 2027-01-01: "Merge the plan", with all eight choices ([D-067](DECISIONS.md)). He asked for it after a downpour in Tijuana that Solstice called Cloudy, with "Take an umbrella". Nothing here is built, and building starts when he says so. **Two additions are proposed,** from what he said later that day: [warnings in the forecast](#warnings-in-the-forecast-proposed) and [one story on the screen](#one-story-on-the-screen-proposed), with choices 9 to 12. Numbers in parentheses point to [his choices](#marcos-choices).
+Status: approved by Marco, 2027-01-01: "Merge the plan", with all eight choices ([D-067](DECISIONS.md)). He asked for it after a downpour in Tijuana that Solstice called Cloudy, with "Take an umbrella". Nothing here is built, and building starts when he says so. Later that day he approved two additions, [warnings in the forecast](#warnings-in-the-forecast) and [one story on the screen](#one-story-on-the-screen), with choices 9, 10 and 12 ([D-069](DECISIONS.md)). Choice 11 is open until step 1. Numbers in parentheses point to [his choices](#marcos-choices).
 
 ## Outcome
 
@@ -22,7 +22,7 @@ On a morning like Jan 1, someone opens Solstice and reads the official warning f
 
 1. **One rule for rain.** Forecast shows what Outlook says about today's rain or storm, from the same code and with the same words. So they can't disagree.
 2. **The rest of the day, not six hours (3).** Rain before 11 PM shows from the morning. At night only rain that's falling or starts within the hour gets a card. Marco approved both in [Slice 09](SLICE_09.md#your-day).
-3. **The hour under way counts,** on Forecast and Outlook. If the forecast has likely rain in it, the card covers it, as the [rain card](RAIN_CARD.md#when-the-full-card-shows) already decides. Whether it says "until" or "likely until" is in [one story on the screen](#one-story-on-the-screen-proposed).
+3. **The hour under way counts,** on Forecast and Outlook. If the forecast has likely rain in it, the card covers it, as the [rain card](RAIN_CARD.md#when-the-full-card-shows) already decides. Whether it says "until" or "likely until" is in [one story on the screen](#one-story-on-the-screen).
 4. **The limit stays 7.6 mm in an hour,** the AMS value the [rain card](RAIN_CARD.md#graph) uses.
 
 | Forecast, when | It says | Words |
@@ -42,9 +42,9 @@ On a morning like Jan 1, someone opens Solstice and reads the official warning f
 5. **A warning leaves when it expires,** also without a connection. If its agency doesn't answer, it stays until then.
 6. **If the agency of the place's own country doesn't answer,** a line by the credits says so (7). No warnings and no answer never look the same.
 
-### Warnings in the forecast (proposed)
+### Warnings in the forecast
 
-Marco: "official warnings should also reflect on the forecast we show, since those come from a source that has access to data we might not have" ([D-068](DECISIONS.md)). The details below are proposed.
+Marco: "official warnings should also reflect on the forecast we show, since those come from a source that has access to data we might not have" ([D-068](DECISIONS.md)).
 
 **The stronger of the two sets the advice, in Solstice's own words, and points to the warning (9).** The sentence never says what an agency said: the warning card has the agency's name and its exact title. Forecast and Outlook get it from the same rule, and so will the evening note.
 
@@ -70,7 +70,7 @@ Marco: "official warnings should also reflect on the forecast we show, since tho
 - **It only adds.** A weaker warning, an expired one or none at all never lowers our own forecast.
 - **Nothing says "dry" against it.** While one of these warnings is active, Outlook's "It will stay dry all week" and "Dry until Monday" don't show for the days it covers.
 
-### One story on the screen (proposed)
+### One story on the screen
 
 **The word, the sky and the toolbar's icon can't say one thing and the cards another (12).** Today the word comes from the source's current reading, and from the hour only if that's missing. So "Cloudy" can sit above advice about rain at this same hour. The current reading comes from a model too. It isn't someone looking at the sky.
 
@@ -149,7 +149,7 @@ Step 2 is the smallest useful one and doesn't depend on the check.
 3. One test uses Meridian's recorded SMN notice and made-up answers: each level, three at once, expired, offline, a first reading that fails, one agency silent, and a place with no coverage.
 4. Previews show the card for each level, three at once and 200% text. Text keeps 4.5:1 on all 17 skies.
 5. TalkBack reads the level first, and Reduce Motion fades.
-6. `ForecastTest` has each row of both tables in the two proposed parts, and a warning that expires.
+6. `ForecastTest` has each row of both tables in [warnings in the forecast](#warnings-in-the-forecast) and [one story on the screen](#one-story-on-the-screen), and a warning that expires.
 
 ## Stop and ask Marco when
 
@@ -161,7 +161,7 @@ Step 2 is the smallest useful one and doesn't depend on the check.
 
 ## Marco's choices
 
-He said yes to the first eight. 9 to 12 wait for him.
+He said yes to all but 11, which waits for step 1.
 
 1. **The warning card and its sheet pass,** as drawn on [Dec 27](references/alerts.jpg). Messages and UV on that page stay pending.
 2. **Two new places the phone connects to:** SMN, and NWS for the US and the border. As with any website, they see the phone's internet address. He had approved both for Meridian, and now for Solstice.
@@ -171,7 +171,7 @@ He said yes to the first eight. 9 to 12 wait for him.
 6. **No end time on SMN's warnings.** The card says only the level and the agency.
 7. **New line:** "Couldn't check for official warnings", "No se pudo revisar si hay avisos oficiales".
 8. **Words for the level:** "Extreme", "Severe", "Moderate", "Minor", "Level not given", and "Extremo", "Severo", "Moderado", "Menor", "Sin nivel". In the sheet, when the language isn't the app's: "The agency wrote this in Spanish", "La agencia escribió esto en inglés".
-9. **A warning changes the advice,** in Solstice's own words. New sentences, all proposed:
+9. **A warning changes the advice,** in Solstice's own words. New sentences:
 
    | English | Español |
    | --- | --- |
