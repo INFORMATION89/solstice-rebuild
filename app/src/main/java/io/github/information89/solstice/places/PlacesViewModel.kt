@@ -103,7 +103,13 @@ class PlacesViewModel(
     private var suggesting: Job? = null
     private var remembering: Job? = null
 
-    private class Change(val blocks: Boolean, val opens: Boolean, val save: suspend () -> SavedPlaces)
+    private class Change(
+        val blocks: Boolean,
+        val opens: Boolean,
+        /** For an Undo, what it puts back. Removals still waiting when it was tapped add theirs. */
+        val undoes: MutableList<Removed>?,
+        val save: suspend () -> SavedPlaces,
+    )
     // Changes to the saved places, oldest first. One leaves when it is saved, so a failed one is still here.
     private val waiting = ArrayDeque<Change>()
     private var saving = false
@@ -230,13 +236,16 @@ class PlacesViewModel(
     private fun show(overlay: Overlay, preview: Place? = null) {
         if (state.value.busy) return
         // The message about the failed changes goes away here, and they go with it. The list shows what is saved.
-        if (state.value.failed) waiting.clear()
+        // An Undo stays, or its places would be gone for good. A removal it waited for never happened.
+        if (state.value.failed) waiting.retainAll { it.undoes != null }
         handle["search"] = overlay == Overlay.Search
         handle["preview"] = preview?.stored()
         if (overlay != Overlay.Search) matching?.cancel()
         if (overlay == Overlay.None) changeQuery("")
         mutable.value = state.value.copy(overlay = overlay, preview = preview, failed = false)
         if (overlay == Overlay.Search) openSearch()
+        // Tries an Undo that stayed again. If that fails too, the message is back.
+        if (waiting.isNotEmpty()) retry()
     }
 
     fun select(place: Place) = transact(blocks = true, opens = true) { store.select(place) }
@@ -246,17 +255,20 @@ class PlacesViewModel(
         if (place.id == source.home.id) return
         transact {
             val (saved, gone) = store.remove(place)
-            if (gone != null) mutable.value = state.value.copy(removed = state.value.removed + gone)
+            if (gone != null) {
+                // An Undo tapped while this waited puts it back too, so there is no message to show for it.
+                val undo = waiting.firstNotNullOfOrNull { it.undoes }
+                if (undo != null) undo += gone
+                else mutable.value = state.value.copy(removed = state.value.removed + gone)
+            }
             saved
         }
     }
 
     /** Puts back every place in [PlacesState.removed], and any whose removal is still waiting. */
     fun undo() {
-        // Kept from now, in case the message goes away before this has its turn.
-        val shown = state.value.removed
-        transact {
-            val gone = (shown + state.value.removed).distinct()
+        val gone = state.value.removed.toMutableList()
+        transact(undoes = gone) {
             val saved = store.undo(gone)
             mutable.value = state.value.copy(removed = state.value.removed - gone.toSet())
             saved
@@ -273,14 +285,14 @@ class PlacesViewModel(
     /** [position] counts from 0, after Home. */
     fun moveTo(place: Place, position: Int) = transact { store.move(place) { position } }
 
-    private fun transact(blocks: Boolean = false, opens: Boolean = false, save: suspend () -> SavedPlaces) {
-        if (blocks) {
-            // A second tap while a place opens is the same tap, so it is the one thing that doesn't wait.
-            if (state.value.busy) return
-            // One that failed earlier is replaced, because only one place can be open.
-            waiting.removeAll { it.blocks }
-        }
-        waiting += Change(blocks, opens, save)
+    private fun transact(
+        blocks: Boolean = false, opens: Boolean = false, undoes: MutableList<Removed>? = null, save: suspend () -> SavedPlaces,
+    ) {
+        // A second tap while a place opens is the same tap, so it is the one thing that doesn't wait.
+        if (blocks && state.value.busy) return
+        // Only Try again opens a place that failed to open. Any other change would send the person to Forecast.
+        if (state.value.failed) waiting.removeAll { it.blocks }
+        waiting += Change(blocks, opens, undoes, save)
         retry()
     }
 

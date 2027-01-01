@@ -489,55 +489,99 @@ class PlaceStoreTest {
         assertEquals(four - seoul, shown())
     }
 
-    @Test fun quickRemovalsAllWaitTheirTurnEvenWhenASaveFails() {
+    private class Disk(val file: DataStore<Preferences>) : DataStore<Preferences> by file {
+        /** How many more saves work. The rest fail. */
+        var room = Int.MAX_VALUE
+        override suspend fun updateData(transform: suspend (Preferences) -> Preferences) =
+            if (room-- <= 0) throw IOException() else file.updateData(transform)
+    }
+
+    private suspend fun PlacesViewModel.until(done: (PlacesState) -> Boolean) = state.first(done)
+
+    /** The four places in the app, once they are read. */
+    private fun inApp(block: suspend (PlacesViewModel, Disk) -> Unit) {
         saveFour()
         run { _, data ->
-            // Saving fails while this is true.
-            var full = false
-            val disk = object : DataStore<Preferences> by data {
-                override suspend fun updateData(transform: suspend (Preferences) -> Preferences) =
-                    if (full) throw IOException() else data.updateData(transform)
-            }
+            val disk = Disk(data)
             // Stands in for the main thread.
             val thread = Executors.newSingleThreadExecutor().asCoroutineDispatcher()
             val job = Job()
-            withTimeout(20_000) {
-                withContext(thread) {
-                    val model = PlacesViewModel(Samples, PlaceStore(disk, Samples, copy), SavedStateHandle(),
-                        testScope = CoroutineScope(thread + job))
-                    suspend fun until(done: (PlacesState) -> Boolean) = model.state.first(done)
-                    until { it.saved != null }
-
-                    for (id in listOf(seoul, paris, home, tokyo)) model.remove(place(id))
-                    var now = until { it.removed.size == 3 && it.saved!!.places.size == 2 }
-                    assertEquals(listOf(home, lima.id), now.saved!!.order)
-                    assertEquals(home, now.saved.selected)
-                    model.undo()
-                    // The message going away doesn't take the Undo with it.
-                    model.forgetRemoved()
-                    now = until { it.saved!!.places.size == 5 }
-                    assertEquals(four, now.saved!!.order)
-                    assertEquals(seoul, now.saved.selected)
-                    assertEquals(emptyList<Removed>(), now.removed)
-
-                    full = true
-                    model.remove(place(tokyo))
-                    model.moveDown(place(paris))
-                    now = until { it.failed }
-                    assertEquals(four, now.saved!!.order)
-                    assertEquals(emptyList<Removed>(), now.removed)
-                    full = false
-                    model.retry()
-                    now = until { it.saved!!.order == listOf(home, lima.id, paris, seoul) }
-                    assertEquals(tokyo, now.removed.single().place.id)
-                    assertFalse(now.failed)
-                    // None of this sends the app to Forecast.
-                    assertEquals(0, now.opened)
+            try {
+                withTimeout(20_000) {
+                    withContext(thread) {
+                        val model = PlacesViewModel(Samples, PlaceStore(disk, Samples, copy), SavedStateHandle(),
+                            testScope = CoroutineScope(thread + job))
+                        model.until { it.saved != null }
+                        block(model, disk)
+                    }
                 }
+            } finally {
+                job.cancelAndJoin()
+                thread.close()
             }
-            job.cancelAndJoin()
-            thread.close()
+        }
+    }
+
+    @Test fun quickRemovalsAllWaitTheirTurnEvenWhenASaveFails() {
+        inApp { model, disk ->
+            for (id in listOf(seoul, paris, home, tokyo)) model.remove(place(id))
+            var now = model.until { it.removed.size == 3 && it.saved!!.places.size == 2 }
+            assertEquals(listOf(home, lima.id), now.saved!!.order)
+            assertEquals(home, now.saved.selected)
+            model.undo()
+            // The message going away doesn't take the Undo with it.
+            model.forgetRemoved()
+            now = model.until { it.saved!!.places.size == 5 }
+            assertEquals(four, now.saved!!.order)
+            assertEquals(seoul, now.saved.selected)
+            assertEquals(emptyList<Removed>(), now.removed)
+
+            disk.room = 0
+            model.remove(place(tokyo))
+            model.moveDown(place(paris))
+            now = model.until { it.failed }
+            assertEquals(four, now.saved!!.order)
+            assertEquals(emptyList<Removed>(), now.removed)
+            disk.room = Int.MAX_VALUE
+            model.retry()
+            now = model.until { it.saved!!.order == listOf(home, lima.id, paris, seoul) }
+            assertEquals(tokyo, now.removed.single().place.id)
+            assertFalse(now.failed)
+            // None of this sends the app to Forecast.
+            assertEquals(0, now.opened)
         }
         assertEquals(listOf(home, lima.id, paris, seoul), shown())
+    }
+
+    @Test fun anUndoThatFailedIsKeptUntilItsPlacesAreBack() {
+        inApp { model, disk ->
+            model.remove(place(tokyo))
+            model.until { it.removed.size == 1 }
+            // Paris is still waiting to go when Undo is tapped. It goes, and then the Undo fails.
+            disk.room = 1
+            model.remove(place(paris))
+            model.undo()
+            model.forgetRemoved()
+            assertEquals(listOf(home, lima.id, seoul), model.until { it.failed }.saved!!.order)
+            model.search()
+            model.until { it.failed && it.overlay == Overlay.Search }
+            disk.room = Int.MAX_VALUE
+            model.back()
+            val now = model.until { it.saved!!.places.size == 5 }
+            assertEquals(four, now.saved!!.order)
+            assertFalse(now.failed)
+        }
+        assertEquals(four, shown())
+    }
+
+    @Test fun aRemovalAfterAFailedOpenDoesNotOpenIt() = inApp { model, disk ->
+        disk.room = 0
+        model.select(place(paris))
+        model.until { it.failed }
+        disk.room = Int.MAX_VALUE
+        model.remove(place(tokyo))
+        val now = model.until { it.saved!!.places.size == 4 }
+        assertEquals(0, now.opened)
+        assertEquals(seoul, now.saved!!.selected)
     }
 }

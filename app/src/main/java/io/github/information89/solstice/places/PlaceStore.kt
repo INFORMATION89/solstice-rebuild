@@ -164,7 +164,8 @@ class PlaceStore(
         val prefs = data.edit { prefs ->
             // Thrown from in here, nothing is written, and the app says the save failed.
             if (newer(prefs)) throw IOException("The saved places are from a newer version")
-            prefs.restore(spare)
+            // Also for a change that turns out to change nothing, so no damage waits for the next one.
+            prefs.repair(spare)
             val chosen = chosen(prefs) ?: source.home.id
             val ids = ids(prefs) + source.home.id + chosen
             prefs.change(ids, chosen, ordered(ids, picked(prefs, spare)))
