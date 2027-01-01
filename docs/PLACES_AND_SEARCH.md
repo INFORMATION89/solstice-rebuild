@@ -55,14 +55,25 @@ The clock icon before a place's time shows the real time there: at 2:33 PM its h
 
 | Action | Result | Status |
 | --- | --- | --- |
-| Tap | The card grows into that place's Forecast. Back or ✕ shrinks it into the same card. The Forecast tab stays on Home | Marco, 2027-01-01 |
+| Tap | The card grows into that place's Forecast. Back or ✕ shrinks it into the same card. The Forecast tab stays on Home. What Home's own card does is [open](PLACES.md#the-main-place-open) | Marco, 2027-01-01 |
 | Hold, then drag | The card lifts a little larger and tilts with your speed. The others move out of its way before it arrives, then settle | Decided, tilt and size confirmed Dec 28 |
-| Swipe toward the start | Removes the place, with Undo in the message | Decided for the original, minus the star |
+| Swipe toward the start | Removes the place, in [two stages](#swiping-in-two-stages), with Undo in the message | Two stages: Marco, 2027-01-01 ([D-063](DECISIONS.md)) |
 | Edit places | The cards shrink to rows, with [buttons to remove and move](#editing-places) | Passed 2027-01-01 |
 | Move up, Move down, Remove | The same actions for TalkBack | Decided for reorder, added for remove |
 
-- A swipe follows the finger and springs back if you let go early. The point where it removes is set on Marco's phone.
 - Undo puts the place back in the same spot.
+
+### Swiping in two stages
+
+Marco, 2027-01-01, after trying it: "way too soon, should be like a two stage spring" ([D-063](DECISIONS.md)). The build removes a place after one pull of 56 dp.
+
+Proposed, none of it picked by him yet:
+
+- **First stage:** the card pulls against a spring, so it moves less than the finger. Letting go here always puts it back.
+- **Second stage:** past a clear point the spring gives way and the card comes free. Letting go here removes the place. Pulling back returns it to the first stage.
+- A quick flick alone never skips the first stage.
+- Both distances and how stiff the spring is are set on his phone. What shows behind the card, if anything, is open. A vibration when it comes free needs his yes.
+- **Reduce Motion:** the same two points, with no bounce.
 
 ### Editing places
 

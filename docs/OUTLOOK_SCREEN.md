@@ -138,7 +138,7 @@ Sunscreen, wind and the others get theirs when their rules are settled.
 - It runs in the gaps, beside the text, and lines up with the center of the icons.
 - It ends in a ring at both ends, centered on the card's edge. The ring is 12 dp across, and the card's outline curves around it with 4 dp between them (Marco, 2026-12-31).
 - 2 dp, ink at 50%, so the rings stay visible over the sky.
-- Two cards with no text between them have no line or rings, only the 8 dp gap (Marco, 2026-12-30).
+- Two cards with no text between them have no line or rings, only the 8 dp gap (Marco, 2026-12-30). **Questioned on 2027-01-01** ([D-063](DECISIONS.md)): on his phone, he missed the line between those cards. It happens when there's nothing to say between them, as with rain on two days in a row, or possible snow or storms that have no sentence yet. Open: what the line looks like there with no text beside it.
 - It's decoration. It never carries a meaning the text doesn't.
 
 ## Text beside the line

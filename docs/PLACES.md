@@ -12,6 +12,15 @@
 - Approximate location is enough. Ask for approximate and precise together, work with approximate only, and never ask again for precise. No background location for basic weather.
 - If no reliable locality name exists, show "Current location". Never show coordinates or guess a name.
 
+### The main place, open
+
+Marco, 2027-01-01 ([D-063](DECISIONS.md)): "we haven't seen how we are gonna set the main place right?"
+
+- **In the app today** the main place is fixed to Tijuana in the code, for everyone. It can't be found, chosen or changed.
+- **Written down, but never drawn for him:** the first place found or picked becomes Home, and Settings › Places changes it. That needs the [first screen](SETTINGS_AND_ONBOARDING.md#onboarding) and [Settings](SETTINGS_SCREENS.md), and neither is built.
+- **Its card on Places** opens a second page over Places, as if it were any other place, although Forecast already shows it. Marco finds that weird. An agent chose it while building, and it was never asked. What a tap should do is open. Proposed: it goes to the Forecast tab.
+- Also open: whether Places itself can make another place the main one, and what happens to the old one.
+
 ## Places list
 
 - A plain saved list the person can reorder. No star (2026-11-22).

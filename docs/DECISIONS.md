@@ -10,6 +10,13 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-063 (2027-01-01): First look at Places on his phone
+Owner: "there's cards still in outlook that don't have that timeline line"
+Owner: "way too soon, should be like a two stage spring"
+Owner: "it's weird that you can open the card of the main location I guess, that thing is hardcoded and we haven't seen how we are gonna set the main place right?"
+Owner: "If tijuana is my main place, that can be opened as if it was another random place, document, no code yet"
+Swiping to remove gets two stages, because one short swipe removes a place too soon. The other two are problems he named, and how to solve them is open: the [missing line](OUTLOOK_SCREEN.md#the-line) between some Outlook cards, and the [main place](PLACES.md#the-main-place-open), whose card opens like any other and which nobody can choose yet. He hasn't picked the details of the swipe either. No code until he says so.
+
 ## D-062 (2027-01-01): The plan for the advice engine, with its nine choices
 Owner (software-work chat, 2027-01-01, second of three answers): "yes, yes, 1 and the moon"
 The second "yes" answers "Should I merge it with its nine picks?". It approves [Slice 09](SLICE_09.md) and [its nine choices](SLICE_09.md#marcos-choices) as picked. He was told that a yes covers the new sentences in English and Spanish, now in [Text in the app](COPY.md). This settles the jacket at any hour of the day, and replaces "Take a jacket to dinner" and "Leave for class before 8" with the event's own name. Building still waits for his word, and the calendar also for its written privacy review.

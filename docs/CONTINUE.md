@@ -31,7 +31,7 @@ Each branch sits on the one above it, and nothing is merged. The app is on the l
 | `claude/places-weather`, [PR #53](https://github.com/INFORMATION89/solstice-rebuild/pull/53) | Weather for every saved place, in turns, with no cards yet (step 2) | Reviewed three times, nothing left to fix. Not tried on a phone |
 | `claude/places-cards`, [PR #54](https://github.com/INFORMATION89/solstice-rebuild/pull/54) | The Places cards, each with its own sky (step 3) | Checks passed. Nobody has seen it drawn yet |
 | `claude/places-editing`, [PR #56](https://github.com/INFORMATION89/solstice-rebuild/pull/56) | Edit places, Undo, swipe, drag and the TalkBack actions (step 4) | Checks passed. No gesture tried on a phone |
-| `claude/places-opening`, [PR #57](https://github.com/INFORMATION89/solstice-rebuild/pull/57) | A card grows into its own page and shrinks back. The Forecast tab and the app's start stay on Home (step 5) | **This is the newest build,** on Marco's phone since Jan 1. He has not judged it yet |
+| `claude/places-opening`, [PR #57](https://github.com/INFORMATION89/solstice-rebuild/pull/57) | A card grows into its own page and shrinks back. The Forecast tab and the app's start stay on Home (step 5) | **This is the newest build,** on Marco's phone since Jan 1. His first notes are in [D-063](DECISIONS.md) |
 
 Beside that line:
 
@@ -102,7 +102,7 @@ Tasks 3 to 7 follow [Slice 07](SLICE_07.md), which he approved. He said to start
 - Limits: needs 5. Input is never blocked, it can reverse at any point, and Reduce Motion fades. Use the `navigation-event` skill for Back.
 - Done when: it builds and `JourneyTest` passes in CI.
 - Model: standard (Sonnet)
-- State: done, #57. Left: his look on the phone, with the swipe's removal point and the tilt
+- State: done, #57. Left: [his first notes](DECISIONS.md), with no code until he says so, and the lift and tilt
 
 After 7, this is the build Marco wants on his phone. Install it only after "use my phone".
 
@@ -121,11 +121,11 @@ The rest waits for Marco, in [STATUS](STATUS.md#waiting-for-the-owner). Merge on
 
 [DESIGN.md](DESIGN.md) wins on looks.
 
-- **Outlook:** no sheets open from a card or a day. Nothing hints that the week swipes to days 8 to 10.
+- **Outlook:** no line between two cards with nothing to say between them, which Marco missed on his phone ([D-063](DECISIONS.md)). No sheets open from a card or a day. Nothing hints that the week swipes to days 8 to 10.
 - **Toolbar:** no dragging, press squeeze or fade above it. The search button doesn't stretch.
 - **Search menu:** no icons beside Popular and Recent, no spoken number of results, and it doesn't grow out of the Search button.
 - **Forecast:** no sheet with more hours, no rain graph, and the moon doesn't tilt.
-- **Places:** no Settings button, no warnings on cards and no fade above the toolbar. With "Remove animations" on, cards turn into rows at once instead of fading. Until Meridian can give saved weather, cards start with only the name.
+- **Places:** a swipe removes in one short pull, not in two stages. The main place is fixed to Tijuana, and its card opens like any other. All three wait for his answers before any code ([D-063](DECISIONS.md)). No Settings button, no warnings on cards and no fade above the toolbar. With "Remove animations" on, cards turn into rows at once instead of fading. Until Meridian can give saved weather, cards start with only the name.
 
 ## Good to know
 
