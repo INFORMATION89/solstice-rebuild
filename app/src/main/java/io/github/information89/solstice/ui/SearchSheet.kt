@@ -72,7 +72,7 @@ fun SearchSheet(state: PlacesState, model: PlacesViewModel) {
         val resultsList: @Composable (Modifier) -> Unit = { modifier ->
             LazyColumn(modifier) {
                 // The last results stay while the next are found, so only an answered query says there are none.
-                if (state.results.isEmpty() && state.searched == state.query) {
+                if (state.results.isEmpty() && state.searched == state.query && state.online != Online.Asking) {
                     item {
                         Text(stringResource(if (state.query.isBlank()) R.string.empty else R.string.no_results),
                             Modifier.padding(horizontal = Layout.gutter).semantics { liveRegion = LiveRegionMode.Polite })
