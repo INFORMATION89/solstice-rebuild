@@ -10,6 +10,10 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-065 (2027-01-01): The main place can be changed on Places too
+Owner: "On Places too"
+He was asked whether people can change their main place on Places too, or only in Settings. Turned down: only in Settings. Where on Places, and the words, aren't picked. "Make this my main place" in Edit places was only an example. No code until he says so.
+
 ## D-064 (2027-01-01): The main place's card goes to Forecast, and Outlook always has its line
 Owner: "Yes to forecast and record: always a line between cards"
 Tapping the main place's card on Places goes to the Forecast tab, which already shows that place. It no longer opens a second page. On Outlook there is always a line between two cards, also when there's nothing to say between them. This replaces the gap without a line from 2026-12-30. Both settle questions from D-063. No code until he says so.

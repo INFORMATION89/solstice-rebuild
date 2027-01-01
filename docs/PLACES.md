@@ -3,7 +3,7 @@
 ## Home (2026-11-22, changed 2026-12-28)
 
 - **Solstice remembers Home as a real place** (Marco, 2026-12-28). It stays the same when you travel.
-- **How it learns it:** the first place it finds becomes Home. If you spend a long time somewhere else, it asks once whether you moved. You can change Home in Settings › Places. How long that is, and the words it uses, are open.
+- **How it learns it:** the first place it finds becomes Home. If you spend a long time somewhere else, it asks once whether you moved. You can change Home in Settings › Places, and on Places itself (Marco, 2027-01-01, [D-065](DECISIONS.md)). How long that is, and the words it uses, are open.
 - Without location access, Solstice asks the person to choose a place, which becomes Home.
 - **What Forecast shows:**
   - **Where you are**, by default. It follows the device's reliable location.
@@ -19,7 +19,8 @@ Marco, 2027-01-01 ([D-063](DECISIONS.md)): "we haven't seen how we are gonna set
 - **In the app today** the main place is fixed to Tijuana in the code, for everyone. It can't be found, chosen or changed.
 - **Written down, but never drawn for him:** the first place found or picked becomes Home, and Settings › Places changes it. That needs the [first screen](SETTINGS_AND_ONBOARDING.md#onboarding) and [Settings](SETTINGS_SCREENS.md), and neither is built.
 - **Tapping its card on Places goes to the Forecast tab,** which already shows it (Marco, 2027-01-01, [D-064](DECISIONS.md)). The build still opens a second page, as for any other place.
-- Also open: whether Places itself can make another place the main one, and what happens to the old one.
+- **It can be changed on Places too,** not only in Settings (Marco, 2027-01-01, [D-065](DECISIONS.md)).
+- **Open:** where on Places and with what words, and what happens to the old main place. Proposed: a choice in [Edit places](PLACES_AND_SEARCH.md#editing-places), in the menu that has Move up and Move down. The new one goes first, and the old one stays in the list right under it, so no place is lost.
 
 ## Places list
 
