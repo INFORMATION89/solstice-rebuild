@@ -38,22 +38,23 @@ In order. The session or agent that wrote the code can't do its review.
 - Limits: review only, change no code. Read the merged manifest (only internet access and the connection check, D-048), the network calls, the new libraries and licenses, and the file that keeps past days.
 - Done when: the pull request has a comment with the problems found, or saying there are none.
 - Model: strong (Opus), because it's network access and location.
-- State: open
+- State: in progress (Claude Code, another session, since 2026-12-31)
 
-### 2. Check that saved places can't be lost
-- Goal: the places someone saved are still there after an update, a crash or opening the new Places page.
-- Where: `PlaceStore.kt`, `PlacesViewModel.kt` and the backup rules in #16, then the change to `PlacesViewModel.kt` in #33. Tests: `PlacesTest`, `PlaceRecoveryTest`.
-- Limits: review only, change no code. [AGENTS](../AGENTS.md#testing) asks for this review by another session.
-- Done when: #16 and #33 each have a comment with the problems found, or saying there are none. A real problem becomes a new task here.
-- Model: strong (Opus), because it's saved data.
-- State: open
+### 2. Keep saved places when something goes wrong
+- Goal: a damaged file or a city the app doesn't know never costs someone their places.
+- Where: `places/PlaceStore.kt`, on `claude/keep-places`, from #39. The problems are in [the review of #16](https://github.com/INFORMATION89/solstice-rebuild/pull/16#issuecomment-8268795907).
+- Limits: no new text or screen. After the fix, another session reviews it.
+- Done when: tests with real damaged files pass, and the review finds nothing serious.
+- Model: standard (Sonnet) to write it, strong (Opus) to review it, because it's saved data.
+- State: in progress (Claude Code, since 2026-12-31)
 
-### 3. Check the new glass library and the app settings file
-- Goal: the app asks for no new permission, sends nothing to a new place and uses only code it's allowed to use.
-- Where: both `AndroidManifest.xml` files in #25, and `haze-blur-materials` 2.2.0 in `app/build.gradle.kts` in #32, with its license and what it brings along.
-- Limits: review only, change no code. Marco chose Haze ([D-021](DECISIONS.md)), so don't propose replacing it for its looks.
-- Done when: #25 and #32 each have a comment with the problems found, or saying there are none. A real problem becomes a new task here.
-- Model: strong (Opus), because it's permissions and a new dependency.
+### 3. Check that everything lines up on Forecast and Outlook
+- Goal: text, icons, cards, the sun path and the timeline share the same edges and centers, and nothing looks a little off.
+- Where: `ui/ForecastScreen.kt`, `ui/OutlookPage.kt`, `ui/AdviceTimeline.kt`, `ui/WeekCard.kt` and the toolbar, on the newest build (#39 or later). The right positions are in [Forecast screen](FORECAST_SCREEN.md) and [Outlook screen](OUTLOOK_SCREEN.md).
+- How: measure real positions instead of judging by eye. Cover both languages, normal and 200% text, a narrow and a wide screen, a day and a night, and weeks with and without cards. Include icons next to text, the degree signs, both pages' margins and titles, and the gaps between cards.
+- Limits: fix what differs from a written value. If no value is written, or a fix would change a look Marco chose, list it for him with a picture and don't change it. His phone only after "use my phone".
+- Done when: a list gives each element's measured and expected position, every difference from a written value is fixed, and the app builds.
+- Model: standard (Sonnet)
 - State: open
 
 Nothing else can start without Marco. The rest is in [STATUS](STATUS.md#waiting-for-the-owner). Merge only on his word, from #16 up, and close #8 and #9 only when he says so.
@@ -85,4 +86,4 @@ Expect conflicts in `README.md`, this page and, on `codex/pull-to-refresh`, `wik
 - Android 10 to 13: nobody has run the app there.
 - The sun path in a far-north winter.
 - Rights for fonts, icons and sample assets, and the dependency licenses, need a check before release.
-- Live weather ([Slice 05](SLICE_05.md)) on a real phone. [Releases and 1.0](RELEASE.md) has the full list.
+- Live weather's credit links, and that nothing is copied to a new phone ([Slice 05](SLICE_05.md)). [Releases and 1.0](RELEASE.md) has the full list.
