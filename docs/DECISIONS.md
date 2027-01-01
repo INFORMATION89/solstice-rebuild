@@ -10,6 +10,10 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-068 (2027-01-01): Official warnings also show in the forecast
+Owner (software-work chat, 2027-01-01): "I think official warnings should also reflect on the forecast we show, since those come from a source that has access to data we might not have."
+Until now a warning only had its own card. How it changes the advice, which warnings count and the new sentences are [proposed in Slice 10](SLICE_10.md#warnings-in-the-forecast-proposed) and wait for him. He also said that minute by minute isn't realistic and that what matters is knowing ahead.
+
 ## D-067 (2027-01-01): The plan for official warnings and heavy rain, with its eight choices
 Owner (software-work chat, 2027-01-01): "Merge the plan"
 This approves [Slice 10](SLICE_10.md) and [its eight choices](SLICE_10.md#marcos-choices) as picked. He was told that a yes covers all eight, that the phone would contact the weather services of Mexico and the US, and that only the US one gets a rough location. It passes the warning card and its sheet, and the new sentences in both languages. Messages, UV and the rest of that page stay pending. Building waits for his word.

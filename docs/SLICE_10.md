@@ -1,6 +1,6 @@
 # Slice 10: Official warnings and heavy rain
 
-Status: approved by Marco, 2027-01-01: "Merge the plan", with all eight choices ([D-067](DECISIONS.md)). He asked for it after a downpour in Tijuana that Solstice called Cloudy, with "Take an umbrella". Nothing here is built, and building starts when he says so. Numbers in parentheses point to [his choices](#marcos-choices).
+Status: approved by Marco, 2027-01-01: "Merge the plan", with all eight choices ([D-067](DECISIONS.md)). He asked for it after a downpour in Tijuana that Solstice called Cloudy, with "Take an umbrella". Nothing here is built, and building starts when he says so. **Two additions are proposed,** from what he said later that day: [warnings in the forecast](#warnings-in-the-forecast-proposed) and [one story on the screen](#one-story-on-the-screen-proposed), with choices 9 to 12. Numbers in parentheses point to [his choices](#marcos-choices).
 
 ## Outcome
 
@@ -14,7 +14,7 @@ On a morning like Jan 1, someone opens Solstice and reads the official warning f
 
 **Not known yet:** whether SMN's feed had a warning for Tijuana that day, and whether the app's forecast reached 7.6 mm. The weather sites can't be reached from where this was written. Press that morning said SMN rated the storm [extreme, with 75 to 150 mm](https://puntonorte.info/2027/01/01/gobierno-de-sheinbaum-advierte-severidad-extrema-en-la-tormenta-de-hoy-en-bc/), which isn't proof that the feed had it. Step 1 answers both.
 
-**This plan doesn't fix "Cloudy".** What the sky is doing right now needs live rain data, which is being decided apart.
+**This plan only fixes "Cloudy" when our own forecast has rain for that hour.** What the sky is doing right now needs live rain data, which is being decided apart. At 2:53 AM the same day a light drizzle fell, and Gradient's hourly forecast gave that hour 28% and no amount. If ours was the same, nothing here would have caught it: rain counts from 40% and 0.2 mm.
 
 ## What changes
 
@@ -22,7 +22,7 @@ On a morning like Jan 1, someone opens Solstice and reads the official warning f
 
 1. **One rule for rain.** Forecast shows what Outlook says about today's rain or storm, from the same code and with the same words. So they can't disagree.
 2. **The rest of the day, not six hours (3).** Rain before 11 PM shows from the morning. At night only rain that's falling or starts within the hour gets a card. Marco approved both in [Slice 09](SLICE_09.md#your-day).
-3. **The hour under way counts,** on Forecast and Outlook. If the forecast has rain in it, the card treats it as raining, as the [rain card](RAIN_CARD.md#when-the-full-card-shows) already decides.
+3. **The hour under way counts,** on Forecast and Outlook. If the forecast has likely rain in it, the card covers it, as the [rain card](RAIN_CARD.md#when-the-full-card-shows) already decides. Whether it says "until" or "likely until" is in [one story on the screen](#one-story-on-the-screen-proposed).
 4. **The limit stays 7.6 mm in an hour,** the AMS value the [rain card](RAIN_CARD.md#graph) uses.
 
 | Forecast, when | It says | Words |
@@ -42,6 +42,47 @@ On a morning like Jan 1, someone opens Solstice and reads the official warning f
 5. **A warning leaves when it expires,** also without a connection. If its agency doesn't answer, it stays until then.
 6. **If the agency of the place's own country doesn't answer,** a line by the credits says so (7). No warnings and no answer never look the same.
 
+### Warnings in the forecast (proposed)
+
+Marco: "official warnings should also reflect on the forecast we show, since those come from a source that has access to data we might not have" ([D-068](DECISIONS.md)). The details below are proposed.
+
+**The stronger of the two sets the advice, and the sentence names the agency (9).** Forecast and Outlook get it from the same rule, and so will the evening note.
+
+| Our forecast for today | Warning | The advice says |
+| --- | --- | --- |
+| No likely rain | Rain, severe or extreme | Take an umbrella. Wear boots. SMN warns of heavy rain in this area |
+| No likely rain | Rain, any other level | Take an umbrella. SMN warns of rain in this area |
+| Rain from 2 to 7 PM | Rain, severe or extreme | Take an umbrella. Wear boots. Rain from 2 to 7 PM. 60% chance. SMN warns that it could be heavy |
+| Rain from 2 to 7 PM | Flooding | Take an umbrella. Wear boots. Rain from 2 to 7 PM. 60% chance. NWS warns of flooding in this area |
+| No likely rain | Flooding | Nothing new. The warning card says it |
+| Anything | Severe thunderstorm | Stay indoors during the storms. NWS warns of a severe storm in this area |
+| Heavy rain or a storm already | Rain of any level | What it says today. Nothing to add |
+
+- **Which warnings count (10).** They go by the agency's own name for them. From SMN, "Aviso de Lluvias". From NWS, "Flood Watch", "Flood Warning" and "Flash Flood Warning" as flooding, and "Severe Thunderstorm Warning" as a storm, because [NWS uses it](https://www.weather.gov/lwx/warningsdefined) when the storm is there or about to be. Any other warning shows on its card and changes no advice.
+- **Heavy starts at severe (11),** the level from which a warning already [counts as advice](RECOMMENDATIONS.md). A level that isn't given never says heavy.
+- **Nothing is made up.** SMN gives no hours for the rain, and its amounts are for the wettest spots in the area. So the sentence has no hours, amount or chance from a warning. The temperature, the hours and the week's icons stay as our forecast has them.
+- **A warning can cover a whole state.** The sentence says "in this area", never "here". Meridian only passes on the ones whose area includes the place.
+- **Which day:** SMN's count for today, for as long as they're active. NWS's count for the days between the start and end it gives.
+- **It only adds.** A weaker warning, an expired one or none at all never lowers our own forecast.
+- **Nothing says "dry" against it.** While one of these warnings is active, Outlook's "It will stay dry all week" and "Dry until Monday" don't show for the days it covers.
+
+### One story on the screen (proposed)
+
+**The word, the sky and the toolbar's icon can't say one thing and the cards another (12).** Today the word comes from the source's current reading, and from the hour only if that's missing. So "Cloudy" can sit above advice about rain at this same hour. The current reading comes from a model too. It isn't someone looking at the sky.
+
+| Current reading | This hour's forecast | Under the temperature | The card |
+| --- | --- | --- | --- |
+| Rain | Likely rain | Rain | Heavy rain until 7 PM |
+| Rain | Dry or unlikely | Rain | Take an umbrella, with no end time |
+| Dry | Likely rain | **Rain likely**, on the rainy sky | Heavy rain is likely until 7 PM |
+| Dry | Unlikely rain | Cloudy, or what it is | Nothing about this hour |
+| Missing | Any | As with a dry reading | The same |
+
+- **"Likely" is the [rain rule](FORECAST.md#the-rain-rule-2026-11-22),** as on the hourly card. Storms work the same way, with "Storm likely".
+- **The last row fixes a mistake:** without a current reading, the app says "Rain" today even with a 5% chance.
+- **Lighter rain** says the same without "heavy": "Rain until 7 PM" or "Rain is likely until 7 PM".
+- **A warning alone doesn't change the word.** It's about the day, not this minute, and the card on top already says it.
+
 ## What the code has to handle
 
 Read in Meridian's code on Jan 1, not run.
@@ -52,15 +93,16 @@ Read in Meridian's code on Jan 1, not run.
 
 ## Build
 
-Each step is its own pull request, on top of the newest app branch at that time. Sonnet writes steps 2 to 5. Stopping after any of them leaves a working app.
+Each step is its own pull request, on top of the newest app branch at that time. Sonnet writes steps 2 to 6. Stopping after any of them leaves a working app.
 
 | Step | What | Review by another session | Waits for |
 | --- | --- | --- | --- |
 | 1 | The check, with no app code: SMN's notices for Tijuana from Dec 31 to Jan 2, their level and size, how many the list holds in 7 days, and the rain Open-Meteo forecast that morning for that afternoon | No | |
-| 2 | Heavy rain on Forecast, in `weather/` and the advice card. Update the wiki | No | |
+| 2 | Heavy rain on Forecast, in `weather/` and the advice card, and one story on the screen. Update the wiki | No | |
 | 3 | Getting the warnings, in `weather/`, with nothing on screen. The privacy page gets a table for each agency (2) | Yes, Opus. New recipients | 1 |
 | 4 | The warning card. Update the wiki | No | 3 |
-| 5 | The warning sheet. It opens with a fade, like the moon's first version | No | 4 |
+| 5 | Warnings in the forecast, on Forecast and Outlook. Update the wiki | No | 2, 4 |
+| 6 | The warning sheet. It opens with a fade, like the moon's first version | No | 4 |
 
 Step 2 is the smallest useful one and doesn't depend on the check.
 
@@ -77,9 +119,9 @@ Step 2 is the smallest useful one and doesn't depend on the check.
 
 ## Not in this slice
 
-- Radar, minute-by-minute rain and "Cloudy" during a downpour.
+- Radar, minute-by-minute rain, and "Cloudy" when our own forecast is dry too.
 - Notifications. They need the background work of Slice 09's step 5.
-- Warnings on Outlook and on Places' cards, the switch in Settings, and very high UV.
+- The warning card on Outlook and warnings on Places' cards, the switch in Settings, and very high UV.
 - The rain card with its graph.
 
 ## Done when
@@ -89,16 +131,18 @@ Step 2 is the smallest useful one and doesn't depend on the check.
 3. One test uses Meridian's recorded SMN notice and made-up answers: each level, three at once, expired, offline, a first reading that fails, one agency silent, and a place with no coverage.
 4. Previews show the card for each level, three at once and 200% text. Text keeps 4.5:1 on all 17 skies.
 5. TalkBack reads the level first, and Reduce Motion fades.
+6. `ForecastTest` has each row of both tables in the two proposed parts, and a warning that expires.
 
 ## Stop and ask Marco when
 
 - the check finds no warning for Tijuana on Jan 1, or a level that would have shown as plain glass
 - that morning's forecast was under 7.6 mm, because then the heavy rain card would have missed it too
 - something needs words, a color or a button that isn't here
+- SMN marked a day like Jan 1 below severe, because then the advice wouldn't say heavy
 
 ## Marco's choices
 
-He said yes to all eight.
+He said yes to the first eight. 9 to 12 wait for him.
 
 1. **The warning card and its sheet pass,** as drawn on [Dec 27](references/alerts.jpg). Messages and UV on that page stay pending.
 2. **Two new places the phone connects to:** SMN, and NWS for the US and the border. As with any website, they see the phone's internet address. He had approved both for Meridian, and now for Solstice.
@@ -108,6 +152,19 @@ He said yes to all eight.
 6. **No end time on SMN's warnings.** The card says only the level and the agency.
 7. **New line:** "Couldn't check for official warnings", "No se pudo revisar si hay avisos oficiales".
 8. **Words for the level:** "Extreme", "Severe", "Moderate", "Minor", "Level not given", and "Extremo", "Severo", "Moderado", "Menor", "Sin nivel". In the sheet, when the language isn't the app's: "The agency wrote this in Spanish", "La agencia escribió esto en inglés".
+9. **A warning changes the advice,** and the sentence names the agency. New sentences, all proposed:
+
+   | English | Español |
+   | --- | --- |
+   | SMN warns of heavy rain in this area | El SMN advierte de lluvia fuerte en esta zona |
+   | SMN warns of rain in this area | El SMN advierte de lluvia en esta zona |
+   | SMN warns that it could be heavy | El SMN advierte que puede llover fuerte |
+   | NWS warns of flooding in this area | El NWS advierte de inundaciones en esta zona |
+   | NWS warns of a severe storm in this area | El NWS advierte de una tormenta fuerte en esta zona |
+
+10. **Only rain, flood and storm warnings change it.** Wind, cold, heat and the rest show on their card.
+11. **Heavy rain and boots from severe up.** Below that, only the umbrella.
+12. **"Rain likely" under the temperature** when the current reading is dry and this hour's rain is likely: "Rain likely", "Lluvia probable", "Storm likely", "Tormenta probable". On the card: "Heavy rain is likely until 7 PM", "Es probable que llueva fuerte hasta las 7 PM", "Rain is likely until 7 PM", "Es probable que llueva hasta las 7 PM", and "Rain until 7 PM", "Lloverá hasta las 7 PM". The other way is to keep "Cloudy" above that same card.
 
 "2 more warnings", "2 avisos más" is already approved.
 
@@ -115,4 +172,5 @@ He said yes to all eight.
 
 - The app at `115d835`: `Advice.kt`, `DayAdvice.kt`, `Forecast.kt`, `MeridianSource.kt`, `MeridianMapping.kt`, `ForecastScreen.kt`, `AdviceTimeline.kt`.
 - Meridian `v0.1.0-alpha.2`: its alert code, [alerts spec](https://github.com/INFORMATION89/Meridian-Engine/blob/v0.1.0-alpha.2/docs/specs/M3_ALERTS.md) and recorded SMN notice, from Dec 2. That one forecast 50 to 75 mm and was marked moderate.
-- Marco's screenshots from Jan 1, 1:11 PM.
+- Marco's screenshots from Jan 1, 2:52 AM and 1:11 PM.
+- NWS: [what each watch and warning means](https://www.weather.gov/lwx/warningsdefined).
