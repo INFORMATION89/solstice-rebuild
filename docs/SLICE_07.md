@@ -1,6 +1,6 @@
 # Slice 07: The Places page
 
-Status: approved by Marco, 2027-01-01: "Yes, with the other nine" ([D-058](DECISIONS.md)). Building starts when he says so. Numbers in parentheses point to [his choices](#marcos-choices).
+Status: approved by Marco, 2027-01-01: "Yes, with the other nine" ([D-058](DECISIONS.md)). All five steps are built, in #51, #53, #54, #56 and #57. His look on the phone is left. Numbers in parentheses point to [his choices](#marcos-choices).
 
 ## Outcome
 

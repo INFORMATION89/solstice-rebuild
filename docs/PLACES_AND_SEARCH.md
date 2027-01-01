@@ -1,6 +1,6 @@
 # Places and search: design
 
-Status: **Marco passed the Places page on 2027-01-01**, its cards and how the list is edited ([D-056](DECISIONS.md)). Search and the preview still wait for him, and [Slice 07](SLICE_07.md) is the approved plan for building it. [Places](PLACES.md) owns what these screens do. This page owns how they look and move. Lines marked proposed or open wait for him. Search's look is on `claude/search-look`, and nothing else here is built.
+Status: **Marco passed the Places page on 2027-01-01**, its cards and how the list is edited ([D-056](DECISIONS.md)). Search and the preview still wait for him, and [Slice 07](SLICE_07.md) is the approved plan for building it. [Places](PLACES.md) owns what these screens do. This page owns how they look and move. Lines marked proposed or open wait for him. Search's look is on `claude/search-look`. The Places page is on `claude/places-cards`, `claude/places-editing` and `claude/places-opening`, without the Settings button, and nobody has seen it on a phone yet.
 
 Places is a list of cards on a plain page. Search is a sheet that grows from the toolbar, with the field at the bottom, next to the thumb.
 

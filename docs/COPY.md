@@ -134,6 +134,8 @@ Rewritten and **approved by Marco, 2026-12-28**. On 2026-12-30 he approved the r
 | Places, a change that didn't save (Marco, 2027-01-01) | Couldn't save your places. Button: Try again | No se pudieron guardar tus lugares. Botón: Intentar de nuevo | |
 | Places, old weather on a card (Marco, 2027-01-01) | Updated {hours} h ago | Actualizado hace {hours} h | |
 | Edit places, read by TalkBack (Marco, 2027-01-01) | Move {place}. Remove {place}. {place}, {position} of {count} | Mover {place}. Quitar {place}. {place}, {position} de {count} | |
+| Places card, read by TalkBack | {hours} hours {minutes} minutes ahead. {hours} hours behind. {time} tomorrow. {time} yesterday | {hours} horas {minutes} minutos adelante. {hours} horas atrás. {time} de mañana. {time} de ayer | Proposed, in the app |
+| Opened place, ✕ read by TalkBack | Close | Cerrar | Proposed, in the app |
 | Search labels | Popular. Recent. Clear. Select | Populares. Recientes. Borrar. Elegir | |
 | Settings, sky | Moving sky | Cielo en movimiento | |
 | Sheet switch | Sun. Moon | Sol. Luna | |
