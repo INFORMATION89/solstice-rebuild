@@ -45,7 +45,11 @@ In order. The session or agent that wrote the code can't do its review.
 - Model: standard (Sonnet)
 - State: open
 
-Nothing else can start without Marco. The rest is in [STATUS](STATUS.md#waiting-for-the-owner). Merge only on his word, from #16 up, and close #8 and #9 only when he says so.
+### 2. Build search for any city
+- [Slice 06](SLICE_06.md), three steps, each its own pull request on top of #43
+- State: in progress (Claude Code, since 2026-12-31)
+
+The rest waits for Marco, in [STATUS](STATUS.md#waiting-for-the-owner). Merge only on his word, from #16 up, and close #8 and #9 only when he says so.
 
 ## Where the app still differs from the design
 

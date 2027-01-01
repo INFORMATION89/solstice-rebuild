@@ -10,6 +10,15 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-055 (2026-12-31): How search looks before typing, and its new words
+Owner: "Build it (Recommended)"
+Before typing, search shows two big cities from the person's country and two from a list of four: Paris, New York, Tokyo and London. Recent searches replace them. He passed three texts in English and Spanish: nothing found without a connection, the credit to GeoNames under Popular, and "Updated just now" in place of "Updated 0 min ago". He was told that city names are mostly in English, so "Londres" finds London but the row says London.
+
+## D-054 (2026-12-31): Search any city, from a list on the phone first
+Owner: "Search any city (Recommended)"
+Owner: "List first (Recommended)"
+He picked it over more hours on Forecast, the phone's location and the rain card. He was told that typed text can go to Open-Meteo. Search asks it only when the list on the phone has no match, because search and weather share one limit. This changes his choice of Dec 28, where online results joined after every pause. It includes his yes to download two files from GeoNames. He'll test on his phone once the base is built.
+
 ## D-053 (2026-12-31): Say when there may be a little rain between two cards
 Owner: "Isn't this missing the line for the timeline?"
 Owner: "Line with a sentence (Recommended)"

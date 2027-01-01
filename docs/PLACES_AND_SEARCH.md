@@ -84,11 +84,11 @@ The clock icon before a place's time shows the real time there: at 2:33 PM its h
 
 ### Cities show at once
 
-**Search never looks like it's loading (Marco, 2026-12-28).** The app ships a list of cities, so matches show with the first letters, even offline. Online results join them after a short pause in typing.
+**Search never looks like it's loading (Marco, 2026-12-28).** The app ships a list of cities, so matches show with the first letters, even offline. Solstice asks Open-Meteo only when the list has no match (Marco, 2026-12-31, [D-054](DECISIONS.md)).
 
 - A row that's still a match keeps its place or slides to its new one. New rows fade in with a small rise. Rows that no longer match fade out. The sheet's height eases with them. The original did this and Marco wants it back.
 - When an online result is the same city as a built-in one, it takes over that row. The city never shows twice, and the row doesn't blink.
-- **The list:** [GeoNames](https://download.geonames.org/export/dump/readme.txt) cities over 15,000 people, about 25,000 of them, under CC BY 4.0. Credit GeoNames in About. The download is 3.4 MB compressed with columns we don't need. The original's trimmed copy was about 0.7 MB. Make a new one from GeoNames, don't reuse that file.
+- **The list:** [GeoNames](https://download.geonames.org/export/dump/readme.txt) cities over 15,000 people, about 32,000 of them without neighborhoods, under CC BY 4.0. Credit GeoNames in About. The download is 3.4 MB compressed with columns we don't need. The original's trimmed copy was about 0.7 MB. Make a new one from GeoNames, don't reuse that file.
 - Accents don't matter, and names in Spanish have to work too. GeoNames keeps those in a separate, bigger file, so check the size before adding it.
 - **Reduce Motion:** rows fade in place, with no rise or slide.
 
@@ -97,10 +97,10 @@ The clock icon before a place's time shows the real time there: at 2:33 PM its h
 **Popular cities make room for recent searches (Marco, 2026-12-28).**
 
 - The first time, the list is all popular cities, from the person's own country and from the rest of the world. Each recent search then takes one of their spots, so the list stays short.
-- **How many (proposed):** four rows in all, which fit above the keyboard on a Pixel 7. With four or more recents, popular is gone and the list scrolls.
+- **How many (Marco, 2026-12-31):** four rows in all, two from the person's country and two from the world, which fit above the keyboard on a Pixel 7. With four or more recents, popular is gone and the list scrolls.
 - Recent sits nearest the field, newest at the bottom, with Clear. Popular sits above it.
 - Recents stay on the phone. A city never shows in both groups, and one that's already saved doesn't show under Popular.
-- The world cities come from a short list we choose, and the ones from the person's country from the [built-in list](#cities-show-at-once), the biggest first.
+- The world cities are Paris, New York, Tokyo and London, two at a time (Marco, 2026-12-31), and the ones from the person's country from the [built-in list](#cities-show-at-once), the biggest first.
 - **Compared with other apps:** Google's [Material search pattern](https://m1.material.io/patterns/search.html) shows past searches when the field opens. OPPO's weather app offers popular cities from home and abroad, according to a search summary of its help page.
 
 ### States
@@ -110,7 +110,7 @@ The clock icon before a place's time shows the real time there: at 2:33 PM its h
 | No recents yet | Popular cities |
 | Searching | Cities from the [built-in list](#cities-show-at-once) show at once. No progress sign |
 | No results | "No places called …", then try a nearby city or coordinates. Only once the search has answered |
-| Offline | One line. Built-in cities and recents still show |
+| Offline, nothing found | "No places called … on your phone. Connect to the internet to search for more." Built-in cities and recents still show |
 
 ## Preview
 

@@ -117,6 +117,9 @@ Rewritten and **approved by Marco, 2026-12-28**. On 2026-12-30 he approved the r
 | Location is off | Location is off. Button: Turn on | La ubicación está apagada. Botón: Activar | |
 | Rain alert on | You'll get a notification 15 minutes before it rains. | Te llegará un aviso 15 minutos antes de que llueva. | |
 | Search, nothing found | No places called "{text}". Try a nearby city. | No hay lugares con el nombre "{text}". Prueba con una ciudad cercana. | |
+| Search, nothing found and no connection (Marco, 2026-12-31) | No places called "{text}" on your phone. Connect to the internet to search for more. | No hay lugares con el nombre "{text}" en tu teléfono. Conéctate a internet para buscar más. | |
+| Search, credit under Popular (Marco, 2026-12-31) | Cities from GeoNames, CC BY 4.0 | Ciudades de GeoNames, CC BY 4.0 | |
+| Age of the forecast, under a minute (Marco, 2026-12-31) | Updated just now | Actualizado hace un momento | |
 | Settings search, nothing found | No settings match "{text}" | Ningún ajuste coincide con "{text}" | |
 | First screen | Where do you want to see the weather? | ¿De dónde quieres ver el clima? | |
 | First screen, buttons | Use my location. Choose a place | Usar mi ubicación. Elegir un lugar | |
