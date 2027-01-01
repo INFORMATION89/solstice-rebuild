@@ -25,6 +25,8 @@ import java.util.Locale
 internal fun OutlookPage(
     forecast: Forecast?, list: LazyListState, sky: Sky?, toForecast: () -> Float,
     about: PlaceWeather = PlaceWeather(), onRetry: () -> Unit = {},
+    /** ✕, on an opened place. */
+    close: (@Composable () -> Unit)? = null,
 ) {
     val ink = pageInk
     val page = pageColor
@@ -32,7 +34,8 @@ internal fun OutlookPage(
     val haze = rememberHazeState()
     val image = remember { SkyImage(left = true) }
     val backdrop = remember(sky, page, ink) { sky?.let { SkyBackdrop(it.softened(page, ink), haze) } }
-    PlainPage(stringResource(R.string.outlook), list, sky?.let { Modifier.hazeSource(haze).softSky(it, image, page, toForecast) }) {
+    PlainPage(stringResource(R.string.outlook), list, sky?.let { Modifier.hazeSource(haze).softSky(it, image, page, toForecast) },
+        end = close) {
         item {
             CompositionLocalProvider(LocalContentColor provides ink, LocalSkyBackdrop provides backdrop) {
                 Column(Modifier.fillMaxWidth().padding(horizontal = Layout.gutter)) {

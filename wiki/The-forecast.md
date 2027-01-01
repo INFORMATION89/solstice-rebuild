@@ -2,7 +2,7 @@
 
 The forecast comes from [Open-Meteo](https://open-meteo.com/). Solstice asks for a newer one when you open a place or come back to the app and the last one is 15 minutes old or more. While it stays open, the time and the age move on each minute, and it asks again by itself after the same 15 minutes.
 
-Solstice opens on the last place you used, or your home place the first time. The current weather is at the top and the next hours are below it.
+Solstice opens on your home place. The current weather is at the top and the next hours are below it.
 
 ## The toolbar
 

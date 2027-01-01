@@ -36,7 +36,9 @@ Each place is a card with its own sky. It shows the name, the region or country 
 
 A card shows only the name while its weather loads. Weather over an hour old says how old it is in place of the condition, and a place that couldn't be loaded says there's no forecast for it.
 
-Tap a card to show its forecast. Back returns to the forecast too. Solstice remembers your list and the last place you had open, even after you close the app or restart the phone.
+Tap a card and it grows into that place's page, with its Forecast and its Outlook. Tap ✕ or go Back to shrink it into the card again. From its Outlook, Back goes to its Forecast first. A place you open from search shows the same way, and closing it returns to Places.
+
+The Forecast and Outlook tabs always show your home place, and Solstice always opens there. It remembers your list after you close the app or restart the phone.
 
 ## Edit your places
 

@@ -121,6 +121,11 @@ object Layout {
     val placeCondition = 20.dp
     // From larger text than this, the temperature goes under the name, and the time and condition get their own lines.
     const val placeCardsFontScale = dayRowsFontScale
+    // A place's page growing from its card (docs/PLACES_AND_SEARCH.md). Shares of the way: the page is fully there
+    // over its card by the first, and the forecast starts to fade in at the second. Our values, no guideline gives
+    // one. Waiting for Marco's phone.
+    const val openSkyBy = .2f
+    const val openForecastFrom = .9f
     // Editing places (docs/PLACES_AND_SEARCH.md).
     val placeRow = 56.dp
     val rowIconInset = 16.dp

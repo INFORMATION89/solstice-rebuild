@@ -97,6 +97,7 @@
     <string name="card_storms">Stay indoors during the storms</string>
     <string name="forecast">Forecast</string>
     <string name="places">Places</string>
+    <string name="close">Close</string>
     <string name="clear_query">Clear search</string>
     <string name="popular">Popular</string>
     <string name="recent">Recent</string>
