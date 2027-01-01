@@ -59,8 +59,9 @@ class PlacesViewModel(
     private val pause: Long = PAUSE_MS,
     /** For tests. */
     private val testScope: CoroutineScope? = null,
-    /** The city list inside the app. Without it, search finds the catalog's places. */
+    /** What was opened from search before. Without it, none are kept. */
     private val recents: RecentStore? = null,
+    /** The city list inside the app. Without it, search finds the catalog's places. */
     private val openList: (() -> InputStream)? = null,
 ) : ViewModel() {
     private val restoredPlace = handle.get<String>("preview")?.let { placeFrom(it, source.places) }

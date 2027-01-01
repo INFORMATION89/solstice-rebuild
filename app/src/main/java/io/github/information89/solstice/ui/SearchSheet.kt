@@ -222,6 +222,9 @@ private fun Rows(state: PlacesState, model: PlacesViewModel, saved: SavedPlaces,
                 // Popular reads from the top: the country's own cities first.
                 group(state.popular, upward = false)
                 item(key = "popular") { Header(R.string.popular) }
+            } else {
+                // The list's licence wants the credit seen, so without Popular it goes on top.
+                item(key = "credit") { CityCredit() }
             }
         } else {
             // The last results stay while the next are found, so only an answered query says there are none.
