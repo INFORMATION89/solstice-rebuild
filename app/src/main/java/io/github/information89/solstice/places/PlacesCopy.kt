@@ -8,7 +8,9 @@ import java.util.zip.CRC32
 /** The ids in the saved places file, known to this version or not. */
 internal data class StoredPlaces(val ids: Set<String>, val selected: String) {
     // Tells damage inside an id from a list that was saved that way.
-    fun checksum() = CRC32().also { it.update((ids.sorted() + selected).joinToString("\n").toByteArray()) }.value
+    fun checksum(format: Int? = null) = CRC32()
+        .also { it.update((listOfNotNull(format?.toString()) + ids.sorted() + selected).joinToString("\n").toByteArray()) }
+        .value
 }
 
 // Far more than any real list, so a broken file is never read whole.

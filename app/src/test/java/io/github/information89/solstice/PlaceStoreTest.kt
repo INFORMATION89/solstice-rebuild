@@ -215,4 +215,48 @@ class PlaceStoreTest {
         assertEquals(SavedPlaces(setOf(home, tokyo), home), load())
         assertEquals("not a whole list", copy.readText())
     }
+
+    @Test fun aDamagedFormatNumberIsRepairedAndSavingWorks() {
+        saveTwo()
+        val whole = main.readBytes()
+        // The number is the last byte of the file.
+        assertEquals(1, whole.last().toInt())
+        for (value in 0..255) {
+            main.writeBytes(whole.clone().also { it[it.lastIndex] = value.toByte() })
+            assertEquals(both, load())
+            run { store, data ->
+                assertEquals(1, data.data.first()[format])
+                assertEquals(tokyo, store.select(tokyo).selected)
+                store.select(paris)
+            }
+        }
+    }
+
+    @Test fun aNumberThatIsMissingOrHigherIsRepairedByLoadOrSave() {
+        saveTwo()
+        for (number in listOf(null, -1, 2, Int.MAX_VALUE)) {
+            fun damage() = run { _, data ->
+                data.edit { if (number == null) it.remove(format) else it[format] = number }
+            }
+            damage()
+            assertEquals(both, load())
+            run { _, data -> assertEquals(1, data.data.first()[format]) }
+            damage()
+            run { store, data ->
+                store.select(paris)
+                assertEquals(1, data.data.first()[format])
+            }
+        }
+    }
+
+    @Test fun aNewerFileThatListsTheSamePlacesIsNeverWritten() {
+        saveTwo()
+        run { _, data ->
+            data.edit {
+                it[format] = 2
+                it[checksum] = StoredPlaces(both.ids, both.selected).checksum(2)
+            }
+        }
+        assertLeftAlone(both)
+    }
 }
