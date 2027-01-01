@@ -3,19 +3,24 @@ package io.github.information89.solstice.places
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
+import java.util.zip.CRC32
 
 /** The ids in the saved places file, known to this version or not. */
-internal data class StoredPlaces(val ids: Set<String>, val selected: String)
+internal data class StoredPlaces(val ids: Set<String>, val selected: String) {
+    // Tells damage inside an id from a list that was saved that way.
+    fun checksum() = CRC32().also { it.update((ids.sorted() + selected).joinToString("\n").toByteArray()) }.value
+}
 
 // Far more than any real list, so a broken file is never read whole.
 private const val MAX_BYTES = 64 * 1024
 
-/** The second copy: the selected id, then every saved id, a line each. A missing or broken one is null. */
+/** The second copy: the checksum, the selected id, then every saved id, a line each. A missing or broken one is null. */
 internal fun File.readPlaces(): StoredPlaces? = try {
     val text = if (isFile && length() <= MAX_BYTES) readText() else ""
     val lines = text.removeSuffix("\n").split("\n")
-    if (!text.endsWith("\n") || lines.any { it.isBlank() }) null
-    else StoredPlaces(lines.drop(1).toSet(), lines.first()).takeIf { it.selected in it.ids }
+    if (!text.endsWith("\n") || lines.size < 2 || lines.any { it.isBlank() }) null
+    else StoredPlaces(lines.drop(2).toSet(), lines[1])
+        .takeIf { it.selected in it.ids && lines[0] == it.checksum().toString() }
 } catch (_: IOException) {
     null
 }
@@ -26,7 +31,8 @@ internal fun File.writePlaces(places: StoredPlaces) {
     try {
         val next = File(parentFile, "$name.tmp")
         FileOutputStream(next).use {
-            it.write((listOf(places.selected) + places.ids).joinToString("") { id -> "$id\n" }.toByteArray())
+            val lines = listOf(places.checksum().toString(), places.selected) + places.ids
+            it.write(lines.joinToString("") { line -> "$line\n" }.toByteArray())
             it.fd.sync()
         }
         next.renameTo(this)

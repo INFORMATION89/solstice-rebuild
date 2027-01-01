@@ -17,6 +17,9 @@ val Context.placeData by preferencesDataStore(
     corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
 )
 
+// Raised when the file changes in a way an older version would damage by writing to it.
+private const val FORMAT = 1
+
 class PlaceStore(
     private val data: DataStore<Preferences>,
     private val source: WeatherSource,
@@ -25,6 +28,8 @@ class PlaceStore(
 ) {
     private val saved = stringSetPreferencesKey("saved")
     private val selected = stringPreferencesKey("selected")
+    private val checksum = longPreferencesKey("checksum")
+    private val format = intPreferencesKey("format")
 
     // Even valid protobuf can contain values with unexpected key types.
     private fun ids(prefs: Preferences) =
@@ -32,18 +37,36 @@ class PlaceStore(
 
     private fun chosen(prefs: Preferences) = prefs.asMap()[selected] as? String
 
+    private fun newer(prefs: Preferences) = ((prefs.asMap()[format] as? Number)?.toLong() ?: 0) > FORMAT
+
+    /** Files saved before there was a checksum have none, and are taken as they are. */
+    private fun mismatched(prefs: Preferences): Boolean {
+        val sum = prefs.asMap()[checksum] ?: return false
+        val chosen = chosen(prefs) ?: return true
+        return sum != StoredPlaces(ids(prefs), chosen).checksum()
+    }
+
     /** Every save writes both values, so a file that lacks either isn't whole. */
     private fun stored(prefs: Preferences): StoredPlaces? {
         val ids = ids(prefs)
         val chosen = chosen(prefs)
-        return if (ids.isEmpty() || chosen == null) null else StoredPlaces(ids + chosen, chosen)
+        return if (newer(prefs) || mismatched(prefs) || ids.isEmpty() || chosen == null) null
+        else StoredPlaces(ids + chosen, chosen)
     }
 
-    // Damage leaves the file empty, once the corruption handler has replaced it, or short of a value.
+    private fun MutablePreferences.save(ids: Set<String>, chosen: String) {
+        this[saved] = ids
+        this[selected] = chosen
+        this[checksum] = StoredPlaces(ids, chosen).checksum()
+        this[format] = FORMAT
+    }
+
+    // Damage leaves the file empty, once the corruption handler has replaced it, short of a value, or
+    // with a list that doesn't match its checksum. Only that last one holds ids that can't be trusted.
     private fun MutablePreferences.restore(spare: StoredPlaces?) {
-        if (spare == null || stored(this) != null) return
-        this[saved] = ids(this) + spare.ids
-        this[selected] = chosen(this) ?: spare.selected
+        if (spare == null || newer(this) || stored(this) != null) return
+        if (mismatched(this)) save(spare.ids, spare.selected)
+        else save(ids(this) + spare.ids, chosen(this) ?: spare.selected)
     }
 
     private fun decode(prefs: Preferences) =
@@ -61,7 +84,7 @@ class PlaceStore(
     suspend fun load(): SavedPlaces {
         var prefs = data.data.first()
         val spare = readCopy()
-        if (spare != null && stored(prefs) == null) {
+        if (spare != null && !newer(prefs) && stored(prefs) == null) {
             prefs = try {
                 data.edit { it.restore(spare) }
             } catch (_: IOException) {
@@ -70,17 +93,23 @@ class PlaceStore(
             }
         }
         keepCopy(prefs)
-        return decode(prefs)
+        // A newer version may keep the list in a form this one can't read.
+        return if (spare != null && newer(prefs) && ids(prefs).isEmpty()) {
+            SavedPlaces.restore(source.home, source.places, spare.ids, spare.selected)
+        } else {
+            decode(prefs)
+        }
     }
 
     suspend fun select(id: String): SavedPlaces {
         require(source.places.any { it.id == id })
         val spare = readCopy()
         val prefs = data.edit { prefs ->
+            // Thrown from in here, nothing is written, and the app says the save failed.
+            if (newer(prefs)) throw IOException("The saved places are from a newer version")
             prefs.restore(spare)
             // Ids this version doesn't know stay in the file, for a version that does.
-            prefs[saved] = ids(prefs) + listOfNotNull(source.home.id, chosen(prefs), id)
-            prefs[selected] = id
+            prefs.save(ids(prefs) + listOfNotNull(source.home.id, chosen(prefs), id), id)
         }
         keepCopy(prefs)
         return decode(prefs)
