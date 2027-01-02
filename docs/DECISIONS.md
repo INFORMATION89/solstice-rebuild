@@ -10,6 +10,12 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-077 (2027-01-01): The sun sheet, UV as bars by hour, and a colored UV button
+Owner (software-work chat, 2027-01-01): "Add and merge it"
+Before that: "No slider and no sun I am thinking", "Daylight card is perfect, the uv card I'm not convinced yet", and for UV "I like the thicker bars of the dark mode mockup and maybe I would like to try a gradient on the fill of the bars". This passes the [sun sheet](SHEETS_AND_MOON.md#sun-sheet) as drawn: daylight and UV, golden hour, and longer days. UV gets a color for each level. Lines marked proposed or open wait for him, and so does the UV card on Forecast. Turned down: a big sun with a dial for the hours, a shadow card, UV as a grid of dots, and UV as [a card that fills](references/options/sun-uv-fill.jpg). Building waits for his word.
+
+A minute later he added, for "The uv chip in the forecast screen": "Colored with glass", and "make sure to set the colors in the docs for every element using real values from our wada pallettes". So [the button](SHEETS_AND_MOON.md#the-uv-button-on-forecast) gets the bars' colors as tinted glass, which changes the plain glass it had below 8, and [every color is listed](SHEETS_AND_MOON.md#colors-of-the-sun-sheet-and-the-uv-button) with its Wada swatch. He asked to see the button first ("Draw it first") and passed [the picture](references/uv-button.jpg) with "Merge both".
+
 ## D-076 (2027-01-01): The rain card catches up with the newest decisions
 Owner (moon and cards task, 2027-01-01): "Update and merge both"
 He asked if the rain design followed what was decided for Solstice and Meridian. [The card's page](RAIN_CARD.md) didn't. It now works by the hour in 1.0, covers the rest of the day, uses the advice's words and has the words on the rain. Steps in minutes move to after 1.0. The [rain sheet](SHEETS_AND_MOON.md#rain-sheet) gains storms and warnings on a day our forecast is dry, and what it shows pulled up, described to him in words, goes in with it.

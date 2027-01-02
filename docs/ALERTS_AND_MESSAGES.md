@@ -9,7 +9,7 @@ Pictures: [a severe warning, an extreme one, very high UV and a message](referen
 ## Don't regress
 
 - Every alert is a glass card. No card is filled with solid orange or red: Marco found that too strong (Dec 27).
-- Only official warnings from severe up and very high UV get color. Moderate and minor ones stay plain glass (Marco, Dec 27).
+- Among alerts, only official warnings from severe up and very high UV get color. Moderate and minor ones stay plain glass (Marco, Dec 27). The [UV button](SHEETS_AND_MOON.md#the-uv-button-on-forecast) isn't an alert, and takes its level's color from 3 (Marco, 2027-01-01).
 - The level is always written. Color is never the only sign.
 - A warning keeps the agency's own title. Solstice never rewords or softens it.
 - One warning card, always the first one, and it can't be turned off while a warning is active.
@@ -33,7 +33,7 @@ Decided Dec 27: a serious alert is tinted glass. It's the same glass as [any car
 - On plain pages, mix the same color at 50% into the theme's card color, and check the text there.
 - The four levels are the ones official warnings carry in the CAP format: minor, moderate, severe, extreme. Orange, then red for the worst, is the order of [Meteoalarm](https://meteoalarm.readthedocs.io/en/latest/warnings.html), Europe's shared warnings.
 - An unknown level is written as "Level not given" (CAP calls it unknown) and stays plain glass.
-- **Red means one thing at a time (proposed).** While an extreme warning shows, very high UV stays plain glass with its words.
+- **Red means one thing at a time (proposed).** While an extreme warning shows, very high UV stays plain glass with its words. Since the UV button also has an orange, its proposal [covers severe warnings too](SHEETS_AND_MOON.md#the-uv-button-on-forecast).
 
 ## The warning card
 
@@ -61,9 +61,9 @@ Same [glass sheet](SHEETS_AND_MOON.md) as the others, so a long text stays easy 
 
 ## Very high UV
 
-**Pending (Marco, 2026-12-28).** He hasn't passed the UV design: the pill, the card or the red.
+**The card is pending (Marco, 2026-12-28).** He hasn't passed its design or its red. The button is settled: it takes [the color of each level](SHEETS_AND_MOON.md#the-uv-button-on-forecast) from 3 (Marco, 2027-01-01).
 
-- From 8 up, the UV card and the UV button in the sun path get the red tint, both with the words. Below 8 they're plain glass.
+- From 8 up, the UV card gets the red tint, with the words. Below 8 it's plain glass.
 - It goes back when the index drops under 8, in the same blend as a sky change.
 
 ## Outside Forecast

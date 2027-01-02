@@ -70,7 +70,7 @@ Cards are optional and reorderable, [on Forecast itself](FORECAST_SCREEN.md#edit
 
 Thresholds are tokens, tuned with real use (2026-11-23). Every card has a descriptive heading (2026-12-17).
 
-- **UV.** The UV card opens the sun sheet with UV first: today's index, a timeline of the next hours and what to do at the current level, following WHO guidance. At UV 8 and above (WHO "very high") the card and the sun button turn red, always with a word or icon too.
+- **UV.** The UV card opens the sun sheet with UV first: today's index, a timeline of the next hours and what to do at the current level, following WHO guidance. At UV 8 and above (WHO "very high") the card turns red, always with a word or icon too. The button in the sun path takes [the color of each level](SHEETS_AND_MOON.md#the-uv-button-on-forecast) from 3 (Marco, 2027-01-01).
 - **What to wear.** Covers layers, footwear, rain and sun protection. Suggests sunscreen from UV 3, where the WHO starts advising protection (2026-12-28). The UV card still appears from 6. It is Solstice advice built on Meridian facts and never claims personal certainty.
 
 ### The rain rule (2026-11-22)
@@ -102,7 +102,7 @@ Proposed contents per card, still to confirm card by card:
 | Alerts | Title, severity, until when, first lines of the official text | Full text, instructions, issuing office, area; several alerts as a list |
 | Rain and snow | [What to take, then when it rains](SHEETS_AND_MOON.md#rain-sheet), with the words on the graph (2027-01-01) | How much in all, the next two days, what counts as rain (proposed) |
 | Hourly | Next 12 hours: [temperature on a strip of skies](SHEETS_AND_MOON.md#hourly-sheet), icon, rain chance (2027-01-01) | The next days, a strip each, then rain and wind |
-| UV (sun sheet) | Index, next hours, what to do | Sunrise, sunset, daylight, golden hour, sun path |
+| UV and the sun | [What to do, the daylight left and UV by hour](SHEETS_AND_MOON.md#sun-sheet) (2027-01-01) | Golden hour, and how the days change |
 | Air quality | Index, level, main pollutant, what to do | Each pollutant, next days, station or model |
 | Wind | Speed, gusts, direction, next hours | 48 hours, Beaufort-style description |
 | Feels-like | Value and why | Next hours, how it's calculated |

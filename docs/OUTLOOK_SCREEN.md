@@ -119,7 +119,7 @@ One color for each card, mixed into the glass, like on [alerts](ALERTS_AND_MESSA
 
 - **How strong:** 25%, half of an alert, so the sky shows through (Marco, 2026-12-31). He found 50% too intense on his phone.
 - Text is at full strength, at least 4.5:1 on every sky in both themes. A test checks it.
-- Orange and red are only for official warnings and very high UV. Dangerous heat uses the same yellow as heat, with a bold title.
+- On these cards, orange and red are only for official warnings and very high UV. The UV scale on [Forecast's button and the sun sheet](SHEETS_AND_MOON.md#colors-of-the-sun-sheet-and-the-uv-button) doesn't color them. Dangerous heat uses the same yellow as heat, with a bold title.
 - The week card has no color.
 
 ### Card icons

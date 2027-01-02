@@ -76,7 +76,7 @@ Turned down since: bold and underlined numbers in sentences.
 | Flick the dial and it keeps turning, then settles. Double tap goes back to today (built) | Partly. It has a Today control | |
 | The moon button itself becomes the card, and you can catch it halfway (built) | Here | |
 | "Will I see it tonight?", from the moon's times and the clouds (built) | Here, as the [Clouds card](SHEETS_AND_MOON.md#cards) | Passed (Jan 1) |
-| UV and the sun sheet | Pending. Never built in the original | |
+| UV and the sun sheet | The [sheet](SHEETS_AND_MOON.md#sun-sheet) passed on Jan 1. So did the colors of the UV button. The UV card is pending. Never built in the original | |
 
 ## 6. How the app moves
 
