@@ -32,7 +32,7 @@ Every kind of data draws as thin, smoothed lines, from launch. Marco: "could we 
 
 - **The shape between steps is drawn, not forecast.** Sentences, chance, amount and TalkBack come from the real steps and never from the lines. Marco chose the look knowing this.
 - **Only fine data may count minutes.** Never "in 20 min" from 15-minute or hourly data. The countdown in [COPY.md](COPY.md) follows this too.
-- **The rain sheet shows the real steps (proposed),** so a tap gives the data behind the drawing.
+- **The [rain sheet](SHEETS_AND_MOON.md#rain-sheet) gives the real steps** when you slide a finger (proposed), so the data behind the drawing is a tap away.
 - **Where 5 minutes comes from (proposed):** the rain sheet already splits data into 5 and 15 minute steps. The best free radar found so far, NOAA's for the United States, comes every 2 minutes.
 - The original's graph covered 1 hour. Two is proposed, because Marco's Google reference looks further ahead and Meridian's nowcast aims for 1 to 2 hours.
 - Use the source's own steps. Hourly data cut into quarters is still hourly. A source that covers less than the 2 hours falls to the next row.
@@ -80,7 +80,7 @@ Both sizes are [glass cards](GLASS_AND_CARDS.md), with the same tint, corners an
 
 - The scale never changes, so light rain always looks light.
 - **Level names (proposed):** Light, Medium and Heavy on the left in `labelMedium` at 75%, with a line at the top of each at 16%. They come from Marco's Google reference and sit on the same three thirds. The graph shrinks to make room. No numbers on the lines.
-- The original had an amount or chance switch on the card. The whole card is a button now, so the switch goes in the sheet (proposed).
+- The original had an amount or chance switch on the card. The whole card is a button now, and in the sheet sliding a finger gives both, so the switch is gone (proposed).
 
 ## Changes on screen
 

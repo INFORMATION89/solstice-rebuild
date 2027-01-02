@@ -1,10 +1,10 @@
 # Sheets and the moon
 
-Status: **Marco passed the moon sheet on 2027-01-01** ([D-059](DECISIONS.md)), and its other nights the same day ([D-066](DECISIONS.md)). **He passed the [hourly sheet](#hourly-sheet) that day too** ([D-070](DECISIONS.md)). Everything else here is pending since 2026-12-28, and **UV isn't designed yet**. What sheets do comes from [Forecast](FORECAST.md#sheets-2026-11-22-refined-2026-11-23). This page owns how they look and move. Lines marked proposed or open wait for him, on those two sheets as well. Nothing here is built.
+Status: **Marco passed the moon sheet on 2027-01-01** ([D-059](DECISIONS.md)), and its other nights the same day ([D-066](DECISIONS.md)). **He passed the [hourly sheet](#hourly-sheet) that day too** ([D-070](DECISIONS.md)), and [the rain sheet](#rain-sheet) as it opens ([D-075](DECISIONS.md)). Everything else here is pending since 2026-12-28, and **UV isn't designed yet**. What sheets do comes from [Forecast](FORECAST.md#sheets-2026-11-22-refined-2026-11-23). This page owns how they look and move. Lines marked proposed or open wait for him, on those sheets as well. Nothing here is built.
 
 A sheet is what a card says next. It grows out of the card, answers first and explains if you pull it up. The moon has its own sheet, black, with a dial for the date.
 
-Pictures: [the moon sheet](references/moon.jpg), [all of it, scrolled](references/moon-scrolled.jpg), [a growing moon and a full one behind clouds](references/moon-growing-and-full.jpg), [a moon that isn't up, and another date](references/moon-not-up-and-dates.jpg), [200% text](references/moon-large-text.jpg), [the cards in Spanish](references/moon-spanish.jpg), [the hourly sheet](references/hourly.jpg), [the same pulled up](references/hourly-pulled-up.jpg), and [the sun sheet at both heights](references/sheets.jpg), still a proposal. The moon's light, tilt, times and dates are real for Tijuana in January 2027. Its surface is a drawing, and the clouds and the sun sheet's weather are samples. The hourly sheet shows a real forecast for Mexico City, from November 29, 2026.
+Pictures: [the moon sheet](references/moon.jpg), [all of it, scrolled](references/moon-scrolled.jpg), [a growing moon and a full one behind clouds](references/moon-growing-and-full.jpg), [a moon that isn't up, and another date](references/moon-not-up-and-dates.jpg), [200% text](references/moon-large-text.jpg), [the cards in Spanish](references/moon-spanish.jpg), [the hourly sheet](references/hourly.jpg), [the same pulled up](references/hourly-pulled-up.jpg), [in Spanish](references/hourly-spanish.jpg), [the rain sheet](references/rain-sheet.jpg), and [the sun sheet at both heights](references/sheets.jpg), still a proposal. The moon's light, tilt, times and dates are real for Tijuana in January 2027. Its surface is a drawing, and the clouds and the sun sheet's weather are samples. The hourly sheet shows a real forecast for Mexico City, from November 29, 2026. The rain sheet's hours are made up, for a day like January 1, 2027 in Tijuana. That day's official warning was real.
 
 ## Don't regress
 
@@ -92,6 +92,41 @@ Marco likes this idea and isn't sure it will work in practice. He also liked [th
 - a day with many changes, like showers on and off
 - the numbers on every pair of skies, outdoors
 - whether it's clear at a glance that the colors are the sky and not the temperature
+
+## Rain sheet
+
+**Passed as it opens (Marco, 2027-01-01): "Only 2, the rain in words".** It's the second of [three ideas](references/options/rain-sheet-ideas.jpg). It opens from the [rain card](RAIN_CARD.md), and from the umbrella advice when that takes the card's place. It says what to take first, and when the rain comes second. Marco: "what matters is that it let's you know to be prepared ahead".
+
+| Order | What shows | Where it comes from |
+| --- | --- | --- |
+| Header | What to take: "Take an umbrella. Wear boots." | The advice on Forecast, with the same rule and words ([Slice 10](SLICE_10.md)) |
+| Line under it | When and how likely: "Heavy rain from 1 to 4 PM. 90% chance." | Same |
+| Official warning | [The warning card](ALERTS_AND_MESSAGES.md#the-warning-card), only while there is one. A tap changes this sheet into the warning's (proposed) | Alerts |
+| The rain | The rain card's thin lines for the rest of the day, in a glass card, with the words written on them | Below |
+
+### The words on the rain
+
+- The heaviest stretch gets its level and its hours above it, "Heavy" and "1 to 4 PM", and its lines are at full strength. The rest are at 55%.
+- Lighter stretches get a word if there's room, like "Light" or "Lighter until 9".
+- The words replace the level names and the lines across that the rain card has on the left. So there's no scale to read. Whether the rain card changes the same way is open.
+- Everything else about the lines is the rain card's: color, width, smoothing, heights and dots for dry hours. They're 116 dp tall here, against 80 dp on the card.
+- It runs from now to 11 PM, where [today's rain](SLICE_10.md#heavy-rain-on-forecast) ends. Opened later than 5 PM it covers the next 6 hours, like the card's hourly graph (proposed).
+- **Sliding a finger** gives the real hour behind the drawing, as on the [hourly sheet](#sliding-a-finger): "Rain likely at 2 PM", then "90% chance, about 12 mm". This replaces the amount or chance switch (proposed).
+
+### Pulled up (proposed, not drawn)
+
+In sentences, with no more graphs:
+
+1. **How much in all:** "About 50 mm today". If a warning gives an amount, that number stays in the warning's own sheet.
+2. **The next two days,** one sentence each: "Light rain tomorrow until 11 AM. 60% chance, about 4 mm", or "Rain isn't likely on Sunday".
+3. **What counts as rain:** "Solstice says rain is likely from a 40% chance and 0.2 mm in an hour."
+4. **Where this comes from,** and when it was updated.
+
+### Other days
+
+- **Light rain:** only "Take an umbrella." The sheet is shorter, because it's as tall as its content.
+- **Raining with a dry forecast:** "It's raining now", with no end time and no lines (proposed).
+- **Snow:** the same sheet with snow's words and advice (proposed, not drawn).
 
 ## Sun sheet
 
@@ -262,4 +297,4 @@ Start from Material's bottom sheet and check that its two heights, its drag and 
 
 ## Sources
 
-Decisions of Nov 21, 22 and 23 and Dec 17 in FORECAST.md, LOOK_AND_FEEL.md and the original's docs (docs only). Sizes from Material 3. NASA's [CGI Moon Kit](https://svs.gsfc.nasa.gov/4720) and [media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/). UV levels from the WHO, as in COPY.md. The moon's times in the picture come from the ephem library, and [the script that draws them](references/source/moon/states.py) is here too, like [the hourly sheet's](references/source/hourly/sheet.py). Its forecast is Open-Meteo's, as recorded for Meridian's tests. Moonlight: K. Krisciunas and B. E. Schaefer, "A model of the brightness of moonlight", PASP 103, 1033 (1991). How other apps show the moon, seen in screenshots only: Apple Weather, Samsung Weather, Moonlitt and MOON.
+Decisions of Nov 21, 22 and 23 and Dec 17 in FORECAST.md, LOOK_AND_FEEL.md and the original's docs (docs only). Sizes from Material 3. NASA's [CGI Moon Kit](https://svs.gsfc.nasa.gov/4720) and [media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/). UV levels from the WHO, as in COPY.md. The moon's times in the picture come from the ephem library, and [the script that draws them](references/source/moon/states.py) is here too, like [the hourly sheet's](references/source/hourly/sheet.py) and [the rain sheet's](references/source/rain/ideas.py). The hourly sheet's forecast is Open-Meteo's, as recorded for Meridian's tests. Moonlight: K. Krisciunas and B. E. Schaefer, "A model of the brightness of moonlight", PASP 103, 1033 (1991). How other apps show the moon, seen in screenshots only: Apple Weather, Samsung Weather, Moonlitt and MOON.

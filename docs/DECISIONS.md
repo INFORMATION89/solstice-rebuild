@@ -10,6 +10,10 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-075 (2027-01-01): The rain sheet says what to take, with the words on the rain
+Owner (moon and cards task, 2027-01-01): "Only 2, the rain in words"
+He chose it from [three ideas](SHEETS_AND_MOON.md#rain-sheet) drawn with a day like that one. This passes the sheet as it opens. What it shows pulled up is described in words and still proposed, because he asked for no mockups without his word. Turned down: the day as a list beside a stream, and setting the hours you'll be out. Building waits for his word.
+
 ## D-074 (2027-01-01): The plan for the moving sky, with its seven choices
 Owner (background motion task, 2027-01-01): "Merge the plan"
 This approves [Slice 11](SLICE_11.md) and [its seven choices](SLICE_11.md#marcos-choices) as picked. He was told that a yes covers all seven, and that a cloud passing on partly cloudy days was the agent's idea. The colors float 25% of the width, in place of 8%. He asked for no videos or mockups without his word, so the next look is on his phone. Building waits for his word.

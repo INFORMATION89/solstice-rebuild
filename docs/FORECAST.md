@@ -100,7 +100,7 @@ Proposed contents per card, still to confirm card by card:
 | Card | Medium | Large adds |
 | --- | --- | --- |
 | Alerts | Title, severity, until when, first lines of the official text | Full text, instructions, issuing office, area; several alerts as a list |
-| Rain and snow | Start or stop, next 2 hours in 5 or 15 minute steps, chance, amount | Next 48 hours, totals, type, the rain rule explained |
+| Rain and snow | [What to take, then when it rains](SHEETS_AND_MOON.md#rain-sheet), with the words on the graph (2027-01-01) | How much in all, the next two days, what counts as rain (proposed) |
 | Hourly | Next 12 hours: [temperature on a strip of skies](SHEETS_AND_MOON.md#hourly-sheet), icon, rain chance (2027-01-01) | The next days, a strip each, then rain and wind |
 | UV (sun sheet) | Index, next hours, what to do | Sunrise, sunset, daylight, golden hour, sun path |
 | Air quality | Index, level, main pollutant, what to do | Each pollutant, next days, station or model |
