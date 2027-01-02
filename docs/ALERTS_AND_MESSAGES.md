@@ -33,7 +33,7 @@ Decided Dec 27: a serious alert is tinted glass. It's the same glass as [any car
 - On plain pages, mix the same color at 50% into the theme's card color, and check the text there.
 - The four levels are the ones official warnings carry in the CAP format: minor, moderate, severe, extreme. Orange, then red for the worst, is the order of [Meteoalarm](https://meteoalarm.readthedocs.io/en/latest/warnings.html), Europe's shared warnings.
 - An unknown level is written as "Level not given" (CAP calls it unknown) and stays plain glass.
-- **Red means one thing at a time (proposed).** While an extreme warning shows, very high UV stays plain glass with its words. Since the UV button also has an orange, its proposal [covers severe warnings too](SHEETS_AND_MOON.md#the-uv-button-on-forecast).
+- **Red means one thing at a time (proposed).** While an extreme warning shows, very high UV stays plain glass with its words. For the UV button this is decided, and [covers severe warnings too](SHEETS_AND_MOON.md#the-uv-button-on-forecast).
 
 ## The warning card
 

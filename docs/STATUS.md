@@ -14,5 +14,5 @@ One line each, most important first. Ask the top one, and delete it once it's an
 6. The moon sheet's words for rarer nights, like a new moon or one almost overhead, in both languages. They're marked as proposed in [Text in the app](COPY.md#moon-sheet).
 7. The hourly sheet's [Spanish](COPY.md#hourly-sheet), and how it looks with 200% text, which isn't drawn.
 8. The rain sheet's [Spanish](COPY.md#rain-sheet).
-9. The sun sheet's [words on other days](SHEETS_AND_MOON.md#other-days-proposed) and its [Spanish](COPY.md#sun-sheet), and [the yellow bars' contrast](SHEETS_AND_MOON.md#uv-by-hour), on his phone. Also the [UV button](SHEETS_AND_MOON.md#the-uv-button-on-forecast) in rain and next to a warning.
+9. The sun sheet's [words on other days](SHEETS_AND_MOON.md#other-days-proposed) and its [Spanish](COPY.md#sun-sheet), and [the yellow bars' contrast](SHEETS_AND_MOON.md#uv-by-hour), on his phone. Also the [UV button](SHEETS_AND_MOON.md#the-uv-button-on-forecast) in rain.
 10. The words TalkBack reads on a place's card and on ✕, in both languages. They are marked as proposed in [Text in the app](COPY.md).

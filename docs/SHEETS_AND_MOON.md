@@ -235,7 +235,7 @@ The lowest contrast of its text, with the light anywhere the sun can be ([script
 | Sunset | 10.5 | 11.0 | 8.2 | 5.5 | 5.7 |
 
 - **Rain and storm:** yellow is mixed at 25% there, because at 50% the white text drops to 3.1:1 on rain. At 25% rain's worst case is still just under 4.5:1, and the yellow looks a bit gray over the blue. Check both on his phone.
-- **Open, warnings:** orange from 6 looks almost like a severe warning's English Red, and red from 8 is an extreme warning's Carmine. Proposed: while a severe or extreme warning shows, the pill goes back to plain glass with its words, so the strong color on the page is the warning's.
+- **Plain during warnings (Marco, 2027-01-01).** While a severe or extreme warning shows, the pill goes back to plain glass and keeps its words. Its orange from 6 looks almost like a severe warning's English Red, and its red from 8 is an extreme warning's Carmine. The strong color on the page stays with the warning.
 - The UV card on Forecast isn't designed yet.
 
 ### Other days (proposed)
