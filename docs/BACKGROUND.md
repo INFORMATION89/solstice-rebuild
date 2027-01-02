@@ -43,7 +43,7 @@ Grain and the amounts under [Movement](#movement) are set by eye, because nothin
 | Side field | The accent, on the right edge | 100%, 50% | 100% of width, 50% of height |
 | Low field | The ground tone | 0%, 100% | 125% of width, 50% of height |
 | Light | The sun by day, a moon glow at night | Moves, see below | "Light size" below, times width |
-| Stars | Clear nights, half as many when partly cloudy (proposed) | | |
+| Stars | Clear nights, half as many when partly cloudy | | |
 | Grain | Fine noise over everything, about 3% of brightness by day and 6% at night | | |
 
 Each field and the light fade from the center out as `(1 - d²)²`, where `d` is the distance over the radius. It reaches zero with no visible edge. On wide screens keep the percentages, and measure the light against 600 dp at most (Material's compact width).
@@ -136,15 +136,18 @@ If the app opens on either side of a step, it starts on the right sky with no bl
 
 ## Movement
 
-| Motion | Value to start from | Status |
+How all of this moves is in [Slice 11](SLICE_11.md), approved by Marco on 2027-01-01 ([D-074](DECISIONS.md)). Every value is a start, to tune on his phone.
+
+| Motion | Value to start from | Where it stands |
 | --- | --- | --- |
-| Fields drift, each on its own loop | 40 to 90 s per loop, up to 8% of the width. Speed follows the wind, still air is still | Decided, values proposed |
-| Stars twinkle | Slow and out of step, 30% change in brightness | Decided, values proposed |
-| Weather changes | 3 s blend | Decided as "a few seconds" |
-| Light rises on cold start | Once, from the horizon | Decided |
-| Light shifts on page swipe | 4% of the width against the swipe | Decided, value proposed |
+| Fields drift, each on its own loop | 40 to 90 s per loop, up to 25% of the width. Speed follows the wind, and it never stops, even with no wind (Marco, 2027-01-01) | Decided |
+| A cloud passes | Partly cloudy by day: the light goes to the cloudy strength and size, and back | Decided |
+| Stars twinkle | 4 to 9 s each, out of step, up to 30% dimmer. Half as many when partly cloudy | Decided |
+| Weather changes | 3 s blend, only while someone is looking | Decided |
+| Light rises on cold start | Once, from the horizon, in 3 s | Decided |
+| Light shifts on page swipe | 4% of the width against the swipe | Decided |
 | Light pulses on new data | Once | Decided, see Pull to refresh |
-| Sky scrolls slower than content | Open until tested on the phone | Decided, amount open |
+| Sky scrolls slower than content | It moves 4% of what the cards move | Decided. First to go if scrolling isn't smooth |
 
 **A switch in Settings turns the movement off (Marco, 2026-12-29).** One switch, on by default, in place of the original's four levels. The [web's accessibility rules](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide) ask for a way to stop anything that starts by itself and moves for more than five seconds. They're written for the web, and the need is the same here.
 
@@ -159,7 +162,7 @@ The switch, Reduce Motion and battery saver show the same sky, still. The light 
 
 ## Where it shows
 
-Forecast, the first onboarding screen and a place preview use the full sky. Outlook and Settings keep a plain Material page. A saved place shows its own still sky on [its card](PLACES_AND_SEARCH.md#places) (Marco, 2027-01-01).
+Forecast, the first onboarding screen and a place preview use the full sky. Outlook and Settings keep a plain Material page. A saved place shows its own sky on [its card](PLACES_AND_SEARCH.md#places), and it [moves there too](SLICE_11.md#the-cards-in-places) (Marco, 2027-01-01).
 
 ## Build
 
@@ -167,7 +170,7 @@ Build it new from this page. Don't open or port the original app's sky files: th
 
 1. **Still sky, every Android version.** Draw the fields and light with Compose radial gradients, the grain as one repeated tile. Draw it once into a half-size image and reuse it until the sky, the size or the light's position changes. Replaces `forecastSky` and the `skies` stops.
 2. **Time and weather.** Sun elevation, the table above and the blends. Fixtures supply the time and place until live data arrives.
-3. **Movement.** One small `RuntimeShader` on Android 13 and up, 30 fps at most, only while the sky is visible. Older phones keep the still sky.
+3. **Movement.** As [Slice 11](SLICE_11.md#how-it-stays-fast) says: four soft shapes drawn 10 times a second, on every Android version, only while the sky is visible. A `RuntimeShader` is the way out if dark skies show bands.
 
 Each step is its own PR with a phone screenshot next to the approved picture.
 

@@ -24,7 +24,7 @@ Decided (2026-11-24 and 2026-12-17):
 - The light follows the selected place's real solar elevation, sunrise, solar noon and sunset for its height, intensity and warmth, moving left to right in step with the sun path.
 - When clear, the light is a bit tighter and brighter. Cloud cover diffuses it, rain cools and softens the sky, fog reduces depth, storms deepen the colors. Subtle stars twinkle on clear nights.
 - When the condition changes, the sky blends to the new palette over a few seconds instead of switching at once.
-- Drift follows the wind. Still air is still. A [switch in Settings](BACKGROUND.md#movement) stops it (2026-12-29).
+- Drift follows the wind, with always a bit of motion, even with no wind (2027-01-01, [D-073](DECISIONS.md)). A [switch in Settings](BACKGROUND.md#movement) stops it (2026-12-29).
 - On a cold start the light rises into place once. It never delays content or taps. A place with no saved forecast [develops like a photo](FORECAST_SCREEN.md#first-load) (2026-12-29).
 - When swiping between pages the light shifts a little against the swipe, like a panorama.
 - When new data arrives the light pulses once. Numbers roll to new values, card text cross-fades, cards that appear or disappear grow or shrink in place. Nothing jumps.

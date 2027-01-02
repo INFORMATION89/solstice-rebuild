@@ -96,7 +96,7 @@ The light leads the page on purpose: the sky follows the finger and the page res
 | Old and new glyph fade | Old fades out over the first half of the move, new fades in over the second half | The two never read as two numbers at once |
 | Edge fade | 18% of the line height at the top and bottom of each slot | Soft edges instead of a hard clip |
 | Slot width | response 0.4 s, damping 1 (Motion-UI's `smooth`) | Proportional digits change width, for example 1 to 0 |
-| Palette blend | effects spring, response 1.5 s, damping 1 | Already decided: "blends over a few seconds" |
+| Palette blend | 3 s, slow at both ends | The same as [any weather change](SLICE_11.md#when-the-weather-changes) (Marco, 2027-01-01) |
 
 ## Edge cases
 
