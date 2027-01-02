@@ -4,7 +4,7 @@ Status: waiting for Marco. He asked for this plan on Jan 1: "Static base looks g
 
 The colors, the light's place and the times of day stay as [Background](BACKGROUND.md) has them. This page says how they move. Numbers marked "worked out" come from drawing the skies on a computer with [these scripts](references/source/sky-motion/), for a screen 412 dp wide. None was seen on a phone.
 
-Picture: [a day, the wind and a weather change](references/background-motion.jpg). The card text in it is sample text.
+Picture: [a day, the wind and a weather change](references/background-motion.jpg). The card text in it is sample text. It was made before he chose [motion without wind](#the-wind), so the foggy one says that it's still.
 
 ## Outcome
 
@@ -16,21 +16,21 @@ The same rules work for every sky. What makes each one different is its wind, it
 
 | What | How it moves | When |
 | --- | --- | --- |
-| The three color fields | Each one floats around the spot it has today, on a loop of its own, so they never line up | There's wind |
+| The three color fields | Each one floats around the spot it has today, on a loop of its own, so they never line up | Always, faster with wind |
 | The light | With the sun by day, with the night path after dark | Always |
-| A cloud passing | The light gets weaker and wider, and comes back | Partly cloudy, by day, with wind (2) |
+| A cloud passing | The light gets weaker and wider, and comes back | Partly cloudy, by day (2) |
 | Stars | They twinkle, out of step | Clear nights, and half as many when partly cloudy (6) |
 | Grain | Stands still, so it reads as paper and not as TV noise | Never |
 
-So a foggy morning with no wind is still, a storm is the fastest sky, and a clear night with no wind only twinkles. Rain, snow and storms have no drops, flakes or flashes ([decided](FORECAST.md#living-sky) on Dec 17 and 21).
+So a foggy morning with no wind barely moves, and a storm is the fastest sky. Rain, snow and storms have no drops, flakes or flashes ([decided](FORECAST.md#living-sky) on Dec 17 and 21).
 
 ### The wind
 
 | Value | Set to | Where it comes from |
 | --- | --- | --- |
 | How far a field floats (1) | A quarter of the width to each side, and a quarter of that up and down | The [quarter steps](BACKGROUND.md#where-the-values-come-from) every other size in the sky uses |
-| No movement | Under 1 km/h | "Calm" on the [Beaufort scale](https://www.canada.ca/en/environment-climate-change/services/general-marine-weather-information/understanding-forecasts/beaufort-wind-scale-table.html) |
-| Slowest loop | 90 s, from 1 km/h | The range in [Background](BACKGROUND.md#movement) |
+| No wind | The slowest loop | Marco, 2027-01-01: "always a bit of motion even with no wind" ([D-073](DECISIONS.md)). Under 1 km/h is "calm" on the [Beaufort scale](https://www.canada.ca/en/environment-climate-change/services/general-marine-weather-information/understanding-forecasts/beaufort-wind-scale-table.html) |
+| Slowest loop | 90 s, up to 1 km/h | The range in [Background](BACKGROUND.md#movement) |
 | Fastest loop | 40 s, from 50 km/h (3) | The same range. 50 km/h is "near gale", whole trees moving, and where the [wind card](FORECAST.md#cards) starts for gusts |
 | Between them | In step with the wind | |
 | The three loops | The accent field as above, the upper one a quarter longer, the low one half longer | Quarter steps |
@@ -39,7 +39,7 @@ So a foggy morning with no wind is still, a storm is the fastest sky, and a clea
 
 Background says 8% of the width. Worked out, that changes most of the sky by about 5 steps of color out of 255, over 20 seconds or more. The grain alone varies by 8 by day, so the movement would barely be seen. With a quarter it's about 15.
 
-When the wind changes, the speed changes and the fields go on from where they are. With no wind reading the sky stands still, because we don't make up weather.
+When the wind changes, the speed changes and the fields go on from where they are. With no wind reading it moves as with no wind.
 
 ## When the weather changes
 
@@ -94,7 +94,7 @@ On Forecast, an opened place, the preview and the cards in Places, and only what
 
 Marco wants them to move too ([D-072](DECISIONS.md)). Until now they stood still, to save battery and so that they don't compete.
 
-- **Each card moves with its own wind, clouds and sun,** so a windy place moves and a calm one doesn't. Weather and evening changes blend there too.
+- **Each card moves with its own wind, clouds and sun,** so a windy place moves faster than a calm one. Weather and evening changes blend there too.
 - **The colors float sideways only,** up to a quarter of the card's width. A card is so short that floating up and down would put lighter colors behind the text. Worked out, sideways keeps 4.5:1 on all 17 skies. Floating both ways doesn't.
 - **They wait while you scroll, swipe or edit the list.** With six cards moving at once, that's when it would distract and slow things down.
 - **No stars and no rise at the start.** Stars would sit behind the text, and the rise belongs to Forecast.
@@ -108,7 +108,6 @@ Marco wants them to move too ([D-072](DECISIONS.md)). Until now they stood still
 | --- | --- |
 | The [Moving sky](SETTINGS_AND_ONBOARDING.md) switch is off, Android's "Remove animations" or battery saver | A still sky, with the fields at their usual spot. The light moves once a minute, weather changes fade in 150 ms, and the light is in place from the start |
 | Another page, a sheet or search covers it, another app is open, or the screen is off | Nothing is drawn. It goes on from there when you come back |
-| No wind reading | The fields and the passing cloud stop. The light and the stars go on |
 
 Settings isn't built yet, so the switch comes with it. Until then the phone's two settings do the job. The fade is the one [Pull to refresh](PULL_TO_REFRESH.md#reduce-motion-and-accessibility) has for Reduce Motion.
 
@@ -158,7 +157,7 @@ With his yes, these pages change in the same pull request: [Background](BACKGROU
 ## Done when
 
 1. With the movement off, all 17 skies match [their picture](references/background-skies.jpg).
-2. A small test with a made-up clock shows that the fields stop without wind and go on without a jump, that a second change starts from the colors on screen, and that nothing is drawn while the sky is covered.
+2. A small test with a made-up clock shows that the fields keep the slowest loop without wind and change speed without a jump, that a second change starts from the colors on screen, and that nothing is drawn while the sky is covered.
 3. Text passes on screenshots of every sky with the fields at their farthest. Worked out, contrast drops by 0.05 at most, and 0.06 on the cards in Places. Clear night is still the tight one, 4.47 in its top left corner.
 4. **Marco tries three things on the Pixel 7:** leave Forecast and Places open for a minute on a windy day, watch a weather change, and watch the light at 5:11 PM or 6:34 AM. A debug build can play the last two at any time. Nothing should jump, flicker or pull your eyes off the temperature.
 5. The [check](#how-it-stays-fast) is done and its numbers are in the pull request.
@@ -175,7 +174,7 @@ He decided on Jan 1 that [the cards in Places](#the-cards-in-places) move too. T
 
 1. **How far the colors float:** a quarter of the width. The other way is 8%, as written before, which can barely be seen.
 2. **A cloud passing on partly cloudy days:** yes, the light softens and comes back. It's the only new idea here. The other way is that partly cloudy moves like the rest.
-3. **Wind:** still under 1 km/h, fastest at 50 km/h.
+3. **Wind:** fastest at 50 km/h. He already chose that the sky moves a bit with no wind.
 4. **When the app starts:** the light rises once, in 3 seconds. At night the moon glow does it.
 5. **A weather change:** 3 seconds, and only if you're looking.
 6. **Stars:** they twinkle slowly, with half as many on partly cloudy nights.

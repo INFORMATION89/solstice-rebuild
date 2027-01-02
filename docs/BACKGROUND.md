@@ -140,7 +140,7 @@ How all of this moves is planned in [Slice 11](SLICE_11.md), which waits for Mar
 
 | Motion | Value to start from | Status |
 | --- | --- | --- |
-| Fields drift, each on its own loop | 40 to 90 s per loop, up to 8% of the width. Speed follows the wind, still air is still | Decided, values proposed |
+| Fields drift, each on its own loop | 40 to 90 s per loop, up to 8% of the width. Speed follows the wind, and it never stops, even with no wind (Marco, 2027-01-01) | Decided, values proposed |
 | Stars twinkle | Slow and out of step, 30% change in brightness | Decided, values proposed |
 | Weather changes | 3 s blend | Decided as "a few seconds" |
 | Light rises on cold start | Once, from the horizon | Decided |

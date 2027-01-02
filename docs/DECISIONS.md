@@ -10,6 +10,10 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-073 (2027-01-01): The sky always moves a bit
+Owner (background motion task, 2027-01-01): "yes, always a bit of motion even with no wind"
+With no wind, or no wind reading, the colors drift at the slowest speed in [Slice 11](SLICE_11.md#the-wind). Replaced: "Still air is still" in [Forecast](FORECAST.md#living-sky). The Settings switch, Android's "Remove animations" and battery saver still stop it. Building waits for his word.
+
 ## D-072 (2027-01-01): The cards in Places move too
 Owner (background motion task, 2027-01-01): "This background motion should also he present in places as well"
 The sky on each card in Places moves like Forecast's. This replaces the still cards from 2026-12-27. The details are in [Slice 11](SLICE_11.md#the-cards-in-places). The plan's seven choices still wait for his yes, and building waits for his word.
