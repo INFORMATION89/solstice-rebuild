@@ -57,7 +57,7 @@ Design and behavior work from the original app that may come back is listed in [
 | White and black pages, tint only on glass | [Decided](#shared-by-every-page) |
 | [Outlook screen](OUTLOOK_SCREEN.md) | Light and dark passed on Dec 29, the quiet week, the calendar and the choices marked proposed on Dec 30. Building waits for an approved slice |
 | [Sun sheet](SHEETS_AND_MOON.md#sun-sheet) | Passed on Jan 1. Lines marked proposed or open still wait, like the header on other days and the yellow's contrast. Building waits for an approved slice |
-| [UV button](SHEETS_AND_MOON.md#the-uv-button-on-forecast) on Forecast | "Colored with glass", Jan 1. How it looks next to a warning is open |
+| [UV button](SHEETS_AND_MOON.md#the-uv-button-on-forecast) on Forecast | Passed on Jan 1. How it looks next to a warning is open |
 | UV card on Forecast | Pending |
 | [Moon sheet](SHEETS_AND_MOON.md#moon-sheet) | Passed on Jan 1, other nights and 200% text included. Lines marked proposed or open still wait. [Slice 08](SLICE_08.md) is the approved plan. Building starts on his word |
 | [Hourly sheet](SHEETS_AND_MOON.md#hourly-sheet) | Passed on Jan 1, to judge on his phone. Its backup is one line on plain glass. Its Spanish and the lines marked proposed still wait. Building waits for an approved slice |

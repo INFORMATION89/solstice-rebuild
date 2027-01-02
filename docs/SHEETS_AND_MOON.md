@@ -218,7 +218,7 @@ Proposed for the strip, so it also uses exact values, one from each of those ski
 
 ### The UV button on Forecast
 
-Marco, 2027-01-01: "Colored with glass". The pill in the middle of the sun path, "UV 3, moderate", takes the color of its level. It's the recipe of [a serious warning](ALERTS_AND_MESSAGES.md#colors): half glass, half color, with the text at full strength. Under 3 it's plain glass. The words are always there. [The picture](references/uv-button.jpg) shows it on Forecast, and every level on three skies.
+**Passed (Marco, 2027-01-01): "Colored with glass", and "Merge both" once he saw it.** The pill in the middle of the sun path, "UV 3, moderate", takes the color of its level. It's the recipe of [a serious warning](ALERTS_AND_MESSAGES.md#colors): half glass, half color, with the text at full strength and the cards' outline. Under 3 it's plain glass. The words are always there. [The picture](references/uv-button.jpg) shows it on Forecast, and every level on three skies.
 
 The lowest contrast of its text, with the light anywhere the sun can be ([script](references/source/sun/pill_contrast.py)). It should be 4.5:1 or more.
 
@@ -234,7 +234,7 @@ The lowest contrast of its text, with the light anywhere the sun can be ([script
 | Sunrise | 12.5 | 12.0 | 8.8 | 5.8 | 6.4 |
 | Sunset | 10.5 | 11.0 | 8.2 | 5.5 | 5.7 |
 
-- **Rain and storm:** yellow is mixed at 25% there, because at 50% the white text drops to 3.1:1 on rain. At 25% rain's worst case is still just under 4.5:1, so check it on his phone.
+- **Rain and storm:** yellow is mixed at 25% there, because at 50% the white text drops to 3.1:1 on rain. At 25% rain's worst case is still just under 4.5:1, and the yellow looks a bit gray over the blue. Check both on his phone.
 - **Open, warnings:** orange from 6 looks almost like a severe warning's English Red, and red from 8 is an extreme warning's Carmine. Proposed: while a severe or extreme warning shows, the pill goes back to plain glass with its words, so the strong color on the page is the warning's.
 - The UV card on Forecast isn't designed yet.
 
