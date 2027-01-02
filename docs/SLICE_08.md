@@ -115,7 +115,7 @@ Steps 1 to 5 need nothing else from the design.
 ## Limits
 
 - Only what D-059 passed. No other button, text or motion, and no vibration outside [What you feel](#what-you-feel).
-- The sheet has no Sun and Moon switch, and opens only at night, until the sun sheet is designed.
+- The sheet has no Sun and Moon switch, and opens only at night, until the sun sheet is built. It was [designed on Jan 1](SHEETS_AND_MOON.md#sun-sheet).
 - Nothing goes on Marco's phone before "use my phone".
 
 ## Done when

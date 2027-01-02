@@ -9,7 +9,7 @@ Picture: [cards on five skies](references/glass-cards.jpg). Card text in it is s
 ## Don't regress
 
 - No solid cards on the sky, in any theme.
-- One recipe for every card. A card never gets its own tint, corner or outline. The only two with a tint are a serious official warning and very high UV, in [Alerts and messages](ALERTS_AND_MESSAGES.md).
+- One recipe for every card. A card never gets its own tint, corner or outline. The only two with a tint are a serious official warning and very high UV, in [Alerts and messages](ALERTS_AND_MESSAGES.md). The [UV button](SHEETS_AND_MOON.md#the-uv-button-on-forecast) is a pill, not a card, and has its level's tint.
 - Cards sit on the sky, never on another card or inside one.
 - Change a value here first, then in code.
 

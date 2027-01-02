@@ -223,6 +223,29 @@ The header and the line under it are the advice's own words, [above](#everything
 | Pulled up, a day without | Rain isn't likely on {day} | No es probable que llueva el {day} | Proposed |
 | Pulled up, the rule | Solstice says rain is likely from a {percent} chance and {amount} in an hour. | Para Solstice es probable que llueva desde {percent} de probabilidad y {amount} en una hora. | Proposed |
 
+## Sun sheet
+
+Marco passed the English on 2027-01-01 ([D-077](DECISIONS.md)), except the lines marked proposed. He hasn't seen the Spanish, so all of it is proposed.
+
+| Where | English | Español (México) | |
+| --- | --- | --- | --- |
+| Header | Wear sunscreen until {time} | Usa bloqueador hasta las {time} | |
+| Header, later today | Wear sunscreen from {time} to {time} | Usa bloqueador de {time} a {time} | Proposed |
+| Header, over for today | You don't need sunscreen anymore today | Hoy ya no necesitas bloqueador | Proposed |
+| Header, low all day | You don't need sunscreen today | Hoy no necesitas bloqueador | Proposed |
+| Header, UV 8 or more | Wear sunscreen and look for shade around midday | Usa bloqueador y busca sombra cerca del mediodía | Proposed here, approved for the alert |
+| Header, after sunset | Wear sunscreen tomorrow from {time} to {time} | Mañana usa bloqueador de {time} a {time} | Proposed |
+| Line under it | UV {index}, {level} | UV {index}, {level} | |
+| Levels | Low. Moderate. High. Very high. Extreme | Bajo. Moderado. Alto. Muy alto. Extremo | |
+| Daylight | {hours} h {minutes} min of light left. Sunset {time} | {hours} h {minutes} min de luz. Atardecer {time} | Three lines |
+| Daylight, at night | {hours} h {minutes} min until sunrise. Sunrise {time} | {hours} h {minutes} min para el amanecer. Amanecer {time} | Three lines |
+| UV card | {level} UV. Strongest until {time} | UV {level}. Más fuerte hasta las {time} | Two lines |
+| UV card, after sunset | {level} UV. Tomorrow until {time} | UV {level}. Mañana hasta las {time} | Two lines |
+| UV card, strongest hours over | Low UV. For the rest of the day | UV bajo. Por el resto del día | Proposed |
+| Golden hour | Golden hour will start at {time} | La hora dorada empezará a las {time} | |
+| Longer days | The days are getting longer. {minutes} minutes more than a week ago | Los días se están alargando. {minutes} minutos más que hace una semana | Two lines |
+| Longer days, after June | The days are getting shorter. {minutes} minutes less than a week ago | Los días se están acortando. {minutes} minutos menos que hace una semana | Proposed |
+
 ## Conditional texts (reference)
 
 The original app picked these texts by checking conditions top to bottom. The conditions are useful; the old wording was never approved and needs Marco's review before reuse.

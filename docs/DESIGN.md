@@ -10,7 +10,7 @@ One page for each part of the app: how it looks and moves, with every value and 
 | [Rain card](RAIN_CARD.md) | Its three sizes and its graph | [Sizes](references/rain-card.jpg), [graph](references/rain-card-data.jpg) |
 | [Toolbar](TOOLBAR.md) | The pill, Search, moving between pages | [Toolbar](references/toolbar.jpg) |
 | [Places and search](PLACES_AND_SEARCH.md) | Place cards, the search sheet, previews | [Places](references/places.jpg), [editing places](references/places-editing.jpg), [search](references/search.jpg) |
-| [Sheets and the moon](SHEETS_AND_MOON.md) | Every sheet, the hourly, rain and sun sheets, the moon and its dial | [The moon](references/moon.jpg), [scrolled](references/moon-scrolled.jpg), [other](references/moon-growing-and-full.jpg) [nights](references/moon-not-up-and-dates.jpg), [the hours](references/hourly.jpg), [pulled up](references/hourly-pulled-up.jpg), [the rain](references/rain-sheet.jpg), [the sun sheet](references/sheets.jpg) |
+| [Sheets and the moon](SHEETS_AND_MOON.md) | Every sheet, the hourly, rain and sun sheets, the moon and its dial | [The moon](references/moon.jpg), [scrolled](references/moon-scrolled.jpg), [other](references/moon-growing-and-full.jpg) [nights](references/moon-not-up-and-dates.jpg), [the hours](references/hourly.jpg), [pulled up](references/hourly-pulled-up.jpg), [the rain](references/rain-sheet.jpg), [the sun](references/sun.jpg), [the UV button](references/uv-button.jpg) |
 | [Outlook screen](OUTLOOK_SCREEN.md) | Advice on the line, then the week | [Outlook](references/outlook.jpg), [quiet week and calendar](references/outlook-states.jpg), [card colors](references/outlook-card-colors.jpg) |
 | [Alerts and messages](ALERTS_AND_MESSAGES.md) | Official warnings, very high UV, messages from the toolbar | [Alerts](references/alerts.jpg) |
 | [Settings and first screens](SETTINGS_SCREENS.md) | Settings, its sections, the first screen, the rain heads-up | [Settings](references/settings-and-first-screens.jpg) |
@@ -56,7 +56,9 @@ Design and behavior work from the original app that may come back is listed in [
 | [Forecast screen](FORECAST_SCREEN.md), second pass | Passed. He called it the final design, then changed parts of it on Dec 29. The new pictures, editing cards included, wait for his check, and building waits for his word |
 | White and black pages, tint only on glass | [Decided](#shared-by-every-page) |
 | [Outlook screen](OUTLOOK_SCREEN.md) | Light and dark passed on Dec 29, the quiet week, the calendar and the choices marked proposed on Dec 30. Building waits for an approved slice |
-| UV: the button, the card and the [sun sheet](SHEETS_AND_MOON.md#sun-sheet) | Pending |
+| [Sun sheet](SHEETS_AND_MOON.md#sun-sheet) | Passed on Jan 1. Lines marked proposed or open still wait, like the header on other days and the yellow's contrast. Building waits for an approved slice |
+| [UV button](SHEETS_AND_MOON.md#the-uv-button-on-forecast) on Forecast | "Colored with glass", Jan 1. How it looks next to a warning is open |
+| UV card on Forecast | Pending |
 | [Moon sheet](SHEETS_AND_MOON.md#moon-sheet) | Passed on Jan 1, other nights and 200% text included. Lines marked proposed or open still wait. [Slice 08](SLICE_08.md) is the approved plan. Building starts on his word |
 | [Hourly sheet](SHEETS_AND_MOON.md#hourly-sheet) | Passed on Jan 1, to judge on his phone. Its backup is one line on plain glass. Its Spanish and the lines marked proposed still wait. Building waits for an approved slice |
 | [Rain sheet](SHEETS_AND_MOON.md#rain-sheet) | Passed on Jan 1 as it opens. Pulled up, it's described in words and not drawn. Building waits for an approved slice |

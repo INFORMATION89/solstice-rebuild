@@ -1,10 +1,10 @@
 # Sheets and the moon
 
-Status: **Marco passed the moon sheet on 2027-01-01** ([D-059](DECISIONS.md)), and its other nights the same day ([D-066](DECISIONS.md)). **He passed the [hourly sheet](#hourly-sheet) that day too** ([D-070](DECISIONS.md)), and [the rain sheet](#rain-sheet) as it opens ([D-075](DECISIONS.md)). Everything else here is pending since 2026-12-28, and **UV isn't designed yet**. What sheets do comes from [Forecast](FORECAST.md#sheets-2026-11-22-refined-2026-11-23). This page owns how they look and move. Lines marked proposed or open wait for him, on those sheets as well. Nothing here is built.
+Status: **Marco passed the moon sheet on 2027-01-01** ([D-059](DECISIONS.md)), and its other nights the same day ([D-066](DECISIONS.md)). **He passed the [hourly sheet](#hourly-sheet) that day too** ([D-070](DECISIONS.md)), the [rain sheet](#rain-sheet) as it opens ([D-075](DECISIONS.md)), and the [sun sheet](#sun-sheet) ([D-077](DECISIONS.md)). Everything else here is pending since 2026-12-28, and **the UV card on Forecast isn't designed yet**. What sheets do comes from [Forecast](FORECAST.md#sheets-2026-11-22-refined-2026-11-23). This page owns how they look and move. Lines marked proposed or open wait for him, on those sheets as well. Nothing here is built.
 
 A sheet is what a card says next. It grows out of the card, answers first and explains if you pull it up. The moon has its own sheet, black, with a dial for the date.
 
-Pictures: [the moon sheet](references/moon.jpg), [all of it, scrolled](references/moon-scrolled.jpg), [a growing moon and a full one behind clouds](references/moon-growing-and-full.jpg), [a moon that isn't up, and another date](references/moon-not-up-and-dates.jpg), [200% text](references/moon-large-text.jpg), [the cards in Spanish](references/moon-spanish.jpg), [the hourly sheet](references/hourly.jpg), [the same pulled up](references/hourly-pulled-up.jpg), [in Spanish](references/hourly-spanish.jpg), [the rain sheet](references/rain-sheet.jpg), and [the sun sheet at both heights](references/sheets.jpg), still a proposal. The moon's light, tilt, times and dates are real for Tijuana in January 2027. Its surface is a drawing, and the clouds and the sun sheet's weather are samples. The hourly sheet shows a real forecast for Mexico City, from November 29, 2026. The rain sheet's hours are made up, for a day like January 1, 2027 in Tijuana. That day's official warning was real.
+Pictures: [the moon sheet](references/moon.jpg), [all of it, scrolled](references/moon-scrolled.jpg), [a growing moon and a full one behind clouds](references/moon-growing-and-full.jpg), [a moon that isn't up, and another date](references/moon-not-up-and-dates.jpg), [200% text](references/moon-large-text.jpg), [the cards in Spanish](references/moon-spanish.jpg), [the hourly sheet](references/hourly.jpg), [the same pulled up](references/hourly-pulled-up.jpg), [in Spanish](references/hourly-spanish.jpg), [the rain sheet](references/rain-sheet.jpg), and [the sun sheet](references/sun.jpg). The moon's light, tilt, times and dates are real for Tijuana in January 2027. Its surface is a drawing, and the clouds and the sun sheet's UV are samples. The sun's times are real for Tijuana. The hourly sheet shows a real forecast for Mexico City, from November 29, 2026. The rain sheet's hours are made up, for a day like January 1, 2027 in Tijuana. That day's official warning was real.
 
 ## Don't regress
 
@@ -134,22 +134,130 @@ Described to Marco in words on 2027-01-01 and not drawn. In sentences, with no m
 
 ## Sun sheet
 
-**Pending (Marco, 2026-12-28).** Everything below is a proposal, UV included.
+**Passed (Marco, 2027-01-01): "Add and merge it".** [The picture](references/sun.jpg) shows it pulled up in winter, and its cards on a summer day and after sunset. It opens from the sun path, and from the UV card on Forecast, which isn't designed yet. It's glass on the page's sky, like the hourly and rain sheets. It has no big sun and no dial: the moon changes every day, but the sun looks the same and Forecast already has its path.
 
-- Opens from the sun path and from the UV card. UV comes first.
-- **Medium:** the index and its level, what to do, and UV through the day.
-- **Large adds:** sunrise, sunset, daylight, golden hour, the explanation and the source.
-- Levels are the WHO's: low under 3, moderate 3 to 5, high 6 to 7, very high from 8.
-- From 8 up the level turns red, always with its word. The alerts doc sets that red on every sky.
+| Order | What shows |
+| --- | --- |
+| Header | What to do: "Wear sunscreen until 1 PM". Under it, the index and its level: "UV 3, moderate" |
+| Switch | [Sun and Moon](#sun-and-moon-in-one-sheet) |
+| [Daylight](#daylight) and [UV](#uv-by-hour) | Side by side, 184 dp tall |
+| Golden hour | When it starts, over a strip of that evening's own skies, with the sun in the middle of it |
+| Longer days | "The days are getting longer", how much in a week, and a bar for each month with this one in orange |
+
+- **Medium** holds the header, the switch and the first two cards. Large adds the rest (proposed, the halfway view isn't drawn with the bars).
+- **Every value is also in words.** The sun's Apricot Orange is only 1.8:1 on light glass, so no one should have to read it from the color.
+
+### Daylight
+
+Marco: "Daylight card is perfect".
+
+- "4 h 55 min", "of light left". A sun 76 dp across sinks behind a horizon as the light runs out. What's still above it is the share of the day that's left: all of it at sunrise, half at midday, none at sunset. The time of sunset goes under the horizon.
+- After sunset the horizon is empty: "9 h 51 min", "until sunrise", with that time under it.
+- On a day when the sun doesn't set or rise, it says so and has no time (proposed, words open).
+
+### UV by hour
+
+One bar for each hour. Marco sent a picture of another app's card with bars by hour, "Something like this could be more useful", then asked for thicker bars and a gradient. Ours keeps that form and takes its colors, words and sizes from Solstice.
+
+| Part | Value | Where it comes from |
+| --- | --- | --- |
+| Hours | 11, with the strongest one in the middle | Keeps the bars one width all year. To check on his phone |
+| Bars | About 12 dp wide on the Pixel 7, 2 dp apart, 80 dp tall, round ends | The width that 11 bars leave in half a row. The rest is as drawn |
+| Full bar | UV 11, and anything above it | The WHO's last level starts there |
+| Track | Text color at 10% | As drawn |
+| Color | Each bar climbs through the scale: pale yellow at 0, yellow at 3, orange at 6, red at 8, purple at 11 | The WHO's levels, in Wada colors |
+| Gray bars | Hours that round to less than 3 | No sunscreen needed under 3, [by the WHO](RECOMMENDATIONS.md) |
+| This hour | Full color and its time in weight 500. The others at 72% | As drawn. To check on his phone |
+
+The color of each level is in [Colors](#colors-of-the-sun-sheet-and-the-uv-button). The UV button on Forecast uses the same ones.
+
+- **Words:** the day's highest level, "Moderate UV", and until when it lasts, "Strongest until 1 PM". That's the end of the last hour at that level. After sunset, tomorrow's bars with "Tomorrow until 1 PM".
+- An hour with no UV is an empty track. Under about UV 1.7 a bar is as short as its round ends allow, so those hours look the same. They're all gray.
+- An hour of 3 or more may never be left out. In the summer sample the first hours outside reach 0.9 and 2.2. If a place has more, the card needs more bars (proposed).
+- The index already counts clouds. It comes from Open-Meteo through Meridian, for each hour.
+- **Open, contrast:** the yellow is 1:1 against the light track and the orange 1.8:1, so the bars stand out by color alone. Someone who doesn't see those colors well only has the words. Red is 3.6:1 and purple 4.1:1. Settle it on his phone, for example with a darker yellow or a thin edge.
+
+### Golden hour and longer days
+
+- Golden hour is drawn from when the sun is 6° above the horizon until sunset, a common measure among photographers (proposed). The strip covers 3 hours. Whether it also shows the one after sunrise is open.
+- Each month's bar is the daylight on its 15th. The bars don't start at zero, so the change can be seen. The scale has to fit other latitudes, which isn't worked out.
+- From June's solstice it says "The days are getting shorter". When a week changes less than a minute, it says they're about the same (proposed).
+
+### Colors of the sun sheet and the UV button
+
+Marco, 2027-01-01: "make sure to set the colors in the docs for every element using real values from our wada pallettes". Values come from the [same dataset as the skies](SKY_PALETTES.md#provenance), checked on 2027-01-01. `A + B 50%` is `Mix(A, B, .50)` from there.
+
+**UV levels.** The colors come from several combinations, so the scale as a whole isn't one of Wada's.
+
+| Level | Swatch | Value | Wada combinations |
+| --- | --- | --- | --- |
+| Low, under 3 | None | | |
+| Moderate, from 3 | Yellow Orange `#F99D1B` + Sulpher Yellow `#F5ECC2` 50% | `#F7C56F` | Both in 151 |
+| High, from 6 | Orange | `#F37420` | 272, the one Outlook's pills use |
+| Very high, from 8 | Carmine | `#CC1236` | 39, 117, 122 and 5 more |
+| Extreme, from 11 | Blue Violet | `#6450A1` | 196 |
+
+**Every element**
+
+| Element | Color | Wada |
+| --- | --- | --- |
+| Sheet and cards | The [glass](GLASS_AND_CARDS.md#the-glass) over the sky | The sky's own, [by combination](BACKGROUND.md#skies). The white in the glass isn't from Wada |
+| Text | `#111314` by day, `#FFFFFF` at night. Secondary text at 85% | Not from Wada. The app's text colors |
+| Switch | The side that's on is the text color, with the card's color for its words. The other is the text color at 12% | Not from Wada |
+| Horizon line | Text color at 45% | Not from Wada |
+| Sun | Apricot Orange `#F68C50`, as on [the sun path](FORECAST_SCREEN.md) | 309, the sunset's |
+| The sun's edge | It goes to English Red `#D96629` | 1, 131, 190, 308 and 339. Not in the sun's own combination |
+| UV bars | The levels above. At 0 the color is the yellow mixed 55% into the card | As above |
+| UV bars under 3 | Text color, from 14% at UV 0 to 39% at 2.5 | Not from Wada |
+| UV tracks | Text color at 10% | Not from Wada |
+| Golden hour strip | The average of the Clear day, Sunset, Twilight and Clear night skies, one into the next | 294, 309, 205 and 331. Averages, so no swatch has these values |
+| Month bars | This month in Apricot Orange `#F68C50`. The others are the text color at 45% | 309 |
+| [UV button](#the-uv-button-on-forecast) | The glass + the level's color 50%. Yellow 25% on rain and storm | As above |
+
+Proposed for the strip, so it also uses exact values, one from each of those skies: Sulpher Yellow + white 25% `#F8F1D1`, Golden Yellow `#F3A257`, Violet + Vinaceous Cinnamon 25% `#775A88`, and Violet + Deep Lyons Blue 50% `#364186`. They're close to the averages in the picture, but it isn't drawn with them.
+
+### The UV button on Forecast
+
+Marco, 2027-01-01: "Colored with glass". The pill in the middle of the sun path, "UV 3, moderate", takes the color of its level. It's the recipe of [a serious warning](ALERTS_AND_MESSAGES.md#colors): half glass, half color, with the text at full strength. Under 3 it's plain glass. The words are always there. [The picture](references/uv-button.jpg) shows it on Forecast, and every level on three skies.
+
+The lowest contrast of its text, with the light anywhere the sun can be ([script](references/source/sun/pill_contrast.py)). It should be 4.5:1 or more.
+
+| Sky | Low | Moderate | High | Very high | Extreme |
+| --- | --- | --- | --- | --- | --- |
+| Clear | 13.2 | 12.3 | 9.0 | 5.9 | 6.6 |
+| Partly cloudy | 13.3 | 12.3 | 9.1 | 6.0 | 6.6 |
+| Cloudy | 14.4 | 12.8 | 9.4 | 6.2 | 7.0 |
+| Rain | 6.5 | **4.4** | 4.6 | 7.5 | 6.6 |
+| Storm | 9.1 | 5.5 | 5.1 | 8.0 | 7.7 |
+| Snow | 16.7 | 13.9 | 10.3 | 6.8 | 7.7 |
+| Fog | 15.0 | 13.1 | 9.7 | 6.4 | 7.2 |
+| Sunrise | 12.5 | 12.0 | 8.8 | 5.8 | 6.4 |
+| Sunset | 10.5 | 11.0 | 8.2 | 5.5 | 5.7 |
+
+- **Rain and storm:** yellow is mixed at 25% there, because at 50% the white text drops to 3.1:1 on rain. At 25% rain's worst case is still just under 4.5:1, so check it on his phone.
+- **Open, warnings:** orange from 6 looks almost like a severe warning's English Red, and red from 8 is an extreme warning's Carmine. Proposed: while a severe or extreme warning shows, the pill goes back to plain glass with its words, so the strong color on the page is the warning's.
+- The UV card on Forecast isn't designed yet.
+
+### Other days (proposed)
+
+| Day | Header |
+| --- | --- |
+| UV will reach 3 later | Wear sunscreen from 11 AM to 1 PM |
+| UV is under 3 for the rest of the day | You don't need sunscreen anymore today |
+| UV never reaches 3, as on a cloudy winter day | You don't need sunscreen today |
+| UV 8 or more | Wear sunscreen and look for shade around midday |
+| After sunset | Wear sunscreen tomorrow from 11 AM to 1 PM |
+
+- When the strongest hours are over but it's still day, the UV card gives the current level, "Low UV", and "For the rest of the day".
 
 ### Sun and moon in one sheet
 
-**A switch at the top goes between Sun and Moon (Marco, 2026-12-29).** The sheet opens on whichever is up: Sun by day, Moon at night. It replaces the Moon tonight row of Dec 27, which the sun sheet's picture still shows. The hero gets no extra button.
+**A switch at the top goes between Sun and Moon (Marco, 2026-12-29).** The sheet opens on whichever is up: Sun by day, Moon at night. It replaces the Moon tonight row of Dec 27. The hero gets no extra button.
 
 - The switch is Material's connected buttons, two halves of the same width, under the ✕ (proposed).
 - From the UV card it always opens on Sun.
 - The moon sheet keeps 48 dp free for the switch, with 24 dp above and below.
-- **Open:** Sun has two heights and Moon has one, full screen. What happens to the height when you switch needs an answer before the switch is drawn.
+- **Heights:** Sun has two and Moon is full screen. Going to Moon, the sheet rises and darkens to black. Going back, it returns to the height it had (proposed).
 
 ## Moon sheet
 
