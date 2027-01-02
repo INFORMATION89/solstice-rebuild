@@ -10,6 +10,10 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-072 (2027-01-01): The cards in Places move too
+Owner (background motion task, 2027-01-01): "This background motion should also he present in places as well"
+The sky on each card in Places moves like Forecast's. This replaces the still cards from 2026-12-27. The details are in [Slice 11](SLICE_11.md#the-cards-in-places). The plan's seven choices still wait for his yes, and building waits for his word.
+
 ## D-071 (2027-01-01): Where "It could rain hard" starts
 Owner (software-work chat, 2027-01-01): "How do we fix the last inconsistency?"
 Owner (software-work chat, 2027-01-01): "Yes, add and merge it"

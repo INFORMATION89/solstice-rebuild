@@ -43,7 +43,7 @@ The current build lists places in a sheet, as text. The page below replaces it.
 - Home comes first, also while you travel (Marco, 2026-12-28). It always stays first, and can't be moved or removed here (Marco, 2027-01-01). See [Travel](PLACES.md#travel-2026-11-22-confirmed-2026-12-28).
 - Long names shrink once, to 16 over 24 sp, then end in "…" (Marco, 2027-01-01).
 
-**Sky cards (2026-12-27).** Each card is that place's own sky right now, from the [17 skies](BACKGROUND.md). You see day, night and rain before you read, and the card can grow straight into Forecast. Text uses the sky's color at full strength. The skies stand still here, because moving ones cost battery and compete.
+**Sky cards (2026-12-27).** Each card is that place's own sky right now, from the [17 skies](BACKGROUND.md). You see day, night and rain before you read, and the card can grow straight into Forecast. Text uses the sky's color at full strength. Marco wants them to move like Forecast's (2027-01-01, [D-072](DECISIONS.md)). How is in [Slice 11](SLICE_11.md#the-cards-in-places). The build still has them standing still.
 
 **Grain on a card only moves away from the text color.** It's darker than the sky under light text and lighter under dark text, in the same amount as [the sky's](BACKGROUND.md#layers-bottom-to-top). Small text then keeps at least 4.7:1 on all 17 skies, grain included. Grain in both directions left specks as low as 2.5:1 on a clear night.
 

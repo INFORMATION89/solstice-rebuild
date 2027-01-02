@@ -88,7 +88,19 @@ While a finger moves the page, the fields wait where they are. Nobody notices, a
 
 ## Where it moves
 
-Only on Forecast, an opened place and the preview, and only the one on screen. The [first screen](SETTINGS_SCREENS.md) will use the same sky when it's built. Places' cards and Outlook stand still, as decided. While you swipe between Outlook and Forecast, both draw from the same numbers, so they still meet as one sky.
+On Forecast, an opened place, the preview and the cards in Places, and only what's on screen. The [first screen](SETTINGS_SCREENS.md) will use the same sky when it's built. Outlook stands still, as [decided](OUTLOOK_SCREEN.md#the-sky). While you swipe between Outlook and Forecast, both draw from the same numbers, so they still meet as one sky.
+
+### The cards in Places
+
+Marco wants them to move too ([D-072](DECISIONS.md)). Until now they stood still, to save battery and so that they don't compete.
+
+- **Each card moves with its own wind, clouds and sun,** so a windy place moves and a calm one doesn't. Weather and evening changes blend there too.
+- **The colors float sideways only,** up to a quarter of the card's width. A card is so short that floating up and down would put lighter colors behind the text. Worked out, sideways keeps 4.5:1 on all 17 skies. Floating both ways doesn't.
+- **They wait while you scroll, swipe or edit the list.** With six cards moving at once, that's when it would distract and slow things down.
+- **No stars and no rise at the start.** Stars would sit behind the text, and the rise belongs to Forecast.
+- **A card that opens goes on moving from where it was,** because its page uses the same numbers.
+
+**What it costs:** six cards together are about one screen of sky, so it's close to the work of Forecast. They have no glass over them, so only the toolbar has to blur again. Cards that aren't on screen draw nothing.
 
 ## When it stands still
 
@@ -115,6 +127,8 @@ Settings isn't built yet, so the switch comes with it. Until then the phone's tw
 1. Record the phone's own frame times while scrolling, swiping and changing weather, on a release build. The Pixel 7 shows 90 frames a second, so each has 11 milliseconds. Pass: 95 of 100 frames make it.
 2. Leave Forecast open for 10 minutes moving and 10 minutes still, and compare. Pixel phones from the 6 on [report the power](https://developer.android.com/studio/profile/power-profiler) of the graphics chip and the screen. Marco gets the difference in plain words and decides if it's worth it.
 
+Places is checked the same way, with six cards on screen.
+
 If it fails, in this order: cards skip the blur, scrolling stops moving the sky, the fields draw 5 times a second.
 
 ## Build
@@ -127,7 +141,8 @@ Each step is its own pull request, on top of the newest app branch at that time.
 | 2 | Keep the wind Meridian already sends, now and for each hour. The app drops it today | Yes, Opus. Weather data | His word |
 | 3 | The fields, the passing cloud and the stars, and everything in [When it stands still](#when-it-stands-still) | No. Marco tries it | 1, 2 |
 | 4 | The light rises at the start, glides between minutes and answers a page swipe | No. Marco tries it | 1 |
-| 5 | Scrolling, then the check on his phone | No | 3, 4 |
+| 5 | The cards in Places | No. Marco tries it | 3, 4 |
+| 6 | Scrolling, then the check on his phone | No | 3, 4, 5 |
 
 Step 1 fixes what you see today, a sky that switches at once. It can go first and alone.
 
@@ -144,8 +159,8 @@ With his yes, these pages change in the same pull request: [Background](BACKGROU
 
 1. With the movement off, all 17 skies match [their picture](references/background-skies.jpg).
 2. A small test with a made-up clock shows that the fields stop without wind and go on without a jump, that a second change starts from the colors on screen, and that nothing is drawn while the sky is covered.
-3. Text passes on screenshots of every sky with the fields at their farthest. Worked out, contrast drops by 0.05 at most. Clear night is still the tight one, 4.47 in its top left corner.
-4. **Marco tries three things on the Pixel 7:** leave it open for a minute on a windy day, watch a weather change, and watch the light at 5:11 PM or 6:34 AM. A debug build can play the last two at any time. Nothing should jump, flicker or pull your eyes off the temperature.
+3. Text passes on screenshots of every sky with the fields at their farthest. Worked out, contrast drops by 0.05 at most, and 0.06 on the cards in Places. Clear night is still the tight one, 4.47 in its top left corner.
+4. **Marco tries three things on the Pixel 7:** leave Forecast and Places open for a minute on a windy day, watch a weather change, and watch the light at 5:11 PM or 6:34 AM. A debug build can play the last two at any time. Nothing should jump, flicker or pull your eyes off the temperature.
 5. The [check](#how-it-stays-fast) is done and its numbers are in the pull request.
 
 ## Stop and ask Marco when
@@ -156,7 +171,7 @@ With his yes, these pages change in the same pull request: [Background](BACKGROU
 
 ## Marco's choices
 
-Each has the pick first.
+He decided on Jan 1 that [the cards in Places](#the-cards-in-places) move too. The rest wait for his yes, each with the pick first.
 
 1. **How far the colors float:** a quarter of the width. The other way is 8%, as written before, which can barely be seen.
 2. **A cloud passing on partly cloudy days:** yes, the light softens and comes back. It's the only new idea here. The other way is that partly cloudy moves like the rest.
