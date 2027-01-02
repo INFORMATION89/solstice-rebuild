@@ -43,7 +43,7 @@ Grain and the amounts under [Movement](#movement) are set by eye, because nothin
 | Side field | The accent, on the right edge | 100%, 50% | 100% of width, 50% of height |
 | Low field | The ground tone | 0%, 100% | 125% of width, 50% of height |
 | Light | The sun by day, a moon glow at night | Moves, see below | "Light size" below, times width |
-| Stars | Clear nights, half as many when partly cloudy (proposed) | | |
+| Stars | Clear nights, half as many when partly cloudy | | |
 | Grain | Fine noise over everything, about 3% of brightness by day and 6% at night | | |
 
 Each field and the light fade from the center out as `(1 - d²)²`, where `d` is the distance over the radius. It reaches zero with no visible edge. On wide screens keep the percentages, and measure the light against 600 dp at most (Material's compact width).
