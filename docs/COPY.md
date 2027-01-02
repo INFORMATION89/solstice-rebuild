@@ -190,7 +190,7 @@ Marco passed these on 2027-01-01 ([D-059](DECISIONS.md) and [D-066](DECISIONS.md
 
 ## Hourly sheet
 
-Marco passed the English on 2027-01-01 ([D-070](DECISIONS.md)), except the lines marked proposed. He hasn't seen the Spanish, so all of it is proposed.
+Marco passed the English on 2027-01-01 ([D-070](DECISIONS.md)), except the lines marked proposed. He was shown [the Spanish](references/hourly-spanish.jpg) that day and hasn't passed it yet, so all of it is proposed.
 
 | Where | English | Español (México) | |
 | --- | --- | --- | --- |
@@ -200,14 +200,28 @@ Marco passed the English on 2027-01-01 ([D-070](DECISIONS.md)), except the lines
 | Line under it | Mostly clear. There may be a little rain before {time}. | Casi todo despejado. Puede que llueva un poco antes de las {time}. | |
 | Line under it, likely rain | Rain from {time} to {time}, then sunny. | Lloverá de {time} a {time} y luego saldrá el sol. | |
 | While sliding | {temp} at {time} | {temp} a las {time} | |
-| While sliding, the line | Cloudy. Wind {speed}, {percent} chance of rain. | Nublado. Viento de {speed}, {percent} de probabilidad de lluvia. | |
+| While sliding, the line | Cloudy. Wind {speed}, {percent} chance of rain. | Nublado. Viento de {speed} y {percent} de lluvia. | |
 | A day | Tomorrow will be sunny, up to {temp} | Mañana hará sol, con hasta {temp} | |
 | A day that changes | {day} will start with fog and reach {temp} | El {day} empezará con niebla y llegará a {temp} | |
 | Rain | Rain from {time} to {time}. Up to {percent} chance, about {amount} in all | Lloverá de {time} a {time}. Hasta {percent} de probabilidad, unos {amount} en total | Two lines |
-| Rain, unlikely | There may be a little rain before {time}. {percent} chance now, under {percent} from {time} | Puede que llueva un poco antes de las {time}. {percent} de probabilidad ahora, menos de {percent} desde las {time} | Two lines |
+| Rain, unlikely | There may be a little rain before {time}. {percent} chance now, under {percent} from {time} | Puede que llueva un poco antes de las {time}. {percent} ahora, menos de {percent} desde las {time} | Two lines |
 | Wind | Light wind, strongest at {time}. {speed}, with gusts of {speed} | Viento ligero, más fuerte a las {time}. {speed}, con ráfagas de {speed} | Two lines. The words for stronger wind come with the wind sheet |
 
 One o'clock takes "a la" and "de la" in Spanish.
+
+## Rain sheet
+
+The header and the line under it are the advice's own words, [above](#everything-else-the-app-says). Marco passed the English on the graph on 2027-01-01 ([D-075](DECISIONS.md)). He hasn't seen the Spanish. The lines marked proposed wait in both languages.
+
+| Where | English | Español (México) | |
+| --- | --- | --- | --- |
+| On the graph, the heaviest stretch | Heavy, {time} to {time} | Fuerte, de {time} a {time} | Two lines |
+| On the graph, the rest | Light. Lighter until {time} | Ligera. Más ligera hasta las {time} | |
+| While sliding | Rain likely at {time}. {percent} chance, about {amount} | Lluvia probable a las {time}. {percent} de probabilidad, unos {amount} | Proposed |
+| Pulled up, the total | About {amount} today | Unos {amount} hoy | Spanish proposed |
+| Pulled up, a day with rain | Light rain tomorrow until {time}. {percent} chance, about {amount} | Mañana lloverá poco hasta las {time}. {percent} de probabilidad, unos {amount} | Spanish proposed |
+| Pulled up, a day without | Rain isn't likely on {day} | No es probable que llueva el {day} | Proposed |
+| Pulled up, the rule | Solstice says rain is likely from a {percent} chance and {amount} in an hour. | Para Solstice es probable que llueva desde {percent} de probabilidad y {amount} en una hora. | Proposed |
 
 ## Conditional texts (reference)
 
@@ -217,7 +231,7 @@ The original app picked these texts by checking conditions top to bottom. The co
 | --- | --- |
 | Sun path center | Within 1 hour of sunset or sunrise: time until it. By day: UV in four bands (under 3, 3 to 5, 6 to 7, 8 and above). At night: moon phase. Idea: daylight length. |
 | Hourly card title | About temperature only (Marco, 2026-12-30). Rain shows as icons under the hours, and the umbrella advice or the rain card says when. Drop or rise of 2° or more within 6 hours: going down or up to a temperature. Otherwise: steady. |
-| Rain card header | Raining and stops within the hour; raining all hour; starts within the hour; starts within 6 hours; no rain in the next 6 hours. |
+| Rain card header | The advice's own sentence: [Rain card](RAIN_CARD.md#words-2027-01-01). |
 | Messages | Opening a place from search; a place removed (with Undo). |
 | Place window label | Visiting · local time, offset from the phone. |
 | Moon | Phase name; ideas such as "Full moon in 5 days" and moonrise time. |

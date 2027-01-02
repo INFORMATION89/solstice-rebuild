@@ -10,7 +10,7 @@ One page for each part of the app: how it looks and moves, with every value and 
 | [Rain card](RAIN_CARD.md) | Its three sizes and its graph | [Sizes](references/rain-card.jpg), [graph](references/rain-card-data.jpg) |
 | [Toolbar](TOOLBAR.md) | The pill, Search, moving between pages | [Toolbar](references/toolbar.jpg) |
 | [Places and search](PLACES_AND_SEARCH.md) | Place cards, the search sheet, previews | [Places](references/places.jpg), [editing places](references/places-editing.jpg), [search](references/search.jpg) |
-| [Sheets and the moon](SHEETS_AND_MOON.md) | Every sheet, the hourly and sun sheets, the moon and its dial | [The moon](references/moon.jpg), [scrolled](references/moon-scrolled.jpg), [other](references/moon-growing-and-full.jpg) [nights](references/moon-not-up-and-dates.jpg), [the hours](references/hourly.jpg), [pulled up](references/hourly-pulled-up.jpg), [the sun sheet](references/sheets.jpg) |
+| [Sheets and the moon](SHEETS_AND_MOON.md) | Every sheet, the hourly, rain and sun sheets, the moon and its dial | [The moon](references/moon.jpg), [scrolled](references/moon-scrolled.jpg), [other](references/moon-growing-and-full.jpg) [nights](references/moon-not-up-and-dates.jpg), [the hours](references/hourly.jpg), [pulled up](references/hourly-pulled-up.jpg), [the rain](references/rain-sheet.jpg), [the sun sheet](references/sheets.jpg) |
 | [Outlook screen](OUTLOOK_SCREEN.md) | Advice on the line, then the week | [Outlook](references/outlook.jpg), [quiet week and calendar](references/outlook-states.jpg), [card colors](references/outlook-card-colors.jpg) |
 | [Alerts and messages](ALERTS_AND_MESSAGES.md) | Official warnings, very high UV, messages from the toolbar | [Alerts](references/alerts.jpg) |
 | [Settings and first screens](SETTINGS_SCREENS.md) | Settings, its sections, the first screen, the rain heads-up | [Settings](references/settings-and-first-screens.jpg) |
@@ -59,12 +59,14 @@ Design and behavior work from the original app that may come back is listed in [
 | UV: the button, the card and the [sun sheet](SHEETS_AND_MOON.md#sun-sheet) | Pending |
 | [Moon sheet](SHEETS_AND_MOON.md#moon-sheet) | Passed on Jan 1, other nights and 200% text included. Lines marked proposed or open still wait. [Slice 08](SLICE_08.md) is the approved plan. Building starts on his word |
 | [Hourly sheet](SHEETS_AND_MOON.md#hourly-sheet) | Passed on Jan 1, to judge on his phone. Its backup is one line on plain glass. Its Spanish and the lines marked proposed still wait. Building waits for an approved slice |
+| [Rain sheet](SHEETS_AND_MOON.md#rain-sheet) | Passed on Jan 1 as it opens. Pulled up, it's described in words and not drawn. Building waits for an approved slice |
 | [Toolbar](TOOLBAR.md) | Passed on Dec 30. Lines marked proposed or open still wait. Building waits for an approved slice |
 | [Places](PLACES_AND_SEARCH.md#places): the page, its cards and editing | Passed on Jan 1. [Slice 07](SLICE_07.md) is the approved plan. Building starts on his word |
 | [Search](PLACES_AND_SEARCH.md#search) and the preview | Pending |
 | The [warning card](ALERTS_AND_MESSAGES.md#the-warning-card) and its sheet | Passed on Jan 1. [Slice 10](SLICE_10.md) is the approved plan. Building starts on his word |
 | [How the sky moves](SLICE_11.md) | Passed on Jan 1, on Forecast and on Places' cards. Building starts on his word |
-| The background's still look, glass and cards, rain card, the rest of alerts and messages, settings and first screens | Pending |
+| [Rain card](RAIN_CARD.md) | Its sizes, lines, hours and words are decided, updated on Jan 1. Its pictures are older. Lines marked proposed still wait |
+| The background's still look, glass and cards, the rest of alerts and messages, settings and first screens | Pending |
 
 ## Shared by every page
 
@@ -108,8 +110,6 @@ Marco's Dec 27 and 28 decisions changed these lines. Until each part is updated,
 
 | Part | Line | Now |
 | --- | --- | --- |
-| [Forecast](FORECAST.md) | Rain card appears within 2 hours | Three sizes: [Rain card](RAIN_CARD.md) |
-| [Text in the app](COPY.md) | Rain card says "no rain in the next 6 hours" | The card hides |
 | [Look and feel](LOOK_AND_FEEL.md) | Glass from the theme on every page | On Forecast, glass [follows the sky](GLASS_AND_CARDS.md) |
 | [Look and feel](LOOK_AND_FEEL.md) | Search on Home, Pin in a place window | [Search only on Places](TOOLBAR.md) |
 | [Look and feel](LOOK_AND_FEEL.md) | Material You color everywhere but the sky | [Plain pages are white or black](#shared-by-every-page), and only glass takes the color |
