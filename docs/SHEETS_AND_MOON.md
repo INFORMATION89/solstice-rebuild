@@ -33,7 +33,7 @@ Pictures: [the moon sheet](references/moon.jpg), [all of it, scrolled](reference
 - **Order:** the answer as the header, one line on what to do, the timeline, then at the large height the details, a short explanation with Read more, and where it comes from.
 - **A grabber means two heights.** Tapping it switches between them, and TalkBack has the same action. A sheet with one height has no grabber, only ✕. This settles LOOK_AND_FEEL.md's open item on handles (proposed).
 - How far the page steps back is set on the Pixel 7. If it drops frames, keep the darkening alone.
-- Timelines look like the [rain graph](RAIN_CARD.md#graph): thin pills, level names on the left, one line per level. Bars use the sky's text color at 60%, and now is at full strength. That's at least 4:1.
+- Timelines look like the [rain graph](RAIN_CARD.md#graph): thin pills, with the words on them. Bars use the sky's text color at 60%, and now is at full strength. That's at least 4:1.
 
 The moon sheet is the exception to the glass and the page's sky: [it's black](#moon-sheet).
 

@@ -218,8 +218,8 @@ The header and the line under it are the advice's own words, [above](#everything
 | On the graph, the heaviest stretch | Heavy, {time} to {time} | Fuerte, de {time} a {time} | Two lines |
 | On the graph, the rest | Light. Lighter until {time} | Ligera. Más ligera hasta las {time} | |
 | While sliding | Rain likely at {time}. {percent} chance, about {amount} | Lluvia probable a las {time}. {percent} de probabilidad, unos {amount} | Proposed |
-| Pulled up, the total | About {amount} today | Unos {amount} hoy | Proposed |
-| Pulled up, a day with rain | Light rain tomorrow until {time}. {percent} chance, about {amount} | Mañana lloverá poco hasta las {time}. {percent} de probabilidad, unos {amount} | Proposed |
+| Pulled up, the total | About {amount} today | Unos {amount} hoy | Spanish proposed |
+| Pulled up, a day with rain | Light rain tomorrow until {time}. {percent} chance, about {amount} | Mañana lloverá poco hasta las {time}. {percent} de probabilidad, unos {amount} | Spanish proposed |
 | Pulled up, a day without | Rain isn't likely on {day} | No es probable que llueva el {day} | Proposed |
 | Pulled up, the rule | Solstice says rain is likely from a {percent} chance and {amount} in an hour. | Para Solstice es probable que llueva desde {percent} de probabilidad y {amount} en una hora. | Proposed |
 

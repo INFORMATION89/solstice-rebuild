@@ -12,7 +12,7 @@ Pictures: [the three sizes](references/rain-card.jpg), [15-minute and hourly dat
 
 | Size | When | What shows | Where |
 | --- | --- | --- | --- |
-| Hidden | No likely rain before 11 PM | Nothing, and no gap | |
+| Hidden | No likely rain before 11 PM, or it's hours away and the umbrella advice says so | Nothing, and no gap | |
 | One line | Rain later today, and no umbrella advice is showing | Icon and one sentence: "Rain will start around 6 PM" | Below Hourly (proposed) |
 | Full | It's raining, or rain is likely this hour or starts within the hour | Sentence, chance and amount, graph | First card, under the sun path. Only an official warning goes above it |
 
@@ -29,9 +29,9 @@ Pictures: [the three sizes](references/rain-card.jpg), [15-minute and hourly dat
 
 | When | The card says |
 | --- | --- |
-| Raining, and this hour's rain is likely | "Rain until 7 PM", "Heavy rain until 7 PM" |
+| Raining, and this hour's rain is likely. "Heavy" when this hour is heavy | "Rain until 7 PM", "Heavy rain until 7 PM" |
 | The reading is dry, but this hour's rain is likely | "Rain is likely until 7 PM", "Heavy rain is likely until 7 PM" |
-| Starts within the hour, or gets heavy later | "Rain from 2 to 7 PM", "Heavy rain from 2 to 7 PM" |
+| Starts within the hour, or lighter rain now and heavy later, as in the [sheet's picture](references/rain-sheet.jpg) | "Rain from 2 to 7 PM", "Heavy rain from 2 to 7 PM" |
 | Raining, and the forecast is dry | "It's raining now", with no end time and no graph |
 
 - **Heavy** starts at 7.6 mm in an hour.
