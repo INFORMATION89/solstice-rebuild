@@ -108,14 +108,14 @@ Marco likes this idea and isn't sure it will work in practice. He also liked [th
 
 - The heaviest stretch gets its level and its hours above it, "Heavy" and "1 to 4 PM", and its lines are at full strength. The rest are at 55%.
 - Lighter stretches get a word if there's room, like "Light" or "Lighter until 9".
-- The words replace the level names and the lines across that the rain card has on the left. So there's no scale to read. Whether the rain card changes the same way is open.
+- There are no level names on the left and no lines across, so there's no scale to read. The [rain card](RAIN_CARD.md#graph) has the words too.
 - Everything else about the lines is the rain card's: color, width, smoothing, heights and dots for dry hours. They're 116 dp tall here, against 80 dp on the card.
 - It runs from now to 11 PM, where [today's rain](SLICE_10.md#heavy-rain-on-forecast) ends. Opened later than 5 PM it covers the next 6 hours, like the card's hourly graph (proposed).
-- **Sliding a finger** gives the real hour behind the drawing, as on the [hourly sheet](#sliding-a-finger): "Rain likely at 2 PM", then "90% chance, about 12 mm". This replaces the amount or chance switch (proposed).
+- **Sliding a finger** gives the real hour behind the drawing, as on the [hourly sheet](#sliding-a-finger): "Rain likely at 2 PM", then "90% chance, about 12 mm". This replaces the amount or chance switch. The first sentence is proposed.
 
-### Pulled up (proposed, not drawn)
+### Pulled up
 
-In sentences, with no more graphs:
+Described to Marco in words on 2027-01-01 and not drawn. In sentences, with no more graphs:
 
 1. **How much in all:** "About 50 mm today". If a warning gives an amount, that number stays in the warning's own sheet.
 2. **The next two days,** one sentence each: "Light rain tomorrow until 11 AM. 60% chance, about 4 mm", or "Rain isn't likely on Sunday".
@@ -123,6 +123,10 @@ In sentences, with no more graphs:
 4. **Where this comes from,** and when it was updated.
 
 ### Other days
+
+- **A storm:** "Stay indoors from 4 to 7 PM." Then "A storm is likely. 60% chance." On the lines, those hours say "Storm" (proposed).
+- **A warning, and our forecast is dry:** "Take an umbrella. Wear boots." Then "It could rain hard. An official rain warning covers this area", and the warning card. There are no lines, because we have no hours to show. Below [the limit](SLICE_10.md#where-it-could-rain-hard-starts), without boots or "It could rain hard".
+- **A warning, and our forecast has lighter rain:** the line gives our hours, then adds "It could rain hard" from the limit up. The lines stay as our forecast has them.
 
 - **Light rain:** only "Take an umbrella." The sheet is shorter, because it's as tall as its content.
 - **Raining with a dry forecast:** "It's raining now", with no end time and no lines (proposed).

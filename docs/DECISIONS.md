@@ -10,9 +10,13 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-076 (2027-01-01): The rain card catches up with the newest decisions
+Owner (moon and cards task, 2027-01-01): "Update and merge both"
+He asked if the rain design followed what was decided for Solstice and Meridian. [The card's page](RAIN_CARD.md) didn't. It now works by the hour in 1.0, covers the rest of the day, uses the advice's words and has the words on the rain. Steps in minutes move to after 1.0. The [rain sheet](SHEETS_AND_MOON.md#rain-sheet) gains storms and warnings on a day our forecast is dry, and what it shows pulled up, described to him in words, goes in with it.
+
 ## D-075 (2027-01-01): The rain sheet says what to take, with the words on the rain
 Owner (moon and cards task, 2027-01-01): "Only 2, the rain in words"
-He chose it from [three ideas](SHEETS_AND_MOON.md#rain-sheet) drawn with a day like that one. This passes the sheet as it opens. What it shows pulled up is described in words and still proposed, because he asked for no mockups without his word. Turned down: the day as a list beside a stream, and setting the hours you'll be out. Building waits for his word.
+He chose it from [three ideas](SHEETS_AND_MOON.md#rain-sheet) drawn with a day like that one. This passes the sheet as it opens. What it shows pulled up is described in words, because he asked for no mockups without his word. Turned down: the day as a list beside a stream, and setting the hours you'll be out. Building waits for his word.
 
 ## D-074 (2027-01-01): The plan for the moving sky, with its seven choices
 Owner (background motion task, 2027-01-01): "Merge the plan"
