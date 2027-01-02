@@ -10,13 +10,17 @@ Owner: "what Marco said"   or   Owner (chat, 2027-01-10): "what Marco said"
 What it means for the app, and what was turned down.
 -->
 
+## D-074 (2027-01-01): The plan for the moving sky, with its seven choices
+Owner (background motion task, 2027-01-01): "Merge the plan"
+This approves [Slice 11](SLICE_11.md) and [its seven choices](SLICE_11.md#marcos-choices) as picked. He was told that a yes covers all seven, and that a cloud passing on partly cloudy days was the agent's idea. The colors float 25% of the width, in place of 8%. He asked for no videos or mockups without his word, so the next look is on his phone. Building waits for his word.
+
 ## D-073 (2027-01-01): The sky always moves a bit
 Owner (background motion task, 2027-01-01): "yes, always a bit of motion even with no wind"
 With no wind, or no wind reading, the colors drift at the slowest speed in [Slice 11](SLICE_11.md#the-wind). Replaced: "Still air is still" in [Forecast](FORECAST.md#living-sky). The Settings switch, Android's "Remove animations" and battery saver still stop it. Building waits for his word.
 
 ## D-072 (2027-01-01): The cards in Places move too
 Owner (background motion task, 2027-01-01): "This background motion should also he present in places as well"
-The sky on each card in Places moves like Forecast's. This replaces the still cards from 2026-12-27. The details are in [Slice 11](SLICE_11.md#the-cards-in-places). The plan's seven choices still wait for his yes, and building waits for his word.
+The sky on each card in Places moves like Forecast's. This replaces the still cards from 2026-12-27. The details are in [Slice 11](SLICE_11.md#the-cards-in-places). Building waits for his word.
 
 ## D-071 (2027-01-01): Where "It could rain hard" starts
 Owner (software-work chat, 2027-01-01): "How do we fix the last inconsistency?"

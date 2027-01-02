@@ -63,7 +63,8 @@ Design and behavior work from the original app that may come back is listed in [
 | [Places](PLACES_AND_SEARCH.md#places): the page, its cards and editing | Passed on Jan 1. [Slice 07](SLICE_07.md) is the approved plan. Building starts on his word |
 | [Search](PLACES_AND_SEARCH.md#search) and the preview | Pending |
 | The [warning card](ALERTS_AND_MESSAGES.md#the-warning-card) and its sheet | Passed on Jan 1. [Slice 10](SLICE_10.md) is the approved plan. Building starts on his word |
-| Background, glass and cards, rain card, the rest of alerts and messages, settings and first screens | Pending |
+| [How the sky moves](SLICE_11.md) | Passed on Jan 1, on Forecast and on Places' cards. Building starts on his word |
+| The background's still look, glass and cards, rain card, the rest of alerts and messages, settings and first screens | Pending |
 
 ## Shared by every page
 

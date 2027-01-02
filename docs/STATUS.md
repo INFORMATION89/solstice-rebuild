@@ -14,4 +14,3 @@ One line each, most important first. Ask the top one, and delete it once it's an
 6. The moon sheet's words for rarer nights, like a new moon or one almost overhead, in both languages. They're marked as proposed in [Text in the app](COPY.md#moon-sheet).
 7. The hourly sheet's [Spanish](COPY.md#hourly-sheet), and how it looks with 200% text, which isn't drawn.
 8. The words TalkBack reads on a place's card and on ✕, in both languages. They are marked as proposed in [Text in the app](COPY.md).
-9. The plan for [the moving sky](SLICE_11.md) and its [seven choices](SLICE_11.md#marcos-choices). No building yet.

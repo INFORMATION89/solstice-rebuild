@@ -1,6 +1,6 @@
 # Slice 11: The moving sky
 
-Status: waiting for Marco. He asked for this plan on Jan 1: "Static base looks good, how do we animate it?" Nothing here is built, and building starts when he says so. Numbers in parentheses point to [his choices](#marcos-choices).
+Status: approved by Marco, 2027-01-01: "Merge the plan", with its seven choices ([D-074](DECISIONS.md)). He asked for this plan on Jan 1: "Static base looks good, how do we animate it?" Nothing here is built, and building starts when he says so. Numbers in parentheses point to [his choices](#marcos-choices).
 
 The colors, the light's place and the times of day stay as [Background](BACKGROUND.md) has them. This page says how they move. Numbers marked "worked out" come from drawing the skies on a computer with [these scripts](references/source/sky-motion/), for a screen 412 dp wide. None was seen on a phone.
 
@@ -145,7 +145,7 @@ Each step is its own pull request, on top of the newest app branch at that time.
 
 Step 1 fixes what you see today, a sky that switches at once. It can go first and alone.
 
-With his yes, these pages change in the same pull request: [Background](BACKGROUND.md) (8%, the graphics program and the open lines under Movement), and [Pull to refresh](PULL_TO_REFRESH.md), whose blend is shorter than 3 seconds.
+[Background](BACKGROUND.md#movement) and [Pull to refresh](PULL_TO_REFRESH.md) have the new values.
 
 ## Limits
 
@@ -170,7 +170,7 @@ With his yes, these pages change in the same pull request: [Background](BACKGROU
 
 ## Marco's choices
 
-He decided on Jan 1 that [the cards in Places](#the-cards-in-places) move too. The rest wait for his yes, each with the pick first.
+He said yes to all seven on Jan 1, as picked. He had already decided that [the cards in Places](#the-cards-in-places) move too.
 
 1. **How far the colors float:** a quarter of the width. The other way is 8%, as written before, which can barely be seen.
 2. **A cloud passing on partly cloudy days:** yes, the light softens and comes back. It's the only new idea here. The other way is that partly cloudy moves like the rest.
